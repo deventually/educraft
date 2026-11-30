@@ -418,10 +418,13 @@ Bigger features keep the same shape: a pure domain module, a thin route, one ser
   `portfolioCoach.server.ts`) drops quotes that are not verbatim in the chapter and advice that
   cites a source not in the teacher's references. `toolHints.ts` suggests at most two available
   tools per step.
-  Proofreading ("Lees proef", next to "Laat beoordelen", `portfolio-proofread@v1`, `proofread.ts`):
-  proposals for language and form only, each a span that `locateQuote` finds literally in the saved
+  One coach button, "Laat de coach meelezen" (intent `read`, `readOutcome`): the review
+  (`portfolio-coach@v1`, only on a confirmed framework) and the proofreading run side by side; a
+  half that fails is reported (`missed`) and the other half is kept. Proofreading
+  (`portfolio-proofread@v1`, `proofread.ts`): proposals for language and form only, each a span that `locateQuote` finds literally in the saved
   chapter (else dropped), stored per outcome in `proofreads`. "Overnemen" (`takeProofread`) replaces
-  exactly that span; "Negeren" (`skipProofread`) drops the proposal. Needs no confirmed framework.
+  exactly that span; "Negeren" (`skipProofread`) drops the proposal. Needs no confirmed framework, so
+  before confirmation the button reads only the language.
   "Beoordeel het hele dossier" in step 5 (`reviewAll`, `reviewDossier`) runs the same coach over
   every chapter with text, in parallel, and keeps the reviews that worked.
   Framework extraction (P25.4, intent `extract` on the framework page): the teacher pastes the

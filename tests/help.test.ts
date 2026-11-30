@@ -237,6 +237,17 @@ describe("help registry — topics", () => {
     expect(en).toContain("Evidence, Chapter, Assessment and Shown");
   });
 
+  it("names one coach button that reads content and language, and no separate proofread", () => {
+    const nl = getTopic("bdb-bke", "nl");
+    expect(nl).toContain("**Laat de coach meelezen.**");
+    expect(nl).toContain("inhoud en taal in één keer");
+    expect(nl).not.toContain("**Lees proef.**");
+    const en = getTopic("bdb-bke", "en");
+    expect(en).toContain("**Let the coach read along.**");
+    expect(en).toContain("content and language in one go");
+    expect(en).not.toContain("**Proofread.**");
+  });
+
   it("explains the checklist of required evidence", () => {
     const nl = getTopic("bdb-bke", "nl");
     expect(nl).toContain("**Verplicht bewijs.**");

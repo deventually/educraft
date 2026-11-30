@@ -65,6 +65,24 @@ const goodAnswer = JSON.stringify({
   overall: "Helder begin.",
 });
 
+const oneProposal = JSON.stringify({
+  suggestions: [
+    {
+      quote: "Mijn les begon met een vraag.",
+      issue: "style",
+      explanation: "Welke vraag?",
+      suggestion: "Mijn les begon met een vraag over hun stage.",
+    },
+  ],
+});
+
+/** The coach and the proofreader answer by their own prompt, whatever order they run in. */
+function answerBoth(coachText = goodAnswer, proofText = oneProposal) {
+  generate.mockImplementation(async ({ system }: { system: string }) =>
+    system.includes("Proeflezer") ? { text: proofText } : { text: coachText },
+  );
+}
+
 describe("reviewOutcome", () => {
   it("refuses before the framework is confirmed, and for an empty chapter", async () => {
     expect(await coach.reviewOutcome(user, sampleDossier(), LU, "nl")).toEqual({
@@ -143,7 +161,7 @@ describe("reviewOutcome", () => {
   });
 });
 
-describe("outcome route — review intent", () => {
+describe("outcome route — the coach reads (one button)", () => {
   function post(fields: Record<string, string>) {
     return new Request("http://localhost/x", {
       method: "POST",
@@ -152,14 +170,15 @@ describe("outcome route — review intent", () => {
     });
   }
 
-  it("stores the review, which the page then shows", async () => {
+  it("reads content and language in one go; the page shows both", async () => {
     const mine = await repo.createDossier("teacher-c", "C", confirmed());
-    generate.mockResolvedValueOnce({ text: goodAnswer });
+    answerBoth();
     const r = await outcomeRoute.action({
-      request: post({ intent: "review", outcomeId: LU }),
+      request: post({ intent: "read", outcomeId: LU }),
       params: { id: mine.id, outcomeId: LU },
     } as never);
-    expect(r).toEqual({ ok: true, intent: "review" });
+    expect(r).toEqual({ ok: true, intent: "read", proposals: 1 });
+    expect(generate).toHaveBeenCalledTimes(2);
     const page = await outcomeRoute.loader({
       request: new Request("http://localhost/x"),
       params: { id: mine.id, outcomeId: LU },
@@ -168,6 +187,45 @@ describe("outcome route — review intent", () => {
     expect(page.stored?.overall).toBe("Helder begin.");
     // The advice per criterion reaches the page through the criterion's thread.
     expect(page.threads.every((th) => th.review !== undefined)).toBe(true);
+    expect(page.proofread?.suggestions).toEqual([
+      expect.objectContaining({ index: 0, quote: "Mijn les begon met een vraag." }),
+    ]);
+  });
+
+  it("reads only the language before the framework is confirmed, and says so", async () => {
+    const mine = await repo.createDossier("teacher-c", "C", sampleDossier());
+    generate.mockResolvedValue({ text: oneProposal });
+    const r = await outcomeRoute.action({
+      request: post({ intent: "read", outcomeId: LU }),
+      params: { id: mine.id, outcomeId: LU },
+    } as never);
+    expect(r).toEqual({ ok: true, intent: "read", proposals: 1, missed: "content" });
+    expect(generate).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the half that worked and says which half did not", async () => {
+    const mine = await repo.createDossier("teacher-c", "C", confirmed());
+    answerBoth(goodAnswer, "kapot");
+    const r = await outcomeRoute.action({
+      request: post({ intent: "read", outcomeId: LU }),
+      params: { id: mine.id, outcomeId: LU },
+    } as never);
+    expect(r).toEqual({ ok: true, intent: "read", missed: "language" });
+    const saved = await repo.getDossier("teacher-c", mine.id);
+    expect(saved?.data.reviews?.[LU]).toBeDefined();
+    expect(saved?.data.proofreads?.[LU]).toBeUndefined();
+  });
+
+  it("no longer knows the two separate buttons", async () => {
+    const mine = await repo.createDossier("teacher-c", "C", confirmed());
+    for (const intent of ["review", "proofread"]) {
+      const r = await outcomeRoute.action({
+        request: post({ intent, outcomeId: LU }),
+        params: { id: mine.id, outcomeId: LU },
+      } as never);
+      expect(r).toMatchObject({ ok: false });
+    }
+    expect(generate).not.toHaveBeenCalled();
   });
 
   it("stops when the teacher left and chose to stop: no model call, nothing stored", async () => {
@@ -175,7 +233,7 @@ describe("outcome route — review intent", () => {
     const { cancelAiCall } = await import("~/server/aiCalls.server");
     cancelAiCall("teacher-c", "call-coach-stop");
     const r = await outcomeRoute.action({
-      request: post({ intent: "review", outcomeId: LU, aiCall: "call-coach-stop" }),
+      request: post({ intent: "read", outcomeId: LU, aiCall: "call-coach-stop" }),
       params: { id: mine.id, outcomeId: LU },
     } as never);
     expect(r).toMatchObject({ ok: false });
@@ -183,16 +241,22 @@ describe("outcome route — review intent", () => {
     expect((await repo.getDossier("teacher-c", mine.id))?.data.reviews?.[LU]).toBeUndefined();
   });
 
-  it("returns a localized error when the coach cannot run", async () => {
-    const mine = await repo.createDossier("teacher-c", "C", sampleDossier());
+  it("returns a localized error when the coach cannot read", async () => {
+    const d = confirmed();
+    d.chapters = [];
+    const mine = await repo.createDossier("teacher-c", "C", d);
     const r = await outcomeRoute.action({
-      request: post({ intent: "review", outcomeId: LU }),
+      request: post({ intent: "read", outcomeId: LU }),
       params: { id: mine.id, outcomeId: LU },
     } as never);
-    expect(r).toEqual({
-      ok: false,
-      error: "Bevestig eerst het kader; de coach beoordeelt op jouw criteria.",
-    });
+    expect(r).toEqual({ ok: false, error: expect.stringContaining("hoofdstuk") });
+    generate.mockResolvedValue({ text: "kapot" });
+    const full = await repo.createDossier("teacher-c", "C", confirmed());
+    const failed = await outcomeRoute.action({
+      request: post({ intent: "read", outcomeId: LU }),
+      params: { id: full.id, outcomeId: LU },
+    } as never);
+    expect(failed).toMatchObject({ ok: false });
   });
 });
 
@@ -382,49 +446,68 @@ describe("overview route — review the whole dossier", () => {
   });
 });
 
-describe("outcome route — proofread intent", () => {
-  const post = (fields: Record<string, string>) =>
-    new Request("http://localhost/x", {
-      method: "POST",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams(fields).toString(),
-    });
+describe("readOutcome — one button for content and language", () => {
+  it("reads content and language together and stores both, each in the AI log", async () => {
+    answerBoth();
+    const r = await coach.readOutcome(user, confirmed(), LU, "nl", 7);
+    if (!r.ok) throw new Error(r.error);
+    expect(r.missed).toBeUndefined();
+    expect(r.proposals).toBe(1);
+    expect(r.data.reviews?.[LU]).toMatchObject({ at: 7, review: { overall: "Helder begin." } });
+    expect(r.data.proofreads?.[LU]?.suggestions).toHaveLength(1);
+    expect(
+      r.data.aiLog
+        .slice(-2)
+        .map((e) => e.action)
+        .sort(),
+    ).toEqual(["proofread", "review"]);
+    expect(generate).toHaveBeenCalledTimes(2);
+  });
 
-  it("stores the proposals; the page shows only those still in the chapter", async () => {
-    const mine = await repo.createDossier("teacher-c", "C", sampleDossier());
-    generate.mockResolvedValueOnce({
-      text: JSON.stringify({
-        suggestions: [
-          {
-            quote: "Mijn les begon met een vraag.",
-            issue: "style",
-            explanation: "Welke vraag?",
-            suggestion: "Mijn les begon met een vraag over hun stage.",
-          },
-        ],
-      }),
-    });
-    const r = await outcomeRoute.action({
-      request: post({ intent: "proofread", outcomeId: LU }),
-      params: { id: mine.id, outcomeId: LU },
-    } as never);
-    expect(r).toEqual({ ok: true, intent: "proofread", proposals: 1 });
-    const page = await outcomeRoute.loader({
-      request: new Request("http://localhost/x"),
-      params: { id: mine.id, outcomeId: LU },
-    } as never);
-    expect(page.proofread?.suggestions).toEqual([
-      expect.objectContaining({ index: 0, quote: "Mijn les begon met een vraag." }),
-    ]);
+  it("reads only the language before the framework is confirmed", async () => {
+    answerBoth();
+    const r = await coach.readOutcome(user, sampleDossier(), LU, "nl", 7);
+    if (!r.ok) throw new Error(r.error);
+    expect(r.missed).toBe("content");
+    expect(r.data.reviews?.[LU]).toBeUndefined();
+    expect(r.data.proofreads?.[LU]).toBeDefined();
+    expect(generate).toHaveBeenCalledTimes(1);
+  });
 
-    await outcomeRoute.action({
-      request: post({ intent: "writeChapter", outcomeId: LU, text: "Helemaal nieuw." }),
-      params: { id: mine.id, outcomeId: LU },
-    } as never);
-    const after = await outcomeRoute.loader({
-      request: new Request("http://localhost/x"),
-      params: { id: mine.id, outcomeId: LU },
-    } as never);
-    expect(after.proofread?.suggestions).toEqual([]);
+  it("keeps the content when the language fails, and the other way round", async () => {
+    answerBoth(goodAnswer, "kapot");
+    const lang = await coach.readOutcome(user, confirmed(), LU, "nl");
+    if (!lang.ok) throw new Error(lang.error);
+    expect(lang.missed).toBe("language");
+    expect(lang.data.reviews?.[LU]).toBeDefined();
+    expect(lang.data.proofreads?.[LU]).toBeUndefined();
+
+    answerBoth("kapot", oneProposal);
+    const content = await coach.readOutcome(user, confirmed(), LU, "nl");
+    if (!content.ok) throw new Error(content.error);
+    expect(content.missed).toBe("content");
+    expect(content.data.reviews?.[LU]).toBeUndefined();
+    expect(content.data.proofreads?.[LU]).toBeDefined();
+  });
+
+  it("fails when neither half worked, and refuses an empty chapter or a spent quota", async () => {
+    answerBoth("kapot", "kapot");
+    expect(await coach.readOutcome(user, confirmed(), LU, "nl")).toEqual({
+      ok: false,
+      error: "failed",
+    });
+    generate.mockReset();
+    const empty = confirmed();
+    empty.chapters = [];
+    expect(await coach.readOutcome(user, empty, LU, "nl")).toEqual({
+      ok: false,
+      error: "empty-chapter",
+    });
+    quota.ok = false;
+    expect(await coach.readOutcome(user, confirmed(), LU, "nl")).toEqual({
+      ok: false,
+      error: "quota",
+    });
+    expect(generate).not.toHaveBeenCalled();
   });
 });
