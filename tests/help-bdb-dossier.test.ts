@@ -30,4 +30,13 @@ describe("help topic bdb-bke: your dossier and handing in", () => {
     expect(getTopic("bdb-bke", "nl")).toContain("zie je alleen wat nog open staat");
     expect(getTopic("bdb-bke", "en")).toContain("shows only what is still open");
   });
+
+  it("finds Grill me over the whole dossier under More, not on a Write tab", () => {
+    const nl = getTopic("bdb-bke", "nl") ?? "";
+    const en = getTopic("bdb-bke", "en") ?? "";
+    expect(nl).toContain("Onder *Meer* op je dossier staat één knop *Grill me*");
+    expect(en).toContain("Under *More* on your dossier is one *Grill me* button");
+    expect(nl).not.toContain("tabblad *Schrijven*");
+    expect(en).not.toContain("*Write* tab");
+  });
 });
