@@ -268,6 +268,15 @@ describe("help registry — topics", () => {
     expect(en).toContain("I think this is shown");
   });
 
+  it("says the chapter saves itself, with no save button to press", () => {
+    const nl = getTopic("bdb-bke", "nl");
+    expect(nl).toContain("Je hoofdstuk bewaart zichzelf");
+    expect(nl).not.toMatch(/Sla je hoofdstuk (eerst )?op|sla je hoofdstuk op/);
+    const en = getTopic("bdb-bke", "en");
+    expect(en).toContain("Your chapter saves itself");
+    expect(en).not.toMatch(/[Ss]ave your chapter/);
+  });
+
   it("explains guided writing per part of the chapter (BDB step 6)", () => {
     const nl = getTopic("bdb-bke", "nl");
     expect(nl).toContain("**Schrijf per onderdeel.**");

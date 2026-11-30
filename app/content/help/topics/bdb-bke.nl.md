@@ -6,7 +6,7 @@ Deze handleiding neemt je stap voor stap mee, van een leeg dossier tot de docume
 
 **Tabbladen.** Je dossier heeft twee tabbladen: Overzicht (je voortgang en je leeruitkomsten) en Afronden (de check of je kunt inleveren, de export en je bronnen). Elke leeruitkomst heeft er twee: Werkblad en Bewijs. Op het werkblad schrijf je; op Bewijs voeg je bewijs toe en koppel je het. De mijlpalen en *Los op* brengen je meteen naar de goede plek.
 
-**Werkblad.** Een leeruitkomst opent op het werkblad: links je hoofdstuk, rechts *Door de bril van je assessor*, elk criterium zoals een assessor het leest. Per criterium zie je drie dingen op een rij: is er bewijs, staat het in je tekst, en wat vond de coach. Daaronder staat het advies van de coach: het citaat uit je tekst (met *Laat zien in mijn tekst* spring je ernaartoe), wat ontbreekt en hoe je van aangetoond naar goed komt. Onderaan elk criterium staat *Ik vind dit aangetoond*: één vinkje, dat zichzelf bewaart. De coach adviseert; alleen jouw vinkje telt.
+**Werkblad.** Een leeruitkomst opent op het werkblad: links je hoofdstuk, rechts *Door de bril van je assessor*, elk criterium zoals een assessor het leest. Per criterium zie je drie dingen op een rij: is er bewijs, staat het in je tekst, en wat vond de coach. Daaronder staat het advies van de coach: het citaat uit je tekst (met *Laat zien in mijn tekst* spring je ernaartoe), wat ontbreekt en hoe je van aangetoond naar goed komt. Onderaan elk criterium staat *Ik vind dit aangetoond*: één vinkje, dat zichzelf bewaart. De coach adviseert; alleen jouw vinkje telt. Je hoofdstuk bewaart zichzelf: even nadat je stopt met typen, en meteen als je het tekstvak verlaat. Onder je tekst zie je of alles bewaard is.
 
 **Verplicht bewijs.** Bovenaan het tabblad Bewijs staat wat het formulier bij deze leeruitkomst als bewijs vraagt, als afvinklijst. Koppel bij elke regel het bewijsstuk dat erbij hoort. Vindt LimeOnIt al een stuk van de goede soort, dan staat er *Controleren* en bevestig je met *Ja, dit hoort erbij*; anders kies je zelf een stuk of voeg je nieuw bewijs toe. Feedback die een tool maakte, telt nooit als feedback van je werkplekbegeleider of een medecursist. De mijlpaal Bewijs telt de lijst mee.
 
@@ -75,7 +75,7 @@ Denkhulp bij het schrijven (Socratische partner, gesprek met een theoreticus) he
 
 Per leeruitkomst schrijf je één hoofdstuk. De woordenteller loopt mee, met het maximum van je formulier, en telt de open plekken die nog in je tekst staan.
 
-- **Laat de coach meelezen.** De coach leest je hoofdstuk als een strenge assessor en zegt per criterium *aangetoond*, *deels* of *nog niet*, met een letterlijk citaat uit je tekst, wat ontbreekt en hoe het sterker wordt. Citaten die niet echt in je tekst staan en bronnen die niet in je lijst staan, filtert LimeOnIt eruit. Het advies verschijnt per criterium op het werkblad. Sla je hoofdstuk eerst op.
+- **Laat de coach meelezen.** De coach leest je hoofdstuk als een strenge assessor en zegt per criterium *aangetoond*, *deels* of *nog niet*, met een letterlijk citaat uit je tekst, wat ontbreekt en hoe het sterker wordt. Citaten die niet echt in je tekst staan en bronnen die niet in je lijst staan, filtert LimeOnIt eruit. Het advies verschijnt per criterium op het werkblad.
 - **Lees proef.** Voorstellen voor spelling, zinsbouw, ik-vorm, herhaling en APA, elk met de zin zoals hij nu is en een betere versie. *Overnemen* vervangt precies die zin, *Negeren* haalt het voorstel weg.
 - **Schrijf per onderdeel.** Op het werkblad staan boven je tekst de onderdelen van je hoofdstuk: de opzet uit je formulier, of per criterium als je formulier geen opzet geeft. Klik bij een onderdeel op *Stel me vragen*. De coach stelt twee tot vier vragen over je eigen praktijk, over wat de criteria vragen en je bewijs nog niet laat zien. Beantwoord ze kort, in je eigen woorden; je antwoorden worden bewaard met je hoofdstuk. Nog niets ingevuld en wil je andere vragen? Klik op *Andere vragen*. Wil je alles op één scherm, klik dan bovenaan op *Stel alle vragen*: de coach bedenkt de vragen voor alle onderdelen in één keer, en jij beantwoordt ze achter elkaar.
 - **Alinea's laten opstellen (keuze).** Kies bij *Hoe wil je de coach gebruiken?* voor feedback én alinea's. Dan staat bij elk onderdeel met vragen *Maak er een alinea van*: LimeOnIt schrijft dat onderdeel uit je antwoorden en je gekoppelde bewijs, en zet het onder de kop van het onderdeel in je hoofdstuk. Onderaan staat *Stel het hoofdstuk op*: dan schrijft LimeOnIt alle onderdelen die nog niet in je hoofdstuk staan, één voor één en in volgorde, elk met de tekst ervoor erbij. Dat is even wachten, maar de tekst is net zo goed als per onderdeel. Wat ontbreekt, staat er als `[aanvullen: …]`; die plekken vul je zelf in. Kies je alleen feedback, dan blijven je antwoorden naast je tekst staan en schrijf je zelf.
@@ -123,7 +123,7 @@ Open plekken blijven open plekken. Je bijlagen worden niet teruggelezen; die bli
 
 ## Veelgestelde vragen
 
-**De coach doet niets.** Bevestig eerst het kader en sla je hoofdstuk op.
+**De coach doet niets.** Bevestig eerst het kader en schrijf iets in je hoofdstuk.
 
 **"Beantwoord eerst een vraag of koppel bewijs."** Een alinea opstellen kan alleen met je eigen antwoorden of je eigen bewijs als bron.
 

@@ -8,8 +8,7 @@ test.use({ storageState: storageStateOf("admin") });
 /**
  * Guided writing (BDB/BKE plan, step 6) on the worksheet: every part with its questions,
  * answer fields reachable by keyboard and labelled by their question, axe finds nothing, and
- * nothing scrolls sideways at 320px. Saving the chapter keeps an answer typed beside it, and
- * focus with the save button.
+ * nothing scrolls sideways at 320px. The chapter saves itself, with the answer typed beside it.
  */
 test("the worksheet guides writing part by part, by keyboard", async ({ page }) => {
   const csp = watchCsp(page);
@@ -47,16 +46,14 @@ test("the worksheet guides writing part by part, by keyboard", async ({ page }) 
 
   await expectNoAxeViolations(page);
 
-  await page
-    .getByRole("textbox", { name: "Je tekst bij deze leeruitkomst" })
-    .fill("Mijn groep was een tweedejaars klas.");
-  const save = page.getByRole("button", { name: "Hoofdstuk opslaan" });
-  await save.focus();
-  await page.keyboard.press("Enter");
-  await expect(page.getByText("Opgeslagen.")).toBeVisible();
-  // The chapter reloads after saving; focus stays on the button, not back on the page.
-  await expect(save).toBeFocused();
+  // The chapter saves itself, the answer beside it too: no button, and the cursor stays put.
+  const text = page.getByRole("textbox", { name: "Je tekst bij deze leeruitkomst" });
+  await text.fill("Mijn groep was een tweedejaars klas.");
+  await expect(page.getByText("Nog niet bewaard.")).toBeVisible();
+  await expect(page.getByText("Alles is bewaard.")).toBeVisible();
+  await expect(text).toBeFocused();
   await page.reload();
+  await expect(text).toHaveValue("Mijn groep was een tweedejaars klas.");
   await expect(page.getByRole("textbox", { name: "Hoe bracht je dat in kaart?" })).toHaveValue(
     "Met de toets van week 1.",
   );

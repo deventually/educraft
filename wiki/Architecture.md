@@ -588,7 +588,11 @@ Bigger features keep the same shape: a pure domain module, a thin route, one ser
   holds the chapter and, beside it, `AssessorRail`: every criterion as an assessor follows it
   (`criterionThreads`, `app/lib/portfolio/thread.ts`, pure and advisory: is there evidence, is it
   in the text by the outline's headings or the coach's quote, what did the coach find), the coach's
-  advice under it and the teacher's own tick, which saves itself (`setStatus`). Old links to the
+  advice under it and the teacher's own tick, which saves itself (`setStatus`). The chapter saves
+  itself too (`useChapterAutosave`): a moment after typing stops and when focus leaves the form,
+  it posts the whole form as `writeChapter` through a fetcher, one save at a time, so the page
+  never reloads under the cursor; text the server wrote replaces the field only when nothing typed
+  is still unsaved. Old links to the
   chapter or review tab open the worksheet. Links into a tab (`dossierHref`, `outcomeHref`) carry
   `?tab=` and an anchor.
   The form's required evidence is a checklist on the Evidence tab (`requirementChecklist`,

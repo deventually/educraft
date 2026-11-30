@@ -21,7 +21,7 @@ export const portfolio: Messages["portfolio"] = {
     },
     evidenceNeeded: "Still needed as evidence",
     gap: "What is missing",
-    needsChapter: "Save your chapter first; then the coach can read it.",
+    needsChapter: "Write something in your chapter first; then the coach can read it.",
     needsConfirm: "The coach assesses against your framework. Confirm it first.",
     pending: "The coach is reading your chapter. This usually takes about half a minute.",
     quote: "From your chapter",
@@ -221,7 +221,6 @@ export const portfolio: Messages["portfolio"] = {
     refreshed: "Fetched again from the course.",
     removeEvidence: "Remove evidence",
     removeEvidenceBody: "This piece of evidence will be removed from the dossier.",
-    saveChapter: "Save chapter",
     saveEvidence: "Save evidence",
     strongLevel: "Stronger: {text}",
     unlinkedTitle: "Evidence not linked yet",
@@ -245,7 +244,7 @@ export const portfolio: Messages["portfolio"] = {
     empty: "No open proposals.",
     failed: "The proofreader gave no usable answer. Try again in a moment.",
     intro:
-      "The proofreader looks at the language and form of your saved chapter: spelling, sentence structure, first person, repetition and APA citations. You take over each proposal or not; the coach assesses the content.",
+      "The proofreader looks at the language and form of your chapter: spelling, sentence structure, first person, repetition and APA citations. You take over each proposal or not; the coach assesses the content.",
     issue: {
       apa: "APA",
       consistency: "Consistency",
