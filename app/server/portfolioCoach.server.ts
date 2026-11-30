@@ -121,6 +121,49 @@ export async function proofreadOutcome(
 }
 
 /**
+ * "Laat de coach meelezen": one read of one chapter, content and language together. The
+ * review (only on a confirmed framework) and the proofreading run side by side; a half
+ * that fails is reported in `missed` and the other half is still kept.
+ */
+export async function readOutcome(
+  user: User,
+  d: DossierData,
+  outcomeId: string,
+  locale: Locale,
+  now = Date.now(),
+): Promise<CoachResult<{ proposals?: number; missed?: "content" | "language" }>> {
+  if (!chapterOf(d, outcomeId).trim()) return { ok: false, error: "empty-chapter" };
+  const blocked = await quotaGate(user);
+  if (blocked) return { ok: false, error: blocked };
+
+  const failed = { ok: false as const, error: "failed" as const };
+  const confirmed = d.framework.confirmedAt !== undefined;
+  const [review, proof] = await Promise.all([
+    confirmed ? reviewOutcome(user, d, outcomeId, locale, now).catch(() => failed) : failed,
+    proofreadOutcome(user, d, outcomeId, locale, now).catch(() => failed),
+  ]);
+  if (!review.ok && !proof.ok) return { ok: false, error: "failed" };
+
+  // Both halves were built on the same `d`: take each one's stored entry and its log line.
+  const data: DossierData = {
+    ...d,
+    ...(review.ok ? { reviews: review.data.reviews } : {}),
+    ...(proof.ok ? { proofreads: proof.data.proofreads } : {}),
+    aiLog: [
+      ...d.aiLog,
+      ...[review, proof].flatMap((r) => (r.ok ? r.data.aiLog.slice(-1) : [])),
+    ].slice(-LIMITS.aiLog),
+  };
+  return {
+    ok: true,
+    data,
+    ...(proof.ok ? { proposals: proof.suggestions.length } : {}),
+    ...(review.ok ? {} : { missed: "content" as const }),
+    ...(proof.ok ? {} : { missed: "language" as const }),
+  };
+}
+
+/**
  * "Beoordeel het hele dossier": the same coach over every chapter that has
  * text, in parallel. Reviews that worked are kept even when another failed.
  */

@@ -9,7 +9,6 @@ export const portfolio = {
     label: "Voor je dossier",
   },
   coach: {
-    done: "De beoordeling staat klaar.",
     errors: {
       "empty-chapter": "Het hoofdstuk is nog leeg. Sla eerst tekst op.",
       failed: "De coach gaf geen bruikbaar antwoord. Probeer het over een moment opnieuw.",
@@ -20,8 +19,6 @@ export const portfolio = {
     evidenceNeeded: "Nog nodig als bewijs",
     gap: "Wat ontbreekt",
     needsChapter: "Schrijf eerst iets in je hoofdstuk; dan kan de coach het lezen.",
-    needsConfirm: "De coach beoordeelt op jouw kader. Bevestig dat eerst.",
-    pending: "De coach leest je hoofdstuk. Dit duurt meestal een halve minuut.",
     quote: "Uit je hoofdstuk",
     quoteUnverified:
       'De coach citeerde iets wat niet letterlijk in je hoofdstuk staat. Dat citaat is weggelaten en het oordeel is daarom "deels".',
@@ -241,12 +238,9 @@ export const portfolio = {
   progressSummary: "{shown} van {total} criteria aangetoond",
   proofread: {
     better: "Voorstel",
-    done: "De voorstellen staan klaar.",
-    doneNone: "Geen voorstellen: de proeflezer vond niets wat beter moet.",
     empty: "Geen open voorstellen.",
-    failed: "De proeflezer gaf geen bruikbaar antwoord. Probeer het over een moment opnieuw.",
     intro:
-      "De proeflezer kijkt naar taal en vorm van je hoofdstuk: spelling, zinsbouw, ik-vorm, herhaling en APA-notatie. Elk voorstel neem je zelf over of niet; de inhoud beoordeelt de coach.",
+      "De coach kijkt hier naar taal en vorm van je hoofdstuk: spelling, zinsbouw, ik-vorm, herhaling en APA-notatie. Elk voorstel neem je zelf over of niet.",
     issue: {
       apa: "APA",
       consistency: "Consistentie",
@@ -257,17 +251,14 @@ export const portfolio = {
       style: "Stijl",
     },
     now: "Nu",
-    pending: "De proeflezer leest je hoofdstuk. Dit duurt meestal een halve minuut.",
-    readAt: "Proefgelezen op {date} met {model}.",
-    rerun: "Opnieuw proeflezen",
-    run: "Lees proef",
+    readAt: "Taal nagekeken op {date} met {model}.",
     skip: "Negeren",
     skipLabel: "Voorstel {n} negeren",
     skipped: "Voorstel genegeerd.",
     take: "Overnemen",
     takeLabel: "Voorstel {n} overnemen",
     taken: "Overgenomen in je hoofdstuk.",
-    title: "Proeflezen",
+    title: "Taal en vorm",
   },
   provisionalNotice:
     "Voorlopig kader: de AI beoordeelt op het landelijke startpunt, niet op het formulier van je hogeschool.",

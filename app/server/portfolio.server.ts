@@ -10,7 +10,7 @@ import { getDossier, updateDossier, type Dossier } from "./repositories/portfoli
 import type { User } from "./auth.server";
 import { applyIntent } from "~/lib/portfolio/intents";
 import { LIMITS } from "~/lib/portfolio/schema";
-import { proofreadOutcome, reviewDossier, reviewOutcome } from "./portfolioCoach.server";
+import { readOutcome, reviewDossier } from "./portfolioCoach.server";
 import { extractFramework } from "./portfolioExtract.server";
 import { answersFromForm, type GuidedIntent, runGuidedIntent } from "./portfolioGuidedRun.server";
 import { withAnswers } from "~/lib/portfolio/guided";
@@ -125,8 +125,10 @@ export type PortfolioActionResult =
       intent: string;
       flagged?: number;
       clipped?: boolean;
-      /** proofread: how many proposals came back. */
+      /** read: how many language proposals came back. */
       proposals?: number;
+      /** read: the half of the coach's read that did not happen (content, or language). */
+      missed?: "content" | "language";
       /** anchors: course parts taken into the dossier as evidence; addEvidenceBatch: items added. */
       added?: number;
       /** proposeEvidence: a proposal per file, for the teacher to confirm. */
@@ -142,10 +144,10 @@ export type PortfolioActionResult =
   | { ok: false; error: string };
 
 /**
- * Applies the posted intent to the dossier and stores it. Nine intents call a
- * model (`extract` on the framework page; `review`, `guideQuestions:<sectionId>`,
- * `guideDraft:<sectionId>`, `guideFollowUp:<sectionId>`, `guideQuestionsAll`, `guideDraftAll` and
- * `proofread` for one chapter; `reviewAll` for the whole dossier; `proposeEvidence`
+ * Applies the posted intent to the dossier and stores it. Eight intents call a
+ * model (`extract` on the framework page; `read` (content and language together),
+ * `guideQuestions:<sectionId>`, `guideDraft:<sectionId>`, `guideFollowUp:<sectionId>`,
+ * `guideQuestionsAll` and `guideDraftAll` for one chapter; `reviewAll` for the whole dossier; `proposeEvidence`
  * for evidence in one go, which stores nothing); every other one is a pure edit.
  */
 export async function saveIntent(
@@ -180,18 +182,23 @@ async function runIntent(
     return { ok: true, intent, flagged: result.flagged, clipped: result.clipped };
   }
 
-  if (intent === "review") {
+  if (intent === "read") {
     const outcomeId = String(fd.get("outcomeId") ?? "");
-    const outcome = dossier.data.framework.outcomes.find((o) => o.id === outcomeId);
-    if (!outcome) return { ok: false, error: m.portfolio.errorNotFound };
-    const result = await reviewOutcome(user, dossier.data, outcomeId, locale).catch(() => ({
+    if (!dossier.data.framework.outcomes.some((o) => o.id === outcomeId))
+      return { ok: false, error: m.portfolio.errorNotFound };
+    const result = await readOutcome(user, dossier.data, outcomeId, locale).catch(() => ({
       ok: false as const,
       error: "failed" as const,
     }));
     if (!result.ok) return { ok: false, error: m.portfolio.coach.errors[result.error] };
     const saved = await updateDossier(user.id, dossier.id, { data: result.data }).catch(() => null);
     if (!saved) return { ok: false, error: m.portfolio.errorInvalid };
-    return { ok: true, intent };
+    return {
+      ok: true,
+      intent,
+      ...(result.proposals !== undefined ? { proposals: result.proposals } : {}),
+      ...(result.missed ? { missed: result.missed } : {}),
+    };
   }
 
   // One section (`guideDraft:<sectionId>`) or the whole chapter (`guideDraftAll`, `guideGrill`).
@@ -229,27 +236,6 @@ async function runIntent(
       failed: result.failed,
       followUps: result.followUps,
     };
-  }
-
-  if (intent === "proofread") {
-    const outcomeId = String(fd.get("outcomeId") ?? "");
-    if (!dossier.data.framework.outcomes.some((o) => o.id === outcomeId))
-      return { ok: false, error: m.portfolio.errorNotFound };
-    const result = await proofreadOutcome(user, dossier.data, outcomeId, locale).catch(() => ({
-      ok: false as const,
-      error: "failed" as const,
-    }));
-    if (!result.ok)
-      return {
-        ok: false,
-        error:
-          result.error === "failed"
-            ? m.portfolio.proofread.failed
-            : m.portfolio.coach.errors[result.error],
-      };
-    const saved = await updateDossier(user.id, dossier.id, { data: result.data }).catch(() => null);
-    if (!saved) return { ok: false, error: m.portfolio.errorInvalid };
-    return { ok: true, intent, proposals: result.suggestions.length };
   }
 
   if (intent === "reviewAll") {

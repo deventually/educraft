@@ -169,15 +169,27 @@ describe("AssessorRail — the criteria through the assessor's eyes", () => {
     ).toBeNull();
   });
 
-  it("asks to confirm the framework before the coach can read, and needs a saved chapter", () => {
+  it("has one button for the coach: content and language in one read", () => {
+    renderRail(sampleDossier());
+    const rail = within(screen.getByRole("region", { name: "Door de bril van je assessor" }));
+    expect(rail.getAllByRole("button", { name: /coach|proef/i })).toHaveLength(1);
+    expect(screen.queryByRole("button", { name: "Lees proef" })).toBeNull();
+    expect(screen.getByText(/inhoud en taal/)).toBeInTheDocument();
+  });
+
+  it("reads only the language before the framework is confirmed, and needs a saved chapter", () => {
     const { unmount } = renderRail(sampleDossier(), { confirmed: false });
-    expect(screen.queryByRole("button", { name: "Laat de coach meelezen" })).toBeNull();
-    expect(screen.getByText(/Bevestig dat eerst/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Lees proef" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Laat de coach meelezen" })).toBeEnabled();
+    expect(screen.getByText(/alleen naar je taal/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /kader/i })).toBeInTheDocument();
     unmount();
     renderRail(sampleDossier(), { hasChapter: false });
     expect(screen.getByRole("button", { name: "Laat de coach meelezen" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Lees proef" })).toBeDisabled();
+  });
+
+  it("says 'again' once only the language was read", () => {
+    renderRail(sampleDossier(), { confirmed: false, proofread: true });
+    expect(screen.getByRole("button", { name: "Laat de coach opnieuw meelezen" })).toBeEnabled();
   });
 
   it("posts the review of this outcome and says when it was made on a provisional framework", () => {
@@ -192,7 +204,7 @@ describe("AssessorRail — the criteria through the assessor's eyes", () => {
     });
     const run = screen.getByRole("button", { name: "Laat de coach opnieuw meelezen" });
     const form = run.closest("form")!;
-    expect(form.querySelector("input[name=intent]")).toHaveAttribute("value", "review");
+    expect(form.querySelector("input[name=intent]")).toHaveAttribute("value", "read");
     expect(form.querySelector("input[name=outcomeId]")).toHaveAttribute("value", LU);
     expect(
       screen.getByText(/Op het landelijke startpunt \(voorlopig kader\)\./),

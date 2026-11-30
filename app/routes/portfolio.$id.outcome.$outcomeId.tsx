@@ -30,6 +30,7 @@ import { criterionThreads } from "~/lib/portfolio/thread";
 import { requirementChecklist } from "~/lib/portfolio/requirements";
 import { TabNav } from "~/components/TabNav";
 import { OUTCOME_TABS, outcomeHref, outcomeTab } from "~/lib/portfolio/tabs";
+import { readDone } from "~/lib/portfolio/coachRead";
 
 export function meta({ loaderData: data }: Route.MetaArgs) {
   return [{ title: `${data ? outcomeLabel(data.outcome) : "BDB/BKE"} — LimeOnIt` }];
@@ -125,9 +126,8 @@ export default function PortfolioOutcome({ loaderData }: Route.ComponentProps) {
   useFormToast(actionData, {
     pending: (fd) => {
       const intent = String(fd?.get("intent") ?? "");
-      if (intent === "review") return { variant: "pending", message: t.portfolio.coach.pending };
-      if (intent === "proofread")
-        return { variant: "pending", message: t.portfolio.proofread.pending };
+      if (intent === "read")
+        return { variant: "pending", message: t.portfolioWorksheet.read.pending };
       if (intent.startsWith("guide"))
         return { variant: "pending", message: guidedPending(intent, t.portfolioGuided) };
       return { variant: "pending", message: t.toast.saving };
@@ -140,15 +140,12 @@ export default function PortfolioOutcome({ loaderData }: Route.ComponentProps) {
       const tr = t.portfolio.proofread;
       const done: Record<string, string> = {
         refreshCourseEvidence: t.portfolio.outcome.refreshed,
-        review: t.portfolio.coach.done,
         takeProofread: tr.taken,
         skipProofread: tr.skipped,
       };
       const message =
-        r.intent === "proofread"
-          ? r.proposals
-            ? tr.done
-            : tr.doneNone
+        r.intent === "read"
+          ? readDone(r, loaderData.confirmed, t.portfolioWorksheet.read)
           : (done[r.intent] ?? t.portfolio.toastSaved);
       return { variant: "success", message };
     },

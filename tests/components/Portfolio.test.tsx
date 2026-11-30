@@ -683,10 +683,10 @@ describe("Portfolio outcome page — coach", () => {
     };
   }
 
-  it("asks to confirm the framework before the coach can run", () => {
+  it("says the coach reads only the language until the framework is confirmed", () => {
     renderRoute(PortfolioOutcome, { ...outcomeData(), confirmed: false });
-    expect(screen.queryByRole("button", { name: "Laat de coach meelezen" })).toBeNull();
-    expect(screen.getByText(/Bevestig dat eerst/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Laat de coach meelezen" })).toBeEnabled();
+    expect(screen.getByText(/alleen naar je taal/)).toBeInTheDocument();
   });
 
   it("runs on request and shows the advice per criterion, beside the teacher's own mark", async () => {
@@ -793,27 +793,27 @@ describe("Portfolio outcome page — proofreading", () => {
     ],
   };
 
-  it("offers proofreading next to the coach, even before the framework is confirmed", () => {
+  it("has one coach button that also reads the language, even before the framework is confirmed", () => {
     renderRoute(PortfolioOutcome, { ...outcomeData(), confirmed: false });
-    const button = screen.getByRole("button", { name: "Lees proef" });
+    expect(screen.queryByRole("button", { name: "Lees proef" })).toBeNull();
+    const button = screen.getByRole("button", { name: "Laat de coach meelezen" });
     expect(button).toBeEnabled();
     expect(button.closest("form")?.querySelector("input[name=intent]")).toHaveAttribute(
       "value",
-      "proofread",
+      "read",
     );
   });
 
-  it("sits beside the coach and needs a saved chapter", () => {
+  it("needs a saved chapter", () => {
     renderRoute(PortfolioOutcome, { ...outcomeData(), chapter: "" });
     expect(screen.getByRole("button", { name: "Laat de coach meelezen" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Lees proef" })).toBeDisabled();
   });
 
   it("shows each proposal with the sentence now, the better one, and take over or ignore", async () => {
     const { container } = renderRoute(PortfolioOutcome, { ...outcomeData(), proofread });
-    const region = screen.getByRole("region", { name: "Proeflezen" });
+    const region = screen.getByRole("region", { name: "Taal en vorm" });
     expect(
-      within(region).getByText(/Proefgelezen op .* met Claude Sonnet 5.5/),
+      within(region).getByText(/Taal nagekeken op .* met Claude Sonnet 5.5/),
     ).toBeInTheDocument();
     expect(within(region).getByText("Stijl")).toBeInTheDocument();
     expect(within(region).getByText("Mijn les begon met een vraag.")).toBeInTheDocument();
@@ -827,7 +827,9 @@ describe("Portfolio outcome page — proofreading", () => {
       "value",
       "skipProofread",
     );
-    expect(screen.getByRole("button", { name: "Opnieuw proeflezen" })).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Laat de coach opnieuw meelezen" }),
+    ).toBeInTheDocument();
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
