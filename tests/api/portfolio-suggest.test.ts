@@ -117,10 +117,10 @@ describe("Dit heb je misschien al", () => {
   });
 });
 
-describe("the guided route", () => {
-  it("tells the overview which learning outcome and milestone come next", async () => {
+describe("today on the dossier", () => {
+  it("tells the overview the next step within a learning outcome", async () => {
     const mine = await dossier();
     const data = await overview.loader({ request: get(), params: { id: mine.id } } as never);
-    expect(data.route.next).toMatchObject({ kind: "outcome", milestone: { id: "evidence" } });
+    expect(data.todayItems[0]).toHaveProperty("outcomeId");
   });
 });

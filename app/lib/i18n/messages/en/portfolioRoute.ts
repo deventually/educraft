@@ -1,40 +1,48 @@
 export const portfolioRoute = {
-  allDone:
-    "Everything is done. Practise your final interview with a rehearsal assessment, or hand in your dossier.",
-  goTo: "Go to {place}",
-  guide: "How this step works, in the guide",
+  finishCard: {
+    cta: "See what is left",
+    intro:
+      "One list of what is left, practising your final interview and downloading your dossier.",
+    none: "Nothing is open any more.",
+    open: "{n} points are still open.",
+    openOne: "1 point is still open.",
+    title: "Hand in",
+  },
   guideAnchors: {
     collect: "step-2-collect-what-you-already-have",
     finish: "step-5-finish",
     framework: "step-1-dossier-and-framework",
     write: "step-4-write-your-chapters",
   },
-  intro:
-    "First the framework, then each learning outcome on its own, then finishing. Follow the next step, or pick a learning outcome yourself to go deeper.",
-  milestones: {
-    chapter: {
-      how: "Write the chapter for this learning outcome. Start from what your evidence shows; the word count runs along.",
-      status: "Chapter still to write",
-      title: "Chapter",
-    },
-    evidence: {
-      how: "Add evidence or link earlier work until every criterion has at least one piece. If something is missing, LimeOnIt names a tool that helps at the criterion.",
-      status: "{done} of {total} evidence points done",
-      title: "Evidence",
-    },
-    review: {
-      how: "Have the coach assess your chapter and improve it until every criterion is shown. Without the coach is fine too: then you assess it yourself.",
-      status: "Coach: {done} of {total} shown",
-      title: "Assessment",
-    },
-    shown: {
-      how: "Mark each criterion as Shown when your text and evidence show it. Only you decide that, never the coach.",
-      status: "{done} of {total} shown",
-      title: "Shown",
-    },
+  more: {
+    framework: "Your institution's framework",
+    grill: "Grill me over the whole dossier",
+    guide: "Guide: every step explained",
+    parts: "Export one learning outcome on its own",
+    partsIntro: "If you hand in per learning outcome.",
+    planning: "Planning",
+    summary: "More: everything you rarely need",
+    write: "All chapters at once",
+    writeIntro: "Grill me over the whole dossier, and quotes from feedback per criterion.",
   },
-  next: "Next step: {step}",
-  practise: "Practise your final interview with a rehearsal assessment",
+  outcomes: {
+    blocks: {
+      coach: "the coach sees it",
+      empty: "empty",
+      mine: "you think it is shown",
+      started: "evidence or text",
+    },
+    legend: "One block per criterion:",
+    status: "{shown} of {total} shown · {words} words",
+    title: "Your learning outcomes",
+  },
+  pile: {
+    count: "{n} pieces of evidence.",
+    countOne: "1 piece of evidence.",
+    cta: "To the pile",
+    intro: "Everything you have in one place. You put it down, LimeOnIt proposes where it belongs.",
+    title: "The pile",
+  },
   required: {
     add: "Add new evidence",
     choose: "Choose a piece of evidence",
@@ -49,31 +57,63 @@ export const portfolioRoute = {
     unlink: "Unlink",
     unlinkLabel: "Unlink {title}",
   },
-  stepDone: "Done",
-  steps: {
-    finish: {
-      how: "Have the whole dossier assessed, resolve the points of Ready to hand in? and download your dossier.",
-      status: "{n} points still block",
-      title: "Finish",
-    },
-    framework: {
-      how: "Take the framework from your institution's form, check every criterion and confirm it.",
-      status: "Not confirmed yet",
-      title: "Framework",
-    },
-  },
-  stepsLabel: "Steps of your dossier",
-  stepTodo: "Still to do",
-  summary: "{done} of {total} steps done",
   tabs: {
     dossierLabel: "Parts of your dossier",
     evidence: "Evidence",
-    finish: "Finish",
+    finish: "Hand in",
     outcomeLabel: "Parts of this learning outcome",
-    overview: "Overview",
+    overview: "Your dossier",
     perCriterionTitle: "Evidence per criterion",
     worksheet: "Worksheet",
-    write: "Write",
+    write: "Grill me",
   },
-  title: "Progress",
+  today: {
+    eyebrow: "Today · about {n} minutes",
+    items: {
+      begin: {
+        cta: "Start",
+        title: "Start on {outcome}",
+        why: "Put your evidence on the pile, or first tell the coach what you did.",
+      },
+      finish: {
+        cta: "To Hand in",
+        title: "See what is left before handing in",
+        why: "You think every criterion is shown. Hand in shows only what is still open.",
+      },
+      framework: {
+        cta: "To your framework",
+        title: "Confirm your framework",
+        why: "Your institution's form is the measure for everything the coach says. Go through the criteria and confirm them.",
+      },
+      read: {
+        cta: "To {outcome}",
+        title: "Let the coach read along",
+        why: "The coach has not read your text for {outcome} yet.",
+      },
+      required: {
+        cta: "To the pile",
+        title: "Put on the pile: {detail}",
+        why: "Your form asks for it at {outcome} and it is not there yet.",
+      },
+      spots: {
+        cta: "To your text",
+        title: "Fill in {n} open spots",
+        titleOne: "Fill in 1 open spot",
+        why: "Your text for {outcome} still holds something only you know. Click the yellow spot and fill it in.",
+      },
+      tick: {
+        cta: "To {outcome}",
+        title: "Give your own judgement on {n} criteria",
+        titleOne: "Give your own judgement on 1 criterion",
+        why: "The coach thinks they are shown in {outcome}. Only you set the tick.",
+      },
+      write: {
+        cta: "Continue",
+        title: "Keep writing {outcome}",
+        why: "The coach has questions for the parts that are still empty. Short answers are fine.",
+      },
+    },
+    minutes: "{n} min",
+    others: "Rather do something else?",
+  },
 };

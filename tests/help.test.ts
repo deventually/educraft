@@ -228,15 +228,6 @@ describe("help registry — topics", () => {
     }
   });
 
-  it("explains the progress block of the dossier and the milestones per learning outcome", () => {
-    const nl = getTopic("bdb-bke", "nl");
-    expect(nl).toContain("**Voortgang.**");
-    expect(nl).toContain("Bewijs, Hoofdstuk, Laten beoordelen en Aangetoond");
-    const en = getTopic("bdb-bke", "en");
-    expect(en).toContain("**Progress.**");
-    expect(en).toContain("Evidence, Chapter, Assessment and Shown");
-  });
-
   it("names one coach button that reads content and language, and no separate proofread", () => {
     const nl = getTopic("bdb-bke", "nl");
     expect(nl).toContain("**Laat de coach meelezen.**");

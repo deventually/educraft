@@ -2,9 +2,9 @@
 
 This guide takes you step by step from an empty dossier to the documents you hand in. Allow a few working days if most of your practice material (lessons, feedback, a test you gave) is already there.
 
-**Progress.** At the top of your dossier you see how far you are: first the framework, then each learning outcome on its own, then finishing. The *Next step* button takes you to what is up now; every step in the list is a link too, if you want to go deeper yourself. For each learning outcome LimeOnIt keeps four milestones: Evidence, Chapter, Assessment and Shown. So LU1 can be done while LU4 still waits for a test you gave. *Assessment* counts the coach's verdict, but also what you already marked as *Shown* yourself: the coach is a help, not a requirement.
+**Today.** At the top of your dossier is one card, *Today*: the next step and roughly how long it takes, with a button that takes you straight there. First your framework, then what is still open in your text, your own judgement where the coach thinks a criterion is shown, a chapter the coach has not read yet, evidence your form asks for, and the next learning outcome. Under *Rather do something else?* are two other steps. Below are your learning outcomes, each with one block per criterion: empty, evidence or text, the coach sees it, or you think it is shown. The framework, the planning with the day plan, how you use the coach, *Grill me over the whole dossier*, quotes from feedback and exporting one learning outcome on its own are under *More*.
 
-**Tabs.** Your dossier has two tabs: Overview (your progress and your learning outcomes) and Finish (the check whether you can hand in, the export and your sources). Each learning outcome has two: Worksheet and Evidence. On the worksheet you write; on Evidence you add evidence and link it. The milestones and *Fix it* take you straight to the right place.
+**Tabs.** Your dossier has two tabs: *Your dossier* (Today, your learning outcomes, the pile and *More*) and *Hand in* (what is still open, practising and downloading). Each learning outcome has two: Worksheet and Evidence. On the worksheet you write; on Evidence you add evidence and link it. *Today* and *Fix it* take you straight to the right place.
 
 **Worksheet.** A learning outcome opens on its worksheet: your chapter on the left, on the right *Through your assessor's eyes*, every criterion the way an assessor reads it. Per criterion you see three things in a row: is there evidence, is it in your text, and what did the coach find. Below that is the coach's advice: the quote from your text (*Show in my text* takes you there), what is missing and how to get from shown to good. At the bottom of each criterion is *I think this is shown*: one tick, which saves itself. The coach advises; only your tick counts. Your chapter saves itself: a moment after you stop typing, and at once when you leave the text field. Below your text you see whether everything is saved.
 
@@ -86,7 +86,7 @@ You write one chapter per learning outcome. The word counter runs along, with yo
 
 ## Step 5: finish
 
-1. **Ready to hand in?** The check at the bottom of your dossier marks each point green, orange or red, with *Fix* leading to where you fix it. You tick a few points yourself, such as "no student names in your evidence".
+1. **Ready to hand in?** The *Hand in* tab shows only what is still open, red or orange, with *Fix it* leading to where you fix it. What is in order is folded away. You tick a few points yourself, such as "no student names in your evidence".
 2. **Review the whole dossier.** All chapters at once, with an overview per learning outcome.
 3. **Account of AI use.** If you used the coach or drafting, switch on the account at the export. If your institution requires it, the check says so.
 4. **Download.** As Word or as PDF: a title page, a chapter per learning outcome, the account of AI use if you switch it on, the reference list (alphabetical) and your evidence as appendices.

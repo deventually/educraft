@@ -2,6 +2,20 @@ export const portfolioReadiness = {
   allDone: "Alles klaar om in te leveren.",
   blocking: ", waarvan {n} blokkerend",
   counted: "Geteld in je gekoppelde toetsen: {count}.",
+  done: "{n} dingen zijn in orde",
+  doneOne: "1 ding is in orde",
+  finish: {
+    downloadIntro:
+      "Zolang er een open plek staat, krijg je een conceptversie met CONCEPT op elke pagina. Handig om te delen met je werkplekbegeleider.",
+    downloadTitle: "Download je dossier",
+    intro:
+      "Je ziet alleen wat nog open staat, met Los op naar de plek waar je het oplost. Wat in orde is, staat ingeklapt.",
+    more: "Verder in Word, en weer terug",
+    practise: "Oefen je eindgesprek met een proefassessment",
+    practiseIntro:
+      "Een gespeelde commissie die je dossier heeft gelezen. Er komt nooit een cijfer uit.",
+    practiseTitle: "Oefen je eindgesprek",
+  },
   fix: "Los op",
   intro:
     "Advies, met één harde regel: een open plek komt nooit in je ingeleverde werk. Zolang er een staat, download je alleen een conceptversie. Verder wordt alleen gecontroleerd wat het kader van je hogeschool vraagt.",
