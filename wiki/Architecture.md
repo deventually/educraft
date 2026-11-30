@@ -12,7 +12,10 @@ A *tool* is a declarative description, not a hand-written page. A `Tool`
 (`app/lib/registry/types.ts`) carries:
 
 - **`inputs`** — the fields, from which the form is rendered automatically
-  (see `DynamicForm`).
+  (see `DynamicForm`). The form is calm (`arrangeFields`, `app/lib/forms/arrange.ts`): it asks
+  the required fields; a field the app fills itself (`prefillFrom…`) and that holds a value is
+  one line under *Al ingevuld* with *Wijzig*; the other optional fields wait under *Meer*. A
+  field the teacher types in never moves. Nothing is removed, so this needs no registry change.
 - **`stages[]`** — one or more generation steps. A one-shot generator has a single
   stage; a multi-step tool (e.g. the 4-stage Cognitive Architect) chains stages,
   where later stages pull earlier outputs via **`consumes`**. A dependency can name a

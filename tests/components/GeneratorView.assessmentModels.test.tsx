@@ -61,6 +61,11 @@ const framework = () => screen.getByLabelText(/^Beoordelingskader/);
 const scale = () => screen.getByLabelText(/^Beoordelingsschaal/);
 const picker = () => screen.getByRole("combobox", { name: "Beoordelingsmodel" });
 const docType = () => screen.getByRole("combobox", { name: /Type document/ });
+/** A filled-in model sits in the "Al ingevuld" line; "Wijzig" shows its fields. */
+const showKnown = async () => {
+  const change = screen.queryByRole("button", { name: "Wijzig" });
+  if (change) await userEvent.click(change);
+};
 
 describe("GeneratorView — assessment models", () => {
   it("fills in the teacher's own model for the starting document type", async () => {
@@ -68,6 +73,8 @@ describe("GeneratorView — assessment models", () => {
     expect(await screen.findByRole("combobox", { name: "Beoordelingsmodel" })).toHaveValue(
       "own-stage",
     );
+    expect(screen.getByText(/Beoordelingskader.*: SC1 Stage/)).toBeInTheDocument();
+    await showKnown();
     expect(framework()).toHaveValue("SC1 Stage");
     expect(scale()).toHaveValue("O/V/G");
   });
@@ -75,6 +82,7 @@ describe("GeneratorView — assessment models", () => {
   it("switches to the own model of another document type, and empties for a type without one", async () => {
     const user = userEvent.setup();
     renderView();
+    await showKnown();
     await user.selectOptions(docType(), "essay");
     expect(picker()).toHaveValue("own-essay");
     expect(framework()).toHaveValue("C1 Stelling");
@@ -91,6 +99,7 @@ describe("GeneratorView — assessment models", () => {
     expect(await screen.findByRole("combobox", { name: "Beoordelingsmodel" })).toHaveValue("");
     expect(framework()).toHaveValue("");
     await user.selectOptions(picker(), "starter:hbo-i-stage");
+    await showKnown();
     expect(framework()).toHaveValue("HBO-i kader");
     expect(scale()).toHaveValue("HBO-i schaal");
   });
@@ -98,6 +107,8 @@ describe("GeneratorView — assessment models", () => {
   it("keeps what the teacher typed when the document type changes", async () => {
     const user = userEvent.setup();
     renderView();
+    await screen.findByRole("combobox", { name: "Beoordelingsmodel" });
+    await showKnown();
     await user.clear(framework());
     await user.type(framework(), "Eigen kader");
     await user.selectOptions(docType(), "essay");
