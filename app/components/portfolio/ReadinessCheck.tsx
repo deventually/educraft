@@ -52,9 +52,9 @@ function fixHref(dossierId: string, fix: ReadinessFix): string {
     case "required":
       return outcomeHref(dossierId, fix.outcomeId, "evidence", "required-title");
     case "chapter":
-      return outcomeHref(dossierId, fix.outcomeId, "chapter", `chapter-${fix.outcomeId}`);
+      return outcomeHref(dossierId, fix.outcomeId, "overview", `chapter-${fix.outcomeId}`);
     case "criterion":
-      return outcomeHref(dossierId, fix.outcomeId, "review", `status-${fix.criterionId}`);
+      return outcomeHref(dossierId, fix.outcomeId, "overview", `status-${fix.criterionId}`);
     case "references":
       return "#references-title";
     case "export":

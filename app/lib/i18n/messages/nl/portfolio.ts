@@ -9,7 +9,6 @@ export const portfolio = {
     label: "Voor je dossier",
   },
   coach: {
-    alreadyShown: "Je hebt dit criterium als aangetoond gemarkeerd.",
     done: "De beoordeling staat klaar.",
     errors: {
       "empty-chapter": "Het hoofdstuk is nog leeg. Sla eerst tekst op.",
@@ -20,22 +19,15 @@ export const portfolio = {
     },
     evidenceNeeded: "Nog nodig als bewijs",
     gap: "Wat ontbreekt",
-    intro:
-      "De coach leest je hoofdstuk naast de criteria van je hogeschool en zegt per criterium wat er staat, wat ontbreekt en wat het sterker maakt. Het is advies; jij beslist.",
-    markShown: "Markeer als aangetoond",
     needsChapter: "Sla eerst je hoofdstuk op; dan kan de coach het lezen.",
     needsConfirm: "De coach beoordeelt op jouw kader. Bevestig dat eerst.",
-    overall: "Samenvatting",
     pending: "De coach leest je hoofdstuk. Dit duurt meestal een halve minuut.",
     quote: "Uit je hoofdstuk",
     quoteUnverified:
       'De coach citeerde iets wat niet letterlijk in je hoofdstuk staat. Dat citaat is weggelaten en het oordeel is daarom "deels".',
-    rerun: "Opnieuw laten beoordelen",
     reviewedAt: "Beoordeeld op {date} met {model}.",
     reviewedProvisional: "Op het landelijke startpunt (voorlopig kader).",
-    run: "Laat beoordelen",
     strengthen: "Zo maak je het sterker",
-    title: "Coach",
     verdict: {
       missing: "Nog niet aangetoond",
       partial: "Deels aangetoond",
@@ -209,8 +201,6 @@ export const portfolio = {
     chapterWords: "{n} woorden",
     chapterWordsLimit: "{n} woorden; het hele verslag mag {limit} woorden hebben",
     courseGone: "Deze cursus of toets bestaat niet meer. De momentopname blijft staan.",
-    criteriaIntro: "Alleen jij zet de status. Het is jouw oordeel, niet dat van LimeOnIt.",
-    criteriaTitle: "Criteria en status",
     evidenceCriteria: "Hoort bij de criteria",
     evidenceEmpty: "Nog geen bewijs bij deze leeruitkomst.",
     evidenceKind: "Soort",
@@ -235,8 +225,6 @@ export const portfolio = {
     removeEvidenceBody: "Dit bewijsstuk wordt uit het dossier verwijderd.",
     saveChapter: "Hoofdstuk opslaan",
     saveEvidence: "Bewijs opslaan",
-    saveStatus: "Status opslaan",
-    statusLabel: "Status",
     strongLevel: "Sterker: {text}",
     unlinkedTitle: "Nog niet gekoppeld bewijs",
   },
@@ -289,11 +277,6 @@ export const portfolio = {
   referenceRemove: "Bron verwijderen",
   referencesEmpty: "Nog geen bronnen.",
   referencesTitle: "Literatuur",
-  status: {
-    "in-progress": "Mee bezig",
-    "not-started": "Nog niet begonnen",
-    shown: "Aangetoond",
-  },
   suggest: {
     done: "Bij het criterium gezet.",
     inCourses: "bij {courses}",

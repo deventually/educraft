@@ -3,6 +3,7 @@ import { render as rtlRender, screen, within } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import { axe } from "vitest-axe";
 import { DossierGrill, grillDone, grillPending } from "~/components/portfolio/DossierGrill";
+import { en } from "~/lib/i18n/messages/en";
 import { nl } from "~/lib/i18n/messages/nl";
 import type { GuidedSectionView } from "~/lib/portfolio/guided";
 import { C1, C2, LU } from "../portfolio/fixtures";
@@ -74,7 +75,7 @@ describe("DossierGrill", () => {
     // Every chapter stays one link away.
     expect(
       screen.getByRole("link", { name: "Naar het hoofdstuk van LU1 Doceren" }),
-    ).toHaveAttribute("href", `/portfolio/d1/outcome/${LU}?tab=chapter`);
+    ).toHaveAttribute("href", `/portfolio/d1/outcome/${LU}`);
   });
 
   it("saves the answers on their own", () => {
@@ -112,6 +113,12 @@ describe("DossierGrill", () => {
     unmount();
     render(<DossierGrill {...props} focusAfter="saveDossierAnswers" />);
     expect(screen.getByRole("button", { name: "Bewaar je antwoorden" })).toHaveFocus();
+  });
+
+  it("points to the worksheet, not to the chapter tab that is gone", () => {
+    expect(JSON.stringify(nl.portfolioGrill)).not.toMatch(/tabblad Hoofdstuk/);
+    expect(JSON.stringify(en.portfolioGrill)).not.toMatch(/Chapter tab/);
+    expect(nl.portfolioGrill.partlyFailed).toContain("werkblad");
   });
 
   it("says how the round and the writing went", () => {

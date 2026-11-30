@@ -7,17 +7,16 @@ import { LIMITS } from "~/lib/portfolio/schema";
 import type { DossierData } from "~/lib/portfolio/types";
 import { guidedView } from "~/lib/portfolio/guided";
 import { GuidedWriting, guidedDone, guidedPending } from "~/components/portfolio/GuidedWriting";
-import { Button, Card } from "~/components/ui";
+import { Button } from "~/components/ui";
 import { useFormToast } from "~/components/Toast";
-import { EvidenceFields, EvidenceRow } from "~/components/portfolio/EvidenceRow";
 import { ChapterEditor } from "~/components/portfolio/ChapterEditor";
 import { EvidenceNeeds } from "~/components/portfolio/EvidenceNeeds";
 import { ChapterOutline } from "~/components/portfolio/ChapterOutline";
-import { CoachPanel } from "~/components/portfolio/CoachPanel";
+import { AssessorRail } from "~/components/portfolio/AssessorRail";
 import { ProofreadPanel } from "~/components/portfolio/ProofreadPanel";
 import { ToolHints } from "~/components/portfolio/ToolHints";
 import { availableToolNames, loadSuggestions, modelDisplayName } from "~/server/portfolio.server";
-import { EvidenceSuggestions } from "~/components/portfolio/EvidenceSuggestions";
+import { OutcomeEvidence } from "~/components/portfolio/OutcomeEvidence";
 import { chapterHints, courseHint, criterionHints } from "~/lib/portfolio/toolHints";
 import { snapshotCourses } from "~/server/courseEvidence.server";
 import { anchorCourseFacts, anchorView } from "~/server/dossierAnchors.server";
@@ -27,12 +26,9 @@ import { AnchorSummary } from "~/components/portfolio/AnchorForm";
 import { startHref } from "~/lib/portfolio/start";
 import { useT } from "~/lib/i18n/useT";
 import { ProvisionalNotice } from "~/components/portfolio/ProvisionalNotice";
-import { outcomeRoute } from "~/lib/portfolio/route";
+import { criterionThreads } from "~/lib/portfolio/thread";
 import { requirementChecklist } from "~/lib/portfolio/requirements";
-import { RequiredEvidence } from "~/components/portfolio/RequiredEvidence";
-import { OutcomeProgress } from "~/components/portfolio/DossierProgress";
 import { TabNav } from "~/components/TabNav";
-import { CriteriaOverview, StatusList } from "~/components/portfolio/CriteriaLists";
 import { OUTCOME_TABS, outcomeHref, outcomeTab } from "~/lib/portfolio/tabs";
 
 export function meta({ loaderData: data }: Route.MetaArgs) {
@@ -54,9 +50,8 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     id: dossier.id,
     name: dossier.name,
     outcome,
-    status: Object.fromEntries(
-      outcome.criteria.map((c) => [c.id, d.status[c.id] ?? "not-started"]),
-    ),
+    // Per criterion what an assessor follows: evidence, the text, the coach, the teacher's tick.
+    threads: criterionThreads(d, outcome),
     evidence: d.evidence.filter((e) => e.criterionIds.some((cid) => own.has(cid))),
     unlinked: d.evidence.filter((e) => e.criterionIds.length === 0),
     chapter: d.chapters.find((ch) => ch.outcomeId === outcome.id)?.text ?? "",
@@ -76,8 +71,6 @@ export async function loader({ request, params }: Route.LoaderArgs) {
         .map((c) => [c.id, view(criterionHints(outcome, c, available))]),
     ),
     chapterTools: view(chapterHints(outcome, available)),
-    // The four milestones of this outcome, guiding the page (always found: the outcome is).
-    milestones: outcomeRoute(d, outcome.id)?.milestones ?? [],
     required: requirementChecklist(d, outcome.id),
     courseHints: outcome.criteria
       .filter((c) => !linked.has(c.id) && courseHint(c))
@@ -85,17 +78,26 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     snapshotCourses: await snapshotCourses(user.id, d),
     // What this outcome is about; tools for its criteria open on the anchor's course and item.
     anchor: await anchorView(user.id, d.anchors?.[outcome.id]),
-    // What that course already says: shown on the Chapter tab, sent along with guided writing.
+    // What that course already says: shown beside the chapter, sent along with guided writing.
     courseFacts: await anchorCourseFacts(user.id, d.anchors?.[outcome.id], getLocale(request)),
     suggestions: Object.fromEntries(
-      outcome.criteria.flatMap((c) => (allSuggestions[c.id] ? [[c.id, allSuggestions[c.id]]] : [])),
+      outcome.criteria.flatMap((c) => {
+        const s = allSuggestions[c.id];
+        return s ? [[c.id, s] as const] : [];
+      }),
     ),
   };
 }
 
+/** When and with which model the coach last read the chapter; its advice is in the threads. */
 function storedReview(r: NonNullable<DossierData["reviews"]>[string] | undefined) {
   if (!r) return undefined;
-  return { ...r, modelName: modelDisplayName(r.model) };
+  return {
+    at: r.at,
+    modelName: modelDisplayName(r.model),
+    overall: r.review.overall,
+    ...(r.provisional ? { provisional: true as const } : {}),
+  };
 }
 
 /** The latest proofreading, with only the proposals whose span is still in the chapter. */
@@ -154,7 +156,7 @@ export default function PortfolioOutcome({ loaderData }: Route.ComponentProps) {
   const {
     id,
     outcome,
-    status,
+    threads,
     evidence,
     unlinked,
     chapter,
@@ -172,7 +174,6 @@ export default function PortfolioOutcome({ loaderData }: Route.ComponentProps) {
     suggestions,
     courseHints = [],
     snapshotCourses = {},
-    milestones = [],
     anchor = null,
     courseFacts = null,
     required = [],
@@ -201,194 +202,82 @@ export default function PortfolioOutcome({ loaderData }: Route.ComponentProps) {
           current={tab}
           tabs={OUTCOME_TABS.map((x) => ({
             id: x,
-            label: tr.tabs[x],
+            label: x === "overview" ? tr.tabs.worksheet : tr.tabs[x],
             href: outcomeHref(id, outcome.id, x),
           }))}
         />
       </div>
 
+      {tab === "overview" && <AnchorSummary view={anchor} changeHref={startHref(id, "anchors")} />}
       {tab === "overview" && (
-        <>
-          {milestones.length > 0 && (
-            <OutcomeProgress dossierId={id} outcomeId={outcome.id} milestones={milestones} />
-          )}
-          <AnchorSummary view={anchor} changeHref={startHref(id, "anchors")} />
-          <CriteriaOverview criteria={outcome.criteria} />
-        </>
-      )}
-
-      {tab === "evidence" && (
-        <>
-          <RequiredEvidence
-            outcomeId={outcome.id}
-            items={required}
-            evidence={[...evidence, ...unlinked].map(({ id, title }) => ({ id, title }))}
-          />
-          <section className="mt-6" aria-labelledby="per-criterion-title">
-            <h2 id="per-criterion-title" className="text-lg font-medium text-slate-900">
-              {tr.tabs.perCriterionTitle}
+        // The worksheet: the chapter, and beside it every criterion as the assessor reads it.
+        <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-start">
+          <section className="min-w-0" aria-labelledby="chapter-title">
+            <h2 id="chapter-title" className="scroll-mt-4 text-lg font-medium text-slate-900">
+              {to.chapterTitle}
             </h2>
-            <ol className="mt-3 space-y-3">
-              {outcome.criteria.map((c, i) => (
-                <li
-                  key={c.id}
-                  className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
-                >
-                  <p className="text-slate-900">
-                    <span className="font-medium">{i + 1}.</span> {c.text}
-                  </p>
-                  <EvidenceSuggestions
-                    criterionId={c.id}
-                    n={i + 1}
-                    suggestions={suggestions[c.id] ?? []}
-                    className="mt-3"
-                  />
-                  <ToolHints
-                    hints={toolHints[c.id] ?? []}
-                    step="evidence"
-                    from={{ dossierId: id, criterionId: c.id }}
-                    course={courseHints.includes(c.id)}
-                    anchor={anchor?.query}
-                    className="mt-3"
-                  />
-                </li>
-              ))}
-            </ol>
-          </section>
-          <section className="mt-8" aria-labelledby="evidence-title">
-            <h2 id="evidence-title" className="text-lg font-medium text-slate-900">
-              {to.evidenceTitle}
-            </h2>
-            {evidence.length === 0 ? (
-              <p className="mt-2 text-sm text-slate-600">{to.evidenceEmpty}</p>
-            ) : (
-              <ul className="mt-3 space-y-3">
-                {evidence.map((e) => (
-                  <EvidenceRow
-                    key={e.id}
-                    item={e}
-                    outcomeId={outcome.id}
-                    criteria={outcome.criteria}
-                    courses={snapshotCourses}
-                  />
-                ))}
-              </ul>
-            )}
-            {unlinked.length > 0 && (
-              <>
-                <h3 className="mt-6 text-sm font-medium text-slate-900">{to.unlinkedTitle}</h3>
-                <ul className="mt-2 space-y-3">
-                  {unlinked.map((e) => (
-                    <EvidenceRow
-                      key={e.id}
-                      item={e}
-                      outcomeId={outcome.id}
-                      criteria={outcome.criteria}
-                      courses={snapshotCourses}
-                    />
-                  ))}
-                </ul>
-              </>
-            )}
-
-            <p className="mt-6 text-sm text-slate-700">
-              {t.portfolioBatch.openHint}{" "}
-              <Link
-                to={`/portfolio/${id}/evidence`}
-                className="font-medium text-violet-700 underline underline-offset-2"
-              >
-                {t.portfolioBatch.open}
-              </Link>{" "}
-              {t.portfolioQuotes.openHint}{" "}
-              <Link
-                to={`/portfolio/${id}/quotes`}
-                className="font-medium text-violet-700 underline underline-offset-2"
-              >
-                {t.portfolioQuotes.title}
-              </Link>
-            </p>
-            {!evidenceFull && (
-              <Card className="mt-4 p-5">
-                <h3
-                  id="add-evidence-title"
-                  className="scroll-mt-4 text-base font-medium text-slate-900"
-                >
-                  {to.addEvidenceTitle}
-                </h3>
-                {/* Keyed on the evidence count: a saved item resets the form. */}
-                <Form
-                  key={evidence.length + unlinked.length}
-                  method="post"
-                  className="mt-3 grid gap-3"
-                >
-                  <input type="hidden" name="intent" value="addEvidence" />
-                  <input type="hidden" name="outcomeId" value={outcome.id} />
-                  <EvidenceFields prefix="new-evidence" criteria={outcome.criteria} />
-                  <div>
-                    <Button type="submit">{to.addEvidence}</Button>
-                  </div>
+            {showDraftNotice && (
+              <div className="mt-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+                <p className="text-sm text-slate-800">{t.portfolio.draft.notice}</p>
+                <Form method="post" className="mt-2">
+                  <input type="hidden" name="intent" value="dismissDraftNotice" />
+                  <Button type="submit" variant="secondary" size="sm">
+                    {t.portfolio.draft.noticeOk}
+                  </Button>
                 </Form>
-              </Card>
+              </div>
             )}
-          </section>
-        </>
-      )}
-
-      {tab === "chapter" && (
-        <section className="mt-8" aria-labelledby="chapter-title">
-          <h2 id="chapter-title" className="text-lg font-medium text-slate-900">
-            {to.chapterTitle}
-          </h2>
-          {showDraftNotice && (
-            <div className="mt-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
-              <p className="text-sm text-slate-800">{t.portfolio.draft.notice}</p>
-              <Form method="post" className="mt-2">
-                <input type="hidden" name="intent" value="dismissDraftNotice" />
-                <Button type="submit" variant="secondary" size="sm">
-                  {t.portfolio.draft.noticeOk}
-                </Button>
-              </Form>
+            <EvidenceNeeds
+              criteria={outcome.criteria}
+              evidence={evidence}
+              required={required}
+              href={outcomeHref(id, outcome.id, "evidence", "add-evidence-title")}
+            />
+            <ChapterOutline outcome={outcome} showOutline={guided.length === 0} />
+            <ToolHints hints={chapterTools} step="chapter" className="mt-3" />
+            <CourseFacts view={courseFacts} />
+            <div className="mt-3">
+              {/* Keyed on the saved text and questions: a drafted paragraph or new questions reload it. */}
+              <ChapterEditor
+                key={`${chapter.length}:${chapter.slice(-40)}:${guided.map((g) => g.questions.length).join()}`}
+                outcomeId={outcome.id}
+                defaultValue={chapter}
+                maxWords={maxWords}
+                focusAfter={actionData?.ok ? actionData.intent : undefined}
+              >
+                <GuidedWriting sections={guided} draftMode={coachMode === "draft"} />
+              </ChapterEditor>
             </div>
-          )}
-          <EvidenceNeeds
-            criteria={outcome.criteria}
-            evidence={evidence}
-            required={required}
-            href={outcomeHref(id, outcome.id, "evidence", "add-evidence-title")}
-          />
-          <ChapterOutline outcome={outcome} showOutline={guided.length === 0} />
-          <ToolHints hints={chapterTools} step="chapter" className="mt-3" />
-          <CourseFacts view={courseFacts} />
-          <div className="mt-3">
-            {/* Keyed on the saved text and questions: a drafted paragraph or new questions reload it. */}
-            <ChapterEditor
-              key={`${chapter.length}:${chapter.slice(-40)}:${guided.map((g) => g.questions.length).join()}`}
-              outcomeId={outcome.id}
-              defaultValue={chapter}
-              maxWords={maxWords}
-              focusAfter={actionData?.ok ? actionData.intent : undefined}
-            >
-              <GuidedWriting sections={guided} draftMode={coachMode === "draft"} />
-            </ChapterEditor>
-          </div>
-        </section>
-      )}
-
-      {tab === "review" && (
-        <>
-          <CoachPanel
+            {proofread && <ProofreadPanel outcomeId={outcome.id} view={proofread} />}
+          </section>
+          <AssessorRail
             dossierId={id}
             outcomeId={outcome.id}
             criteria={outcome.criteria}
-            status={status}
+            threads={threads}
             confirmed={confirmed}
             hasChapter={chapter.trim().length > 0}
             stored={stored}
             proofread={!!proofread}
+            evidenceHref={outcomeHref(id, outcome.id, "evidence", "add-evidence-title")}
           />
-          {proofread && <ProofreadPanel outcomeId={outcome.id} view={proofread} />}
-          <StatusList criteria={outcome.criteria} status={status} />
-        </>
+        </div>
+      )}
+
+      {tab === "evidence" && (
+        <OutcomeEvidence
+          dossierId={id}
+          outcome={outcome}
+          evidence={evidence}
+          unlinked={unlinked}
+          required={required}
+          suggestions={suggestions}
+          toolHints={toolHints}
+          courseHints={courseHints}
+          anchor={anchor?.query}
+          courses={snapshotCourses}
+          full={evidenceFull}
+        />
       )}
     </div>
   );

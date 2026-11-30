@@ -11,15 +11,20 @@ import {
 describe("dossier and outcome tabs", () => {
   it("names the tabs in order", () => {
     expect(DOSSIER_TABS).toEqual(["overview", "write", "finish"]);
-    expect(OUTCOME_TABS).toEqual(["overview", "evidence", "chapter", "review"]);
+    expect(OUTCOME_TABS).toEqual(["overview", "evidence"]);
   });
 
   it("reads a tab from ?tab=, anything else is the overview", () => {
     expect(dossierTab("finish")).toBe("finish");
     expect(dossierTab("nope")).toBe("overview");
     expect(dossierTab(null)).toBe("overview");
-    expect(outcomeTab("review")).toBe("review");
+    expect(outcomeTab("evidence")).toBe("evidence");
     expect(outcomeTab("finish")).toBe("overview");
+  });
+
+  it("opens the worksheet for a link to the old chapter or assessment tab", () => {
+    expect(outcomeTab("chapter")).toBe("overview");
+    expect(outcomeTab("review")).toBe("overview");
   });
 
   it("links to a tab, without a query for the overview, optionally to an anchor", () => {

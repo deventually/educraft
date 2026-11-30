@@ -16,7 +16,7 @@ test("the chapter tab guides writing part by part, by keyboard", async ({ page }
   await page.goto("/portfolio");
   await page.getByRole("link", { name: E2E_DOSSIER }).first().click();
   await page.waitForURL(/\/portfolio\/[^/?]+$/);
-  await page.goto(`${new URL(page.url()).pathname}/outcome/e2e-lu1?tab=chapter`);
+  await page.goto(`${new URL(page.url()).pathname}/outcome/e2e-lu1`);
 
   // What the anchored lesson's course already says, read only, with the way to the course.
   const facts = page.getByRole("region", { name: "Uit je cursus" });

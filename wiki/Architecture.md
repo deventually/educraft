@@ -581,11 +581,16 @@ Bigger features keep the same shape: a pure domain module, a thin route, one ser
   learning outcome on its own, then finishing (no blocking point in `readinessCheck`). An outcome
   has four milestones (`outcomeRoute`: evidence, chapter, review, shown); the review counts a
   coach verdict *shown* or the teacher's own mark, so the coach is never required, and only the
-  teacher's mark completes an outcome. `DossierProgress` shows it on the overview, `OutcomeProgress`
-  on the outcome page, with each milestone a jump to its tab and the part of it. Like a course,
-  the dossier and each outcome are split into tabs in the URL (`app/lib/portfolio/tabs.ts`,
-  the shared `TabNav`): the dossier has Overview and Finish, an outcome Overview, Evidence,
-  Chapter and Review. Links into a tab (`dossierHref`, `outcomeHref`) carry `?tab=` and an anchor.
+  teacher's mark completes an outcome. `DossierProgress` shows it on the overview, with each
+  milestone a jump to the part of the outcome page that does it. Like a course, the dossier and
+  each outcome are split into tabs in the URL (`app/lib/portfolio/tabs.ts`, the shared `TabNav`):
+  the dossier has Overview, Write and Finish, an outcome its Worksheet and Evidence. The worksheet
+  holds the chapter and, beside it, `AssessorRail`: every criterion as an assessor follows it
+  (`criterionThreads`, `app/lib/portfolio/thread.ts`, pure and advisory: is there evidence, is it
+  in the text by the outline's headings or the coach's quote, what did the coach find), the coach's
+  advice under it and the teacher's own tick, which saves itself (`setStatus`). Old links to the
+  chapter or review tab open the worksheet. Links into a tab (`dossierHref`, `outcomeHref`) carry
+  `?tab=` and an anchor.
   The form's required evidence is a checklist on the Evidence tab (`requirementChecklist`,
   `app/lib/portfolio/requirements.ts`): an item counts for a line when the teacher ticked it
   (`EvidenceItem.requirements`, intent `linkRequirement`), or else as a guess from its kind, which
