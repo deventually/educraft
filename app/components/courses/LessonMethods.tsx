@@ -4,7 +4,8 @@
  * The lesson length is asked only while the schedule has none.
  */
 import { useEffect, useId, useRef, useState } from "react";
-import { Form, useActionData, useNavigation } from "react-router";
+import { Form, Link, useActionData, useNavigation } from "react-router";
+import { Presentation } from "lucide-react";
 import { AiCallField } from "~/components/AiLeaveGuard";
 import { Button, HelpText, Label, Textarea } from "~/components/ui";
 import { DESIGN_METHODS_LIMITS, type MethodsProposal } from "~/lib/courses/designMethods";
@@ -57,7 +58,8 @@ export function LessonMethods({
   /** The schedule's lesson length; asked in the form while unknown. */
   lessonMinutes?: number;
 }) {
-  const m = useT().courseDesign.methods;
+  const t = useT();
+  const m = t.courseDesign.methods;
   const names = useMethodNames();
   const id = useId();
   const { proposal, notes, leave } = useMethodsProposal(lesson.id);
@@ -85,6 +87,14 @@ export function LessonMethods({
               );
             })}
           </ol>
+          <Link
+            to={`lessons/${encodeURIComponent(lesson.id)}/teach`}
+            className="mt-2 inline-flex items-center gap-1 font-medium text-violet-700 hover:text-violet-900 focus-visible:outline-2 focus-visible:outline-violet-500"
+          >
+            <Presentation className="size-4" aria-hidden />
+            {t.lessonMode.entry}
+            <span className="sr-only">: {lesson.title}</span>
+          </Link>
         </>
       )}
       {ai && (

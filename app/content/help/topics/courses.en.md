@@ -44,6 +44,16 @@ With **Add a method yourself** you choose a method from the list and put it at t
 
 The AI's proposal is a part of its own, *Propose methods with AI*. It is on; an administrator can switch it off per team. Adding methods yourself keeps working then.
 
+## Giving a lesson
+
+When a lesson has methods, it shows **Teach this lesson**. You then get the lesson phase by phase: each method is a phase, with the minutes you gave it. No AI: the app only keeps the time. A method without minutes gets a fair share of what is left of the lesson time.
+
+**Open presenter screen** opens a second window. Drag it to the projector and choose *Full screen* there. Students see the method, what it is about and the time; your own screen keeps the buttons and your notes. **Blank screen** turns the projector black for a moment.
+
+During the lesson you choose **Pause**, **+2 minutes** or **Next**, or click another phase. At the top you see when the lesson is expected to end, and how many minutes you run over your lesson time. You make a note with one tap (such as *Went too fast*) or in your own words. Do not write down student names.
+
+After **End the lesson** you see the planned and used minutes per phase, and your notes. The lesson and your notes are only on this device, in this browser: reload the page and the lesson continues, paused. Copy what you want to keep before you clear the lesson.
+
 ## Progress
 
 At the top of the Overview tab is the **Progress**: how many steps of your course are done. The steps follow *backwards design*, so you start from the goal and work back to the lessons:

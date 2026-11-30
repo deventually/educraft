@@ -1,0 +1,96 @@
+import { beforeAll, beforeEach, describe, expect, it } from "vitest";
+import { signInAs, signedRequest } from "../helpers/session";
+import type { CourseData } from "~/lib/courses/types";
+
+process.env.DATABASE_URL = "file::memory:";
+
+let courses: typeof import("~/server/repositories/courses.server");
+let teach: typeof import("~/routes/courses.$id.lessons.$lessonId.teach");
+let screen: typeof import("~/routes/courses.$id.lessons.$lessonId.screen");
+let courseId = "";
+
+const data: CourseData = {
+  outcomes: [],
+  activities: [
+    {
+      id: "l1",
+      title: "Normaliseren",
+      kind: "lesson",
+      goal: "De student normaliseert een datamodel.",
+      outcomeIds: [],
+      methods: [
+        { methodId: "retrieval-quiz", minutes: 10, note: "de ERD's van vorige week" },
+        { methodId: "exit-ticket", minutes: 5 },
+      ],
+    },
+    { id: "l2", title: "Zonder werkvormen", kind: "lesson", outcomeIds: [] },
+    {
+      id: "o1",
+      title: "Opdracht",
+      kind: "assignment",
+      outcomeIds: [],
+      methods: [{ methodId: "lecture" }],
+    },
+  ],
+  assessments: [],
+  schedule: { sessionMinutes: 90 },
+};
+
+beforeAll(async () => {
+  courses = await import("~/server/repositories/courses.server");
+  teach = await import("~/routes/courses.$id.lessons.$lessonId.teach");
+  screen = await import("~/routes/courses.$id.lessons.$lessonId.screen");
+  await signInAs({ id: "lm-b" });
+  await signInAs({ id: "lm-a" });
+  courseId = (await courses.createCourse("lm-a", { name: "Databases", data })).id;
+});
+
+beforeEach(async () => {
+  await signInAs({ id: "lm-a" });
+});
+
+type Page = typeof teach | typeof screen;
+const load = (page: Page, lessonId: string, id = courseId) =>
+  page.loader({
+    request: signedRequest(`http://localhost/courses/${id}/lessons/${lessonId}/teach`),
+    params: { id, lessonId },
+  } as never);
+
+async function status(p: Promise<unknown>): Promise<number | undefined> {
+  try {
+    await p;
+    return undefined;
+  } catch (e) {
+    return e instanceof Response ? e.status : -1;
+  }
+}
+
+describe("lesson mode pages", () => {
+  it("give the lesson, its methods and the lesson length to the teacher", async () => {
+    const page = await load(teach, "l1");
+    expect(page.course).toEqual({ id: courseId, name: "Databases" });
+    expect(page.lesson).toMatchObject({ id: "l1", title: "Normaliseren" });
+    expect(page.lesson.methods.map((m) => m.methodId)).toEqual(["retrieval-quiz", "exit-ticket"]);
+    expect(page.limit).toBe(90);
+  });
+
+  it("give the presenter screen the same lesson", async () => {
+    const page = await load(screen, "l1");
+    expect(page.lesson.title).toBe("Normaliseren");
+  });
+
+  it.each([
+    ["an unknown lesson", "nope"],
+    ["a lesson without methods", "l2"],
+    ["an assignment", "o1"],
+  ])("are not found for %s", async (_, lessonId) => {
+    expect(await status(load(teach, lessonId))).toBe(404);
+    expect(await status(load(screen, lessonId))).toBe(404);
+  });
+
+  it("are not found for someone else's course", async () => {
+    await signInAs({ id: "lm-b" });
+    expect(await status(load(teach, "l1"))).toBe(404);
+    expect(await status(load(screen, "l1"))).toBe(404);
+  });
+});

@@ -1,0 +1,72 @@
+import { expect, test } from "@playwright/test";
+import { expectNoAxeViolations, watchCsp } from "./helpers";
+import { storageStateOf } from "./users";
+
+test.use({ storageState: storageStateOf("teacher") });
+
+/**
+ * Lesson mode: a lesson with methods is given phase by phase, and the presenter screen in a
+ * second window follows the teacher page. axe finds nothing, 320px does not scroll, no CSP errors.
+ */
+test("a lesson is given with a presenter screen that follows", async ({ page, context }) => {
+  const csp = watchCsp(page);
+  await page.goto("/courses");
+  await page.getByRole("button", { name: "Nieuwe cursus" }).first().click();
+  await page.getByLabel("Naam", { exact: true }).fill("Lesmodus (e2e)");
+  await page.getByRole("button", { name: "Cursus aanmaken" }).click();
+  await page.waitForURL(/\/courses\/[^/?]+$/);
+  await page.goto(`${page.url()}?tab=plan`);
+  const add = page.getByRole("button", { name: "Activiteit toevoegen" });
+  await page.locator("form", { has: add }).getByLabel("Titel").fill("Normaliseren");
+  await add.click();
+  const lesson = page.locator("li", { hasText: "Normaliseren" }).first();
+  for (const [method, minutes] of [
+    ["retrieval-quiz", "10"],
+    ["exit-ticket", "5"],
+  ] as const) {
+    const select = lesson.getByLabel("Werkvorm", { exact: true });
+    // The form stays open after the first method.
+    if (!(await select.isVisible()))
+      await lesson.locator("summary", { hasText: "Zelf een werkvorm toevoegen" }).click();
+    await select.selectOption(method);
+    await lesson.getByLabel("Minuten", { exact: true }).fill(minutes);
+    await lesson.getByRole("button", { name: "Werkvorm toevoegen" }).click();
+    await expect(lesson.getByRole("button", { name: /^Verwijderen: / })).toHaveCount(
+      method === "retrieval-quiz" ? 1 : 2,
+    );
+  }
+
+  await lesson.getByRole("link", { name: /Geef deze les/ }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Normaliseren" })).toBeVisible();
+  await expectNoAxeViolations(page);
+
+  const [screen] = await Promise.all([
+    context.waitForEvent("page"),
+    page.getByRole("link", { name: /Open presenteerscherm/ }).click(),
+  ]);
+  await expect(
+    screen.getByRole("heading", { name: "Start de les op je docentscherm." }),
+  ).toBeVisible();
+
+  await page.getByRole("button", { name: "Start de les" }).click();
+  await expect(page.getByText("Nu · fase 1 van 2")).toBeVisible();
+  await expect(screen.getByRole("heading", { level: 1, name: "Ophaalquiz" })).toBeVisible();
+  await expect(screen.getByRole("timer")).toBeVisible();
+  await expectNoAxeViolations(page);
+  await expectNoAxeViolations(screen);
+
+  await page.getByRole("button", { name: /Volgende: Exit ticket/ }).click();
+  await expect(screen.getByRole("heading", { level: 1, name: /Exit ticket/ })).toBeVisible();
+
+  // A reload keeps the lesson, paused.
+  await page.reload();
+  await expect(page.getByText("Nu · fase 2 van 2")).toBeVisible();
+  await expect(page.getByRole("button", { name: "Verder" })).toBeVisible();
+
+  await page.setViewportSize({ width: 320, height: 800 });
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+  expect(csp).toEqual([]);
+});
