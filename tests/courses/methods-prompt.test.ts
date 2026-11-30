@@ -38,7 +38,12 @@ describe("lesson-methods@v1 prompt", () => {
           },
         ],
         assessments: [
-          { id: "t-1", title: "Eindopdracht", kind: "summative", coverage: [{ outcomeId: "lo-1" }] },
+          {
+            id: "t-1",
+            title: "Eindopdracht",
+            kind: "summative",
+            coverage: [{ outcomeId: "lo-1" }],
+          },
         ],
       },
       brief: { activityId: "a-2", wishes: "Meer samenwerken" },

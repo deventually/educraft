@@ -1,0 +1,4 @@
+- **Werkvormen bij een les (#PR):** bij elke les stelt de AI de opbouw voor: drie tot zes
+  werkvormen uit de vaste lijst van vijftig, met minuten, waar het over gaat, de leerstrategieën en
+  een korte reden met waarop die rust. De docent vinkt aan en past de minuten aan. Verzonnen bronnen
+  houdt de code tegen. Het staat op aanvraag (alleen Bastiaan heeft het) tot de meting goed is.

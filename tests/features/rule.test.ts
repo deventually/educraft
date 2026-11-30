@@ -63,11 +63,13 @@ describe("the on/off rule (P28.3)", () => {
 });
 
 describe("the feature register (P28.3)", () => {
-  it("holds the seven parts with their default stands", () => {
+  it("holds the eight parts with their default stands", () => {
     expect(FEATURES.map((f) => [f.id, f.defaultStand])).toEqual([
       ["portfolio", "request"],
       ["courses", "on"],
       ["courseDesign", "on"],
+      // The AI's methods for a lesson: on request until measured (BESLUIT-2026-11-30-5).
+      ["lessonMethods", "request"],
       ["roleAgents", "on"],
       ["utilities", "on"],
       ["pilotCheckin", "on"],
