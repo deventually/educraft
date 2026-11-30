@@ -30,6 +30,7 @@ import {
   slideTemplates,
   supervisionTracks,
   trackRounds,
+  lessonRuns,
   feedback,
   pilotCheckins,
   generations,
@@ -215,6 +216,14 @@ export async function deleteUserCascade(id: string): Promise<void> {
       .where(eq(supervisionTracks.userId, id));
     tx.delete(trackRounds).where(inArray(trackRounds.trackId, ownTracks)).run();
     tx.delete(supervisionTracks).where(eq(supervisionTracks.userId, id)).run();
+    // Lessons the account gave in lesson mode, and every run of the account's own courses.
+    const ownCoursesForRuns = tx
+      .select({ id: courses.id })
+      .from(courses)
+      .where(eq(courses.userId, id));
+    tx.delete(lessonRuns)
+      .where(or(eq(lessonRuns.userId, id), inArray(lessonRuns.courseId, ownCoursesForRuns)))
+      .run();
     // Reviews by the account, and colleagues' reviews of the account's courses.
     const ownCourses = tx.select({ id: courses.id }).from(courses).where(eq(courses.userId, id));
     const gone = tx

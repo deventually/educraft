@@ -1,7 +1,13 @@
-/** After the lesson: planned against used per phase, and the notes. Kept only on this device. */
+/**
+ * After the lesson: planned against used per phase, what the teacher saw and the notes. "Bewaar
+ * bij de les" keeps it with the lesson (step L3) and clears it from this device.
+ */
+import { useEffect, useRef } from "react";
+import { useFetcher } from "react-router";
 import { Button, Card } from "~/components/ui";
 import { useToast } from "~/components/Toast";
 import { useMethodNames } from "~/components/courses/useMethodNames";
+import { lookOf } from "~/lib/lessonMode/look";
 import { clock, type LessonRun } from "~/lib/lessonMode/run";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
@@ -23,6 +29,18 @@ export function RunSummary({
   const { showToast } = useToast();
   const planned = run.phases.reduce((n, p) => n + p.plan, 0);
   const read = run.live.prompts.filter((p) => p.first);
+  const fetcher = useFetcher<{ ok: boolean }>();
+  const busy = fetcher.state !== "idle";
+  // Once per answer: the toast and the clearing happen for each save, not each render.
+  const handled = useRef<unknown>(null);
+  useEffect(() => {
+    if (fetcher.state !== "idle" || !fetcher.data || handled.current === fetcher.data) return;
+    handled.current = fetcher.data;
+    if (fetcher.data.ok) {
+      clear();
+      showToast({ variant: "success", message: d.saved });
+    } else showToast({ variant: "error", message: d.saveFailed });
+  }, [fetcher.state, fetcher.data, clear, showToast, d.saved, d.saveFailed]);
   return (
     <Card className="mt-4 p-4">
       <h2 tabIndex={-1} data-focus-target className="font-medium text-slate-900">
@@ -104,6 +122,20 @@ export function RunSummary({
         <Button
           type="button"
           size="sm"
+          disabled={busy}
+          onClick={() =>
+            fetcher.submit(
+              { intent: "save-run", look: JSON.stringify(lookOf(run)) },
+              { method: "post" },
+            )
+          }
+        >
+          {busy ? d.saving : d.save}
+        </Button>
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
           onClick={() => {
             clear();
             showToast({ variant: "success", message: d.cleared });

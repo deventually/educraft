@@ -681,6 +681,14 @@ Bigger features keep the same shape: a pure domain module, a thin route, one ser
   orange, red, and records one reading for the class per round (`first`, `again`). `adviceOf`
   suggests the next step (mixed: discuss and show again; mostly red: explain again; still red:
   come back to it later). Students are not connected; no answer of a student is kept.
+- **Lesson mode, step L3 (looking back).** "Bewaar bij de les" posts `save-run` with `lookOf(run)`
+  (`app/lib/lessonMode/look.ts`: minutes per phase, notes, read statements), re-parsed with
+  `LessonLookSchema` in `lessonModeAction` and in the repository. Table `lesson_runs`
+  (`schemaLessonRuns.server.ts`, migration 0042), repository `lessonRuns.server.ts`: scoped to
+  the teacher who gave the lesson, never shared, removed by `deleteCourse` and
+  `deleteUserCascade`. The teach loader returns the last run as `last`; `LastTime` shows its notes
+  and `followUps` (statements still red, phases three or more minutes over). The presenter screen
+  has its own loader without `last`.
 - **Course wizard, running on.** The steps follow each other without a stop on the overview. A
   design proposal (`ProposalForm` with `source: "design"`) posts `wizard=on` with `import-apply`;
   the server then answers with `next`, the intent of the next step (`nextDesignStep` in

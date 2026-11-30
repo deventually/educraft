@@ -11,14 +11,16 @@ describe("help topic courses: giving a lesson", () => {
     for (const s of [
       "**Geef deze les**",
       "**Open presenteerscherm**",
-      "alleen op dit apparaat",
+      "**Bewaar bij de les**",
+      "*De vorige keer*",
       "Zonder AI",
     ])
       expect(nl, s).toContain(s);
     for (const s of [
       "**Teach this lesson**",
       "**Open presenter screen**",
-      "only on this device",
+      "**Keep with the lesson**",
+      "*Last time*",
       "No AI",
     ])
       expect(en, s).toContain(s);

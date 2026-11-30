@@ -26,9 +26,18 @@ const props: TeachLessonProps = {
 };
 const KEY = runKey("c1", "l1");
 
-function teach() {
+let saved: unknown[] = [];
+function teach(extra: Partial<TeachLessonProps> = {}, ok = true) {
   const Stub = createRoutesStub([
-    { path: "/courses/:id/lessons/:lessonId/teach", Component: () => <TeachLesson {...props} /> },
+    {
+      path: "/courses/:id/lessons/:lessonId/teach",
+      Component: () => <TeachLesson {...props} {...extra} />,
+      action: async ({ request }) => {
+        const fd = await request.formData();
+        saved.push(JSON.parse(String(fd.get("look"))));
+        return { ok, intent: "save-run" };
+      },
+    },
   ]);
   return render(<Stub initialEntries={["/courses/c1/lessons/l1/teach"]} />);
 }
@@ -48,7 +57,10 @@ function present(withTeacher = false) {
 }
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole("button", { name }));
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => {
+  localStorage.clear();
+  saved = [];
+});
 afterEach(() => vi.useRealTimers());
 
 describe("TeachLesson", () => {
@@ -96,7 +108,7 @@ describe("TeachLesson", () => {
     click("Terug in de les");
     expect(document.activeElement).toBe(screen.getByRole("heading", { name: /^Exit ticket/ }));
     click("Rond de les af");
-    click("Klaar, wis deze les van dit apparaat");
+    click("Wis zonder bewaren");
     expect(document.activeElement).toBe(
       screen.getByRole("heading", { name: "De les staat klaar" }),
     );
@@ -148,9 +160,49 @@ describe("TeachLesson", () => {
     expect(screen.getByText("Werkte goed")).toBeInTheDocument();
     expect((await axe(container, axeOpts)).violations).toEqual([]);
     expect(localStorage.getItem(KEY)).not.toBeNull();
-    click("Klaar, wis deze les van dit apparaat");
+    click("Wis zonder bewaren");
     expect(localStorage.getItem(KEY)).toBeNull();
     expect(screen.getByRole("button", { name: "Start de les" })).toBeInTheDocument();
+  });
+
+  it("keeps the lesson with the lesson, and then clears it from the device", async () => {
+    teach();
+    click("Start de les");
+    click("Werkte goed");
+    click("Rond de les af");
+    click("Bewaar bij de les");
+    expect(await screen.findByRole("heading", { name: "De les staat klaar" })).toBeInTheDocument();
+    expect(saved).toEqual([expect.objectContaining({ notes: ["Werkte goed"] })]);
+    expect(localStorage.getItem(KEY)).toBeNull();
+  });
+
+  it("keeps the lesson on the device when keeping it fails", async () => {
+    teach({}, false);
+    click("Start de les");
+    click("Rond de les af");
+    click("Bewaar bij de les");
+    await screen.findByRole("button", { name: "Bewaar bij de les" });
+    expect(screen.getByRole("heading", { name: "Zo ging de les" })).toBeInTheDocument();
+    expect(localStorage.getItem(KEY)).not.toBeNull();
+  });
+
+  it("shows what was kept last time before the lesson", async () => {
+    const { container } = teach({
+      last: {
+        at: "2026-11-24T10:00:00.000Z",
+        look: {
+          phases: [{ methodId: "retrieval-quiz", plan: 10, used: 15 }],
+          minutes: 40,
+          notes: ["Vraag 3 opnieuw uitleggen"],
+          statements: [{ text: "Een sleutel is uniek.", first: "red", again: "red" }],
+        },
+      },
+    });
+    const last = screen.getByRole("region", { name: /De vorige keer, 24 november/ });
+    expect(last).toHaveTextContent("Ophaalquiz liep 5 min uit");
+    expect(last).toHaveTextContent("Een sleutel is uniek.");
+    expect(last).toHaveTextContent("Vraag 3 opnieuw uitleggen");
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
   it("takes back a lesson kept in this browser, paused", () => {

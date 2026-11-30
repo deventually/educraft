@@ -54,7 +54,7 @@ Tijdens de les kies je **Pauze**, **+2 minuten** of **Volgende**, of je klikt op
 
 Bij elke fase kun je **stellingen** klaarzetten, al voor de les onder *Stellingen klaarzetten*. Met **Op het scherm** zet je er een op de beamer, met daaronder groen, oranje en rood en wat ze betekenen. Studenten kiezen eerst zelf en houden dan tegelijk hun kleur omhoog, bijvoorbeeld op hun telefoon. Jij tikt aan wat je ziet: *Vooral groen*, *Gemengd* of *Vooral rood*. De app stelt een volgende stap voor: bij gemengd overleggen ze met hun buur en kleuren ze opnieuw, bij vooral rood leg je het eerst opnieuw uit. Studenten zijn niet met LimeOnIt verbonden: de app bewaart alleen wat jij zag, nooit een antwoord van een student.
 
-Na **Rond de les af** zie je per fase de geplande en de gebruikte minuten, en je notities. De les en je notities staan alleen op dit apparaat, in deze browser: herlaad je de pagina, dan gaat de les gepauzeerd verder. Neem over wat je wilt bewaren voordat je de les wist.
+Na **Rond de les af** zie je per fase de geplande en de gebruikte minuten, wat je bij de stellingen zag en je notities. Tot dan staat de les alleen in deze browser: herlaad je de pagina, dan gaat de les gepauzeerd verder. Met **Bewaar bij de les** bewaar je hem bij de les. De volgende keer dat je deze les geeft, zie je bovenaan *De vorige keer*: je notities, welke stellingen vooral rood bleven en welke fasen uitliepen. Alleen jij ziet dit; het gaat weg met de cursus of met je account. Met *Wis zonder bewaren* gooi je de les weg.
 
 ## Voortgang
 
