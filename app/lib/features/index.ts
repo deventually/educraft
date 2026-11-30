@@ -10,6 +10,7 @@ export type FeatureId =
   | "portfolio"
   | "courses"
   | "courseDesign"
+  | "lessonMethods"
   | "roleAgents"
   | "utilities"
   | "pilotCheckin"
@@ -37,6 +38,13 @@ export const FEATURES: readonly Feature[] = [
   {
     id: "courseDesign",
     name: { nl: "Cursus ontwerpen met AI", en: "Design a course with AI" },
+    defaultStand: "on",
+  },
+  // The AI proposes the methods of a lesson (the design routes). On since its measurement was
+  // good (BESLUIT-2026-11-30-5, evals/reports/2026-11-30-v2-lesson-methods.md).
+  {
+    id: "lessonMethods",
+    name: { nl: "Werkvormen voorstellen met AI", en: "Propose methods with AI" },
     defaultStand: "on",
   },
   {

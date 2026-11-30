@@ -34,6 +34,16 @@ If the proposal is not what you want, write what should change under **What shou
 
 When your course has learning outcomes and tests but no lessons yet, the top of the Overview shows **Next step: the lesson series**. The AI proposes lessons and assignments per week, each with a title, a one-sentence lesson goal and the learning outcomes it serves, so that every learning outcome comes up before the test that assesses it. How many lessons a week gets follows from your timetable: the teaching sessions per week, or with disciplines the hours per week of each discipline. When the weeks and sessions are not in your timetable yet, the step asks for them. Under **Wishes for the planning** you write what the AI should know, such as a project week. When a learning outcome is in no lesson, or only after its test, that is said above the lessons. You tick which lessons go in and edit them; after that you work out each lesson with *Prepare a lesson*.
 
+## Methods of a lesson
+
+Every lesson on the lessons and tests tab has **Have methods proposed**. The AI then proposes the build-up of that one lesson: three to six methods from a fixed list of fifty methods, in the order of the lesson, each with the number of minutes, a few words on what it is about in this lesson and the learning strategies the method uses. The AI starts from the lesson goal, the learning outcomes of the lesson, their tests and the lessons of earlier weeks: the lesson starts with recalling what students already know, students do more than they listen, and the lesson ends with a method that shows whether it worked. When the lesson length is not in your timetable yet, the form asks for it. Under **Wishes for this lesson** you write what the AI should know, such as "more working together" or "no group work".
+
+Under **Why?** each method has one sentence on why it fits here, and what that reason rests on: the lesson goal, a learning outcome, a test, the learning strategy of the method, your wish or your teaching context. When the reason rests on nothing in your course, it says *A proposal of the app, without a source*. A reason that names research, an author, a year or a link of its own is thrown away by LimeOnIt, so no made-up source reaches you. When the proposal runs longer than the lesson, that is said above it. You tick which methods go into the lesson, adjust the minutes and the description and choose **Put in the lesson**; what the lesson had is replaced. You work out the content of the lesson afterwards with *Prepare a lesson*.
+
+With **Add a method yourself** you choose a method from the list and put it at the end of the lesson, with minutes if you like; **Remove** takes one out. That always works, also without AI. A lesson has at most eight methods; the AI proposes at most six, also in a long lesson.
+
+The AI's proposal is a part of its own, *Propose methods with AI*. It is on; an administrator can switch it off per team. Adding methods yourself keeps working then.
+
 ## Progress
 
 At the top of the Overview tab is the **Progress**: how many steps of your course are done. The steps follow *backwards design*, so you start from the goal and work back to the lessons:

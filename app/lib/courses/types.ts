@@ -5,6 +5,7 @@
  */
 import type { BloomLevel } from "./bloom";
 import type { PackFieldValue } from "~/lib/context/types";
+import type { StrategyId } from "~/lib/methods/strategies";
 
 export type { BloomLevel } from "./bloom";
 
@@ -45,6 +46,18 @@ export interface Activity {
   hours?: number;
   /** The discipline that teaches it, when the course has disciplines. */
   disciplineId?: string;
+  /** What happens in the lesson, in order: methods from the catalogue (`~/lib/methods`). */
+  methods?: LessonMethod[];
+}
+
+/** One method in a lesson: a catalogue id, never free text (BESLUIT-2026-11-30-6). */
+export interface LessonMethod {
+  methodId: string;
+  minutes?: number;
+  /** What it is about in this lesson, in a few words ("over de ERD's van week 1"). */
+  note?: string;
+  /** The learning strategies it uses here; absent means none named. */
+  strategies?: StrategyId[];
 }
 
 /**

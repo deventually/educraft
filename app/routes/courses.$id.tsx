@@ -101,6 +101,8 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     privacy: await privacyPageFor(user),
     // The course wizard (switched off by the admin: only the document and an empty start).
     courseDesign: await isFeatureOn(user, "courseDesign"),
+    // The AI's methods for a lesson: its own switch (BESLUIT-2026-11-30-5).
+    lessonMethods: await isFeatureOn(user, "lessonMethods"),
     tools: await courseToolsFor(user),
     // The Monday of each course week (P22.1), or null without a start date.
     weekDates: course.data.startDate
@@ -155,18 +157,17 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
   const actionData = useActionData<typeof action>();
   useFormToast(actionData, {
     pending: (fd) => {
-      const intent = fd?.get("intent");
-      if (intent === "import-extract") return { variant: "pending", message: c.import.pending };
-      if (intent === "design-outcomes")
-        return { variant: "pending", message: t.courseDesign.pending };
-      if (intent === "design-assessments")
-        return { variant: "pending", message: t.courseDesign.assessments.pending };
-      if (intent === "design-lessons")
-        return { variant: "pending", message: t.courseDesign.lessons.pending };
-      if (intent === "review") return { variant: "pending", message: t.agents.panel.pending };
-      if (intent === "evaluate-course")
-        return { variant: "pending", message: t.courseEvaluation.pending };
-      return { variant: "pending", message: t.toast.saving };
+      const d = t.courseDesign;
+      const waits: Record<string, string> = {
+        "import-extract": c.import.pending,
+        "design-outcomes": d.pending,
+        "design-assessments": d.assessments.pending,
+        "design-lessons": d.lessons.pending,
+        "propose-methods": d.methods.pending,
+        review: t.agents.panel.pending,
+        "evaluate-course": t.courseEvaluation.pending,
+      };
+      return { variant: "pending", message: waits[String(fd?.get("intent"))] ?? t.toast.saving };
     },
     result: (r) => {
       if (!r) return null;
@@ -176,44 +177,32 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
         const ready = r.flagged ? fmt(c.import.readyCheck, { n: r.flagged }) : c.import.ready;
         return { variant: "success", message: r.clipped ? `${ready} ${c.import.clipped}` : ready };
       }
-      if (
-        r.intent === "design-outcomes" ||
-        r.intent === "design-assessments" ||
-        r.intent === "design-lessons"
-      ) {
-        const d = t.courseDesign;
-        const ready =
-          r.intent === "design-outcomes"
-            ? d.ready
-            : r.intent === "design-assessments"
-              ? d.assessments.ready
-              : d.lessons.ready;
+      const d = t.courseDesign;
+      const readies: Record<string, string | undefined> = {
+        "design-outcomes": d.ready,
+        "design-assessments": d.assessments.ready,
+        "design-lessons": d.lessons.ready,
+        "propose-methods": d.methods.ready,
+      };
+      const ready = readies[r.intent ?? ""];
+      if (ready && "clipped" in r)
         return { variant: "success", message: r.clipped ? `${ready} ${c.import.clipped}` : ready };
-      }
+      if (r.intent === "apply-methods")
+        return {
+          variant: "success",
+          message: r.count ? fmt(d.methods.added, { n: r.count }) : d.methods.cleared,
+        };
       if (r.intent === "import-apply")
         return { variant: "success", message: fmt(c.import.done, r.added) };
       if (r.intent === "design-lessons-apply")
-        return { variant: "success", message: fmt(t.courseDesign.lessons.added, { n: r.added }) };
+        return { variant: "success", message: fmt(d.lessons.added, { n: r.added }) };
       if (r.intent === "evaluate-course")
         return { variant: "success", message: t.courseEvaluation.done };
       if (r.intent === "use-as-evidence") return { variant: "success", message: c.evidence.done };
-      if (
-        r.intent === "share" ||
-        r.intent === "unshare" ||
-        r.intent === "add-members" ||
-        r.intent === "link-teams" ||
-        r.intent === "set-member" ||
-        r.intent === "remove-member" ||
-        r.intent === "link-team" ||
-        r.intent === "unlink-team" ||
-        r.intent === "transfer-course" ||
-        r.intent === "programme-place" ||
-        r.intent === "programme-remove" ||
-        r.intent === "improvement"
-      )
-        return { variant: "success", message: r.message };
       if (r.intent === "review" || r.intent === "decide")
         return { variant: r.partial ? "info" : "success", message: r.message };
+      // Sharing, members, programmes and improvements say themselves what they did.
+      if ("message" in r) return { variant: "success", message: r.message };
       if (r.intent === "addAsLesson")
         return { variant: "success", message: t.resultActions.toastLesson };
       if (r.intent === "import-blueprint")
@@ -244,6 +233,7 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
     review = null,
     pack,
     courseDesign = false,
+    lessonMethods = false,
     weekDates = null,
     tools = NO_COURSE_TOOLS,
     currentWeek = null,
@@ -353,7 +343,12 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
         )}
         {tab === "plan" && (
           <>
-            <ActivitiesSection data={data} weekDates={weekDates} work={linkedWork} />
+            <ActivitiesSection
+              data={data}
+              weekDates={weekDates}
+              work={linkedWork}
+              ai={lessonMethods}
+            />
             <AssessmentsSection courseId={course.id} data={data} weekDates={weekDates} />
           </>
         )}

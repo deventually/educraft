@@ -1,5 +1,7 @@
 import { z } from "zod";
 import { IsoDateSchema } from "~/lib/calendar/weeks";
+import { getMethod } from "~/lib/methods/catalogue";
+import { STRATEGY_IDS } from "~/lib/methods/strategies";
 import { BLOOM_LEVELS } from "./bloom";
 import {
   ACTIVITY_KINDS,
@@ -41,6 +43,9 @@ export const COURSE_LIMITS = {
   disciplines: 12,
   hoursPerWeek: 60,
   improvements: 30,
+  /** Methods in one lesson, and the few words on what one is about. */
+  lessonMethods: 8,
+  methodNote: 200,
 } as const;
 
 const Id = z.string().min(1).max(COURSE_LIMITS.id);
@@ -79,6 +84,14 @@ const OutcomeSchema = z.object({
     .optional(),
 });
 
+/** A method in a lesson is one of the catalogue, by id; a strategy one of the six. */
+const LessonMethodSchema = z.object({
+  methodId: z.string().refine((id) => getMethod(id) !== undefined),
+  minutes: z.number().int().min(1).max(COURSE_LIMITS.sessionMinutes.max).optional(),
+  note: z.string().min(1).max(COURSE_LIMITS.methodNote).optional(),
+  strategies: z.array(z.enum(STRATEGY_IDS)).max(STRATEGY_IDS.length).optional(),
+});
+
 const ActivitySchema = z.object({
   id: Id,
   title: z.string().min(1).max(COURSE_LIMITS.title),
@@ -88,6 +101,7 @@ const ActivitySchema = z.object({
   outcomeIds: z.array(Id).max(COURSE_LIMITS.outcomes),
   hours: Hours.optional(),
   disciplineId: Id.optional(),
+  methods: z.array(LessonMethodSchema).max(COURSE_LIMITS.lessonMethods).optional(),
 });
 
 const DisciplineSchema = z.object({

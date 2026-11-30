@@ -9,6 +9,7 @@ import { useLocale, useT } from "~/lib/i18n/useT";
 import type { WeekWork } from "./CourseWeekView";
 import { MetaLine, NumberField, OutcomeChecks, useOutcomeName, WeekLabel } from "./fields";
 import { ItemActions } from "./ItemActions";
+import { LessonMethods } from "./LessonMethods";
 
 function ActivityForm({ data, activity }: { data: CourseData; activity?: Activity }) {
   const t = useT();
@@ -102,12 +103,15 @@ export function ActivitiesSection({
   data,
   weekDates,
   work = [],
+  ai = false,
 }: {
   data: CourseData;
   /** The Monday of each course week, or null without a start date (P22.1). */
   weekDates?: string[] | null;
   /** The work kept with this course; each lesson shows what was made for it. */
   work?: WeekWork[];
+  /** The course wizard is on: the AI can propose the methods of a lesson. */
+  ai?: boolean;
 }) {
   const t = useT();
   const locale = useLocale();
@@ -151,6 +155,9 @@ export function ActivitiesSection({
                   ]}
                 />
               </p>
+              {act.kind === "lesson" && (
+                <LessonMethods lesson={act} ai={ai} lessonMinutes={data.schedule?.sessionMinutes} />
+              )}
               <LessonWork work={work.filter((w) => w.itemId === act.id)} locale={locale} />
               <ItemActions name={act.title} removeIntent="remove-activity" id={act.id}>
                 <ActivityForm data={data} activity={act} />

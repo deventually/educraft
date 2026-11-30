@@ -37,6 +37,7 @@ import { fmt } from "~/lib/i18n/format";
 import { loc } from "~/lib/i18n/localized";
 import { type CourseImportResult, extractCourseImport } from "./courseImport.server";
 import { type CourseDesignActionResult, courseDesignIntent } from "./courseDesign.server";
+import { type LessonMethodsActionResult, lessonMethodsIntent } from "./lessonMethods.server";
 import { addCourseToDossier } from "./courseEvidence.server";
 import { getGeneration } from "./repositories/generations.server";
 import { getToolBySlug } from "~/lib/registry";
@@ -62,6 +63,7 @@ export type CourseActionResult =
       clipped: boolean;
     }
   | CourseDesignActionResult
+  | LessonMethodsActionResult
   | {
       ok: true;
       intent: "import-apply";
@@ -159,7 +161,9 @@ async function runCourseIntent(
   }
 
   // The course wizard: proposing outcomes, tests and lessons, and adding the lessons.
-  const designed = await courseDesignIntent(user, course, fd, locale);
+  const designed =
+    (await courseDesignIntent(user, course, fd, locale)) ??
+    (await lessonMethodsIntent(user, course, fd, locale));
   if (designed) return designed;
 
   if (intent === "import-apply") {
