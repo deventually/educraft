@@ -900,3 +900,59 @@ in `geschiedenis.md` en de genoemde brief of ADR.
   nooit zelf 1.0.0 voor. Geen RC-nummers: de releasestraat kent alleen X.Y.Z. Bastiaan, 2026-11-21
   en 2026-11-22 ("Kunnen we dan gaan voor 0.1.0?", "Nee ik wil de 1.0.0 pas op het moment dat ik
   zeg nu gaan we naar versie 1.0.0").
+- **BESLUIT-2026-11-30-1:** **Vereenvoudigen met ontwerproutes: eerst een klikbaar proefmodel,
+  daarna de stappen zonder nieuwe AI.** Het voorstel: alles wat een docent maakt (een les, een
+  workshop, een losse toets, een cursus) is één ontwerp met zes bouwstenen: leeruitkomst en
+  leerdoelen, toets en bewijs, leerstrategie, werkvormen, indeling en materiaal. De docent begint
+  bij wat hij al heeft, via vijf deuren (wat ze moeten leren, wat ik wil doen, hoe ik toets, wat ik
+  al heb, wat er speelt); de app doet een voorstel dat hij aanvinkt en bijstuurt. Bestaande tools
+  krijgen een vaste plek in het ontwerp en blijven los bruikbaar. Na het proefmodel komen eerst de
+  stappen die geen nieuwe AI vragen: rustige toolformulieren, de cursus opent op het ontwerp, de les
+  als kaart, werkvorm en leerstrategie en online of fysiek per les, de vijf deuren op Start (deur 1
+  op bestaande prompts) en de tools op hun plek. Elke stap is een eigen kleine PR. Bastiaan,
+  2026-11-30 (keuzekaart "Eerst een klikbaar proefmodel"; "Volg jouw advies").
+- **BESLUIT-2026-11-30-2:** **De vijf deuren staan bovenaan Start, het vraagvak eronder.** Dit
+  wijzigt de eerste ingang uit BESLUIT-2026-11-05-4; *Deze week* en de cursussen blijven op Start
+  staan. Bastiaan, 2026-11-30 ("Volg jouw advies").
+- **BESLUIT-2026-11-30-3:** **Leerstrategie is een bouwsteen, vanuit de lerende.** "Een
+  leerstrategie gaat over hoe iemand zelf stof begrijpt, verwerkt en opslaat in het geheugen." Het
+  is dus niet de didactische aanpak van de docent. De app gebruikt de zes leerstrategieën uit
+  bijlage G van het boek, die al in `engagement-check` staan: ophalen uit het geheugen, gespreid
+  oefenen, afwisselen, woord en beeld, concrete voorbeelden, uitleggen en verbinden. Welke werkvorm
+  bij welke leerstrategie hoort, begint als een eerste voorstel van de werker; het is geen bron en
+  wordt ook niet zo getoond. Bastiaan, 2026-11-30 ("ja jouw eerste voorstel").
+- **BESLUIT-2026-11-30-4:** **"Les of cursus ontwerpen" wordt verborgen, niet verwijderd**, zodra de
+  route er is. De prompt uit het boek blijft bewaard. Bastiaan, 2026-11-30 ("Verberge niet
+  verwijderen").
+- **BESLUIT-2026-11-30-5:** **Uitzondering op "tot de pilot geen nieuwe AI-tools"
+  (BESLUIT-2026-11-05-4): de routestappen met nieuwe AI komen vóór de pilot, één voor één.** Dat
+  zijn: bijsturen in gewone taal, de deuren "wat ik wil doen", "hoe ik toets", "wat ik al heb" en
+  "wat er speelt", en "Maak blended". Elke nieuwe prompt gaat pas aan voor docenten als zijn meting
+  goed is, met het rapport in `evals/reports/`; de route voor de meting kiest Bastiaan per keer
+  (BESLUIT-2026-11-12-14). Buiten deze stappen blijft de regel gelden. Bastiaan, 2026-11-30 ("We
+  maken een uitzondering voor nieuwe AI"; keuzekaart "Alle routestappen, één voor één").
+- **BESLUIT-2026-11-30-6:** **Bastiaans lijst van vijftig werkvormen in vijf groepen wordt de vaste
+  catalogus.** Of een instelling later eigen werkvormen toevoegt, is een apart besluit. Bastiaan,
+  2026-11-30 ("Volg jouw advies").
+- **BESLUIT-2026-11-30-7:** **Een docent zet zelf geen leerlijn op; hij ziet alleen wat voor en na
+  zijn cursus komt.** Alleen lezen. BESLUIT-2026-11-16-4 blijft gelden. Bastiaan, 2026-11-30 ("Nu
+  niet. Eerst alleen laten zien wat voor en na zijn cursus komt.").
+- **BESLUIT-2026-11-30-8:** **AI-gesprekspartners bereiken studenten alleen via "Kopieer voor je
+  studenten", zoals nu.** In een ontwerp zijn ze een werkvorm met die link bij het materiaal. Een
+  gesprekspartner die voor studenten een rol speelt (een klant, een patiënt) hoort niet bij de
+  ontwerproutes en komt in een losse track. Bastiaan, 2026-11-30 ("Alleen via 'Kopieer voor je
+  studenten', zoals nu"; "Dit komt in een losse track, zoals bijvoorbeeld BKE").
+- **BESLUIT-2026-11-30-9:** **Bij de ontwerproutes horen ook: onderbouwing, losse les en losse
+  toets, hergebruik, varianten en het Reviewteam op de kaart.** Een voorstel zegt waarom, met een
+  bron uit een vaste lijst (de eigen tekst van de docent, zijn ontwerp, een regel van LimeOnIt, de
+  zes leerstrategieën uit het boek, de werkvormcatalogus); de code laat geen andere bron door
+  (BESLUIT-2026-05-31-1). Een les of toets kan zonder cursus bestaan. Een docent neemt een les over
+  uit een eerder ontwerp of van zijn team, als eigen kopie. Een variant ("wat als ik een week minder
+  heb?") staat naast het origineel. Een advies van het Reviewteam staat op de kaart waar het over
+  gaat. Bastiaan, 2026-11-30 ("Wat we nog missen").
+- **BESLUIT-2026-11-30-10:** **De kwaliteit van de voorstellen bewijzen we in drie lagen; in de
+  pilot tellen we alleen aantallen.** Vaste controles zonder AI op elk voorstel; een meting vóór een
+  stap aangaat (BESLUIT-2026-11-30-5); en in de pilot per routestap tellen hoeveel regels van een
+  voorstel een docent aanvinkt, aanpast of doorstreept en hoe vaak hij iets ongedaan maakt. Alleen
+  aantallen: geen inhoud en niet wie het was. Bastiaan, 2026-11-30 ("Bewijs de kwaliteit van de
+  echte voorstellen"; "2. ja").
