@@ -11,6 +11,8 @@ import { Fragment, type ReactNode, useState } from "react";
 import { DocumentFigurePicker } from "./documents/DocumentFigurePicker";
 import { DocumentInputControl } from "./form/DocumentInputControl";
 import { ImageInputControl, asImages } from "./form/ImageInputControl";
+import { KnownFields, MoreFields } from "./form/FormSections";
+import { arrangeFields, holdsAnswer } from "~/lib/forms/arrange";
 
 // Form value shape and defaults live in a framework-free module so they can be
 // imported in node tests without pulling in React. Re-exported here for the
@@ -36,17 +38,22 @@ interface Props {
 
 export function DynamicForm({ fields, values, onChange, onDocumentFiles, beforeField }: Props) {
   const locale = useLocale();
-  const groups = groupBy(fields, locale);
   // The files picked per document field, so an image field with `imagesFrom`
   // can offer their figures. They stay in browser memory.
   const [docFiles, setDocFiles] = useState<Record<string, File[]>>({});
+  // While "Wijzig" is open, the fields shown there stay there, even when emptied.
+  const [editing, setEditing] = useState<string[] | null>(null);
+  // Fields the teacher answered here stay where they are, even ones the app could fill.
+  const [typed, setTyped] = useState<string[]>([]);
+  const { ask, known, more } = arrangeFields(fields, values, { keepKnown: editing ?? [], typed });
+  const [moreOpen] = useState(() => holdsAnswer(more, values));
   const handleFiles = (name: string, files: File[]) => {
     setDocFiles((prev) => ({ ...prev, [name]: files }));
     onDocumentFiles?.(name, files);
   };
-  return (
+  const renderFields = (part: InputField[]) => (
     <div className="space-y-6">
-      {groups.map(([group, groupFields]) => (
+      {groupBy(part, locale).map(([group, groupFields]) => (
         <fieldset key={group ?? "_"} className="space-y-4">
           {group && (
             <legend className="text-xs font-semibold uppercase tracking-wide text-brass-600">
@@ -59,7 +66,10 @@ export function DynamicForm({ fields, values, onChange, onDocumentFiles, beforeF
               <FieldControl
                 field={field}
                 value={values[field.name]}
-                onChange={(v) => onChange(field.name, v)}
+                onChange={(v) => {
+                  if (!typed.includes(field.name)) setTyped((prev) => [...prev, field.name]);
+                  onChange(field.name, v);
+                }}
                 onFiles={(files) => handleFiles(field.name, files)}
                 sourceFiles={field.imagesFrom ? docFiles[field.imagesFrom] : undefined}
               />
@@ -67,6 +77,30 @@ export function DynamicForm({ fields, values, onChange, onDocumentFiles, beforeF
           ))}
         </fieldset>
       ))}
+    </div>
+  );
+  return (
+    <div className="space-y-6">
+      {known.length > 0 && (
+        <>
+          {/* A picker that fills a known field (e.g. the assessment model) stays in sight. */}
+          {!editing && known.map((f) => <Fragment key={f.name}>{beforeField?.[f.name]}</Fragment>)}
+          <KnownFields
+            fields={known}
+            values={values}
+            open={Boolean(editing)}
+            onToggle={() => setEditing(editing ? null : known.map((f) => f.name))}
+          >
+            {renderFields(known)}
+          </KnownFields>
+        </>
+      )}
+      {ask.length > 0 && renderFields(ask)}
+      {more.length > 0 && (
+        <MoreFields fields={more} initiallyOpen={moreOpen}>
+          {renderFields(more)}
+        </MoreFields>
+      )}
     </div>
   );
 }
