@@ -101,7 +101,7 @@ test("a course with outcomes and tests offers the lesson series", async ({ page 
   const testForm = page.locator("form", { has: addTest });
   await testForm.getByLabel("Titel").fill("Beroepsproduct");
   await addTest.click();
-  await expect(page.getByText("Beroepsproduct").first()).toBeVisible();
+  await expect(page.getByRole("heading", { level: 4, name: "Beroepsproduct" })).toBeVisible();
 
   await page.goto(url);
   const step = page.getByRole("region", { name: "Volgende stap: de lessenreeks" });
