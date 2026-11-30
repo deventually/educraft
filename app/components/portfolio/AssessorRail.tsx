@@ -47,7 +47,7 @@ export function AssessorRail({
   hasChapter: boolean;
   /** The coach's latest reading of this chapter. */
   stored?: { at: number; modelName: string; overall: string; provisional?: true };
-  /** True once the chapter was proofread: the button then says "again". */
+  /** True once the coach read the language of the chapter: the button then says "again". */
   proofread?: boolean;
   evidenceHref: string;
 }) {
@@ -75,9 +75,20 @@ export function AssessorRail({
       <p className="mt-1 text-sm text-slate-600">{tw.intro}</p>
 
       <div id="coach-title" className="mt-3 scroll-mt-4">
+        {/* One read: content and language together. Before the framework is confirmed, the
+            coach reads only the language. */}
+        <Form method="post" className="mt-2">
+          <input type="hidden" name="intent" value="read" />
+          <AiCallField />
+          <input type="hidden" name="outcomeId" value={outcomeId} />
+          <Button type="submit" disabled={!hasChapter}>
+            {stored || proofread ? tw.rerun : tw.run}
+          </Button>
+        </Form>
+        <p className="mt-1 text-sm text-slate-600">{tw.read.hint}</p>
         {!confirmed && (
-          <p className="text-sm text-slate-700">
-            {tc.needsConfirm}{" "}
+          <p className="mt-2 text-sm text-slate-700">
+            {tw.languageOnly}{" "}
             <Link
               to={`/portfolio/${dossierId}/framework`}
               className="font-medium text-violet-700 underline underline-offset-2"
@@ -86,26 +97,6 @@ export function AssessorRail({
             </Link>
           </p>
         )}
-        <div className="mt-2 flex flex-wrap gap-2">
-          {confirmed && (
-            <Form method="post">
-              <input type="hidden" name="intent" value="review" />
-              <AiCallField />
-              <input type="hidden" name="outcomeId" value={outcomeId} />
-              <Button type="submit" disabled={!hasChapter}>
-                {stored ? tw.rerun : tw.run}
-              </Button>
-            </Form>
-          )}
-          <Form method="post">
-            <input type="hidden" name="intent" value="proofread" />
-            <AiCallField />
-            <input type="hidden" name="outcomeId" value={outcomeId} />
-            <Button type="submit" variant="secondary" disabled={!hasChapter}>
-              {proofread ? t.portfolio.proofread.rerun : t.portfolio.proofread.run}
-            </Button>
-          </Form>
-        </div>
         {!hasChapter && <p className="mt-1 text-sm text-slate-600">{tc.needsChapter}</p>}
         {stored && (
           <p className="mt-2 text-sm text-slate-600">

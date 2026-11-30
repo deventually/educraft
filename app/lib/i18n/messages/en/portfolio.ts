@@ -11,7 +11,6 @@ export const portfolio: Messages["portfolio"] = {
     label: "For your dossier",
   },
   coach: {
-    done: "The feedback is ready.",
     errors: {
       "empty-chapter": "The chapter is still empty. Save some text first.",
       failed: "The coach gave no usable answer. Try again in a moment.",
@@ -22,8 +21,6 @@ export const portfolio: Messages["portfolio"] = {
     evidenceNeeded: "Still needed as evidence",
     gap: "What is missing",
     needsChapter: "Write something in your chapter first; then the coach can read it.",
-    needsConfirm: "The coach assesses against your framework. Confirm it first.",
-    pending: "The coach is reading your chapter. This usually takes about half a minute.",
     quote: "From your chapter",
     quoteUnverified:
       'The coach quoted something that is not verbatim in your chapter. That quote was left out and the verdict is therefore "partly".',
@@ -239,12 +236,9 @@ export const portfolio: Messages["portfolio"] = {
   progressSummary: "{shown} of {total} criteria shown",
   proofread: {
     better: "Proposal",
-    done: "The proposals are ready.",
-    doneNone: "No proposals: the proofreader found nothing that needs to be better.",
     empty: "No open proposals.",
-    failed: "The proofreader gave no usable answer. Try again in a moment.",
     intro:
-      "The proofreader looks at the language and form of your chapter: spelling, sentence structure, first person, repetition and APA citations. You take over each proposal or not; the coach assesses the content.",
+      "Here the coach looks at the language and form of your chapter: spelling, sentence structure, first person, repetition and APA notation. You decide on each proposal yourself.",
     issue: {
       apa: "APA",
       consistency: "Consistency",
@@ -255,17 +249,14 @@ export const portfolio: Messages["portfolio"] = {
       style: "Style",
     },
     now: "Now",
-    pending: "The proofreader is reading your chapter. This usually takes half a minute.",
-    readAt: "Proofread on {date} with {model}.",
-    rerun: "Proofread again",
-    run: "Proofread",
+    readAt: "Language checked on {date} with {model}.",
     skip: "Ignore",
     skipLabel: "Ignore proposal {n}",
     skipped: "Proposal ignored.",
     take: "Take over",
     takeLabel: "Take over proposal {n}",
     taken: "Taken over into your chapter.",
-    title: "Proofreading",
+    title: "Language and form",
   },
   provisionalNotice:
     "Provisional framework: the AI assesses on the national starting point, not on your institution's form.",
