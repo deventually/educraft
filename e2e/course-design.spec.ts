@@ -23,7 +23,7 @@ test("a lesson card saves itself, moves to a week and takes a method by goal", a
   const add = page.getByRole("button", { name: "Activiteit toevoegen" });
   await page.locator("form", { has: add }).getByLabel("Titel").fill("Normaliseren");
   await add.click();
-  const card = page.getByRole("listitem").filter({
+  const card = page.locator("li[id^=item-]").filter({
     has: page.getByRole("heading", { level: 4, name: "Normaliseren" }),
   });
   const details = card.getByRole("form", { name: "Gegevens van Normaliseren" });
