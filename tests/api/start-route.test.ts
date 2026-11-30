@@ -198,4 +198,72 @@ describe("/start (P27.3)", () => {
       }
     });
   });
+
+  describe("the five doors (design routes, step 5)", () => {
+    const tell = (fields: Record<string, string>) =>
+      start.action({
+        request: signedRequest("http://localhost/start", {
+          method: "POST",
+          body: new URLSearchParams(fields),
+          headers: { Cookie: "lang=nl" },
+        }),
+        params: {},
+        context: {},
+      } as never);
+
+    const location = (r: unknown) => (r instanceof Response ? r.headers.get("Location") : null);
+
+    it("offers the doors with the tools that fit, only available ones", async () => {
+      const data = await load();
+      expect(data.begin.canDesign).toBe(true);
+      expect(data.begin.tools.do?.map((t) => t.slug)).toContain("lesson-plan");
+    });
+
+    it("starts a course from the story: its first sentence as name, the story as description", async () => {
+      const story = "Databases 1 voor jaar 1, drie weken. Studenten ontwerpen een datamodel.";
+      const r = await tell({ intent: "tell", door: "learn", text: story });
+      const id = location(r)?.match(/^\/courses\/([^/?#]+)$/)?.[1];
+      expect(id).toBeTruthy();
+      const course = await courses.getCourse("teacher-a", id as string);
+      expect(course?.name).toBe("Databases 1 voor jaar 1, drie weken");
+      expect(course?.data.description).toBe(story);
+    });
+
+    it("sends the material door to the course's import", async () => {
+      const r = await tell({
+        intent: "tell",
+        door: "material",
+        text: "Mijn dia's over normaliseren.",
+      });
+      expect(location(r)).toMatch(/^\/courses\/[^/?#]+#course-import$/);
+    });
+
+    it("refuses an empty story and an unknown door, and makes nothing", async () => {
+      await signInAs({ id: "doors-empty", name: "D" });
+      expect(await tell({ intent: "tell", door: "learn", text: "   " })).toEqual({
+        ok: false,
+        error: "Vertel eerst in een paar woorden wat je wilt maken.",
+      });
+      expect(await tell({ intent: "tell", door: "kelder", text: "Iets" })).toMatchObject({
+        ok: false,
+      });
+      expect(await courses.listCourses("doors-empty")).toEqual([]);
+    });
+
+    it("cuts a story that is too long instead of losing it", async () => {
+      const r = await tell({ intent: "tell", text: `Verhaal. ${"x".repeat(3000)}` });
+      const id = location(r)?.split("/").pop() as string;
+      expect((await courses.getCourse("teacher-a", id))?.data.description?.length).toBe(2000);
+    });
+
+    it("starts no course when courses are switched off", async () => {
+      await settings.setFeatureStand("courses", "off");
+      try {
+        expect((await load()).begin.canDesign).toBe(false);
+        await expect(tell({ intent: "tell", text: "Iets" })).rejects.toBeInstanceOf(Response);
+      } finally {
+        await settings.setFeatureStand("courses", "on");
+      }
+    });
+  });
 });

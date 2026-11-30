@@ -2,6 +2,20 @@
 
 LimeOnIt zet onderbouwde onderwijsmethoden uit *The Pedagogical Promptbook* om in tools voor docenten in het vo, mbo, hbo en wo. Je vult in wat je nodig hebt, en de AI maakt een eerste versie die past bij jouw les. Jij beslist wat je ermee doet.
 
+## Waar begin je mee?
+
+Bovenaan **Start** staan vijf deuren. Kies de deur die past bij wat je al hebt:
+
+- *Ik weet wat ze moeten leren*: je leeruitkomsten, je onderwerp of het kader.
+- *Ik weet wat ik wil doen*: een werkvorm, leerstrategie of casus.
+- *Ik weet hoe ik toets*: de toets of het eindproduct.
+- *Ik heb al materiaal*: een les, dia's, opdracht of handleiding. Voeg je bestand toe (Word of PDF); het wordt in je browser gelezen.
+- *Er speelt iets*: een evaluatie, een toetsuitslag of iets in de groep.
+
+Een deur kiezen is niet verplicht. Vertel daarna in je eigen woorden wat je wilt maken, of spreek het in met de microfoon, en klik *Doe een voorstel*. LimeOnIt maakt dan een cursus met jouw verhaal als beschrijving. Je komt op het ontwerp, waar de AI de leeruitkomsten voorstelt die je aanvinkt en bijstuurt. Kwam je met materiaal, dan staat de tekst van je bestand klaar bij het importeren.
+
+Onder elke deur staan ook de tools die erbij passen, als je liever met één tool begint.
+
 ## In vier stappen
 
 1. **Vertel waar je lesgeeft.** Stel één keer je [onderwijscontext](/help/context-profiles) in: onderwijstype, opleiding of vak, niveau. Elke tool houdt daar rekening mee.

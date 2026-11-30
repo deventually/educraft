@@ -15,7 +15,8 @@ import { checkAlignment } from "~/lib/courses/alignment";
 import { findingText } from "~/lib/courses/findingText";
 import { getToolBySlug } from "~/lib/registry";
 import { searchTools, toolSearchText } from "~/lib/registry/search";
-import { Link } from "react-router";
+import { Link, redirect, useActionData } from "react-router";
+import { z } from "zod";
 import { DEFAULT_LOCALE, getMessages, type Locale } from "~/lib/i18n";
 import { getLocale } from "~/lib/i18n/locale.server";
 import { useT } from "~/lib/i18n/useT";
@@ -23,6 +24,12 @@ import { Courses, MAX_QUERY, QuestionBox, Week } from "~/components/start/StartS
 import { SupervisionBlock } from "~/components/tracks/SupervisionBlock";
 import { listTracks } from "~/server/repositories/tracks.server";
 import { nextStep } from "~/lib/tracks";
+import { StartDoors } from "~/components/start/StartDoors";
+import { useFormToast } from "~/components/Toast";
+import { courseNameFrom, DOOR_IDS, DOORS, TELL_MAX } from "~/lib/start/doors";
+import { requireCourseUser } from "~/server/courses.server";
+import { createCourse } from "~/server/repositories/courses.server";
+import { emptyCourseData } from "~/lib/courses/schema";
 
 /** Results of the question box, findings and recent work on Start: small on purpose. */
 const MAX_RESULTS = 3;
@@ -52,9 +59,10 @@ export async function loader({ request }: Route.LoaderArgs) {
   const wanted = url.searchParams.get("course");
   const course = own?.some((c) => c.id === wanted) ? (wanted as string) : null;
 
+  const available = await getAvailableTools(user);
   const results = query
     ? searchTools(
-        (await getAvailableTools(user)).map((tool) => ({
+        available.map((tool) => ({
           slug: tool.slug,
           name: tool.name,
           tagline: tool.tagline,
@@ -119,7 +127,22 @@ export async function loader({ request }: Route.LoaderArgs) {
       }
     : null;
 
+  // The five doors (design routes, step 5): each with the available tools that fit it.
+  const begin = {
+    canDesign: own !== null,
+    tools: Object.fromEntries(
+      DOORS.map((d) => [
+        d.id,
+        d.tools.flatMap((slug) => {
+          const tool = available.find((t) => t.slug === slug);
+          return tool ? [{ slug, name: tool.name }] : [];
+        }),
+      ]),
+    ),
+  };
+
   return {
+    begin,
     checkin,
     supervision,
     query,
@@ -138,6 +161,42 @@ export async function loader({ request }: Route.LoaderArgs) {
   };
 }
 
+const TellSchema = z.object({
+  intent: z.literal("tell"),
+  door: z.enum(DOOR_IDS).optional(),
+  text: z
+    .string()
+    .transform((v) => v.trim().slice(0, TELL_MAX))
+    .pipe(z.string().min(1)),
+});
+
+/**
+ * The tell box (design routes, step 5): the story starts a course with the story as its
+ * description, so the course opens on the design form (the existing outcomes prompt). Behind
+ * the material door it opens on the import, which takes the document read on Start.
+ */
+export async function action({ request }: Route.ActionArgs) {
+  const user = await requireCourseUser(request);
+  const b = getMessages(getLocale(request)).start.begin;
+  const fd = await request.formData();
+  const parsed = TellSchema.safeParse({
+    intent: fd.get("intent"),
+    door: fd.get("door") || undefined,
+    text: String(fd.get("text") ?? ""),
+  });
+  if (!parsed.success) {
+    const empty = parsed.error.issues.some((i) => i.path[0] === "text");
+    return { ok: false as const, error: empty ? b.errorEmpty : b.errorInvalid };
+  }
+  const { door, text } = parsed.data;
+  const course = await createCourse(user.id, {
+    name: courseNameFrom(text) || b.untitled,
+    data: { ...emptyCourseData(), description: text },
+  }).catch(() => null);
+  if (!course) return { ok: false as const, error: b.errorInvalid };
+  return redirect(`/courses/${course.id}${door === "material" ? "#course-import" : ""}`);
+}
+
 export default function Start({ loaderData }: Route.ComponentProps) {
   const t = useT();
   const s = t.start;
@@ -151,11 +210,17 @@ export default function Start({ loaderData }: Route.ComponentProps) {
     startDateHint = null,
     checkin = false,
     supervision = null,
+    begin = null,
   } = loaderData;
+  const answer = useActionData<typeof action>();
+  useFormToast(answer, {
+    result: (d) => (d && !d.ok ? { variant: "error", message: d.error } : null),
+  });
   const hasCourses = (courses?.length ?? 0) > 0;
 
   return (
     <div className="flex w-full min-w-0 flex-col gap-10">
+      {begin && <StartDoors canDesign={begin.canDesign} tools={begin.tools} />}
       <QuestionBox t={t} query={query} course={course} courses={courses ?? []} results={results} />
 
       {checkin && <PilotCheckin />}

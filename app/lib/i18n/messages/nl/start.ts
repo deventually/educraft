@@ -2,6 +2,58 @@ export const start = {
   allTools: "Alle tools",
   ask: "Waar wil je mee aan de slag?",
   askHint: "Bijvoorbeeld: toetsvragen maken, een rubric of een les voorbereiden.",
+  begin: {
+    door: "Kies een deur",
+    doorHint: "Niet verplicht. De deur geeft je een voorbeeld en de tools die erbij passen.",
+    doors: {
+      assess: {
+        example: "De toets ligt vast: een geobserveerd klantgesprek met beoordelingscriteria.",
+        hint: "toets of eindproduct",
+        placeholder: "Vertel hoe je toetst, of wat studenten aan het eind maken",
+        title: "Ik weet hoe ik toets",
+      },
+      do: {
+        example: "Ik wil een rollenspel doen over klantgesprekken, mbo niveau 3, twee uur.",
+        hint: "werkvorm, leerstrategie of casus",
+        placeholder: "Welke werkvorm, leerstrategie of casus heb je in gedachten?",
+        title: "Ik weet wat ik wil doen",
+      },
+      happening: {
+        example: "Vraag 7 van de eindopdracht, over normaliseren, ging bij bijna iedereen fout.",
+        hint: "evaluatie, toetsuitslag, motivatie",
+        placeholder: "Wat zie je gebeuren? Vertel het, of plak een evaluatie",
+        title: "Er speelt iets",
+      },
+      learn: {
+        example:
+          "Databases 1 voor jaar 1, drie weken. Studenten ontwerpen een datamodel, bevragen een database en beoordelen het model van een ander.",
+        hint: "leeruitkomst, onderwerp of kader",
+        placeholder: "Vertel of plak je leeruitkomsten, je onderwerp of het kader",
+        title: "Ik weet wat ze moeten leren",
+      },
+      material: {
+        example: "Ik heb de dia's van mijn les over normaliseren. Het is nu een uur uitleg.",
+        hint: "les, dia's, opdracht of handleiding",
+        placeholder: "Vertel wat je hebt, en voeg je bestand toe",
+        title: "Ik heb al materiaal",
+      },
+    },
+    errorEmpty: "Vertel eerst in een paar woorden wat je wilt maken.",
+    errorInvalid: "Dat lukte niet. Probeer het nog eens.",
+    example: "Bijvoorbeeld: {example}",
+    file: "Je materiaal (niet verplicht)",
+    fileFailed: "Dit bestand kon niet gelezen worden. Je kunt de tekst ook plakken op de cursus.",
+    fileHelp:
+      "Word of PDF. Het bestand wordt in je browser gelezen; je cursus neemt de tekst over bij het importeren.",
+    fileRead: "Gelezen: {name}",
+    intro:
+      "Vertel het in je eigen woorden, of kies eerst een deur. Je krijgt een cursus met een voorstel dat je aanvinkt en bijstuurt.",
+    submit: "Doe een voorstel",
+    tell: "Vertel wat je wilt maken",
+    title: "Waar begin je mee?",
+    tools: "Of begin met een tool",
+    untitled: "Nieuw ontwerp",
+  },
   course: "Voor cursus (optioneel)",
   courseNone: "Geen cursus",
   courses: "Je cursussen",

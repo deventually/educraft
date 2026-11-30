@@ -6,6 +6,7 @@ import { createRoutesStub } from "react-router";
 import { expectAiCallId } from "../helpers/aiCall";
 import { CourseImport } from "~/components/courses/CourseImport";
 import type { ImportProposal } from "~/lib/courses/import";
+import { handDocument, takeDocument } from "~/lib/start/handoff";
 
 const axeOpts = { rules: { "color-contrast": { enabled: false } } };
 
@@ -282,5 +283,22 @@ describe("CourseImport", () => {
     const bestaand = within(review).getByRole("group", { name: "Toets 2" });
     expect(within(bestaand).getByRole("checkbox", { name: "Lege velden aanvullen" })).toBeChecked();
     expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+});
+
+describe("CourseImport with material from Start (design routes, step 5)", () => {
+  it("opens with the document read on Start, once", async () => {
+    handDocument("Les normaliseren: een uur uitleg.");
+    renderImport(null, false);
+    const text = (await screen.findByDisplayValue(
+      "Les normaliseren: een uur uitleg.",
+    )) as HTMLElement;
+    expect(text.closest("details")?.open).toBe(true);
+    expect(takeDocument()).toBeNull();
+  });
+
+  it("stays closed without material", () => {
+    renderImport(null, false);
+    expect(screen.getByLabelText(/Tekst/).closest("details")?.open).toBe(false);
   });
 });
