@@ -652,7 +652,8 @@ Bigger features keep the same shape: a pure domain module, a thin route, one ser
   catalogue ids only, strategies from the catalogue (the model can add only spaced and
   interleaving), a reason's source from a fixed list (`WHY_SOURCES`) and only when the lesson has
   it, and a reason that cites research, an author, a year or a link is dropped. `apply-methods`
-  replaces the lesson's methods with the ticked ones. Server half: `lessonMethods.server.ts`
+  replaces the lesson's methods with the ticked ones; `add-method` and `remove-method`
+  (`lessonMethods.ts`, no AI, no switch) let the teacher add a catalogue method or take one out. Server half: `lessonMethods.server.ts`
   (shares `propose` and `courseContext` with the wizard). Evals: `npm run eval:lesson-methods`.
 - **Course wizard, running on.** The steps follow each other without a stop on the overview. A
   design proposal (`ProposalForm` with `source: "design"`) posts `wizard=on` with `import-apply`;

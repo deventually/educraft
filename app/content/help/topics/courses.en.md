@@ -40,6 +40,8 @@ Every lesson on the lessons and tests tab has **Have methods proposed**. The AI 
 
 Under **Why?** each method has one sentence on why it fits here, and what that reason rests on: the lesson goal, a learning outcome, a test, the learning strategy of the method, your wish or your teaching context. When the reason rests on nothing in your course, it says *A proposal of the app, without a source*. A reason that names research, an author, a year or a link of its own is thrown away by LimeOnIt, so no made-up source reaches you. When the proposal runs longer than the lesson, that is said above it. You tick which methods go into the lesson, adjust the minutes and the description and choose **Put in the lesson**; what the lesson had is replaced. You work out the content of the lesson afterwards with *Prepare a lesson*.
 
+With **Add a method yourself** you choose a method from the list and put it at the end of the lesson, with minutes if you like; **Remove** takes one out. That always works, also without AI. A lesson has at most eight methods; the AI proposes at most six, also in a long lesson.
+
 For now this part is on request: the administrator has it, and switches it on for teachers once the measurement of the proposals is good.
 
 ## Progress

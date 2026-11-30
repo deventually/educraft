@@ -99,6 +99,32 @@ describe("Methods of a lesson", () => {
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
+  it("lets the teacher add a method from the catalogue and take one out, without AI", async () => {
+    const data = course();
+    data.activities[0] = { ...data.activities[0]!, methods: [{ methodId: "retrieval-quiz" }] };
+    const { container } = renderSection(data, { ai: false });
+    const add = within(lessonItem()).getByRole("button", { name: "Werkvorm toevoegen" });
+    const form = add.closest("form")!;
+    expect(form.querySelector<HTMLInputElement>('input[name="intent"]')?.value).toBe("add-method");
+    expect(form.querySelector<HTMLInputElement>('input[name="id"]')?.value).toBe("a1");
+    const select = within(form).getByLabelText("Werkvorm") as HTMLSelectElement;
+    expect(select.name).toBe("method");
+    expect(select.querySelectorAll("optgroup")).toHaveLength(5);
+    expect(select.querySelectorAll("option")).toHaveLength(50);
+    expect(within(form).getByLabelText("Minuten")).toHaveAttribute("name", "minutes");
+    const remove = within(lessonItem()).getByRole("button", { name: "Verwijderen: Ophaalquiz" });
+    const removeForm = remove.closest("form")!;
+    expect(removeForm.querySelector<HTMLInputElement>('input[name="intent"]')?.value).toBe(
+      "remove-method",
+    );
+    expect(removeForm.querySelector<HTMLInputElement>('input[name="method"]')?.value).toBe(
+      "retrieval-quiz",
+    );
+    const assignment = document.getElementById("item-a2") as HTMLElement;
+    expect(within(assignment).queryByRole("button", { name: "Werkvorm toevoegen" })).toBeNull();
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
   it("offers a proposal for a lesson, not for an assignment, and only with the wizard on", async () => {
     renderSection(course());
     const ask = within(lessonItem()).getByRole("button", { name: "Werkvormen voorstellen" });

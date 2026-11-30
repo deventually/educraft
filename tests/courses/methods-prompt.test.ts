@@ -71,6 +71,9 @@ describe("lesson-methods@v1 prompt", () => {
     // Without a lesson length, minutes would be guesses that the code cannot check.
     expect(p.runtime.nl).toContain("Zonder `<minutes>` is `minutes` bij elke werkvorm `null`");
     expect(p.runtime.en).toContain("Without `<minutes>`, `minutes` is `null` for every method");
+    // A long lesson gets longer blocks, not more methods; the teacher can add more.
+    expect(p.runtime.nl).toContain("Ook in een lange les zijn het er hooguit zes");
+    expect(p.runtime.en).toContain("Also in a long lesson there are at most six");
     expect(p.runtime.nl).toMatch(/sluit af met een werkvorm die laat zien/i);
     expect(p.runtime.en).toMatch(/end with a method that shows/i);
   });

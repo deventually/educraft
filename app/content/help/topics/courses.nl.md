@@ -40,6 +40,8 @@ Bij elke les op het tabblad met lessen en toetsen staat **Werkvormen laten voors
 
 Onder **Waarom?** staat bij elke werkvorm één zin waarom hij hier past, en waarop die reden rust: het lesdoel, een leeruitkomst, een toets, de leerstrategie van de werkvorm, je wens of je onderwijscontext. Rust de reden op niets van je cursus, dan staat er *Voorstel van de app, zonder bron*. Een reden die zelf onderzoek, een auteur, een jaartal of een link noemt, gooit LimeOnIt weg: zo komt er geen verzonnen bron bij je terecht. Duurt het voorstel langer dan de les, dan staat dat erboven. Je vinkt aan welke werkvormen in de les komen, past de minuten en de omschrijving aan en kiest **In de les zetten**; wat de les al had, wordt vervangen. De inhoud van de les werk je daarna uit met *Les voorbereiden*.
 
+Met **Zelf een werkvorm toevoegen** kies je zelf een werkvorm uit de lijst en zet je die achteraan in de les, met minuten als je wilt; met **Verwijderen** haal je er een weg. Dat kan altijd, ook zonder AI. Een les heeft hooguit acht werkvormen; de AI stelt er hooguit zes voor, ook in een lange les.
+
 Dit onderdeel staat voorlopig op aanvraag: de beheerder heeft het, en zet het voor docenten aan zodra de meting van de voorstellen goed is.
 
 ## Voortgang

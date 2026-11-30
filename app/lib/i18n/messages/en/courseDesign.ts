@@ -80,13 +80,16 @@ export const courseDesign: Messages["courseDesign"] = {
       "Optional. For example: week 4 is a project week, or every week starts with a lecture.",
   },
   methods: {
+    add: "Add method",
     added: "{n} methods are now in the lesson.",
+    addTitle: "Add a method yourself",
     apply: "Put in the lesson",
     ask: "Have methods proposed",
     cleared: "The methods were taken out of the lesson.",
     errors: {
-      failed:
-        "Proposing methods did not work. Try again, or choose them yourself in Prepare a lesson.",
+      duplicate: "This method is already in the lesson.",
+      failed: "Proposing methods did not work. Try again, or add them yourself.",
+      full: "A lesson has at most 8 methods. Take one out first.",
       invalid: "Enter whole minutes and describe your wishes in at most 500 characters.",
       nothing: "The AI needs more to propose methods. Read the explanation below.",
       notReady: "Methods can be proposed for a lesson of this course, not for an assignment.",
@@ -95,6 +98,7 @@ export const courseDesign: Messages["courseDesign"] = {
     },
     lessonMinutes: "How long is the lesson? (minutes)",
     lessonMinutesHelp: "Optional. What you enter here also goes into the timetable.",
+    method: "Method",
     minutes: "Minutes",
     minutesShort: "{n} min",
     noSource: "A proposal of the app, without a source.",

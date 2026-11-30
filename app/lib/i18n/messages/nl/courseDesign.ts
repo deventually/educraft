@@ -83,13 +83,17 @@ export const courseDesign = {
       "Niet verplicht. Bijvoorbeeld: week 4 is projectweek, of elke week begint met een hoorcollege.",
   },
   methods: {
+    add: "Werkvorm toevoegen",
     added: "{n} werkvormen staan nu in de les.",
+    addTitle: "Zelf een werkvorm toevoegen",
     apply: "In de les zetten",
     ask: "Werkvormen laten voorstellen",
     cleared: "De werkvormen zijn uit de les gehaald.",
     errors: {
+      duplicate: "Deze werkvorm staat al in de les.",
       failed:
-        "Het lukte niet om werkvormen voor te stellen. Probeer het opnieuw, of kies ze zelf bij Les voorbereiden.",
+        "Het lukte niet om werkvormen voor te stellen. Probeer het opnieuw, of voeg ze zelf toe.",
+      full: "Een les heeft hooguit 8 werkvormen. Haal er eerst een weg.",
       invalid: "Vul hele minuten in en beschrijf je wensen in hooguit 500 tekens.",
       nothing:
         "De AI heeft meer nodig om werkvormen voor te stellen. Lees de toelichting hieronder.",
@@ -100,6 +104,7 @@ export const courseDesign = {
     },
     lessonMinutes: "Hoe lang duurt de les? (minuten)",
     lessonMinutesHelp: "Niet verplicht. Wat je hier invult, komt ook in het lesrooster.",
+    method: "Werkvorm",
     minutes: "Minuten",
     minutesShort: "{n} min",
     noSource: "Voorstel van de app, zonder bron.",

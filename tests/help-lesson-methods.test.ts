@@ -15,6 +15,7 @@ describe("help topic courses: methods of a lesson", () => {
       "Voorstel van de app, zonder bron",
       "op aanvraag",
       "*Les voorbereiden*",
+      "**Zelf een werkvorm toevoegen**",
     ])
       expect(nl, s).toContain(s);
     for (const s of [
@@ -24,6 +25,7 @@ describe("help topic courses: methods of a lesson", () => {
       "A proposal of the app, without a source",
       "on request",
       "*Prepare a lesson*",
+      "**Add a method yourself**",
     ])
       expect(en, s).toContain(s);
   });

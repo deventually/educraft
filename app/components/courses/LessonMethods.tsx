@@ -12,6 +12,7 @@ import type { Activity } from "~/lib/courses/types";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
 import { NumberField } from "./fields";
+import { AddMethodForm, RemoveMethodButton } from "./MethodEditForms";
 import { MethodsProposalForm } from "./MethodsProposalForm";
 import { AiNotes } from "./ProposalForm";
 import { useMethodNames } from "./useMethodNames";
@@ -72,12 +73,14 @@ export function LessonMethods({
           <ol aria-labelledby={`${id}-title`} className="mt-1 list-decimal space-y-0.5 pl-5">
             {methods.map((x) => {
               const strategies = names.strategies(x.strategies);
+              const name = names.method(x.methodId);
               return (
                 <li key={x.methodId} className="text-slate-700">
-                  <span className="font-medium">{names.method(x.methodId)}</span>
+                  <span className="font-medium">{name}</span>
                   {x.minutes !== undefined && ` · ${fmt(m.minutesShort, { n: x.minutes })}`}
                   {x.note && ` · ${x.note}`}
                   {strategies && <span className="block text-slate-600">{strategies}</span>}
+                  <RemoveMethodButton lessonId={lesson.id} methodId={x.methodId} name={name} />
                 </li>
               );
             })}
@@ -96,6 +99,7 @@ export function LessonMethods({
           <AskForm lessonId={lesson.id} askMinutes={lessonMinutes === undefined} />
         </details>
       )}
+      <AddMethodForm lessonId={lesson.id} lessonTitle={lesson.title} />
       {notes && !proposal && <AiNotes notes={notes} />}
       {proposal && (
         <MethodsProposalForm

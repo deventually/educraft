@@ -15,6 +15,7 @@ import {
   parseMethodsProposal,
   parseMethodsSelection,
 } from "~/lib/courses/designMethods";
+import { applyMethodEdit, parseMethodEdit } from "~/lib/courses/lessonMethods";
 import { getMessages, type Locale } from "~/lib/i18n";
 import type { User } from "./auth.server";
 import { requireFeature } from "./availability.server";
@@ -32,6 +33,7 @@ import { type Course, updateCourse } from "./repositories/courses.server";
 export type LessonMethodsActionResult =
   | { ok: true; intent: "propose-methods"; proposal: MethodsProposal; clipped: boolean }
   | { ok: true; intent: "apply-methods"; count: number }
+  | { ok: true; intent: "add-method" | "remove-method" }
   | { ok: false; error: string; intent: string; notes?: string };
 
 async function proposeMethods(
@@ -70,6 +72,16 @@ export async function lessonMethodsIntent(
 ): Promise<LessonMethodsActionResult | null> {
   const intent = fd.get("intent");
   const errors = getMessages(locale).courseDesign.methods.errors;
+  if (intent === "add-method" || intent === "remove-method") {
+    // The teacher's own hand: no AI, so no switch beyond the course itself.
+    const edit = parseMethodEdit(fd);
+    const r = edit ? applyMethodEdit(course.data, edit) : null;
+    const saved =
+      r?.ok && (await updateCourse(user.id, course.id, { data: r.data }).catch(() => null));
+    if (!r?.ok || !saved)
+      return { ok: false, intent, error: errors[r && !r.ok ? r.error : "invalid"] };
+    return { ok: true, intent };
+  }
   if (intent === "apply-methods") {
     await requireFeature(user, "lessonMethods");
     const selection = parseMethodsSelection(fd);

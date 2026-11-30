@@ -252,3 +252,25 @@ describe("apply-methods", () => {
     expect(r).toMatchObject({ ok: false, intent: "apply-methods" });
   });
 });
+
+describe("add-method and remove-method (the teacher's own hand)", () => {
+  it("adds a catalogue method to a lesson, also without the switch for AI proposals", async () => {
+    featureOff.add("lessonMethods");
+    const c = await repo.createCourse("teacher-m", { name: "Zelf", data: course });
+    const r = await post(c.id, [
+      ["intent", "add-method"],
+      ["id", "a2"],
+      ["method", "exit-ticket"],
+      ["minutes", "5"],
+    ]);
+    expect(r).toMatchObject({ ok: true, intent: "add-method" });
+    expect(await post(c.id, [["intent", "add-method"], ["id", "a2"], ["method", "exit-ticket"]]))
+      .toMatchObject({ ok: false, intent: "add-method", error: expect.stringMatching(/al in de les/) });
+    await post(c.id, [["intent", "remove-method"], ["id", "a2"], ["method", "exit-ticket"]]);
+    const lesson = (await repo.getCourse("teacher-m", c.id))?.data.activities.find(
+      (a) => a.id === "a2",
+    );
+    expect(lesson?.methods).toBeUndefined();
+    expect(generate).not.toHaveBeenCalled();
+  });
+});
