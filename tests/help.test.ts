@@ -288,16 +288,22 @@ describe("help registry — topics", () => {
     expect(en).not.toMatch(/[Ss]ave your chapter/);
   });
 
-  it("explains guided writing per part of the chapter (BDB step 6)", () => {
+  it("explains telling per part of the chapter (BDB step 6, worksheet step 2)", () => {
     const nl = getTopic("bdb-bke", "nl");
-    expect(nl).toContain("**Schrijf per onderdeel.**");
-    expect(nl).toContain("*Stel me vragen*");
-    expect(nl).toContain("*Maak er een alinea van*");
+    expect(nl).toContain("**Vertel per onderdeel.**");
+    expect(nl).toContain("*Begin met de vragen van de coach*");
+    expect(nl).toContain("*Ik schrijf het zelf*");
+    expect(nl).toContain("*Maak hier een eerste versie van*");
+    expect(nl).toContain("*Alle onderdelen tegelijk*");
+    expect(nl).toContain("Klik op een gele plek");
     expect(nl).not.toContain("Per criterium kun je dan een alinea laten opstellen");
     const en = getTopic("bdb-bke", "en");
-    expect(en).toContain("**Write part by part.**");
-    expect(en).toContain("*Ask me questions*");
-    expect(en).toContain("*Make a paragraph of it*");
+    expect(en).toContain("**Tell it part by part.**");
+    expect(en).toContain("*Start with the coach's questions*");
+    expect(en).toContain("*I'll write it myself*");
+    expect(en).toContain("*Make a first version of this*");
+    expect(en).toContain("*All parts at once*");
+    expect(en).toContain("Click a yellow spot");
   });
 
   it("explains asking all questions and drafting the whole chapter at once", () => {

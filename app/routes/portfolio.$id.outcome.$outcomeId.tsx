@@ -243,7 +243,11 @@ export default function PortfolioOutcome({ loaderData }: Route.ComponentProps) {
                 maxWords={maxWords}
                 focusAfter={actionData?.ok ? actionData.intent : undefined}
               >
-                <GuidedWriting sections={guided} draftMode={coachMode === "draft"} />
+                <GuidedWriting
+                  sections={guided}
+                  draftMode={coachMode === "draft"}
+                  course={courseFacts?.course}
+                />
               </ChapterEditor>
             </div>
             {proofread && <ProofreadPanel outcomeId={outcome.id} view={proofread} />}

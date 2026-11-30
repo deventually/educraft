@@ -734,6 +734,7 @@ describe("Portfolio outcome page — coach", () => {
       covers: [1],
       questions: ["Hoe begon je de les?", "Hoe sloot je af?"],
       answers: ["", ""],
+      known: [],
     },
     {
       id: C2,
@@ -744,6 +745,7 @@ describe("Portfolio outcome page — coach", () => {
       covers: [2],
       questions: [],
       answers: [],
+      known: [],
     },
   ];
 
@@ -754,11 +756,10 @@ describe("Portfolio outcome page — coach", () => {
     expect(answer.closest("form")).toBe(
       screen.getByRole("textbox", { name: "Je tekst bij deze leeruitkomst" }).closest("form"),
     );
-    expect(screen.queryByRole("button", { name: /Maak er een alinea van/ })).toBeNull();
-    expect(screen.queryByRole("button", { name: /Stel een alinea op/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /eerste versie/ })).toBeNull();
   });
 
-  it("in draft mode shows one neutral notice and a paragraph button per section with questions", async () => {
+  it("in draft mode shows one neutral notice and a first-version button per part with questions", async () => {
     const { container } = renderRoute(PortfolioOutcome, {
       ...outcomeData(),
       coachMode: "draft",
@@ -768,12 +769,11 @@ describe("Portfolio outcome page — coach", () => {
     expect(screen.getByText(/eigen regels hebben voor AI-gebruik/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Begrepen" })).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Maak er een alinea van: Criterium 1" }),
+      screen.getByRole("button", { name: "Maak hier een eerste versie van: Criterium 1" }),
     ).toHaveAttribute("value", `guideDraft:${C1}`);
-    expect(screen.getByRole("button", { name: "Stel me vragen over Criterium 2" })).toHaveAttribute(
-      "value",
-      `guideQuestions:${C2}`,
-    );
+    expect(
+      screen.getByRole("button", { name: "Begin met de vragen van de coach: Criterium 2" }),
+    ).toHaveAttribute("value", `guideQuestions:${C2}`);
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 });

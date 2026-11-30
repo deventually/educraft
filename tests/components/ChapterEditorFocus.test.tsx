@@ -61,10 +61,10 @@ describe("ChapterEditor: focus after a post", () => {
     expect(screen.getByRole("textbox", { name: "Wat konden ze al?" })).toHaveFocus();
   });
 
-  it("returns focus to the paragraph button of that part", () => {
+  it("returns focus to the first-version button of that part", () => {
     editor("guideDraft:s1");
     expect(
-      screen.getByRole("button", { name: "Maak er een alinea van: Beginsituatie" }),
+      screen.getByRole("button", { name: "Maak hier een eerste versie van: Beginsituatie" }),
     ).toHaveFocus();
   });
 

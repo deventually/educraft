@@ -14,6 +14,7 @@ import { extractJson } from "~/lib/ai/structuredAnswer";
 import type { Locale } from "~/lib/i18n";
 import { aiPatternsIn } from "./aiPatterns";
 import { citesUnknownSource, criteriaMaterial, unknownCitations } from "./coach";
+import { evidencePending } from "./evidence";
 import { splitOnMarkers } from "./openSpots";
 import { GUIDED_LIMITS } from "./schema";
 import type { DossierData, Outcome } from "./types";
@@ -43,6 +44,11 @@ export interface GuidedSectionView extends WritingSection {
   answers: string[];
   /** A paragraph from these answers is in the chapter. */
   drafted: boolean;
+  /**
+   * The titles of the evidence linked to its criteria: the coach reads it and asks nothing it
+   * already says, and the page tells the teacher so.
+   */
+  known?: string[];
 }
 
 /** Every section of the outcome's chapter with what the teacher was asked and answered. */
@@ -56,6 +62,11 @@ export function guidedView(d: DossierData, outcome: Outcome): GuidedSectionView[
       questions: saved?.questions ?? [],
       answers: saved?.questions.map((_, i) => saved.answers[i] ?? "") ?? [],
       drafted: saved?.draftedAt !== undefined,
+      known: d.evidence
+        .filter(
+          (e) => !evidencePending(e) && e.criterionIds.some((id) => s.criterionIds.includes(id)),
+        )
+        .map((e) => e.title),
     };
   });
 }
