@@ -5,6 +5,7 @@
  */
 import { z } from "zod";
 import type { Activity } from "~/lib/courses/types";
+import { emptyLive, type LiveAction, LiveSchema, type LiveState, liveReducer } from "./live";
 
 export interface RunPhase {
   methodId: string;
@@ -36,6 +37,8 @@ export interface LessonRun {
   limit?: number;
   blank: boolean;
   notes: RunNote[];
+  /** Statements on the screen and what the teacher saw (step L2). */
+  live: LiveState;
 }
 
 export type RunAction =
@@ -48,7 +51,8 @@ export type RunAction =
   | { type: "note"; text: string }
   | { type: "blank" }
   | { type: "end" }
-  | { type: "resume" };
+  | { type: "resume" }
+  | LiveAction;
 
 /** A method without minutes in a lesson without room left. */
 const FALLBACK_MINUTES = 5;
@@ -74,6 +78,7 @@ export function runFromLesson(lesson: Pick<Activity, "methods">, limit?: number)
     ...(limit ? { limit } : {}),
     blank: false,
     notes: [],
+    live: emptyLive(),
   };
 }
 
@@ -117,6 +122,8 @@ export function runReducer(r: LessonRun, a: RunAction): LessonRun {
       return { ...r, stage: "done", running: false, blank: false };
     case "resume":
       return { ...r, stage: "running", running: false };
+    default:
+      return { ...r, live: liveReducer(r.live, a) };
   }
 }
 
@@ -139,6 +146,8 @@ export interface ScreenState {
   running: boolean;
   blank: boolean;
   done: boolean;
+  /** The statement on the screen, when it belongs to this phase. */
+  prompt: string | null;
 }
 
 export function screenOf(r: LessonRun): ScreenState {
@@ -149,6 +158,8 @@ export function screenOf(r: LessonRun): ScreenState {
     running: r.running,
     blank: r.blank,
     done: r.stage === "done",
+    prompt:
+      r.live.prompts.find((x) => x.id === r.live.shown && x.phase === r.current)?.text ?? null,
   };
 }
 
@@ -186,6 +197,8 @@ const RunSchema = z.object({
       }),
     )
     .max(200),
+  // A run kept before step L2 has no live part yet.
+  live: LiveSchema.optional(),
 });
 
 /**
@@ -200,5 +213,5 @@ export function parseRun(raw: unknown, fresh: LessonRun): LessonRun | null {
     r.data.phases.every((p, i) => p.methodId === fresh.phases[i]?.methodId) &&
     r.data.current < r.data.phases.length;
   // Zod types an optional field as `| undefined`; the parsed data has none of those.
-  return same ? (r.data as LessonRun) : null;
+  return same ? ({ ...r.data, live: r.data.live ?? emptyLive() } as LessonRun) : null;
 }

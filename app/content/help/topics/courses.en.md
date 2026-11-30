@@ -52,6 +52,8 @@ When a lesson has methods, it shows **Teach this lesson**. You then get the less
 
 During the lesson you choose **Pause**, **+2 minutes** or **Next**, or click another phase. At the top you see when the lesson is expected to end, and how many minutes you run over your lesson time. You make a note with one tap (such as *Went too fast*) or in your own words. Do not write down student names.
 
+For each phase you can prepare **statements**, already before the lesson under *Prepare statements*. **On the screen** puts one on the projector, with green, orange and red and what they mean below it. Students first choose for themselves, then all hold up their colour at once, for example on their phone. You tap what you see: *Mostly green*, *Mixed* or *Mostly red*. The app suggests a next step: when mixed, they discuss it with a neighbour and show their colours again; when mostly red, you explain it again first. Students are not connected to LimeOnIt: the app keeps only what you saw, never an answer of a student.
+
 After **End the lesson** you see the planned and used minutes per phase, and your notes. The lesson and your notes are only on this device, in this browser: reload the page and the lesson continues, paused. Copy what you want to keep before you clear the lesson.
 
 ## Progress

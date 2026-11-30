@@ -11,6 +11,7 @@ import { clock, type LessonRun, leftOf, type RunAction } from "~/lib/lessonMode/
 import { fmt } from "~/lib/i18n/format";
 import { useLocale, useT } from "~/lib/i18n/useT";
 import { cn } from "~/lib/utils";
+import { LivePrompts } from "./LivePrompts";
 
 export function RunNow({
   run,
@@ -120,6 +121,8 @@ export function RunNow({
         </div>
         <h3 className="mt-4 text-sm font-medium text-slate-800">{m.whatHappens}</h3>
         <p className="text-sm text-slate-700">{getMethod(phase.methodId)?.description[locale]}</p>
+        <h3 className="mt-4 mb-2 text-sm font-medium text-slate-800">{m.live.heading}</h3>
+        <LivePrompts run={run} dispatch={dispatch} phase={run.current} />
       </Card>
     </div>
   );

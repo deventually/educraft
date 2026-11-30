@@ -22,6 +22,7 @@ export function RunSummary({
   const names = useMethodNames();
   const { showToast } = useToast();
   const planned = run.phases.reduce((n, p) => n + p.plan, 0);
+  const read = run.live.prompts.filter((p) => p.first);
   return (
     <Card className="mt-4 p-4">
       <h2 tabIndex={-1} data-focus-target className="font-medium text-slate-900">
@@ -62,6 +63,26 @@ export function RunSummary({
           </tbody>
         </table>
       </div>
+      {read.length > 0 && (
+        <>
+          <h3 className="mt-4 text-sm font-medium text-slate-800">{m.live.heading}</h3>
+          <ul className="mt-1 grid gap-1 text-sm">
+            {read.map((p) => (
+              <li key={p.id}>
+                {p.text}
+                <span className="block text-slate-600">
+                  {p.first && p.again
+                    ? fmt(m.live.readAgain, {
+                        first: m.live.readings[p.first],
+                        again: m.live.readings[p.again].toLowerCase(),
+                      })
+                    : p.first && m.live.readings[p.first]}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       <h3 className="mt-4 text-sm font-medium text-slate-800">{m.notes.heading}</h3>
       {run.notes.length ? (
         <ul className="mt-1 grid gap-1 text-sm">

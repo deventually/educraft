@@ -179,6 +179,57 @@ class FakeChannel {
   }
 }
 
+describe("statements with colours", () => {
+  it("are prepared before the lesson, per phase", () => {
+    teach();
+    fireEvent.click(screen.getAllByText(/Stellingen klaarzetten \(0\)/)[0]!);
+    fireEvent.change(screen.getAllByLabelText("Stelling of vraag")[0]!, {
+      target: { value: "Een sleutel is altijd uniek." },
+    });
+    fireEvent.click(screen.getAllByRole("button", { name: "Toevoegen" })[0]!);
+    expect(screen.getByText(/Stellingen klaarzetten \(1\)/)).toBeInTheDocument();
+    click("Start de les");
+    expect(screen.getByText("1. Een sleutel is altijd uniek.")).toBeInTheDocument();
+  });
+
+  it("go on the screen, and what the teacher sees gives advice", async () => {
+    const { container } = teach();
+    click("Start de les");
+    fireEvent.change(screen.getByLabelText("Stelling of vraag"), {
+      target: { value: "Een sleutel is altijd uniek." },
+    });
+    click("Toevoegen");
+    const show = screen.getByRole("button", {
+      name: /^Op het scherm.*Een sleutel is altijd uniek\./,
+    });
+    fireEvent.click(show);
+    expect(
+      screen.getByRole("button", { name: /^Van het scherm.*Een sleutel is altijd uniek\./ }),
+    ).toHaveAttribute("aria-pressed", "true");
+    const first = screen.getByRole("group", { name: "Wat zie je?" });
+    fireEvent.click(within(first).getByLabelText("Gemengd"));
+    expect(screen.getByText(/laat ze twee minuten overleggen/)).toBeInTheDocument();
+    const again = screen.getByRole("group", { name: "Opnieuw: wat zie je nu?" });
+    fireEvent.click(within(again).getByLabelText("Vooral groen"));
+    expect(screen.getByText("Door naar de volgende stelling.")).toBeInTheDocument();
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+    click("Rond de les af");
+    expect(screen.getByText("Gemengd, daarna vooral groen")).toBeInTheDocument();
+  });
+
+  it("advise to explain again when it is mostly red", () => {
+    teach();
+    click("Start de les");
+    fireEvent.change(screen.getByLabelText("Stelling of vraag"), { target: { value: "A" } });
+    click("Toevoegen");
+    fireEvent.click(screen.getByLabelText("Vooral rood"));
+    expect(screen.getByText(/Leg het eerst opnieuw uit/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /^Weghalen/ }));
+    expect(screen.queryByText("1. A")).toBeNull();
+    expect(document.activeElement).toBe(screen.getByLabelText("Stelling of vraag"));
+  });
+});
+
 describe("PresenterScreen", () => {
   beforeEach(() => {
     FakeChannel.open = [];
@@ -213,6 +264,27 @@ describe("PresenterScreen", () => {
     );
     expect(screen.queryByRole("timer")).toBeNull();
     expect(screen.getByRole("heading", { name: "Het scherm is leeg." })).toBeTruthy();
+  });
+
+  it("shows a statement with the three colours in words", () => {
+    present();
+    const teacher = new FakeChannel(KEY);
+    act(() =>
+      teacher.postMessage({
+        type: "state",
+        state: {
+          current: 0,
+          left: 75,
+          running: true,
+          blank: false,
+          done: false,
+          prompt: "Een sleutel is uniek.",
+        },
+      }),
+    );
+    expect(screen.getByText("Een sleutel is uniek.")).toBeInTheDocument();
+    expect(screen.getByText("Oranje: twijfel")).toBeInTheDocument();
+    expect(screen.queryByText(/Eerder geleerde kennis/)).toBeNull();
   });
 
   it("asks the teacher page for the state when it opens", () => {

@@ -14,6 +14,7 @@ import type { Activity } from "~/lib/courses/types";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
 import { useMethodNames } from "~/components/courses/useMethodNames";
+import { LivePrompts } from "./LivePrompts";
 import { RunNotes } from "./RunNotes";
 import { RunNow } from "./RunNow";
 import { RunSummary } from "./RunSummary";
@@ -125,6 +126,15 @@ export function TeachLesson({ course, lesson, limit }: TeachLessonProps) {
                 <span className="font-medium text-slate-800">{names.method(p.methodId)}</span>
                 {p.note && <span className="text-slate-600">{p.note}</span>}
                 <span className="ml-auto text-slate-600">{fmt(m.minutes, { n: p.plan })}</span>
+                <details className="mt-1 basis-full [&[open]>summary]:mb-2">
+                  <summary className="cursor-pointer text-violet-700 focus-visible:outline-2 focus-visible:outline-violet-500">
+                    {fmt(m.live.prepareCount, {
+                      n: run.live.prompts.filter((x) => x.phase === i).length,
+                    })}
+                    <span className="sr-only">: {names.method(p.methodId)}</span>
+                  </summary>
+                  <LivePrompts run={run} dispatch={dispatch} phase={i} live={false} />
+                </details>
               </li>
             ))}
           </ol>

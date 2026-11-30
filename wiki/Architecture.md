@@ -675,6 +675,12 @@ Bigger features keep the same shape: a pure domain module, a thin route, one ser
   a second window that hears `screenOf(run)` over a `BroadcastChannel`: the phase, its clock and
   whether the screen is blank, never the notes. No AI, no database, no student data. Later steps
   (live methods, looking back) build on this run.
+- **Lesson mode, step L2 (statements with colours).** Each phase can hold statements
+  (`app/lib/lessonMode/live.ts`, part of the run as `run.live`): the teacher puts one on the
+  presenter screen (`screenOf` adds its text, only while its phase runs) with the legend green,
+  orange, red, and records one reading for the class per round (`first`, `again`). `adviceOf`
+  suggests the next step (mixed: discuss and show again; mostly red: explain again; still red:
+  come back to it later). Students are not connected; no answer of a student is kept.
 - **Course wizard, running on.** The steps follow each other without a stop on the overview. A
   design proposal (`ProposalForm` with `source: "design"`) posts `wizard=on` with `import-apply`;
   the server then answers with `next`, the intent of the next step (`nextDesignStep` in

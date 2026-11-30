@@ -55,6 +55,17 @@ test("a lesson is given with a presenter screen that follows", async ({ page, co
   await expectNoAxeViolations(page);
   await expectNoAxeViolations(screen);
 
+  // A statement with colours goes on the screen.
+  await page.getByLabel("Stelling of vraag").fill("Een sleutel is altijd uniek.");
+  await page.getByRole("button", { name: "Toevoegen" }).click();
+  await page.getByRole("button", { name: /^Op het scherm/ }).click();
+  await expect(screen.getByText("Een sleutel is altijd uniek.")).toBeVisible();
+  await expect(screen.getByText("Oranje: twijfel")).toBeVisible();
+  await page.getByText("Gemengd", { exact: true }).click();
+  await expect(page.getByText(/laat ze twee minuten overleggen/)).toBeVisible();
+  await expectNoAxeViolations(page);
+  await expectNoAxeViolations(screen);
+
   await page.getByRole("button", { name: /Volgende: Exit ticket/ }).click();
   await expect(screen.getByRole("heading", { level: 1, name: /Exit ticket/ })).toBeVisible();
 
