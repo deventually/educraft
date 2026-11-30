@@ -8,7 +8,14 @@ import { ChapterEditor } from "~/components/portfolio/ChapterEditor";
 const axeOpts = { rules: { "color-contrast": { enabled: false } } };
 
 function render(node: React.ReactNode) {
-  const Stub = createRoutesStub([{ path: "/", Component: () => <>{node}</> }]);
+  // The chapter saves itself when focus leaves it, so the page has an action to post to.
+  const Stub = createRoutesStub([
+    {
+      path: "/",
+      Component: () => <>{node}</>,
+      action: () => ({ ok: true, intent: "writeChapter" }),
+    },
+  ]);
   return rtlRender(<Stub initialEntries={["/"]} />);
 }
 

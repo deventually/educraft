@@ -2,6 +2,11 @@
 export const portfolioWorksheet = {
   addEvidence: "Bewijs toevoegen",
   addEvidenceFor: " bij criterium {n}",
+  autosaved: "Alles is bewaard.",
+  autosaveFailed:
+    "Niet bewaard. Typ verder of klik buiten het tekstvak, dan probeert LimeOnIt het opnieuw.",
+  autosaveWaiting: "Nog niet bewaard.",
+  autosaving: "Bewaren…",
   coach: "Coach",
   coachNone: "Nog niet gelezen",
   count: "{done} van {total} aangetoond",

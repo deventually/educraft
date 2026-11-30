@@ -51,11 +51,6 @@ describe("ChapterEditor: focus after a post", () => {
     expect(document.body).toHaveFocus();
   });
 
-  it("returns focus to the save button after saving", () => {
-    editor("writeChapter");
-    expect(screen.getByRole("button", { name: "Hoofdstuk opslaan" })).toHaveFocus();
-  });
-
   it("moves to the first open answer of the part the coach just asked about", () => {
     editor("guideQuestions:s2");
     expect(screen.getByRole("textbox", { name: "Hoe begon je?" })).toHaveFocus();

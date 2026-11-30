@@ -2,6 +2,11 @@
 export const portfolioWorksheet = {
   addEvidence: "Add evidence",
   addEvidenceFor: " for criterion {n}",
+  autosaved: "Everything is saved.",
+  autosaveFailed:
+    "Not saved. Keep typing or click outside the text field, and LimeOnIt tries again.",
+  autosaveWaiting: "Not saved yet.",
+  autosaving: "Saving…",
   coach: "Coach",
   coachNone: "Not read yet",
   count: "{done} of {total} shown",
