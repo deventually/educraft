@@ -46,6 +46,10 @@ vi.mock("~/lib/i18n/useT", async () => {
         required: "Required",
         emptyResult: "Nothing yet",
         fileComingSoon: "File upload coming soon",
+        formKnown: "Already filled in",
+        formKnownDone: "Done",
+        formKnownEdit: "Change",
+        formMore: "More",
         course: "Course",
         noCourse: "No course",
         courseHint: "Fills in its learning outcomes and links the result to it.",
@@ -66,7 +70,10 @@ describe("GeneratorView — profile prefill", () => {
     const tool = getToolBySlug("arcs-reactor")!;
     render(<GeneratorView tool={tool} profiles={profiles} defaultProfileId="p2" />);
 
-    // Mounted with the default profile (year 2) → course level prefilled, no re-entry.
+    // Mounted with the default profile (year 2) → course level prefilled, no re-entry:
+    // it sits in the "already filled in" line, and "Change" shows the field.
+    expect(screen.getByText(/course level.*: main phase/i)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Change" }));
     const level = screen.getByLabelText(/course level/i);
     expect(level).toHaveValue("main phase (years 2-3)");
 
@@ -145,6 +152,7 @@ describe("GeneratorView — course (P20, 20.4)", () => {
     );
 
     await user.selectOptions(screen.getByRole("combobox", { name: "Course" }), "c1");
+    await user.click(screen.getByRole("button", { name: "Change" }));
     expect(screen.getByLabelText(/desired learning outcome/i)).toHaveValue(
       "- Explains photosynthesis\n- Designs an experiment",
     );
