@@ -3,7 +3,7 @@
  * order, and, with the course wizard on, a proposal by the AI that the teacher ticks and edits.
  * The lesson length is asked only while the schedule has none.
  */
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Form, useActionData, useNavigation } from "react-router";
 import { AiCallField } from "~/components/AiLeaveGuard";
 import { Button, HelpText, Label, Textarea } from "~/components/ui";
@@ -60,6 +60,7 @@ export function LessonMethods({
   const names = useMethodNames();
   const id = useId();
   const { proposal, notes, leave } = useMethodsProposal(lesson.id);
+  const ask = useRef<HTMLElement>(null);
   const methods = lesson.methods ?? [];
   return (
     <div className="mt-2 text-sm">
@@ -85,7 +86,10 @@ export function LessonMethods({
       )}
       {ai && (
         <details className="mt-2 [&[open]>summary]:mb-2">
-          <summary className="cursor-pointer font-medium text-violet-700 focus-visible:outline-2 focus-visible:outline-violet-500">
+          <summary
+            ref={ask}
+            className="cursor-pointer font-medium text-violet-700 focus-visible:outline-2 focus-visible:outline-violet-500"
+          >
             {m.ask}
             <span className="sr-only">: {lesson.title}</span>
           </summary>
@@ -93,7 +97,17 @@ export function LessonMethods({
         </details>
       )}
       {notes && !proposal && <AiNotes notes={notes} />}
-      {proposal && <MethodsProposalForm title={lesson.title} proposal={proposal} onLater={leave} />}
+      {proposal && (
+        <MethodsProposalForm
+          title={lesson.title}
+          proposal={proposal}
+          onLater={() => {
+            leave();
+            // The form goes; keyboard focus returns to where the teacher asked.
+            ask.current?.focus();
+          }}
+        />
+      )}
     </div>
   );
 }

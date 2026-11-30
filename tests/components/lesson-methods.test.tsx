@@ -172,12 +172,13 @@ describe("Methods of a lesson", () => {
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
-  it("leaves the proposal with Niet nu", async () => {
+  it("leaves the proposal with Niet nu, and focus returns to where the teacher asked", async () => {
     renderSection(course());
     fireEvent.click(within(lessonItem()).getByRole("button", { name: "Werkvormen voorstellen" }));
     const review = await screen.findByRole("form", { name: /Voorstel: werkvormen/ });
     fireEvent.click(within(review).getByRole("button", { name: "Niet nu" }));
     expect(screen.queryByRole("form", { name: /Voorstel: werkvormen/ })).toBeNull();
+    expect(lessonItem().querySelector("summary")).toHaveFocus();
   });
 
   it("says what the AI needs at the lesson that asked, when it proposed nothing", async () => {

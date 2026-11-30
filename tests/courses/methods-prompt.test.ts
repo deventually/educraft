@@ -68,6 +68,9 @@ describe("lesson-methods@v1 prompt", () => {
     expect(p.runtime.en).toMatch(/only methods from `<methods>`/i);
     expect(p.runtime.nl).toMatch(/hooguit het aantal minuten/);
     expect(p.runtime.en).toMatch(/at most the number of minutes/);
+    // Without a lesson length, minutes would be guesses that the code cannot check.
+    expect(p.runtime.nl).toContain("Zonder `<minutes>` is `minutes` bij elke werkvorm `null`");
+    expect(p.runtime.en).toContain("Without `<minutes>`, `minutes` is `null` for every method");
     expect(p.runtime.nl).toMatch(/sluit af met een werkvorm die laat zien/i);
     expect(p.runtime.en).toMatch(/end with a method that shows/i);
   });
