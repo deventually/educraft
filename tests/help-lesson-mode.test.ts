@@ -1,0 +1,26 @@
+import { describe, expect, it } from "vitest";
+import { getTopic } from "~/lib/help/registry";
+
+/** Lesson mode, step L1: giving a lesson phase by phase. */
+describe("help topic courses: giving a lesson", () => {
+  it("explains the way in, the presenter screen and where the notes stay", () => {
+    const nl = getTopic("courses", "nl") ?? "";
+    const en = getTopic("courses", "en") ?? "";
+    expect(nl).toContain("## Een les geven");
+    expect(en).toContain("## Giving a lesson");
+    for (const s of [
+      "**Geef deze les**",
+      "**Open presenteerscherm**",
+      "alleen op dit apparaat",
+      "Zonder AI",
+    ])
+      expect(nl, s).toContain(s);
+    for (const s of [
+      "**Teach this lesson**",
+      "**Open presenter screen**",
+      "only on this device",
+      "No AI",
+    ])
+      expect(en, s).toContain(s);
+  });
+});

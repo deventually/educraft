@@ -666,6 +666,15 @@ Bigger features keep the same shape: a pure domain module, a thin route, one ser
   (`lessonMethods.ts`, no AI, no switch) let the teacher add a catalogue method or take one out.
   Server half: `lessonMethods.server.ts` (shares `propose` and `courseContext` with the wizard).
   Evals: `npm run eval:lesson-methods`.
+- **Lesson mode, step L1 (regie).** A lesson with methods offers **Geef deze les**
+  (`/courses/:id/lessons/:lessonId/teach`, same access as the course via `lessonModePage` in
+  `lessonMode.server.ts`). The run is pure (`app/lib/lessonMode/run.ts`: one phase per method,
+  a reducer for start, pause, tick, next, +minutes, notes, blank and end, `endsAt` and `overBy`)
+  and lives only in the teacher's browser (`useLessonRun`, localStorage per course and lesson,
+  checked with Zod on the way back in). The presenter screen (`.../screen`, outside the shell) is
+  a second window that hears `screenOf(run)` over a `BroadcastChannel`: the phase, its clock and
+  whether the screen is blank, never the notes. No AI, no database, no student data. Later steps
+  (live methods, looking back) build on this run.
 - **Course wizard, running on.** The steps follow each other without a stop on the overview. A
   design proposal (`ProposalForm` with `source: "design"`) posts `wizard=on` with `import-apply`;
   the server then answers with `next`, the intent of the next step (`nextDesignStep` in

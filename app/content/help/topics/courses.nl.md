@@ -44,6 +44,16 @@ Met **Zelf een werkvorm toevoegen** kies je zelf een werkvorm uit de lijst en ze
 
 Het voorstel van de AI is een eigen onderdeel, *Werkvormen voorstellen met AI*. Het staat aan; een beheerder kan het per team uitzetten. Zelf werkvormen toevoegen blijft dan gewoon werken.
 
+## Een les geven
+
+Heeft een les werkvormen, dan staat eronder **Geef deze les**. Je krijgt dan de les fase voor fase: elke werkvorm is een fase, met de minuten die je erbij zette. Zonder AI: de app telt alleen de tijd. Een werkvorm zonder minuten krijgt een eerlijk deel van wat er van de lestijd over is.
+
+Met **Open presenteerscherm** open je een tweede venster. Sleep dat naar de beamer en kies daar *Volledig scherm*. Studenten zien de werkvorm, waar het over gaat en de tijd; je eigen scherm houdt de knoppen en je notities. Met **Scherm leeg** wordt de beamer even zwart.
+
+Tijdens de les kies je **Pauze**, **+2 minuten** of **Volgende**, of je klikt op een andere fase. Bovenaan zie je wanneer de les naar verwachting klaar is, en hoeveel minuten je over je lestijd heen gaat. Een notitie maak je met één tik (zoals *Ging te snel*) of in je eigen woorden. Schrijf geen namen van studenten op.
+
+Na **Rond de les af** zie je per fase de geplande en de gebruikte minuten, en je notities. De les en je notities staan alleen op dit apparaat, in deze browser: herlaad je de pagina, dan gaat de les gepauzeerd verder. Neem over wat je wilt bewaren voordat je de les wist.
+
 ## Voortgang
 
 Bovenaan het tabblad Overzicht staat de **Voortgang**: hoeveel stappen van je cursus klaar zijn. De stappen volgen *backwards design*, dus je begint bij het einddoel en werkt terug naar de lessen:

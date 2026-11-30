@@ -37,6 +37,7 @@ import { help } from "./help";
 import { home } from "./home";
 import { jev } from "./jev";
 import { language } from "./language";
+import { lessonMode } from "./lessonMode";
 import { menu } from "./menu";
 import { meta } from "./meta";
 import { modelAdmin } from "./modelAdmin";
@@ -126,6 +127,7 @@ export const en: Messages = {
   home,
   jev,
   language,
+  lessonMode,
   menu,
   meta,
   modelAdmin,
