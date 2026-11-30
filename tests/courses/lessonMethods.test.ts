@@ -5,7 +5,13 @@ import type { CourseData } from "~/lib/courses/types";
 const course = (methods?: CourseData["activities"][number]["methods"]): CourseData => ({
   outcomes: [],
   activities: [
-    { id: "a1", title: "Normaliseren", kind: "lesson", outcomeIds: [], ...(methods ? { methods } : {}) },
+    {
+      id: "a1",
+      title: "Normaliseren",
+      kind: "lesson",
+      outcomeIds: [],
+      ...(methods ? { methods } : {}),
+    },
     { id: "a2", title: "Opdracht", kind: "assignment", outcomeIds: [] },
   ],
   assessments: [],
@@ -44,16 +50,25 @@ describe("a teacher adds or removes a method of a lesson", () => {
       ok: false,
       error: "duplicate",
     });
-    const full = ["lecture", "demonstration", "guided-practice", "independent-practice",
-      "paired-practice", "stations", "error-analysis", "exit-ticket"].map((methodId) => ({ methodId }));
+    const full = [
+      "lecture",
+      "demonstration",
+      "guided-practice",
+      "independent-practice",
+      "paired-practice",
+      "stations",
+      "error-analysis",
+      "exit-ticket",
+    ].map((methodId) => ({ methodId }));
     expect(applyMethodEdit(course(full), add()!)).toEqual({ ok: false, error: "full" });
   });
 
   it("removes a method from the lesson; the last one leaves no empty list", () => {
-    const remove = parseMethodEdit(
-      form({ intent: "remove-method", id: "a1", method: "lecture" }),
+    const remove = parseMethodEdit(form({ intent: "remove-method", id: "a1", method: "lecture" }));
+    const two = applyMethodEdit(
+      course([{ methodId: "lecture" }, { methodId: "exit-ticket" }]),
+      remove!,
     );
-    const two = applyMethodEdit(course([{ methodId: "lecture" }, { methodId: "exit-ticket" }]), remove!);
     expect(two.ok && two.data.activities[0]?.methods).toEqual([{ methodId: "exit-ticket" }]);
     const one = applyMethodEdit(course([{ methodId: "lecture" }]), remove!);
     expect(one.ok && "methods" in one.data.activities[0]!).toBe(false);
