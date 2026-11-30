@@ -17,7 +17,7 @@ test("a lesson offers its methods by keyboard", async ({ page }) => {
   await page.waitForURL(/\/courses\/[^/?]+$/);
   const url = page.url();
 
-  await page.goto(`${url}?tab=plan`);
+  await page.goto(url);
   const add = page.getByRole("button", { name: "Activiteit toevoegen" });
   await page.locator("form", { has: add }).getByLabel("Titel").fill("Normaliseren");
   await add.click();

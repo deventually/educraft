@@ -7,6 +7,9 @@ import type { AlignmentFinding as Finding } from "./alignment";
 import type { CourseTab } from "./tabs";
 import type { CourseData } from "./types";
 
+/** The lessons and tests per week on the design (`ActivitiesSection`). */
+const BOARD = "course-board";
+
 type ProgressStepId = "details" | "outcomes" | "assessments" | "lessons" | "weeks" | "check";
 
 export interface ProgressStep {
@@ -39,27 +42,30 @@ export function courseProgress(d: CourseData, findings: Finding[]): CourseProgre
   const steps: ProgressStep[] = [
     {
       id: "details",
-      tab: "overview",
+      tab: "settings",
       anchor: "course-settings",
       ...count(d.ec === undefined ? 0 : 1, 1),
     },
-    { id: "outcomes", tab: "outcomes", ...count(outcomes, outcomes) },
+    { id: "outcomes", tab: "design", anchor: "course-outcomes", ...count(outcomes, outcomes) },
     {
       id: "assessments",
-      tab: "plan",
+      tab: "design",
+      anchor: BOARD,
       ...count(assessed, outcomes),
       complete:
         outcomes > 0 && d.assessments.some((a) => a.kind === "summative") && assessed === outcomes,
     },
     {
       id: "lessons",
-      tab: "plan",
+      tab: "design",
+      anchor: BOARD,
       ...count(taught, outcomes),
       complete: outcomes > 0 && taught === outcomes && d.activities.length > 0,
     },
     {
       id: "weeks",
-      tab: "plan",
+      tab: "design",
+      anchor: BOARD,
       ...count(planned, items.length),
       complete: outcomes > 0 && items.length > 0 && planned === items.length,
     },

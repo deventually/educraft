@@ -1,24 +1,29 @@
-import { useId } from "react";
-import { Form, Link } from "react-router";
-import { ACTIVITY_KINDS, type Activity, type CourseData } from "~/lib/courses/types";
+/**
+ * The design on one page (design routes, steps 2 and 3): the lessons and tests per course week,
+ * each as a card, those without a week at the end, and below them adding a lesson or a test.
+ * The current week stands out. With disciplines, the board shows one discipline at a time.
+ */
+import { useId, useState } from "react";
+import { Form } from "react-router";
+import { ACTIVITY_KINDS, type CourseData } from "~/lib/courses/types";
 import { COURSE_LIMITS } from "~/lib/courses/schema";
+import { forDiscipline, weekPlan } from "~/lib/courses/weekPlan";
+import { type CourseTools, NO_COURSE_TOOLS } from "~/lib/registry/courseActions";
 import { Button, Card, Input, Label, Select } from "~/components/ui";
-import type { Locale } from "~/lib/i18n";
-import { loc } from "~/lib/i18n/localized";
-import { useLocale, useT } from "~/lib/i18n/useT";
-import type { WeekWork } from "./CourseWeekView";
-import { MetaLine, NumberField, OutcomeChecks, useOutcomeName, WeekLabel } from "./fields";
-import { ItemActions } from "./ItemActions";
-import { LessonMethods } from "./LessonMethods";
+import { useT } from "~/lib/i18n/useT";
+import { cn } from "~/lib/utils";
+import { AssessmentForm, TestCard } from "./AssessmentsSection";
+import { NumberField, OutcomeChecks, WeekLabel } from "./fields";
+import { LessonCard, type WeekWork } from "./LessonCard";
 
-function ActivityForm({ data, activity }: { data: CourseData; activity?: Activity }) {
+/** A new lesson or assignment; once added, its card is where it changes. */
+function ActivityForm({ data }: { data: CourseData }) {
   const t = useT();
   const a = t.courses.activities;
   const id = useId();
   return (
     <Form method="post" className="space-y-3">
-      <input type="hidden" name="intent" value={activity ? "update-activity" : "add-activity"} />
-      {activity && <input type="hidden" name="id" value={activity.id} />}
+      <input type="hidden" name="intent" value="add-activity" />
       <div className="grid gap-3 sm:grid-cols-[2fr_1fr_1fr_1fr]">
         <div>
           <Label htmlFor={`${id}-title`}>{t.courses.title}</Label>
@@ -27,18 +32,12 @@ function ActivityForm({ data, activity }: { data: CourseData; activity?: Activit
             name="title"
             required
             maxLength={COURSE_LIMITS.title}
-            defaultValue={activity?.title}
             className="mt-1"
           />
         </div>
         <div>
           <Label htmlFor={`${id}-kind`}>{t.courses.kind}</Label>
-          <Select
-            id={`${id}-kind`}
-            name="kind"
-            defaultValue={activity?.kind ?? "lesson"}
-            className="mt-1"
-          >
+          <Select id={`${id}-kind`} name="kind" defaultValue="lesson" className="mt-1">
             {ACTIVITY_KINDS.map((k) => (
               <option key={k} value={k}>
                 {a.kinds[k]}
@@ -46,13 +45,8 @@ function ActivityForm({ data, activity }: { data: CourseData; activity?: Activit
             ))}
           </Select>
         </div>
-        <NumberField id={`${id}-week`} name="week" label={t.courses.week} value={activity?.week} />
-        <NumberField
-          id={`${id}-hours`}
-          name="hours"
-          label={t.courses.hours}
-          value={activity?.hours}
-        />
+        <NumberField id={`${id}-week`} name="week" label={t.courses.week} />
+        <NumberField id={`${id}-hours`} name="hours" label={t.courses.hours} />
       </div>
       <div>
         <Label htmlFor={`${id}-goal`}>{a.goal}</Label>
@@ -60,7 +54,6 @@ function ActivityForm({ data, activity }: { data: CourseData; activity?: Activit
           id={`${id}-goal`}
           name="goal"
           maxLength={COURSE_LIMITS.goal}
-          defaultValue={activity?.goal}
           aria-describedby={`${id}-goal-hint`}
           className="mt-1"
         />
@@ -71,12 +64,7 @@ function ActivityForm({ data, activity }: { data: CourseData; activity?: Activit
       {data.disciplines?.length ? (
         <div className="max-w-xs">
           <Label htmlFor={`${id}-discipline`}>{a.discipline}</Label>
-          <Select
-            id={`${id}-discipline`}
-            name="disciplineId"
-            defaultValue={activity?.disciplineId ?? ""}
-            className="mt-1"
-          >
+          <Select id={`${id}-discipline`} name="disciplineId" defaultValue="" className="mt-1">
             <option value="">{a.disciplineNone}</option>
             {data.disciplines.map((d) => (
               <option key={d.id} value={d.id}>
@@ -90,10 +78,10 @@ function ActivityForm({ data, activity }: { data: CourseData; activity?: Activit
         legend={a.outcomesLegend}
         name="outcomeIds"
         outcomes={data.outcomes}
-        checked={activity?.outcomeIds ?? []}
+        checked={[]}
       />
-      <Button type="submit" size="sm" variant={activity ? "secondary" : "primary"}>
-        {activity ? t.courses.save : a.add}
+      <Button type="submit" size="sm">
+        {a.add}
       </Button>
     </Form>
   );
@@ -101,100 +89,133 @@ function ActivityForm({ data, activity }: { data: CourseData; activity?: Activit
 
 export function ActivitiesSection({
   data,
-  weekDates,
+  courseId,
+  tools = NO_COURSE_TOOLS,
   work = [],
+  weekDates,
+  currentWeek = null,
   ai = false,
 }: {
   data: CourseData;
+  courseId?: string;
+  /** The tool buttons per kind of item ("Verdiep met"). */
+  tools?: CourseTools;
+  /** The work kept with this course; each card shows what was made for it. */
+  work?: WeekWork[];
   /** The Monday of each course week, or null without a start date (P22.1). */
   weekDates?: string[] | null;
-  /** The work kept with this course; each lesson shows what was made for it. */
-  work?: WeekWork[];
-  /** The course wizard is on: the AI can propose the methods of a lesson. */
+  /** The course week today falls in, or null. */
+  currentWeek?: number | null;
+  /** The AI can propose the methods of a lesson. */
   ai?: boolean;
 }) {
   const t = useT();
-  const locale = useLocale();
-  const a = t.courses.activities;
-  const outcomeName = useOutcomeName();
+  const m = t.courseTools;
   const id = useId();
-  const nameOf = (outcomeId: string) =>
-    outcomeName(data.outcomes.findIndex((o) => o.id === outcomeId));
-  const disciplineOf = (disciplineId?: string) =>
-    data.disciplines?.find((d) => d.id === disciplineId)?.name ?? null;
+  const disciplines = data.disciplines ?? [];
+  const [disciplineId, setDisciplineId] = useState("");
+  const plan = forDiscipline(weekPlan(data), disciplineId || null);
+  const groups = [
+    ...plan.weeks.map((w) => ({
+      key: `w${w.week}`,
+      title: <WeekLabel week={w.week} weekDates={weekDates} />,
+      items: w.items,
+      current: w.week === currentWeek,
+    })),
+    ...(plan.unscheduled.length > 0
+      ? [{ key: "none", title: <>{m.unscheduled}</>, items: plan.unscheduled, current: false }]
+      : []),
+  ];
+  const card = (item: (typeof groups)[number]["items"][number]) => {
+    if (item.kind === "assessment") {
+      const test = data.assessments.find((a) => a.id === item.id);
+      return test ? (
+        <TestCard
+          key={item.id}
+          courseId={courseId ?? ""}
+          data={data}
+          assessment={test}
+          weekDates={weekDates}
+          tools={tools.assessment}
+        />
+      ) : null;
+    }
+    const lesson = data.activities.find((a) => a.id === item.id);
+    return lesson ? (
+      <LessonCard
+        key={item.id}
+        courseId={courseId}
+        data={data}
+        lesson={lesson}
+        weekDates={weekDates}
+        work={work.filter((w) => w.itemId === lesson.id)}
+        tools={tools.activity}
+        ai={ai}
+      />
+    ) : null;
+  };
   return (
-    <section aria-labelledby={id}>
+    <section id="course-board" aria-labelledby={id} className="scroll-mt-20">
       <h2 id={id} className="text-lg font-medium text-slate-900">
-        {a.title}
+        {m.title}
       </h2>
-      <p className="mt-1 text-sm text-slate-600">{a.intro}</p>
-      {data.activities.length === 0 ? (
-        <p className="mt-3 text-sm text-slate-600">{a.empty}</p>
+      <p className="mt-1 text-sm text-slate-600">{m.intro}</p>
+      {disciplines.length > 0 && (
+        <div className="mt-3 max-w-xs">
+          <Label htmlFor={`${id}-discipline`}>{m.discipline}</Label>
+          <Select
+            id={`${id}-discipline`}
+            value={disciplineId}
+            onChange={(e) => setDisciplineId(e.target.value)}
+            className="mt-1"
+          >
+            <option value="">{m.allDisciplines}</option>
+            {disciplines.map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.name}
+              </option>
+            ))}
+          </Select>
+        </div>
+      )}
+      {groups.length === 0 ? (
+        <p className="mt-3 rounded-xl border border-dashed border-slate-300 bg-white/60 px-4 py-6 text-center text-sm text-slate-600">
+          {m.empty}
+        </p>
       ) : (
-        <ul className="mt-3 space-y-2">
-          {data.activities.map((act) => (
-            <li
-              key={act.id}
-              id={`item-${act.id}`}
-              className="scroll-mt-20 rounded-xl border border-slate-200 bg-white p-3"
-            >
-              <p className="font-medium text-slate-900">{act.title}</p>
-              {act.goal && <p className="text-sm text-slate-700">{act.goal}</p>}
-              <p className="text-sm text-slate-600">
-                <MetaLine
-                  parts={[
-                    a.kinds[act.kind],
-                    disciplineOf(act.disciplineId),
-                    act.week !== undefined ? (
-                      <WeekLabel key="week" week={act.week} weekDates={weekDates} />
-                    ) : null,
-                    act.hours !== undefined
-                      ? `${act.hours} ${t.courses.hours.toLowerCase()}`
-                      : null,
-                    act.outcomeIds.map(nameOf).join(", ") || null,
-                  ]}
-                />
-              </p>
-              {act.kind === "lesson" && (
-                <LessonMethods lesson={act} ai={ai} lessonMinutes={data.schedule?.sessionMinutes} />
-              )}
-              <LessonWork work={work.filter((w) => w.itemId === act.id)} locale={locale} />
-              <ItemActions name={act.title} removeIntent="remove-activity" id={act.id}>
-                <ActivityForm data={data} activity={act} />
-              </ItemActions>
+        <ol className="mt-4 list-none space-y-6 p-0">
+          {groups.map((g) => (
+            <li key={g.key} aria-current={g.current ? "date" : undefined}>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <h3
+                  className={cn(
+                    "text-sm font-semibold",
+                    g.current ? "text-violet-700" : "text-slate-700",
+                  )}
+                >
+                  {g.title}
+                </h3>
+                {g.current && (
+                  <span className="rounded-full bg-violet-600 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-white uppercase">
+                    {m.thisWeek}
+                  </span>
+                )}
+              </div>
+              <ul className="mt-2 grid list-none gap-3 p-0">{g.items.map(card)}</ul>
             </li>
           ))}
-        </ul>
+        </ol>
       )}
-      <Card className="mt-3 p-4">
-        <ActivityForm data={data} />
-      </Card>
+      <div className="mt-6 grid gap-3">
+        <Card className="p-4">
+          <h3 className="mb-3 font-medium text-slate-900">{m.add.lesson}</h3>
+          <ActivityForm data={data} />
+        </Card>
+        <Card className="p-4">
+          <h3 className="mb-3 font-medium text-slate-900">{m.add.test}</h3>
+          <AssessmentForm data={data} />
+        </Card>
+      </div>
     </section>
-  );
-}
-
-/** What was made for one lesson with the tools (a lesson plan, a differentiation…). */
-function LessonWork({ work, locale }: { work: WeekWork[]; locale: Locale }) {
-  const m = useT().courses.links;
-  if (work.length === 0) return null;
-  const dateLocale = locale === "en" ? "en-GB" : "nl-NL";
-  return (
-    <div className="mt-2 rounded-lg bg-slate-50 px-3 py-2 text-sm">
-      <p className="font-medium text-slate-800">{m.title}</p>
-      <ul className="mt-1 list-none space-y-0.5 p-0 text-slate-700">
-        {work.map((w) => (
-          <li key={w.generationId}>
-            {typeof w.toolName === "string" ? w.toolName : loc(w.toolName, locale)} ·{" "}
-            {new Date(w.createdAt).toLocaleDateString(dateLocale, { dateStyle: "medium" })}
-          </li>
-        ))}
-      </ul>
-      <Link
-        to="/projects"
-        className="mt-1 inline-block font-medium text-violet-700 underline underline-offset-2 hover:text-violet-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-700"
-      >
-        {m.openInWork}
-      </Link>
-    </div>
   );
 }

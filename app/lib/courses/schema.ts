@@ -5,6 +5,7 @@ import { STRATEGY_IDS } from "~/lib/methods/strategies";
 import { BLOOM_LEVELS } from "./bloom";
 import {
   ACTIVITY_KINDS,
+  LESSON_PLACES,
   ASSESSMENT_KINDS,
   DELIVERY_MODES,
   ITEM_FORMATS,
@@ -102,6 +103,7 @@ const ActivitySchema = z.object({
   hours: Hours.optional(),
   disciplineId: Id.optional(),
   methods: z.array(LessonMethodSchema).max(COURSE_LIMITS.lessonMethods).optional(),
+  place: z.enum(LESSON_PLACES).optional(),
 });
 
 const DisciplineSchema = z.object({

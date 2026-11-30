@@ -8,7 +8,7 @@ If you teach study career coaching in group sessions, set it up as an ordinary c
 
 1. Under **Courses**, click **New course** and give it a name, for example "Study career coaching year 1".
 2. Choose **Design in broad outline** and describe in a few sentences what the sessions are about. Name the three strands study career coaching usually has: **self-direction** (planning, reflecting, asking for help), **professional identity** (what the profession asks and whether it suits the student) and **study skills** (studying, working together, using feedback). The AI proposes learning outcomes; you choose what to keep and edit the text.
-3. On the Overview tab, put your sessions in the timetable and let **Next step: the lesson series** propose a series of sessions.
+3. On the Settings and sharing tab, put your sessions in the timetable and let **Next step: the lesson series** propose a series of sessions.
 4. Work out each session with *Prepare a lesson*.
 
 If your programme assesses study career coaching with a portfolio or reflection, add it to the course's tests. See also [Courses and the alignment spine](/help/courses).

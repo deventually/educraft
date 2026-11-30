@@ -132,6 +132,7 @@ export const courses: Messages["courses"] = {
   },
   heading: "Courses",
   help: "How does this work?",
+  helpDesign: "How the design works",
   hours: "Hours",
   import: {
     addTo: "Add to the course",
@@ -257,7 +258,7 @@ export const courses: Messages["courses"] = {
   profileNone: "None",
   progress: {
     allDone:
-      "Every step is done. Make the module guide under Documents and sharing, or let your review team look at it under Check.",
+      "Every step is done. Make the module guide under Settings and sharing, or let your review team look at it under Check.",
     goTo: "Go to {place}",
     intro:
       "This is how you build the course, from what the student can do at the end back to the lessons. Follow the next step, or go to a tab yourself.",
@@ -290,7 +291,7 @@ export const courses: Messages["courses"] = {
         title: "Learning outcomes",
       },
       weeks: {
-        how: "Put every lesson and test in a week. Then Overview shows the course week by week.",
+        how: "Put every lesson and test in a week. Then Design shows them week by week.",
         status: "{done} of {total} in a week",
         title: "Week planning",
       },
@@ -330,11 +331,9 @@ export const courses: Messages["courses"] = {
   tabs: {
     check: "Check",
     checkCount: "Check ({n})",
-    documents: "Documents and sharing",
+    design: "Design",
     label: "Parts of the course",
-    outcomes: "Learning outcomes",
-    overview: "Overview",
-    plan: "Lessons and tests",
+    settings: "Settings and sharing",
   },
   title: "Title",
   toastDeleted: "Course deleted.",

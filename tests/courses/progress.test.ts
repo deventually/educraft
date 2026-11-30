@@ -11,12 +11,20 @@ const step = (d: CourseData, id: string) => progressOf(d).steps.find((s) => s.id
 describe("courseProgress: the steps of backwards design, from the course itself", () => {
   it("walks the steps in backwards-design order, each on its tab", () => {
     expect(progressOf(emptyCourseData()).steps.map((s) => [s.id, s.tab])).toEqual([
-      ["details", "overview"],
-      ["outcomes", "outcomes"],
-      ["assessments", "plan"],
-      ["lessons", "plan"],
-      ["weeks", "plan"],
+      ["details", "settings"],
+      ["outcomes", "design"],
+      ["assessments", "design"],
+      ["lessons", "design"],
+      ["weeks", "design"],
       ["check", "check"],
+    ]);
+    expect(progressOf(emptyCourseData()).steps.map((s) => s.anchor)).toEqual([
+      "course-settings",
+      "course-outcomes",
+      "course-board",
+      "course-board",
+      "course-board",
+      undefined,
     ]);
   });
 

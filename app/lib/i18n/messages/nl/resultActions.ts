@@ -12,11 +12,11 @@ export const resultActions = {
   savedIn: "Bewaard bij {course}",
   saveToCourse: "Bewaar bij cursus",
   toastEvidence: "Toegevoegd aan je dossier.",
-  toastLesson: "Opgenomen als les bij Lessen en toetsen.",
+  toastLesson: "Opgenomen als les in het ontwerp van de cursus.",
   toastSaved: "Bewaard bij de cursus.",
   useAsEvidence: "Gebruik als bewijs",
   viewInCourse: "Bekijk in de cursus",
-  viewLesson: "Bekijk bij Lessen en toetsen",
+  viewLesson: "Bekijk in het ontwerp",
   wholeCourse: "{course} (hele cursus)",
   wholeDossier: "{dossier} (nog geen criterium)",
 };

@@ -8,35 +8,33 @@ A **course** records three things and shows whether they line up:
 
 ## The course page
 
-The course page has five tabs, each for one task:
+The course page has three tabs. It opens on the design:
 
-- **Overview:** how to start an empty course, the progress, the course details, the schedule, the disciplines, importing from an existing document and your lessons and tests per week.
-- **Learning outcomes:** what the student can do at the end, with the success criteria.
-- **Lessons and tests:** your lessons and assignments, and your tests with their blueprint, parts and documents.
-- **Check:** the coverage matrix, the findings and your review team. A number next to it is the number of findings.
-- **Documents and sharing:** the module guide and module handbook, evidence for your dossier, work you made, the programme, sharing with your team and who works along.
+- **Design:** how to start an empty course, the progress, your learning outcomes beside your lessons and tests per week, the learning strategies in your design and importing from an existing document. Every lesson and test is a card; how it works is in *How the design works*.
+- **Check:** the improvements, the course evaluation, the coverage matrix, the findings and your review team. A number next to it is the number of findings.
+- **Settings and sharing:** what you rarely need: the course details, the schedule, the disciplines, the module guide and module handbook, evidence for your dossier, work you made, the programme, sharing with your team, who works along and the copy for a new run.
 
 ## Starting a new course
 
 Under **Courses**, click **New course**. In the window you give the course a name and, if you like, choose a teaching context; then you go straight to the course page.
 
-When your course is still empty, the Overview tab asks how you want to start:
+When your course is still empty, the Design tab asks how you want to start:
 
 - **Design in broad outline:** you describe in a few sentences what the course is about and what students should be able to do at the end, and if you like you fill in the study load and the number of weeks. The AI proposes three to six learning outcomes, each with a Bloom level and success criteria. It also uses the course's teaching context and disciplines.
 - **Start from a document:** you take the learning outcomes and tests from a programme regulation, study guide or test blueprint (see *Starting from an existing module*).
-- **Start empty:** you write the learning outcomes yourself on the Learning outcomes tab.
+- **Start empty:** you write the learning outcomes yourself under **Learning outcomes** on the Design tab.
 
 The **AI proposal** only goes into your course when you choose: you tick what you want to keep, edit the text and add it. What you fill in about the study load, weeks and the description goes straight into the course details and the schedule. An administrator can switch designing with AI off; then the document and the empty start remain.
 
-When your course has learning outcomes but no tests yet, the top of the Overview shows **Next step: the test programme**. The AI proposes summative tests for your learning outcomes, which count, and formative practice moments before them, each with the kind, the week, the learning outcomes it assesses and an assessment form. Fill in **Assessment forms you use** with the forms your school has, and the AI chooses from them. A summative test has a weight; the field is called *Weight (the AI's proposal)*, because you decide as the examiner. LimeOnIt does not adjust the weights: when they do not add up to 100%, or a learning outcome is in no summative test, that is said above the tests. You tick which tests go in, and the block disappears once your course has tests.
+When your course has learning outcomes but no tests yet, the top of the Design shows **Next step: the test programme**. The AI proposes summative tests for your learning outcomes, which count, and formative practice moments before them, each with the kind, the week, the learning outcomes it assesses and an assessment form. Fill in **Assessment forms you use** with the forms your school has, and the AI chooses from them. A summative test has a weight; the field is called *Weight (the AI's proposal)*, because you decide as the examiner. LimeOnIt does not adjust the weights: when they do not add up to 100%, or a learning outcome is in no summative test, that is said above the tests. You tick which tests go in, and the block disappears once your course has tests.
 
 If the proposal is not what you want, write what should change under **What should change?**, for example "one final assignment instead of two tests" or "no presentations", and choose **New proposal**. The AI gets the earlier proposal along and keeps the rest as it is where it can. If you ask for something against the ground rules, such as no longer assessing a learning outcome summatively, the AI does not do it and says why. For every learning outcome a test assesses, you also choose the *Bloom level in this assessment*. It starts at the level of the learning outcome; set it lower and the check reports that the test assesses below the outcome's level. The same goes for importing from a document.
 
-When your course has learning outcomes and tests but no lessons yet, the top of the Overview shows **Next step: the lesson series**. The AI proposes lessons and assignments per week, each with a title, a one-sentence lesson goal and the learning outcomes it serves, so that every learning outcome comes up before the test that assesses it. How many lessons a week gets follows from your timetable: the teaching sessions per week, or with disciplines the hours per week of each discipline. When the weeks and sessions are not in your timetable yet, the step asks for them. Under **Wishes for the planning** you write what the AI should know, such as a project week. When a learning outcome is in no lesson, or only after its test, that is said above the lessons. You tick which lessons go in and edit them; after that you work out each lesson with *Prepare a lesson*.
+When your course has learning outcomes and tests but no lessons yet, the top of the Design shows **Next step: the lesson series**. The AI proposes lessons and assignments per week, each with a title, a one-sentence lesson goal and the learning outcomes it serves, so that every learning outcome comes up before the test that assesses it. How many lessons a week gets follows from your timetable: the teaching sessions per week, or with disciplines the hours per week of each discipline. When the weeks and sessions are not in your timetable yet, the step asks for them. Under **Wishes for the planning** you write what the AI should know, such as a project week. When a learning outcome is in no lesson, or only after its test, that is said above the lessons. You tick which lessons go in and edit them; after that you work out each lesson with *Prepare a lesson*.
 
 ## Methods of a lesson
 
-Every lesson on the lessons and tests tab has **Have methods proposed**. The AI then proposes the build-up of that one lesson: three to six methods from a fixed list of fifty methods, in the order of the lesson, each with the number of minutes, a few words on what it is about in this lesson and the learning strategies the method uses. The AI starts from the lesson goal, the learning outcomes of the lesson, their tests and the lessons of earlier weeks: the lesson starts with recalling what students already know, students do more than they listen, and the lesson ends with a method that shows whether it worked. When the lesson length is not in your timetable yet, the form asks for it. Under **Wishes for this lesson** you write what the AI should know, such as "more working together" or "no group work".
+Every lesson on the Design tab has **Have methods proposed**. The AI then proposes the build-up of that one lesson: three to six methods from a fixed list of fifty methods, in the order of the lesson, each with the number of minutes, a few words on what it is about in this lesson and the learning strategies the method uses. The AI starts from the lesson goal, the learning outcomes of the lesson, their tests and the lessons of earlier weeks: the lesson starts with recalling what students already know, students do more than they listen, and the lesson ends with a method that shows whether it worked. When the lesson length is not in your timetable yet, the form asks for it. Under **Wishes for this lesson** you write what the AI should know, such as "more working together" or "no group work".
 
 Under **Why?** each method has one sentence on why it fits here, and what that reason rests on: the lesson goal, a learning outcome, a test, the learning strategy of the method, your wish or your teaching context. When the reason rests on nothing in your course, it says *A proposal of the app, without a source*. A reason that names research, an author, a year or a link of its own is thrown away by LimeOnIt, so no made-up source reaches you. When the proposal runs longer than the lesson, that is said above it. You tick which methods go into the lesson, adjust the minutes and the description and choose **Put in the lesson**; what the lesson had is replaced. You work out the content of the lesson afterwards with *Prepare a lesson*.
 
@@ -56,7 +54,7 @@ After **End the lesson** you see the planned and used minutes per phase, and you
 
 ## Progress
 
-At the top of the Overview tab is the **Progress**: how many steps of your course are done. The steps follow *backwards design*, so you start from the goal and work back to the lessons:
+At the top of the Design tab is the **Progress**: how many steps of your course are done. The steps follow *backwards design*, so you start from the goal and work back to the lessons:
 
 1. **Course details:** the study load in EC.
 2. **Learning outcomes:** what the student can do at the end.
@@ -69,11 +67,11 @@ Under **Next step** you see what is best to do now, how to do it and a button to
 
 ## Schedule
 
-Under **Schedule** on the Overview tab you record once how the course runs: the number of weeks, the sessions per week, the length of a session, the group size and the delivery mode. Everything is optional, because every programme works differently. When you open **Prepare a lesson** from a lesson, the lesson length, group size and delivery mode are filled in, as are that lesson's learning outcomes, its title and the lessons of the weeks before it. You can still change everything.
+Under **Schedule** on the Settings and sharing tab you record once how the course runs: the number of weeks, the sessions per week, the length of a session, the group size and the delivery mode. Everything is optional, because every programme works differently. When you open **Prepare a lesson** from a lesson, the lesson length, group size and delivery mode are filled in, as are that lesson's learning outcomes, its title and the lessons of the weeks before it. You can still change everything.
 
 ## Disciplines
 
-Is your module made of disciplines, such as Professional skills, Hardware, Interaction Design and Webtech, each with its own teacher? Then add them under **Disciplines** on the Overview tab, with the teacher and the **Hours per week**. This is optional too: if your programme does not work this way, leave it empty.
+Is your module made of disciplines, such as Professional skills, Hardware, Interaction Design and Webtech, each with its own teacher? Then add them under **Disciplines** on the Settings and sharing tab, with the teacher and the **Hours per week**. This is optional too: if your programme does not work this way, leave it empty.
 
 Then choose the discipline for each lesson. Open **Prepare a lesson** from such a lesson and the lesson length is already filled in: that discipline's hours in that week, divided over its lessons that week and rounded to five minutes, never longer than a session from the schedule. A lesson without a discipline gets the length of a session.
 
@@ -109,7 +107,7 @@ If a learning outcome or assessment is already in your course, it is not added t
 
 ## Module guide and module handbook
 
-Under **Module guide and module handbook** on the Documents and sharing tab you fill in the details of the module: module code, study year, study phase, module leader, examiner(s), a description of the content and the literature (one per line). An empty line in the description starts a new paragraph. With **Export module guide** you first see a preview and then choose Word, PDF (through the print window) or Markdown.
+Under **Module guide and module handbook** on the Settings and sharing tab you fill in the details of the module: module code, study year, study phase, module leader, examiner(s), a description of the content and the literature (one per line). An empty line in the description starts a new paragraph. With **Export module guide** you first see a preview and then choose Word, PDF (through the print window) or Markdown.
 
 The module guide puts it all together: the module details with the credits, every learning outcome with its success criteria, the description, and under **Assessment** a table with every test (form, kind, week, weight, pass mark), the examiners and per test the conditions and the resit. No AI is involved, and whatever you leave empty is left out.
 
@@ -133,7 +131,7 @@ On a tool page with a learning-outcome field, pick your course under **Course**.
 
 ## Teaching a course again
 
-Teaching a course again next study year or in another semester? On the **Overview** tab, use **Copy for a new run**. You choose the name of the copy, the study year, the semester or period and the start date. Learning outcomes, tests, lessons and schedule come along. Sharing, colleagues who work on it, linked work and reviews do not. The old course stays as it is. The owner and a co-owner can copy; the copy is then yours. Your teaching context comes along only if the course is yours.
+Teaching a course again next study year or in another semester? On the **Settings and sharing** tab, use **Copy for a new run**. You choose the name of the copy, the study year, the semester or period and the start date. Learning outcomes, tests, lessons and schedule come along. Sharing, colleagues who work on it, linked work and reviews do not. The old course stays as it is. The owner and a co-owner can copy; the copy is then yours. Your teaching context comes along only if the course is yours.
 
 After copying, the **Check** tab of the copy opens. There you decide what has to change after last run's evaluation, because whatever did not go well then came along too.
 

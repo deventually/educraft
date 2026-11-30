@@ -8,35 +8,33 @@ Een **cursus** legt drie dingen vast en laat zien of ze op elkaar aansluiten:
 
 ## De cursuspagina
 
-De cursuspagina heeft vijf tabbladen, elk voor één taak:
+De cursuspagina heeft drie tabbladen. Je opent hem op het ontwerp:
 
-- **Overzicht:** bij een lege cursus hoe je begint, de voortgang, de gegevens van de cursus, het lesrooster, de disciplines, importeren uit een bestaand document en je lessen en toetsen per week.
-- **Leeruitkomsten:** wat de student aan het eind kan, met de succescriteria.
-- **Lessen en toetsen:** je lessen en opdrachten, en je toetsen met hun toetsmatrijs, onderdelen en documenten.
-- **Controle:** de dekkingsmatrix, de aandachtspunten en je reviewteam. Staat er een getal bij, dan zijn er zoveel aandachtspunten.
-- **Documenten en delen:** de modulewijzer en modulehandleiding, bewijs voor je dossier, gemaakt werk, de opleiding, delen met je team en wie meewerkt.
+- **Ontwerp:** bij een lege cursus hoe je begint, de voortgang, je leeruitkomsten naast je lessen en toetsen per week, de leerstrategieën in je ontwerp en importeren uit een bestaand document. Elke les en toets is een kaart; hoe die werkt, lees je bij *Zo werkt het ontwerp*.
+- **Controle:** de verbeterpunten, de cursusevaluatie, de dekkingsmatrix, de aandachtspunten en je reviewteam. Staat er een getal bij, dan zijn er zoveel aandachtspunten.
+- **Instellingen en delen:** wat je zelden nodig hebt: de gegevens van de cursus, het lesrooster, de disciplines, de modulewijzer en modulehandleiding, bewijs voor je dossier, gemaakt werk, de opleiding, delen met je team, wie meewerkt en de kopie voor een nieuwe uitvoering.
 
 ## Een nieuwe cursus beginnen
 
 Klik bij **Cursussen** op **Nieuwe cursus**. In het venster geef je de cursus een naam en kies je als je wilt een onderwijscontext; daarna kom je meteen op de cursuspagina.
 
-Is je cursus nog leeg, dan vraagt het tabblad Overzicht hoe je wilt beginnen:
+Is je cursus nog leeg, dan vraagt het tabblad Ontwerp hoe je wilt beginnen:
 
 - **In grote lijnen ontwerpen:** je beschrijft in een paar zinnen waar de cursus over gaat en wat studenten aan het eind moeten kunnen, en vult als je wilt de studielast en het aantal weken in. De AI stelt drie tot zes leeruitkomsten voor, elk met een Bloom-niveau en succescriteria. Hij gebruikt daarvoor ook de onderwijscontext en de disciplines van de cursus.
 - **Begin met een document:** je haalt de leeruitkomsten en toetsen uit een OER, studiehandleiding of toetsmatrijs (zie *Beginnen met een bestaande module*).
-- **Begin leeg:** je schrijft de leeruitkomsten zelf op het tabblad Leeruitkomsten.
+- **Begin leeg:** je schrijft de leeruitkomsten zelf onder **Leeruitkomsten** op het tabblad Ontwerp.
 
 Het **AI-voorstel** komt pas in je cursus als jij dat kiest: je vinkt aan wat je wilt houden, past de tekst aan en voegt het toe. Wat je invult over studielast, weken en de beschrijving, komt meteen in de cursusgegevens en het lesrooster. Een beheerder kan het ontwerpen met AI uitzetten; dan blijven het document en de lege start over.
 
-Heeft je cursus leeruitkomsten maar nog geen toetsen, dan staat bovenaan het Overzicht **Volgende stap: het toetsprogramma**. De AI stelt bij je leeruitkomsten summatieve toetsen voor, die meetellen, en formatieve oefenmomenten ervoor, met per toets de soort, de week, de leeruitkomsten die hij toetst en een toetsvorm. Vul bij **Toetsvormen die jullie gebruiken** in welke vormen jouw school kent, dan kiest de AI daaruit. Bij een summatieve toets staat een weging; het veld heet *Weging (voorstel van de AI)*, want jij beslist als examinator. LimeOnIt past de wegingen niet aan: tellen ze niet op tot 100%, of zit een leeruitkomst in geen enkele summatieve toets, dan staat dat boven de toetsen. Je vinkt aan welke toetsen erin komen, en het blok verdwijnt zodra je cursus toetsen heeft.
+Heeft je cursus leeruitkomsten maar nog geen toetsen, dan staat bovenaan het Ontwerp **Volgende stap: het toetsprogramma**. De AI stelt bij je leeruitkomsten summatieve toetsen voor, die meetellen, en formatieve oefenmomenten ervoor, met per toets de soort, de week, de leeruitkomsten die hij toetst en een toetsvorm. Vul bij **Toetsvormen die jullie gebruiken** in welke vormen jouw school kent, dan kiest de AI daaruit. Bij een summatieve toets staat een weging; het veld heet *Weging (voorstel van de AI)*, want jij beslist als examinator. LimeOnIt past de wegingen niet aan: tellen ze niet op tot 100%, of zit een leeruitkomst in geen enkele summatieve toets, dan staat dat boven de toetsen. Je vinkt aan welke toetsen erin komen, en het blok verdwijnt zodra je cursus toetsen heeft.
 
 Is het voorstel niet wat je zoekt, schrijf dan bij **Wat moet er anders?** wat je wilt veranderen, bijvoorbeeld "één eindopdracht in plaats van twee toetsen" of "geen presentaties", en kies **Nieuw voorstel**. De AI krijgt het vorige voorstel mee en houdt de rest zoveel mogelijk gelijk. Vraag je iets tegen de spelregels in, zoals een leeruitkomst niet meer summatief toetsen, dan doet de AI dat niet en zegt waarom. Bij elke leeruitkomst die een toets toetst, kies je ook het *Bloom-niveau in deze toets*. Het staat al op het niveau van de leeruitkomst; zet je het lager, dan meldt de controle dat de toets onder het niveau van de leeruitkomst toetst. Dat geldt ook bij importeren uit een document.
 
-Heeft je cursus leeruitkomsten en toetsen maar nog geen lessen, dan staat bovenaan het Overzicht **Volgende stap: de lessenreeks**. De AI stelt per week lessen en opdrachten voor, elk met een titel, een lesdoel van één zin en de leeruitkomsten waaraan de les bijdraagt, zo dat elke leeruitkomst aan bod komt vóór de toets die hem toetst. Hoeveel lessen er per week komen, volgt uit je lesrooster: het aantal lesmomenten per week, of bij disciplines de uren per week van elke discipline. Staan weken en lesmomenten nog niet in je lesrooster, dan vraagt de stap ernaar. Bij **Wensen voor de planning** zet je wat de AI moet weten, zoals een projectweek. Komt een leeruitkomst in geen les, of pas na zijn toets, dan staat dat boven de lessen. Je vinkt aan welke lessen erin komen en past ze aan; daarna werk je elke les uit met *Les voorbereiden*.
+Heeft je cursus leeruitkomsten en toetsen maar nog geen lessen, dan staat bovenaan het Ontwerp **Volgende stap: de lessenreeks**. De AI stelt per week lessen en opdrachten voor, elk met een titel, een lesdoel van één zin en de leeruitkomsten waaraan de les bijdraagt, zo dat elke leeruitkomst aan bod komt vóór de toets die hem toetst. Hoeveel lessen er per week komen, volgt uit je lesrooster: het aantal lesmomenten per week, of bij disciplines de uren per week van elke discipline. Staan weken en lesmomenten nog niet in je lesrooster, dan vraagt de stap ernaar. Bij **Wensen voor de planning** zet je wat de AI moet weten, zoals een projectweek. Komt een leeruitkomst in geen les, of pas na zijn toets, dan staat dat boven de lessen. Je vinkt aan welke lessen erin komen en past ze aan; daarna werk je elke les uit met *Les voorbereiden*.
 
 ## Werkvormen bij een les
 
-Bij elke les op het tabblad met lessen en toetsen staat **Werkvormen laten voorstellen**. De AI stelt dan de opbouw van die ene les voor: drie tot zes werkvormen uit een vaste lijst van vijftig werkvormen, in de volgorde van de les, elk met het aantal minuten, een paar woorden over waar het in deze les over gaat en de leerstrategieën die de werkvorm gebruikt. De AI gaat uit van het lesdoel, de leeruitkomsten van de les, de toetsen daarvan en de lessen uit eerdere weken: de les begint met ophalen wat studenten al weten, studenten doen meer dan ze luisteren, en de les sluit af met een werkvorm die laat zien of het gelukt is. Staat de lesduur nog niet in je lesrooster, dan vraagt het formulier ernaar. Bij **Wensen voor deze les** zet je wat de AI moet weten, zoals "meer samenwerken" of "geen groepswerk".
+Bij elke les op het tabblad Ontwerp staat **Werkvormen laten voorstellen**. De AI stelt dan de opbouw van die ene les voor: drie tot zes werkvormen uit een vaste lijst van vijftig werkvormen, in de volgorde van de les, elk met het aantal minuten, een paar woorden over waar het in deze les over gaat en de leerstrategieën die de werkvorm gebruikt. De AI gaat uit van het lesdoel, de leeruitkomsten van de les, de toetsen daarvan en de lessen uit eerdere weken: de les begint met ophalen wat studenten al weten, studenten doen meer dan ze luisteren, en de les sluit af met een werkvorm die laat zien of het gelukt is. Staat de lesduur nog niet in je lesrooster, dan vraagt het formulier ernaar. Bij **Wensen voor deze les** zet je wat de AI moet weten, zoals "meer samenwerken" of "geen groepswerk".
 
 Onder **Waarom?** staat bij elke werkvorm één zin waarom hij hier past, en waarop die reden rust: het lesdoel, een leeruitkomst, een toets, de leerstrategie van de werkvorm, je wens of je onderwijscontext. Rust de reden op niets van je cursus, dan staat er *Voorstel van de app, zonder bron*. Een reden die zelf onderzoek, een auteur, een jaartal of een link noemt, gooit LimeOnIt weg: zo komt er geen verzonnen bron bij je terecht. Duurt het voorstel langer dan de les, dan staat dat erboven. Je vinkt aan welke werkvormen in de les komen, past de minuten en de omschrijving aan en kiest **In de les zetten**; wat de les al had, wordt vervangen. De inhoud van de les werk je daarna uit met *Les voorbereiden*.
 
@@ -56,7 +54,7 @@ Na **Rond de les af** zie je per fase de geplande en de gebruikte minuten, en je
 
 ## Voortgang
 
-Bovenaan het tabblad Overzicht staat de **Voortgang**: hoeveel stappen van je cursus klaar zijn. De stappen volgen *backwards design*, dus je begint bij het einddoel en werkt terug naar de lessen:
+Bovenaan het tabblad Ontwerp staat de **Voortgang**: hoeveel stappen van je cursus klaar zijn. De stappen volgen *backwards design*, dus je begint bij het einddoel en werkt terug naar de lessen:
 
 1. **Cursusgegevens:** de studielast in EC.
 2. **Leeruitkomsten:** wat de student aan het eind kan.
@@ -69,11 +67,11 @@ Onder **Volgende stap** staat wat je nu het beste kunt doen, hoe je dat doet en 
 
 ## Lesrooster
 
-Onder **Lesrooster** op het tabblad Overzicht leg je één keer vast hoe de cursus loopt: het aantal weken, de lesmomenten per week, de duur van een lesmoment, de groepsgrootte en de contactvorm. Alles is optioneel, want elke opleiding werkt anders. Open je vanuit een les **Les voorbereiden**, dan staan de lesduur, de groepsgrootte en de contactvorm al ingevuld, net als de leeruitkomsten van die les, de titel en de lessen van de weken ervoor. Je kunt alles nog aanpassen.
+Onder **Lesrooster** op het tabblad Instellingen en delen leg je één keer vast hoe de cursus loopt: het aantal weken, de lesmomenten per week, de duur van een lesmoment, de groepsgrootte en de contactvorm. Alles is optioneel, want elke opleiding werkt anders. Open je vanuit een les **Les voorbereiden**, dan staan de lesduur, de groepsgrootte en de contactvorm al ingevuld, net als de leeruitkomsten van die les, de titel en de lessen van de weken ervoor. Je kunt alles nog aanpassen.
 
 ## Disciplines
 
-Bestaat je module uit disciplines, zoals Professionele vaardigheden, Hardware, Interaction Design en Webtech, met elk een eigen docent? Zet ze dan onder **Disciplines** op het tabblad Overzicht, met de docent en de **Uren per week**. Ook dit is optioneel: werkt je opleiding niet zo, dan laat je het leeg.
+Bestaat je module uit disciplines, zoals Professionele vaardigheden, Hardware, Interaction Design en Webtech, met elk een eigen docent? Zet ze dan onder **Disciplines** op het tabblad Instellingen en delen, met de docent en de **Uren per week**. Ook dit is optioneel: werkt je opleiding niet zo, dan laat je het leeg.
 
 Daarna kies je bij elke les de discipline. Open je vanuit zo'n les **Les voorbereiden**, dan staat de lesduur al ingevuld: de uren van die discipline in die week, verdeeld over haar lessen in die week en afgerond op vijf minuten, en nooit langer dan een lesmoment uit het lesrooster. Heeft de les geen discipline, dan geldt de duur van een lesmoment.
 
@@ -110,7 +108,7 @@ Staat een leeruitkomst of toets al in je cursus, dan wordt die niet dubbel toege
 
 ## Modulewijzer en modulehandleiding
 
-Onder **Modulewijzer en modulehandleiding** op het tabblad Documenten en delen vul je de gegevens van de module in: modulecode, studiejaar, studiefase, moduleleider, examinator(en), een inhoudelijke beschrijving en de literatuur (één per regel). Een lege regel in de beschrijving begint een nieuwe alinea. Met **Modulewijzer exporteren** zie je eerst een voorbeeld en kies je dan Word, PDF (via het printvenster) of Markdown.
+Onder **Modulewijzer en modulehandleiding** op het tabblad Instellingen en delen vul je de gegevens van de module in: modulecode, studiejaar, studiefase, moduleleider, examinator(en), een inhoudelijke beschrijving en de literatuur (één per regel). Een lege regel in de beschrijving begint een nieuwe alinea. Met **Modulewijzer exporteren** zie je eerst een voorbeeld en kies je dan Word, PDF (via het printvenster) of Markdown.
 
 De modulewijzer zet alles op een rij: de modulegegevens met de studiepunten, elke leeruitkomst met haar succescriteria, de beschrijving, en onder **Beoordeling** een tabel met elke toets (toetsvorm, soort, week, weging, cesuur), de examinatoren en per toets de voorwaarden en de herkansing. Er komt geen AI aan te pas, en wat je leeg laat, staat er niet in.
 
@@ -134,7 +132,7 @@ Kies op een toolpagina met een leeruitkomstveld je cursus bij **Cursus**. LimeOn
 
 ## Een cursus opnieuw geven
 
-Geef je een cursus volgend studiejaar of in een ander semester opnieuw? Gebruik op het tabblad **Overzicht** **Kopiëren voor een nieuwe uitvoering**. Je kiest de naam van de kopie, het studiejaar, het semester of de periode en de startdatum. Leeruitkomsten, toetsen, lessen en rooster gaan mee. Delen, collega's die meewerken, gekoppeld werk en reviews gaan niet mee. De oude cursus blijft zoals hij is. De eigenaar en een mede-eigenaar kunnen kopiëren; de kopie is dan van jou. Je onderwijscontext gaat alleen mee als de cursus van jou is.
+Geef je een cursus volgend studiejaar of in een ander semester opnieuw? Gebruik op het tabblad **Instellingen en delen** **Kopiëren voor een nieuwe uitvoering**. Je kiest de naam van de kopie, het studiejaar, het semester of de periode en de startdatum. Leeruitkomsten, toetsen, lessen en rooster gaan mee. Delen, collega's die meewerken, gekoppeld werk en reviews gaan niet mee. De oude cursus blijft zoals hij is. De eigenaar en een mede-eigenaar kunnen kopiëren; de kopie is dan van jou. Je onderwijscontext gaat alleen mee als de cursus van jou is.
 
 Na het kopiëren opent het tabblad **Controle** van de kopie. Daar bedenk je wat er na de evaluatie van vorige keer anders moet, want ook wat toen niet goed liep, is meegekomen.
 

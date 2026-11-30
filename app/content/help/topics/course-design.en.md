@@ -1,0 +1,41 @@
+# How the design works
+
+A course opens on the **Design** tab: everything you design, on one page. Your learning outcomes are on the left, your lessons and tests per week on the right. What you rarely need, such as the study load, the schedule and sharing, is under **Settings and sharing**.
+
+## Your learning outcomes
+
+Each learning outcome shows in how many lessons and tests it comes back. When it says *in no lesson yet* or *no test yet*, your design has a gap there. The **Check** tab shows exactly what does not fit.
+
+## Every lesson is a card
+
+Under **Lessons and tests by week**, every lesson, assignment and test is a card in its week. Lessons without a week are at the bottom, under **No week**.
+
+On the card of a lesson you type right in the design. What you change saves itself: a text as soon as you leave the field, a choice at once. You then see *Saved*.
+
+- **Lesson goal:** what the student can do after this lesson, in one sentence.
+- **Move to week:** puts the lesson in another week, or under *No week*. This works with the keyboard too.
+- **Where:** on site or online. Leave it at *Not said*, and the delivery mode of the course applies.
+- **Contributes to:** the learning outcomes the lesson serves.
+- **More:** the title, the kind (lesson or assignment), the hours and the discipline.
+
+Below that are the methods of the lesson, the **Material** you made for it with the tools, and **Deepen with**: the tools that fit a lesson. A tool opens filled in for this lesson, and what you make comes back to the card.
+
+A test is a card too, with the learning outcomes it assesses, the blueprint, the documents and the tools to deepen it. You change a test with **Edit**.
+
+Below the weeks you add a new lesson or assignment, and a new test.
+
+## A method by goal
+
+With **Choose a method by goal** you first choose what you want to achieve, such as *Learning a skill* or *Applying knowledge*, or a learning strategy, such as *Retrieval Practice*. You then get methods from the fixed list, each with what students do, and put one in the lesson with **Add**. No AI is involved: it is a fixed table. If you want the AI to propose the whole build-up of the lesson, use **Have methods proposed** (see *Courses and the alignment spine*).
+
+Spaced practice is not a property of a method but of your planning: use a retrieval method on the material of earlier weeks.
+
+## Learning strategies in your design
+
+Beside your learning outcomes you see which of the six learning strategies your lessons use: retrieval practice, spaced practice, interleaving, dual coding, concrete examples, and elaboration. A learning strategy is about how a student takes in, processes and remembers the material. The six come from *The Pedagogical Promptbook*, appendix G, as in the tool *How actively do your students learn?*. Which method goes with which learning strategy is a first proposal by LimeOnIt, not a source.
+
+When a strategy says *not yet*, no lesson uses it. Below it you see how many lessons are on site and online.
+
+## Old links
+
+A link or bookmark to one of the five old tabs (Overview, Learning outcomes, Lessons and tests, Documents and sharing) still works: it opens the tab where that part is now.

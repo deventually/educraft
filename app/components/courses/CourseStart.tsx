@@ -71,7 +71,7 @@ export function CourseStart({
             <p className="font-medium text-slate-900">{s.blank.title}</p>
             <p className="mt-1 text-sm text-slate-600">{s.blank.body}</p>
             <Link
-              to={courseTabHref(courseId, "outcomes")}
+              to={courseTabHref(courseId, "design", "course-outcomes")}
               className="mt-2 inline-block text-sm font-medium text-violet-700 underline underline-offset-2"
             >
               {s.blank.cta}

@@ -45,8 +45,10 @@ describe("help registry — topics", () => {
   it("explains the schedule and what it fills in", () => {
     expect(getTopic("courses", "nl")).toContain("## Lesrooster");
     expect(getTopic("courses", "en")).toContain("## Schedule");
-    expect(getTopic("courses", "nl")).toContain("**Lesrooster** op het tabblad Overzicht");
-    expect(getTopic("courses", "en")).toContain("**Schedule** on the Overview tab");
+    expect(getTopic("courses", "nl")).toContain(
+      "**Lesrooster** op het tabblad Instellingen en delen",
+    );
+    expect(getTopic("courses", "en")).toContain("**Schedule** on the Settings and sharing tab");
   });
 
   it("explains the optional disciplines and how they set a lesson's length", () => {
@@ -121,22 +123,10 @@ describe("help registry — topics", () => {
     const nl = getTopic("courses", "nl");
     const en = getTopic("courses", "en");
     expect(nl).toContain("## De cursuspagina");
-    for (const tab of [
-      "Overzicht",
-      "Leeruitkomsten",
-      "Lessen en toetsen",
-      "Controle",
-      "Documenten en delen",
-    ])
+    for (const tab of ["Ontwerp", "Controle", "Instellingen en delen"])
       expect(nl).toContain(`**${tab}:**`);
     expect(en).toContain("## The course page");
-    for (const tab of [
-      "Overview",
-      "Learning outcomes",
-      "Lessons and tests",
-      "Check",
-      "Documents and sharing",
-    ])
+    for (const tab of ["Design", "Check", "Settings and sharing"])
       expect(en).toContain(`**${tab}:**`);
   });
 

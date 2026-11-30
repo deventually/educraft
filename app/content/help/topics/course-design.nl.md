@@ -1,0 +1,41 @@
+# Zo werkt het ontwerp
+
+Een cursus opent op het tabblad **Ontwerp**: alles wat je ontwerpt, op één blad. Links staan je leeruitkomsten, rechts je lessen en toetsen per week. Wat je zelden nodig hebt, zoals de studielast, het lesrooster en delen, staat onder **Instellingen en delen**.
+
+## Je leeruitkomsten
+
+Bij elke leeruitkomst zie je in hoeveel lessen en toetsen hij terugkomt. Staat er *nog in geen les* of *nog geen toets*, dan zit daar een gat in je ontwerp. Op het tabblad **Controle** staat precies wat er niet sluit.
+
+## Elke les is een kaart
+
+Onder **Lessen en toetsen per week** staat elke les, opdracht en toets als een kaart in zijn week. Lessen zonder week staan onderaan, bij **Zonder week**.
+
+Op de kaart van een les typ je meteen in het ontwerp. Wat je verandert, slaat vanzelf op: een tekst zodra je het veld verlaat, een keuze meteen. Je ziet dan *Opgeslagen*.
+
+- **Lesdoel:** wat de student na deze les kan, in één zin.
+- **Verplaats naar week:** zet de les in een andere week, of bij *Zonder week*. Dit werkt ook met het toetsenbord.
+- **Waar:** fysiek of online. Laat je het op *Niet gezegd* staan, dan geldt de contactvorm van de cursus.
+- **Draagt bij aan:** de leeruitkomsten waaraan de les bijdraagt.
+- **Meer:** de titel, de soort (les of opdracht), de uren en de discipline.
+
+Daaronder staan de werkvormen van de les, het **Materiaal** dat je ervoor maakte met de tools, en **Verdiep met**: de tools die bij een les passen. Een tool opent al ingevuld voor deze les, en wat je maakt komt terug op de kaart.
+
+Een toets is ook een kaart, met de leeruitkomsten die hij toetst, de toetsmatrijs, de documenten en de tools om hem te verdiepen. Een toets verander je met **Bewerken**.
+
+Onder de weken voeg je een nieuwe les of opdracht toe, en een nieuwe toets.
+
+## Een werkvorm bij een doel
+
+Met **Kies een werkvorm bij een doel** kies je eerst wat je wilt bereiken, zoals *Een handeling aanleren* of *Kennis toepassen*, of een leerstrategie, zoals *Ophalen uit het geheugen*. Je krijgt dan werkvormen uit de vaste lijst, elk met wat studenten doen, en zet er een met **Voeg toe** in de les. Er komt geen AI aan te pas: het is een vaste tabel. Wil je dat de AI de hele opbouw van de les voorstelt, gebruik dan **Werkvormen laten voorstellen** (zie *Cursussen en de rode draad*).
+
+Gespreid oefenen is geen eigenschap van een werkvorm, maar van je planning: zet een ophaalwerkvorm in over de stof van eerdere weken.
+
+## Leerstrategieën in je ontwerp
+
+Naast je leeruitkomsten zie je welke van de zes leerstrategieën je lessen gebruiken: ophalen uit het geheugen, gespreid oefenen, afwisselen, woord en beeld, concrete voorbeelden, en uitleggen en verbinden. Een leerstrategie gaat over hoe een student zelf stof begrijpt, verwerkt en onthoudt. De zes komen uit *The Pedagogical Promptbook*, bijlage G, net als in de tool *Hoe actief leren je studenten?*. Welke werkvorm bij welke leerstrategie hoort, is een eerste voorstel van LimeOnIt, geen bron.
+
+Staat er bij een leerstrategie *nog niet*, dan gebruikt geen enkele les hem. Eronder zie je hoeveel lessen fysiek en online zijn.
+
+## Oude links
+
+Een link of bladwijzer naar een van de vijf oude tabbladen (Overzicht, Leeruitkomsten, Lessen en toetsen, Documenten en delen) werkt nog: hij opent het tabblad waar het nu staat.

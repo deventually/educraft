@@ -12,6 +12,10 @@ export type { BloomLevel } from "./bloom";
 export const ACTIVITY_KINDS = ["lesson", "assignment"] as const;
 export type ActivityKind = (typeof ACTIVITY_KINDS)[number];
 
+/** Where a lesson takes place (design routes, step 4); absent means not said. */
+export const LESSON_PLACES = ["on-site", "online"] as const;
+export type LessonPlace = (typeof LESSON_PLACES)[number];
+
 export const ASSESSMENT_KINDS = ["formative", "summative"] as const;
 export type AssessmentKind = (typeof ASSESSMENT_KINDS)[number];
 
@@ -48,6 +52,8 @@ export interface Activity {
   disciplineId?: string;
   /** What happens in the lesson, in order: methods from the catalogue (`~/lib/methods`). */
   methods?: LessonMethod[];
+  /** On site or online, per lesson (step 4); absent means not said. */
+  place?: LessonPlace;
 }
 
 /** One method in a lesson: a catalogue id, never free text (BESLUIT-2026-11-30-6). */

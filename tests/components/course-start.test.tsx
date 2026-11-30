@@ -62,7 +62,7 @@ describe("CourseStart", () => {
     ).toBe("#course-import");
     expect(
       within(section).getByRole("link", { name: "Naar leeruitkomsten" }).getAttribute("href"),
-    ).toBe("/courses/c1?tab=outcomes");
+    ).toBe("/courses/c1#course-outcomes");
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 

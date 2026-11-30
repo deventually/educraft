@@ -45,10 +45,10 @@ export const courseDesign: Messages["courseDesign"] = {
   },
   later: "Later",
   laterHelp:
-    "You leave this proposal for now. The step stays here on Overview, and you can start it again at any time.",
+    "You leave this proposal for now. The step stays here on Design, and you can start it again at any time.",
   lessons: {
     added:
-      "{n} lessons and assignments added. You find them under Lessons and tests; from each lesson, Prepare a lesson takes it further.",
+      "{n} lessons and assignments added. You find them by week on Design; from each lesson, Prepare a lesson takes it further.",
     apply: "Add lessons",
     errors: {
       failed: "Could not propose a lesson series. Try again, or add the lessons yourself.",
