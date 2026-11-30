@@ -4,8 +4,10 @@ import { ArrowLeft } from "lucide-react";
 import type { Route } from "./+types/portfolio.$id.evidence";
 import { loadDossier, saveIntent } from "~/server/portfolio.server";
 import { privacyPageFor } from "~/server/privacyGate.server";
+import { pileNeeds, pileSorted } from "~/lib/portfolio/pile";
 import { LIMITS } from "~/lib/portfolio/schema";
 import { BatchEvidence } from "~/components/portfolio/BatchEvidence";
+import { PileNeeds, PileSorted } from "~/components/portfolio/PileNeeds";
 import { useFormToast } from "~/components/Toast";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
@@ -14,7 +16,10 @@ export function meta() {
   return [{ title: "BDB/BKE — LimeOnIt" }];
 }
 
-/** Evidence in one go: the framework the list needs and the room left in the dossier. */
+/**
+ * De stapel (BDB/BKE step 4): evidence in one go, with the framework the list needs and the room
+ * left in the dossier, then what the form still asks for and what is on the pile already.
+ */
 export async function loader({ request, params }: Route.LoaderArgs) {
   const { user, dossier } = await loadDossier(request, params.id);
   const d = dossier.data;
@@ -31,6 +36,8 @@ export async function loader({ request, params }: Route.LoaderArgs) {
       criteria: o.criteria.map((c) => ({ id: c.id, text: c.text })),
       requiredEvidence: o.requiredEvidence,
     })),
+    needs: pileNeeds(d),
+    sorted: pileSorted(d),
     // The overview before sending (anonymiseerpoort step 4) shows what the gate will replace.
     privacy: await privacyPageFor(user),
   };
@@ -96,6 +103,8 @@ export default function PortfolioEvidence({ loaderData }: Route.ComponentProps) 
         answer={actionData}
         privacy={loaderData.privacy}
       />
+      <PileNeeds outcomes={outcomes} needs={loaderData.needs} />
+      <PileSorted outcomes={outcomes} sorted={loaderData.sorted} />
     </div>
   );
 }

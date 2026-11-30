@@ -42,6 +42,8 @@ The **day plan** on the overview says about how many hours of work are left and 
 
 Open a learning outcome. Under **Add evidence**, paste text or take the text from a PDF or Word file. Choose the kind (lesson plan, observation, feedback, test material, analysis) and tick the criteria it belongs to. Don't have a piece yet? Add it without text: it is then *Still to come*.
 
+**The pile.** Have many files? Click *To the pile* on your dossier and put everything down in one go, even a whole folder. LimeOnIt proposes for each file the learning outcome, the criteria and the line of the required evidence it belongs to; you say in one list whether it is right. Below is *What your form still asks for*: what your form asks for as evidence and is not on the pile yet. If it asks for feedback from someone else, *Ask for it* prepares a request with one point per criterion from your form. Change it and copy it; LimeOnIt sends nothing. What is sorted already is folded away under *Sorted*.
+
 Other evidence you already have:
 
 - **My work:** anything you made in LimeOnIt before, with *Add to dossier*.

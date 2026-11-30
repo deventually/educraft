@@ -74,6 +74,19 @@ describe("evidence in one go — the page", () => {
     });
   });
 
+  it("loads what the form still asks for and what is on the pile (de stapel)", async () => {
+    const mine = await repo.createDossier("teacher-b", "B", confirmed());
+    const page = await route.loader({
+      request: new Request("http://localhost/x"),
+      params: { id: mine.id },
+    } as never);
+    expect(page.needs).toEqual([{ outcomeId: LU, line: "Opname van de les", feedback: false }]);
+    expect(page.sorted).toEqual({
+      count: 1,
+      groups: [{ outcomeId: LU, titles: ["Feedback werkplekbegeleider"] }],
+    });
+  });
+
   it("is a 404 for someone else's dossier", async () => {
     const theirs = await repo.createDossier("someone-else", "X", confirmed());
     await expect(

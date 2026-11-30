@@ -1,7 +1,7 @@
 /** Quotes from feedback per criterion (BDB/BKE): proposed by LimeOnIt, chosen by the candidate. */
 export const portfolioQuotes = {
   back: "Terug naar je dossier",
-  batchLink: "Bewijs in één keer",
+  batchLink: "De stapel",
   chosen: "Gekozen",
   chosenNone: "Nog geen citaten gekozen.",
   criterion: "{outcome} · criterium {n}",
@@ -9,7 +9,7 @@ export const portfolioQuotes = {
   dropped: "{n} voorstellen weggelaten: ze stonden niet letterlijk in de feedback.",
   droppedOne: "1 voorstel weggelaten: het stond niet letterlijk in de feedback.",
   empty:
-    "Je dossier heeft nog geen feedback van een ander. Voeg de antwoorden op je feedbackvragen toe als bewijs met de soort Feedback, bijvoorbeeld via Bewijs in één keer.",
+    "Je dossier heeft nog geen feedback van een ander. Voeg de antwoorden op je feedbackvragen toe als bewijs met de soort Feedback, bijvoorbeeld via de stapel.",
   errors: {
     empty: "Dit stuk heeft nog geen tekst. Plak eerst de antwoorden erin.",
     failed: "Het voorstel kon niet gelezen worden. Probeer het opnieuw.",

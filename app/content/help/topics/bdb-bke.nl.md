@@ -42,6 +42,8 @@ Het **dagplan** op het overzicht zegt hoeveel uur werk er nog ongeveer is en ver
 
 Open een leeruitkomst. Bij **Bewijs toevoegen** plak je tekst of haal je de tekst uit een PDF- of Word-bestand. Kies de soort (lesvoorbereiding, observatie, feedback, toetsmateriaal, analyse) en vink aan bij welke criteria het hoort. Heb je een stuk nog niet, zet het dan zonder tekst klaar: het heet dan *Volgt nog*.
 
+**De stapel.** Heb je veel bestanden, klik dan op je dossier op *Naar de stapel* en leg alles in één keer neer, ook een hele map. LimeOnIt stelt per bestand voor bij welke leeruitkomst, welke criteria en welke regel van het verplicht bewijs het hoort; jij zegt in één lijst of het klopt. Daaronder staat *Dit vraagt je formulier nog*: wat je formulier als bewijs vraagt en nog niet op de stapel ligt. Vraagt het om feedback van een ander, dan zet *Vraag erom* een verzoek klaar met één punt per criterium uit je formulier. Pas het aan en kopieer het; LimeOnIt verstuurt niets. Wat al ingedeeld is, staat ingeklapt onder *Ingedeeld*.
+
 Ander bewijs dat je al hebt:
 
 - **Mijn werk:** alles wat je eerder in LimeOnIt maakte, met *Toevoegen aan dossier*.

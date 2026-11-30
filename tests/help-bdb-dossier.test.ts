@@ -39,4 +39,23 @@ describe("help topic bdb-bke: your dossier and handing in", () => {
     expect(nl).not.toContain("tabblad *Schrijven*");
     expect(en).not.toContain("*Write* tab");
   });
+
+  it("explains de stapel: put everything down, what the form still asks, a request to copy", () => {
+    const nl = getTopic("bdb-bke", "nl") ?? "";
+    const en = getTopic("bdb-bke", "en") ?? "";
+    for (const s of [
+      "**De stapel.**",
+      "*Dit vraagt je formulier nog*",
+      "*Vraag erom*",
+      "LimeOnIt verstuurt niets",
+    ])
+      expect(nl, s).toContain(s);
+    for (const s of [
+      "**The pile.**",
+      "*What your form still asks for*",
+      "*Ask for it*",
+      "LimeOnIt sends nothing",
+    ])
+      expect(en, s).toContain(s);
+  });
 });
