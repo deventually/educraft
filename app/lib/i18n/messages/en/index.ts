@@ -60,6 +60,7 @@ import { portfolioRehearsal } from "./portfolioRehearsal";
 import { portfolioRoute } from "./portfolioRoute";
 import { portfolioStart } from "./portfolioStart";
 import { portfolioVoice } from "./portfolioVoice";
+import { portfolioWorksheet } from "./portfolioWorksheet";
 import { privacy } from "./privacy";
 import { programmes } from "./programmes";
 import { projects } from "./projects";
@@ -148,6 +149,7 @@ export const en: Messages = {
   portfolioRoute,
   portfolioStart,
   portfolioVoice,
+  portfolioWorksheet,
   privacy,
   programmes,
   projects,

@@ -14,7 +14,7 @@ test.use({ storageState: storageStateOf("admin") });
 test("asks who gave the feedback and shows what goes to the AI first", async ({ page }) => {
   const csp = watchCsp(page);
   await page.goto("/portfolio");
-  await page.getByRole("link", { name: E2E_DOSSIER }).first().click();
+  await page.getByRole("link", { name: E2E_DOSSIER, exact: true }).first().click();
   await page.waitForURL(/\/portfolio\/[^/?]+$/);
   await page.getByRole("link", { name: "Citaten uit feedback" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Citaten uit feedback");

@@ -249,10 +249,23 @@ describe("help registry — topics", () => {
   it("explains the tabs of the dossier and of each learning outcome", () => {
     const nl = getTopic("bdb-bke", "nl");
     expect(nl).toContain("**Tabbladen.**");
-    expect(nl).toContain("Overzicht, Bewijs, Hoofdstuk en Beoordelen");
+    expect(nl).toContain("twee: Werkblad en Bewijs");
+    expect(nl).not.toMatch(/tabblad Hoofdstuk|tabblad Beoordelen/);
     const en = getTopic("bdb-bke", "en");
     expect(en).toContain("**Tabs.**");
-    expect(en).toContain("Overview, Evidence, Chapter and Assessment");
+    expect(en).toContain("two: Worksheet and Evidence");
+    expect(en).not.toMatch(/Chapter tab|Assessment tab/);
+  });
+
+  it("explains the worksheet: the chapter beside the criteria, through the assessor's eyes", () => {
+    const nl = getTopic("bdb-bke", "nl");
+    expect(nl).toContain("**Werkblad.**");
+    expect(nl).toContain("Door de bril van je assessor");
+    expect(nl).toContain("Ik vind dit aangetoond");
+    const en = getTopic("bdb-bke", "en");
+    expect(en).toContain("**Worksheet.**");
+    expect(en).toContain("Through your assessor's eyes");
+    expect(en).toContain("I think this is shown");
   });
 
   it("explains guided writing per part of the chapter (BDB step 6)", () => {

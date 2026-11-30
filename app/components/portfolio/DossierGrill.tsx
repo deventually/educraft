@@ -144,7 +144,7 @@ export function DossierGrill({
                   </ol>
                 )}
                 <Link
-                  to={outcomeHref(dossierId, o.outcomeId, "chapter")}
+                  to={outcomeHref(dossierId, o.outcomeId, "overview")}
                   className="mt-3 inline-block text-sm font-medium text-violet-700 underline underline-offset-2"
                 >
                   {fmt(t.toChapter, { outcome: o.label })}

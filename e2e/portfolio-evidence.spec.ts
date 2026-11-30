@@ -20,7 +20,7 @@ const file = (name: string, text: string) => ({
 test("adds several files as evidence in one list, by keyboard", async ({ page }) => {
   const csp = watchCsp(page);
   await page.goto("/portfolio");
-  await page.getByRole("link", { name: E2E_DOSSIER }).first().click();
+  await page.getByRole("link", { name: E2E_DOSSIER, exact: true }).first().click();
   await page.waitForURL(/\/portfolio\/[^/?]+$/);
   await page.getByRole("link", { name: "Bewijs in één keer toevoegen" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bewijs in één keer toevoegen");
