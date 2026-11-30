@@ -15,7 +15,7 @@ test("the worksheet shows the criteria beside the chapter and saves a tick by ke
 }) => {
   const csp = watchCsp(page);
   await page.goto("/portfolio");
-  await page.getByRole("link", { name: E2E_DOSSIER }).first().click();
+  await page.getByRole("link", { name: E2E_DOSSIER, exact: true }).first().click();
   await page.waitForURL(/\/portfolio\/[^/?]+$/);
   await page.goto(`${new URL(page.url()).pathname}/outcome/e2e-lu1`);
 

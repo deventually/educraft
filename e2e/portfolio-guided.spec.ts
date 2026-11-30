@@ -6,15 +6,15 @@ import { storageStateOf } from "./users";
 test.use({ storageState: storageStateOf("admin") });
 
 /**
- * Guided writing (BDB/BKE plan, step 6) on the chapter tab: every part with its questions,
+ * Guided writing (BDB/BKE plan, step 6) on the worksheet: every part with its questions,
  * answer fields reachable by keyboard and labelled by their question, axe finds nothing, and
  * nothing scrolls sideways at 320px. Saving the chapter keeps an answer typed beside it, and
  * focus with the save button.
  */
-test("the chapter tab guides writing part by part, by keyboard", async ({ page }) => {
+test("the worksheet guides writing part by part, by keyboard", async ({ page }) => {
   const csp = watchCsp(page);
   await page.goto("/portfolio");
-  await page.getByRole("link", { name: E2E_DOSSIER }).first().click();
+  await page.getByRole("link", { name: E2E_DOSSIER, exact: true }).first().click();
   await page.waitForURL(/\/portfolio\/[^/?]+$/);
   await page.goto(`${new URL(page.url()).pathname}/outcome/e2e-lu1`);
 
