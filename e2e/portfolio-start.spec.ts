@@ -42,8 +42,10 @@ test("a new dossier walks through the start wizard", async ({ page }) => {
   await expect(page.getByText(/werkdag(en)? van 4 uur/)).toBeVisible();
   await expectNoAxeViolations(page);
 
-  // The overview carries the same plan; its rates open by keyboard.
+  // The dossier carries the same plan under More; its rates open by keyboard.
   await page.getByRole("link", { name: "Klaar, naar je dossier" }).click();
+  await expect(page.getByText(/Vandaag · ongeveer \d+ minuten/)).toBeVisible();
+  await page.getByText("Meer: alles wat je zelden nodig hebt").click();
   const plan = page.getByRole("region", { name: "Dagplan" });
   await expect(plan).toBeVisible();
   await plan.getByText("Hoe LimeOnIt rekent").focus();

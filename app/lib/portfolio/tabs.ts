@@ -7,8 +7,13 @@
  * way an assessor reads them. Adding evidence has its own tab. A link to a tab that is gone
  * (the old chapter and assessment tabs) opens the worksheet.
  */
-export const DOSSIER_TABS = ["overview", "write", "finish"] as const;
+export const DOSSIER_TABS = ["overview", "finish", "write"] as const;
 export type DossierTab = (typeof DOSSIER_TABS)[number];
+/**
+ * The tabs in the dossier's tab bar (BDB/BKE steps 3 and 6): "Je dossier" and "Inleveren". Grill
+ * me over the whole dossier ("write") keeps its address and is reached from More.
+ */
+export const DOSSIER_NAV_TABS = ["overview", "finish"] as const satisfies readonly DossierTab[];
 
 export const OUTCOME_TABS = ["overview", "evidence"] as const;
 export type OutcomeTab = (typeof OUTCOME_TABS)[number];

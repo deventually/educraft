@@ -2,9 +2,9 @@
 
 Deze handleiding neemt je stap voor stap mee, van een leeg dossier tot de documenten die je inlevert. Reken op een paar werkdagen als je praktijkmateriaal (lessen, feedback, een afgenomen toets) al grotendeels klaarligt.
 
-**Voortgang.** Bovenaan je dossier zie je hoe ver je bent: eerst het kader, dan elke leeruitkomst apart, dan afronden. De knop *Volgende stap* brengt je naar wat nu aan de beurt is; elke stap in de lijst is ook een link, als je zelf de diepte in wilt. Per leeruitkomst houdt LimeOnIt vier mijlpalen bij: Bewijs, Hoofdstuk, Laten beoordelen en Aangetoond. Zo kan LU1 al klaar zijn terwijl LU4 nog op een afgenomen toets wacht. *Laten beoordelen* telt het oordeel van de coach mee, maar ook wat jij zelf al op *Aangetoond* zette: de coach is een hulp, geen verplichting.
+**Vandaag.** Bovenaan je dossier staat één kaart *Vandaag*: de volgende stap en ongeveer hoe lang die duurt, met een knop die je er meteen heen brengt. Eerst je kader, dan wat in je tekst nog open staat, je eigen oordeel waar de coach een criterium aangetoond vindt, een hoofdstuk dat de coach nog niet las, bewijs dat je formulier vraagt, en de volgende leeruitkomst. Onder *Liever iets anders doen?* staan twee andere stappen. Daaronder staan je leeruitkomsten, elk met één blokje per criterium: leeg, bewijs of tekst, de coach ziet het, of jij vindt het aangetoond. Het kader, de planning met het dagplan, hoe je de coach gebruikt, *Grill me over het hele dossier*, citaten uit feedback en een leeruitkomst apart exporteren staan onder *Meer*.
 
-**Tabbladen.** Je dossier heeft twee tabbladen: Overzicht (je voortgang en je leeruitkomsten) en Afronden (de check of je kunt inleveren, de export en je bronnen). Elke leeruitkomst heeft er twee: Werkblad en Bewijs. Op het werkblad schrijf je; op Bewijs voeg je bewijs toe en koppel je het. De mijlpalen en *Los op* brengen je meteen naar de goede plek.
+**Tabbladen.** Je dossier heeft twee tabbladen: *Je dossier* (Vandaag, je leeruitkomsten, de stapel en *Meer*) en *Inleveren* (wat nog open staat, oefenen en downloaden). Elke leeruitkomst heeft er twee: Werkblad en Bewijs. Op het werkblad schrijf je; op Bewijs voeg je bewijs toe en koppel je het. *Vandaag* en *Los op* brengen je meteen naar de goede plek.
 
 **Werkblad.** Een leeruitkomst opent op het werkblad: links je hoofdstuk, rechts *Door de bril van je assessor*, elk criterium zoals een assessor het leest. Per criterium zie je drie dingen op een rij: is er bewijs, staat het in je tekst, en wat vond de coach. Daaronder staat het advies van de coach: het citaat uit je tekst (met *Laat zien in mijn tekst* spring je ernaartoe), wat ontbreekt en hoe je van aangetoond naar goed komt. Onderaan elk criterium staat *Ik vind dit aangetoond*: één vinkje, dat zichzelf bewaart. De coach adviseert; alleen jouw vinkje telt. Je hoofdstuk bewaart zichzelf: even nadat je stopt met typen, en meteen als je het tekstvak verlaat. Onder je tekst zie je of alles bewaard is.
 
@@ -86,7 +86,7 @@ Per leeruitkomst schrijf je één hoofdstuk. De woordenteller loopt mee, met het
 
 ## Stap 5: rond af
 
-1. **Klaar om in te leveren?** De check onderaan je dossier zegt per punt groen, oranje of rood, met *Los op* naar de plek waar je het oplost. Een paar punten vink je zelf af, zoals "geen namen van studenten in je bewijs".
+1. **Klaar om in te leveren?** Op het tabblad *Inleveren* zie je alleen wat nog open staat, rood of oranje, met *Los op* naar de plek waar je het oplost. Wat in orde is, staat ingeklapt. Een paar punten vink je zelf af, zoals "geen namen van studenten in je bewijs".
 2. **Beoordeel het hele dossier.** Alle hoofdstukken in één keer, met per leeruitkomst een overzicht.
 3. **AI-verantwoording.** Heb je de coach of het opstellen gebruikt, zet dan bij de export de verantwoording aan. Is die verplicht bij je hogeschool, dan zegt de check dat.
 4. **Download.** Als Word of als PDF: titelpagina, een hoofdstuk per leeruitkomst, de AI-verantwoording als je die aanzet, de literatuurlijst (alfabetisch) en je bewijs als bijlagen.
