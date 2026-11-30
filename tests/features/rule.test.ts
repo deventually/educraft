@@ -68,8 +68,8 @@ describe("the feature register (P28.3)", () => {
       ["portfolio", "request"],
       ["courses", "on"],
       ["courseDesign", "on"],
-      // The AI's methods for a lesson: on request until measured (BESLUIT-2026-11-30-5).
-      ["lessonMethods", "request"],
+      // The AI's methods for a lesson: on after a good measurement (BESLUIT-2026-11-30-5).
+      ["lessonMethods", "on"],
       ["roleAgents", "on"],
       ["utilities", "on"],
       ["pilotCheckin", "on"],

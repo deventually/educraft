@@ -2,8 +2,7 @@ import { expect, test } from "@playwright/test";
 import { expectNoAxeViolations, watchCsp } from "./helpers";
 import { storageStateOf } from "./users";
 
-// Proposing methods is on request until measured (BESLUIT-2026-11-30-5): the admin has it.
-test.use({ storageState: storageStateOf("admin") });
+test.use({ storageState: storageStateOf("teacher") });
 
 /**
  * A lesson offers to propose its methods: the disclosure opens by keyboard, the form asks the

@@ -3,7 +3,7 @@ import { getTopic } from "~/lib/help/registry";
 
 /** The design routes, first route step: the AI proposes the methods of one lesson. */
 describe("help topic courses: methods of a lesson", () => {
-  it("explains the proposal, the fixed list, the reasons and that it is on request", () => {
+  it("explains the proposal, the fixed list, the reasons and how to switch it off", () => {
     const nl = getTopic("courses", "nl") ?? "";
     const en = getTopic("courses", "en") ?? "";
     expect(nl).toContain("## Werkvormen bij een les");
@@ -13,7 +13,7 @@ describe("help topic courses: methods of a lesson", () => {
       "vaste lijst van vijftig werkvormen",
       "**Waarom?**",
       "Voorstel van de app, zonder bron",
-      "op aanvraag",
+      "per team uitzetten",
       "*Les voorbereiden*",
       "**Zelf een werkvorm toevoegen**",
     ])
@@ -23,7 +23,7 @@ describe("help topic courses: methods of a lesson", () => {
       "fixed list of fifty methods",
       "**Why?**",
       "A proposal of the app, without a source",
-      "on request",
+      "switch it off per team",
       "*Prepare a lesson*",
       "**Add a method yourself**",
     ])

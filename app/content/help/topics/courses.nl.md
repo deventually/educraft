@@ -42,7 +42,7 @@ Onder **Waarom?** staat bij elke werkvorm één zin waarom hij hier past, en waa
 
 Met **Zelf een werkvorm toevoegen** kies je zelf een werkvorm uit de lijst en zet je die achteraan in de les, met minuten als je wilt; met **Verwijderen** haal je er een weg. Dat kan altijd, ook zonder AI. Een les heeft hooguit acht werkvormen; de AI stelt er hooguit zes voor, ook in een lange les.
 
-Dit onderdeel staat voorlopig op aanvraag: de beheerder heeft het, en zet het voor docenten aan zodra de meting van de voorstellen goed is.
+Het voorstel van de AI is een eigen onderdeel, *Werkvormen voorstellen met AI*. Het staat aan; een beheerder kan het per team uitzetten. Zelf werkvormen toevoegen blijft dan gewoon werken.
 
 ## Voortgang
 

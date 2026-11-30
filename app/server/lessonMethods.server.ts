@@ -1,6 +1,6 @@
 /**
  * Proposing the methods of one lesson (the design routes, BESLUIT-2026-11-30-1), the server half:
- * its own switch (on request until its measurement is good, BESLUIT-2026-11-30-5), the quota,
+ * its own switch (on after a good measurement, BESLUIT-2026-11-30-5), the quota,
  * the model call with the course's context, the checks of `app/lib/courses/designMethods.ts`, one retry. Only the lesson length the teacher
  * typed is kept before the call; the methods are a PROPOSAL until `apply-methods` sets what the
  * teacher ticks on the lesson.

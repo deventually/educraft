@@ -101,7 +101,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     privacy: await privacyPageFor(user),
     // The course wizard (switched off by the admin: only the document and an empty start).
     courseDesign: await isFeatureOn(user, "courseDesign"),
-    // The AI's methods for a lesson: on request until measured (BESLUIT-2026-11-30-5).
+    // The AI's methods for a lesson: its own switch (BESLUIT-2026-11-30-5).
     lessonMethods: await isFeatureOn(user, "lessonMethods"),
     tools: await courseToolsFor(user),
     // The Monday of each course week (P22.1), or null without a start date.

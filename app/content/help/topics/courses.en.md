@@ -42,7 +42,7 @@ Under **Why?** each method has one sentence on why it fits here, and what that r
 
 With **Add a method yourself** you choose a method from the list and put it at the end of the lesson, with minutes if you like; **Remove** takes one out. That always works, also without AI. A lesson has at most eight methods; the AI proposes at most six, also in a long lesson.
 
-For now this part is on request: the administrator has it, and switches it on for teachers once the measurement of the proposals is good.
+The AI's proposal is a part of its own, *Propose methods with AI*. It is on; an administrator can switch it off per team. Adding methods yourself keeps working then.
 
 ## Progress
 
