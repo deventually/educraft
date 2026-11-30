@@ -15,7 +15,8 @@ const choice = "rounded-md border border-slate-200 p-3";
 /**
  * How an empty course starts (the course wizard): design it in broad outline (the AI proposes
  * learning outcomes from a short description), start from a document (the import below), or
- * start empty. `design` is false when the admin switched the wizard off.
+ * start empty. `design` is false when the admin switched the wizard off. A course that already
+ * has its story (told on Start, design routes step 5) opens on the design form.
  */
 export function CourseStart({
   courseId,
@@ -46,7 +47,7 @@ export function CourseStart({
         <ul className="space-y-3">
           {design && (
             <li className={choice}>
-              <details open={!!proposal || !!notes}>
+              <details open={!!proposal || !!notes || !!data.description}>
                 <summary className="cursor-pointer">
                   <span className="font-medium text-slate-900">{s.design.title}</span>
                   <span className="mt-1 block text-sm text-slate-600">{s.design.body}</span>
