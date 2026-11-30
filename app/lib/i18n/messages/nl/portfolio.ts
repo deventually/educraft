@@ -19,7 +19,7 @@ export const portfolio = {
     },
     evidenceNeeded: "Nog nodig als bewijs",
     gap: "Wat ontbreekt",
-    needsChapter: "Sla eerst je hoofdstuk op; dan kan de coach het lezen.",
+    needsChapter: "Schrijf eerst iets in je hoofdstuk; dan kan de coach het lezen.",
     needsConfirm: "De coach beoordeelt op jouw kader. Bevestig dat eerst.",
     pending: "De coach leest je hoofdstuk. Dit duurt meestal een halve minuut.",
     quote: "Uit je hoofdstuk",
@@ -223,7 +223,6 @@ export const portfolio = {
     refreshed: "Opnieuw opgehaald uit de cursus.",
     removeEvidence: "Bewijs verwijderen",
     removeEvidenceBody: "Dit bewijsstuk wordt uit het dossier verwijderd.",
-    saveChapter: "Hoofdstuk opslaan",
     saveEvidence: "Bewijs opslaan",
     strongLevel: "Sterker: {text}",
     unlinkedTitle: "Nog niet gekoppeld bewijs",
@@ -247,7 +246,7 @@ export const portfolio = {
     empty: "Geen open voorstellen.",
     failed: "De proeflezer gaf geen bruikbaar antwoord. Probeer het over een moment opnieuw.",
     intro:
-      "De proeflezer kijkt naar taal en vorm van je opgeslagen hoofdstuk: spelling, zinsbouw, ik-vorm, herhaling en APA-notatie. Elk voorstel neem je zelf over of niet; de inhoud beoordeelt de coach.",
+      "De proeflezer kijkt naar taal en vorm van je hoofdstuk: spelling, zinsbouw, ik-vorm, herhaling en APA-notatie. Elk voorstel neem je zelf over of niet; de inhoud beoordeelt de coach.",
     issue: {
       apa: "APA",
       consistency: "Consistentie",

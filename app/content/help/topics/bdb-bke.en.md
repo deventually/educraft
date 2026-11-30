@@ -6,7 +6,7 @@ This guide takes you step by step from an empty dossier to the documents you han
 
 **Tabs.** Your dossier has two tabs: Overview (your progress and your learning outcomes) and Finish (the check whether you can hand in, the export and your sources). Each learning outcome has two: Worksheet and Evidence. On the worksheet you write; on Evidence you add evidence and link it. The milestones and *Fix it* take you straight to the right place.
 
-**Worksheet.** A learning outcome opens on its worksheet: your chapter on the left, on the right *Through your assessor's eyes*, every criterion the way an assessor reads it. Per criterion you see three things in a row: is there evidence, is it in your text, and what did the coach find. Below that is the coach's advice: the quote from your text (*Show in my text* takes you there), what is missing and how to get from shown to good. At the bottom of each criterion is *I think this is shown*: one tick, which saves itself. The coach advises; only your tick counts.
+**Worksheet.** A learning outcome opens on its worksheet: your chapter on the left, on the right *Through your assessor's eyes*, every criterion the way an assessor reads it. Per criterion you see three things in a row: is there evidence, is it in your text, and what did the coach find. Below that is the coach's advice: the quote from your text (*Show in my text* takes you there), what is missing and how to get from shown to good. At the bottom of each criterion is *I think this is shown*: one tick, which saves itself. The coach advises; only your tick counts. Your chapter saves itself: a moment after you stop typing, and at once when you leave the text field. Below your text you see whether everything is saved.
 
 **Required evidence.** At the top of the Evidence tab is what the form asks for as evidence for this learning outcome, as a checklist. Link each line to the piece of evidence that belongs to it. When LimeOnIt already finds a piece of the right kind, it says *Check* and you confirm with *Yes, this belongs here*; otherwise you choose a piece yourself or add new evidence. Feedback a tool made never counts as feedback from your mentor or a fellow student. The Evidence milestone counts the list too.
 
@@ -75,7 +75,7 @@ Thinking aids for writing (Socratic partner, conversation with a theorist) help 
 
 You write one chapter per learning outcome. The word counter runs along, with your form's maximum, and counts the open spots still in your text.
 
-- **Let the coach read along.** The coach reads your chapter as a strict assessor and says per criterion *shown*, *partly* or *not yet*, with a literal quote from your text, what is missing and how to make it stronger. Quotes that are not really in your text and sources not in your list are filtered out. The advice appears per criterion on the worksheet. Save your chapter first.
+- **Let the coach read along.** The coach reads your chapter as a strict assessor and says per criterion *shown*, *partly* or *not yet*, with a literal quote from your text, what is missing and how to make it stronger. Quotes that are not really in your text and sources not in your list are filtered out. The advice appears per criterion on the worksheet.
 - **Proofread.** Proposals for spelling, sentence structure, first person, repetition and APA, each with the sentence as it is now and a better version. *Take over* replaces exactly that sentence, *Ignore* removes the proposal.
 - **Write part by part.** Above your text, the worksheet lists the parts of your chapter: the outline from your form, or one per criterion when your form gives none. At a part, click *Ask me questions*. The coach asks two to four questions about your own practice, about what the criteria ask and your evidence does not show yet. Answer them briefly, in your own words; your answers are saved with your chapter. Nothing filled in yet and want other questions? Click *Other questions*. Want everything on one screen? Click *Ask all questions* at the top: the coach thinks of the questions for every part at once, and you answer them in one go.
 - **Have paragraphs drafted (a choice).** Under *How do you want to use the coach?*, choose feedback and paragraphs. Each part with questions then has *Make a paragraph of it*: LimeOnIt writes that part from your answers and your linked evidence and puts it under the part's heading in your chapter. At the bottom is *Draft the chapter*: LimeOnIt then writes every part not yet in your chapter, one by one and in order, each with the text before it. It takes a moment, but the text is as good as part by part. What is missing shows as `[to add: …]`; you fill in those spots yourself. If you choose feedback only, your answers stay beside your text and you write yourself.
@@ -123,7 +123,7 @@ Open spots stay open spots. Your appendices are not read back; they stay as they
 
 ## Frequently asked questions
 
-**The coach does nothing.** Confirm the framework first and save your chapter.
+**The coach does nothing.** Confirm the framework first and write something in your chapter.
 
 **"Answer a question or link evidence first."** Drafting a paragraph only works with your own answers or your own evidence as the source.
 

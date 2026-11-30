@@ -237,9 +237,10 @@ export default function PortfolioOutcome({ loaderData }: Route.ComponentProps) {
             <ToolHints hints={chapterTools} step="chapter" className="mt-3" />
             <CourseFacts view={courseFacts} />
             <div className="mt-3">
-              {/* Keyed on the saved text and questions: a drafted paragraph or new questions reload it. */}
+              {/* Keyed on the questions: new questions reload the answers. The editor takes new
+                  text from the server itself, so saving never reloads it under the cursor. */}
               <ChapterEditor
-                key={`${chapter.length}:${chapter.slice(-40)}:${guided.map((g) => g.questions.length).join()}`}
+                key={guided.map((g) => g.questions.length).join()}
                 outcomeId={outcome.id}
                 defaultValue={chapter}
                 maxWords={maxWords}
