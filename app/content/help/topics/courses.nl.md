@@ -34,6 +34,16 @@ Is het voorstel niet wat je zoekt, schrijf dan bij **Wat moet er anders?** wat j
 
 Heeft je cursus leeruitkomsten en toetsen maar nog geen lessen, dan staat bovenaan het Overzicht **Volgende stap: de lessenreeks**. De AI stelt per week lessen en opdrachten voor, elk met een titel, een lesdoel van één zin en de leeruitkomsten waaraan de les bijdraagt, zo dat elke leeruitkomst aan bod komt vóór de toets die hem toetst. Hoeveel lessen er per week komen, volgt uit je lesrooster: het aantal lesmomenten per week, of bij disciplines de uren per week van elke discipline. Staan weken en lesmomenten nog niet in je lesrooster, dan vraagt de stap ernaar. Bij **Wensen voor de planning** zet je wat de AI moet weten, zoals een projectweek. Komt een leeruitkomst in geen les, of pas na zijn toets, dan staat dat boven de lessen. Je vinkt aan welke lessen erin komen en past ze aan; daarna werk je elke les uit met *Les voorbereiden*.
 
+## Werkvormen bij een les
+
+Bij elke les op het tabblad met lessen en toetsen staat **Werkvormen laten voorstellen**. De AI stelt dan de opbouw van die ene les voor: drie tot zes werkvormen uit een vaste lijst van vijftig werkvormen, in de volgorde van de les, elk met het aantal minuten, een paar woorden over waar het in deze les over gaat en de leerstrategieën die de werkvorm gebruikt. De AI gaat uit van het lesdoel, de leeruitkomsten van de les, de toetsen daarvan en de lessen uit eerdere weken: de les begint met ophalen wat studenten al weten, studenten doen meer dan ze luisteren, en de les sluit af met een werkvorm die laat zien of het gelukt is. Staat de lesduur nog niet in je lesrooster, dan vraagt het formulier ernaar. Bij **Wensen voor deze les** zet je wat de AI moet weten, zoals "meer samenwerken" of "geen groepswerk".
+
+Onder **Waarom?** staat bij elke werkvorm één zin waarom hij hier past, en waarop die reden rust: het lesdoel, een leeruitkomst, een toets, de leerstrategie van de werkvorm, je wens of je onderwijscontext. Rust de reden op niets van je cursus, dan staat er *Voorstel van de app, zonder bron*. Een reden die zelf onderzoek, een auteur, een jaartal of een link noemt, gooit LimeOnIt weg: zo komt er geen verzonnen bron bij je terecht. Duurt het voorstel langer dan de les, dan staat dat erboven. Je vinkt aan welke werkvormen in de les komen, past de minuten en de omschrijving aan en kiest **In de les zetten**; wat de les al had, wordt vervangen. De inhoud van de les werk je daarna uit met *Les voorbereiden*.
+
+Met **Zelf een werkvorm toevoegen** kies je zelf een werkvorm uit de lijst en zet je die achteraan in de les, met minuten als je wilt; met **Verwijderen** haal je er een weg. Dat kan altijd, ook zonder AI. Een les heeft hooguit acht werkvormen; de AI stelt er hooguit zes voor, ook in een lange les.
+
+Het voorstel van de AI is een eigen onderdeel, *Werkvormen voorstellen met AI*. Het staat aan; een beheerder kan het per team uitzetten. Zelf werkvormen toevoegen blijft dan gewoon werken.
+
 ## Voortgang
 
 Bovenaan het tabblad Overzicht staat de **Voortgang**: hoeveel stappen van je cursus klaar zijn. De stappen volgen *backwards design*, dus je begint bij het einddoel en werkt terug naar de lessen:

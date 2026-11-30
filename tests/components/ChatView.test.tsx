@@ -54,6 +54,10 @@ vi.mock("~/lib/i18n/useT", async () => {
         course: "Course",
         noCourse: "No course",
         courseHint: "Fills in its learning outcomes and links the result to it.",
+        formKnown: "Already filled in",
+        formKnownDone: "Done",
+        formKnownEdit: "Change",
+        formMore: "More",
       },
       chat: {
         send: "Send",
@@ -757,6 +761,8 @@ describe("ChatView — course (P20, 20.4)", () => {
       </MemoryRouter>,
     );
     await user.selectOptions(screen.getByRole("combobox", { name: "Course" }), "c1");
+    expect(screen.getByText(/Learning outcome.*: Explains photosynthesis/)).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Change" }));
     expect(screen.getByLabelText(/Learning outcome/)).toHaveValue("- Explains photosynthesis");
     expect((await axe(container)).violations).toEqual([]);
 

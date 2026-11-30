@@ -42,9 +42,9 @@ import { type Course, updateCourse } from "./repositories/courses.server";
 import { getProfile } from "./repositories/profiles.server";
 
 /** `notReady`: step 2 needs outcomes and no tests, step 3 tests and no lessons. */
-type CourseDesignError = "invalid" | "quota" | "failed" | "nothing" | "notReady";
+export type CourseDesignError = "invalid" | "quota" | "failed" | "nothing" | "notReady";
 
-type DesignResult<P> =
+export type DesignResult<P> =
   | { ok: true; proposal: P; clipped: boolean }
   /** `notes`: what the AI still needs, when the description said too little. */
   | { ok: false; error: CourseDesignError; notes?: string };
@@ -69,7 +69,7 @@ export type CourseDesignActionResult =
 const EVENT = "course-design";
 
 /** The owner's context profile, also when an editor works on the course (as `coursePack`). */
-async function courseContext(course: Course, locale: Locale): Promise<string> {
+export async function courseContext(course: Course, locale: Locale): Promise<string> {
   const profile = course.contextProfileId
     ? await getProfile(course.ownerId, course.contextProfileId)
     : null;
@@ -77,7 +77,7 @@ async function courseContext(course: Course, locale: Locale): Promise<string> {
 }
 
 /** The call, checked by `parse`; one retry, since a second call usually fixes malformed JSON. */
-async function propose<P extends object>(
+export async function propose<P extends object>(
   user: User,
   promptId: string,
   message: string,
@@ -226,7 +226,7 @@ async function designCourseLessons(
 }
 
 /** A failed call is a failure to answer; a 404 (the wizard switched off) stays a 404. */
-const settle = <P>(run: Promise<DesignResult<P>>): Promise<DesignResult<P>> =>
+export const settle = <P>(run: Promise<DesignResult<P>>): Promise<DesignResult<P>> =>
   run.catch((e): DesignResult<P> => {
     if (e instanceof Response) throw e;
     return { ok: false, error: "failed" };

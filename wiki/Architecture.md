@@ -12,7 +12,10 @@ A *tool* is a declarative description, not a hand-written page. A `Tool`
 (`app/lib/registry/types.ts`) carries:
 
 - **`inputs`** — the fields, from which the form is rendered automatically
-  (see `DynamicForm`).
+  (see `DynamicForm`). The form is calm (`arrangeFields`, `app/lib/forms/arrange.ts`): it asks
+  the required fields; a field the app fills itself (`prefillFrom…`) and that holds a value is
+  one line under *Al ingevuld* with *Wijzig*; the other optional fields wait under *Meer*. A
+  field the teacher types in never moves. Nothing is removed, so this needs no registry change.
 - **`stages[]`** — one or more generation steps. A one-shot generator has a single
   stage; a multi-step tool (e.g. the 4-stage Cognitive Architect) chains stages,
   where later stages pull earlier outputs via **`consumes`**. A dependency can name a
@@ -647,6 +650,22 @@ Bigger features keep the same shape: a pure domain module, a thin route, one ser
   `design-lessons-apply` adds the ticked ones through `edit.addActivity` (which refuses ids that
   are not the course's). All wizard intents live in `courseDesignIntent`
   (`courseDesign.server.ts`). Evals: `npm run eval:design-lessons`.
+- **Methods of a lesson (design routes, BESLUIT-2026-11-30-1).** A fixed catalogue of fifty
+  methods in five groups and the six learning strategies of the learner (`app/lib/methods/`, ids
+  are English slugs; each method lists the strategies it uses, a first proposal). A lesson can
+  hold `Activity.methods` (`LessonMethod`: catalogue id, minutes, note, strategies; the schema
+  refuses an id outside the catalogue). On the plan tab each lesson shows its methods
+  (`LessonMethods`) and, with the feature `lessonMethods` (on since its measurement was good,
+  BESLUIT-2026-11-30-5), posts `propose-methods` with wishes and, while the schedule has
+  none, the lesson length. `designMethods.ts` sends `lesson-methods@v1` only this lesson's goal,
+  outcomes, their tests, earlier weeks' lessons and the catalogue, and checks the answer in code:
+  catalogue ids only, strategies from the catalogue (the model can add only spaced and
+  interleaving), a reason's source from a fixed list (`WHY_SOURCES`) and only when the lesson has
+  it, and a reason that cites research, an author, a year or a link is dropped. `apply-methods`
+  replaces the lesson's methods with the ticked ones; `add-method` and `remove-method`
+  (`lessonMethods.ts`, no AI, no switch) let the teacher add a catalogue method or take one out.
+  Server half: `lessonMethods.server.ts` (shares `propose` and `courseContext` with the wizard).
+  Evals: `npm run eval:lesson-methods`.
 - **Course wizard, running on.** The steps follow each other without a stop on the overview. A
   design proposal (`ProposalForm` with `source: "design"`) posts `wizard=on` with `import-apply`;
   the server then answers with `next`, the intent of the next step (`nextDesignStep` in

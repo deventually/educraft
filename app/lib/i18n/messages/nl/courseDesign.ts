@@ -82,6 +82,57 @@ export const courseDesign = {
     wishesHelp:
       "Niet verplicht. Bijvoorbeeld: week 4 is projectweek, of elke week begint met een hoorcollege.",
   },
+  methods: {
+    add: "Werkvorm toevoegen",
+    added: "{n} werkvormen staan nu in de les.",
+    addTitle: "Zelf een werkvorm toevoegen",
+    apply: "In de les zetten",
+    ask: "Werkvormen laten voorstellen",
+    cleared: "De werkvormen zijn uit de les gehaald.",
+    errors: {
+      duplicate: "Deze werkvorm staat al in de les.",
+      failed:
+        "Het lukte niet om werkvormen voor te stellen. Probeer het opnieuw, of voeg ze zelf toe.",
+      full: "Een les heeft hooguit 8 werkvormen. Haal er eerst een weg.",
+      invalid: "Vul hele minuten in en beschrijf je wensen in hooguit 500 tekens.",
+      nothing:
+        "De AI heeft meer nodig om werkvormen voor te stellen. Lees de toelichting hieronder.",
+      notReady:
+        "Werkvormen laten voorstellen kan bij een les van deze cursus, niet bij een opdracht.",
+      quota:
+        "AI-limiet bereikt: je ruimte voor deze maand is op, of je gebruikte vandaag heel veel AI (dan kan het morgen weer). Op de pagina Gebruik zie je je maand.",
+    },
+    lessonMinutes: "Hoe lang duurt de les? (minuten)",
+    lessonMinutesHelp: "Niet verplicht. Wat je hier invult, komt ook in het lesrooster.",
+    method: "Werkvorm",
+    minutes: "Minuten",
+    minutesShort: "{n} min",
+    noSource: "Voorstel van de app, zonder bron.",
+    note: "Waar gaat het over?",
+    notNow: "Niet nu",
+    overBy: "Het voorstel duurt {n} minuten langer dan de les. Vink iets uit of maak het korter.",
+    pending: "De AI stelt werkvormen voor…",
+    proposalIntro:
+      "De AI stelt deze opbouw voor. Vink aan wat in de les komt en pas de minuten aan. De inhoud werk je later uit met Les voorbereiden.",
+    proposalTitle: "Voorstel: werkvormen voor {title}",
+    ready: "Werkvormen klaar. Kies wat in de les komt.",
+    source: {
+      assessment: "Waarop dit rust: een toets van de cursus.",
+      context: "Waarop dit rust: je onderwijscontext.",
+      goal: "Waarop dit rust: het lesdoel.",
+      outcome: "Waarop dit rust: een leeruitkomst van de les.",
+      strategy: "Waarop dit rust: de leerstrategie van deze werkvorm.",
+      wishes: "Waarop dit rust: je wens voor deze les.",
+    },
+    strategies: "Leerstrategieën",
+    submit: "Werkvormen voorstellen",
+    title: "Werkvormen",
+    total: "Samen {n} minuten",
+    totalOf: "Samen {n} van {total} minuten",
+    why: "Waarom?",
+    wishes: "Wensen voor deze les",
+    wishesHelp: "Niet verplicht. Bijvoorbeeld: meer samenwerken, of geen groepswerk.",
+  },
   numbersHelp:
     "Niet verplicht. Wat je hier invult, komt ook in de cursusgegevens en het lesrooster.",
   pending: "De AI stelt leeruitkomsten voor…",

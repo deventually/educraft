@@ -70,6 +70,7 @@ import { COURSE_DESIGN_OUTCOMES_PROMPT } from "./course-design-outcomes@v1.promp
 import { COURSE_DESIGN_ASSESSMENTS_PROMPT } from "./course-design-assessments@v1.prompt";
 import { COURSE_DESIGN_ASSESSMENTS_PROMPT_V2 } from "./course-design-assessments@v2.prompt";
 import { COURSE_DESIGN_LESSONS_PROMPT } from "./course-design-lessons@v1.prompt";
+import { LESSON_METHODS_PROMPT } from "./lesson-methods@v1.prompt";
 import { COURSE_EVALUATION_PROMPT } from "./course-evaluation@v1.prompt";
 import { ASSESSMENT_DOSSIER_NOTES_PROMPT } from "./assessment-dossier-notes@v1.prompt";
 import { FEEDFORWARD_PROMPT } from "./feedforward@v1.prompt";
@@ -170,6 +171,7 @@ const ALL: PromptDef[] = [
   COURSE_DESIGN_ASSESSMENTS_PROMPT,
   COURSE_DESIGN_ASSESSMENTS_PROMPT_V2,
   COURSE_DESIGN_LESSONS_PROMPT,
+  LESSON_METHODS_PROMPT,
   COURSE_EVALUATION_PROMPT,
   ASSESSMENT_DOSSIER_NOTES_PROMPT,
   FEEDFORWARD_PROMPT,
