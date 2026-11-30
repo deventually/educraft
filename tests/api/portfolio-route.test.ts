@@ -199,7 +199,7 @@ describe("/portfolio/:id and its pages", () => {
       request: get("/x"),
       params: { id: mine.id, outcomeId: LU },
     } as never);
-    expect(data.status[C2]).toBe("shown");
+    expect(data.threads.find((th) => th.criterionId === C2)?.shown).toBe(true);
   });
   it("names the available tool that helps with the next criterion, on both pages", async () => {
     const d = sampleDossier();

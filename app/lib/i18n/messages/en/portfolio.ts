@@ -11,7 +11,6 @@ export const portfolio: Messages["portfolio"] = {
     label: "For your dossier",
   },
   coach: {
-    alreadyShown: "You have marked this criterion as shown.",
     done: "The feedback is ready.",
     errors: {
       "empty-chapter": "The chapter is still empty. Save some text first.",
@@ -22,22 +21,15 @@ export const portfolio: Messages["portfolio"] = {
     },
     evidenceNeeded: "Still needed as evidence",
     gap: "What is missing",
-    intro:
-      "The coach reads your chapter against your institution's criteria and says, per criterion, what is there, what is missing and what makes it stronger. It is advice; you decide.",
-    markShown: "Mark as shown",
     needsChapter: "Save your chapter first; then the coach can read it.",
     needsConfirm: "The coach assesses against your framework. Confirm it first.",
-    overall: "Summary",
     pending: "The coach is reading your chapter. This usually takes about half a minute.",
     quote: "From your chapter",
     quoteUnverified:
       'The coach quoted something that is not verbatim in your chapter. That quote was left out and the verdict is therefore "partly".',
-    rerun: "Get feedback again",
     reviewedAt: "Assessed on {date} with {model}.",
     reviewedProvisional: "On the national starting point (provisional framework).",
-    run: "Get feedback",
     strengthen: "How to make it stronger",
-    title: "Coach",
     verdict: {
       missing: "Not shown yet",
       partial: "Partly shown",
@@ -207,8 +199,6 @@ export const portfolio: Messages["portfolio"] = {
     chapterWords: "{n} words",
     chapterWordsLimit: "{n} words; the whole report may have {limit} words",
     courseGone: "This course or assessment no longer exists. The snapshot stays as it is.",
-    criteriaIntro: "Only you set the status. It is your judgement, not LimeOnIt's.",
-    criteriaTitle: "Criteria and status",
     evidenceCriteria: "Belongs to the criteria",
     evidenceEmpty: "No evidence for this learning outcome yet.",
     evidenceKind: "Kind",
@@ -233,8 +223,6 @@ export const portfolio: Messages["portfolio"] = {
     removeEvidenceBody: "This piece of evidence will be removed from the dossier.",
     saveChapter: "Save chapter",
     saveEvidence: "Save evidence",
-    saveStatus: "Save status",
-    statusLabel: "Status",
     strongLevel: "Stronger: {text}",
     unlinkedTitle: "Evidence not linked yet",
   },
@@ -287,11 +275,6 @@ export const portfolio: Messages["portfolio"] = {
   referenceRemove: "Remove reference",
   referencesEmpty: "No references yet.",
   referencesTitle: "References",
-  status: {
-    "in-progress": "In progress",
-    "not-started": "Not started",
-    shown: "Shown",
-  },
   suggest: {
     done: "Added to the criterion.",
     inCourses: "in {courses}",

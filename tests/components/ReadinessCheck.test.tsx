@@ -66,7 +66,7 @@ describe("ReadinessCheck", () => {
     expect(words).toHaveTextContent("Nog doen");
     expect(within(words).getByRole("link", { name: /Los op/ })).toHaveAttribute(
       "href",
-      `/portfolio/${ID}/outcome/${LU}?tab=chapter#chapter-${LU}`,
+      `/portfolio/${ID}/outcome/${LU}#chapter-${LU}`,
     );
 
     // Green points say so in words too.

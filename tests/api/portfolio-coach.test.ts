@@ -165,7 +165,9 @@ describe("outcome route — review intent", () => {
       params: { id: mine.id, outcomeId: LU },
     } as never);
     expect(page.stored).toMatchObject({ modelName: "Claude Sonnet 5.5" });
-    expect(page.stored?.review.overall).toBe("Helder begin.");
+    expect(page.stored?.overall).toBe("Helder begin.");
+    // The advice per criterion reaches the page through the criterion's thread.
+    expect(page.threads.every((th) => th.review !== undefined)).toBe(true);
   });
 
   it("stops when the teacher left and chose to stop: no model call, nothing stored", async () => {

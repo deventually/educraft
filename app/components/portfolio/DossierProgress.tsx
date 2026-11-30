@@ -7,12 +7,15 @@ import type { Milestone, OutcomeMilestone, RouteStep, dossierRoute } from "~/lib
 import { type OutcomeTab, dossierHref, outcomeHref } from "~/lib/portfolio/tabs";
 import type { Outcome } from "~/lib/portfolio/types";
 
-/** Where each milestone is done: its tab of the outcome page, and the part of that tab. */
+/**
+ * Where each milestone is done: evidence on its own tab, everything else on the worksheet, at
+ * the part that does it.
+ */
 const MILESTONE_PLACE: Record<OutcomeMilestone, [OutcomeTab, string]> = {
   evidence: ["evidence", "evidence-title"],
-  chapter: ["chapter", "chapter-title"],
-  review: ["review", "coach-title"],
-  shown: ["review", "status-title"],
+  chapter: ["overview", "chapter-title"],
+  review: ["overview", "coach-title"],
+  shown: ["overview", "status-title"],
 };
 
 const milestoneHref = (dossierId: string, outcomeId: string, m: OutcomeMilestone) =>
@@ -120,52 +123,6 @@ export function DossierProgress({
           </Link>
         )}
       </p>
-    </div>
-  );
-}
-
-/** One learning outcome's four milestones (`outcomeRoute`), each a link to its tab. */
-export function OutcomeProgress({
-  dossierId,
-  outcomeId,
-  milestones,
-}: {
-  dossierId: string;
-  outcomeId: string;
-  milestones: Milestone[];
-}) {
-  const tr = useT().portfolioRoute;
-  const milestoneStatus = useMilestoneStatus();
-  const next = milestones.find((m) => !m.complete) ?? null;
-  const href = (m: Milestone) => milestoneHref(dossierId, outcomeId, m.id);
-  return (
-    <div className="mt-6">
-      <ProgressPanel
-        title={tr.outcomeTitle}
-        intro={tr.outcomeIntro}
-        summary={fmt(tr.summary, {
-          done: milestones.filter((m) => m.complete).length,
-          total: milestones.length,
-        })}
-        stepsLabel={tr.outcomeStepsLabel}
-        steps={milestones.map((m) => ({
-          id: m.id,
-          label: tr.milestones[m.id].title,
-          status: milestoneStatus(m),
-          complete: m.complete,
-          href: href(m),
-        }))}
-        next={
-          next && {
-            id: next.id,
-            heading: fmt(tr.next, { step: tr.milestones[next.id].title }),
-            how: tr.milestones[next.id].how,
-            cta: fmt(tr.goTo, { place: tr.milestones[next.id].title }),
-            href: href(next),
-          }
-        }
-        allDone={tr.outcomeAllDone}
-      />
     </div>
   );
 }

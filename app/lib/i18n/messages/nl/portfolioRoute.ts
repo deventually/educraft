@@ -33,12 +33,6 @@ export const portfolioRoute = {
     },
   },
   next: "Volgende stap: {step}",
-  outcomeAllDone:
-    "Deze leeruitkomst is klaar. Je kunt hem apart exporteren bij het dossier, of verdergaan met de volgende.",
-  outcomeIntro:
-    "Vier mijlpalen voor deze leeruitkomst. Volg de volgende stap, of spring zelf naar een onderdeel.",
-  outcomeStepsLabel: "Mijlpalen van deze leeruitkomst",
-  outcomeTitle: "Voortgang van deze leeruitkomst",
   practise: "Oefen je eindgesprek met een proefassessment",
   required: {
     add: "Nieuw bewijs toevoegen",
@@ -71,16 +65,13 @@ export const portfolioRoute = {
   stepTodo: "Nog te doen",
   summary: "{done} van {total} stappen klaar",
   tabs: {
-    chapter: "Hoofdstuk",
-    criteriaTitle: "Wat je moet aantonen",
     dossierLabel: "Onderdelen van je dossier",
     evidence: "Bewijs",
     finish: "Afronden",
     outcomeLabel: "Onderdelen van deze leeruitkomst",
     overview: "Overzicht",
     perCriterionTitle: "Bewijs per criterium",
-    review: "Beoordelen",
-    statusTitle: "Jouw oordeel per criterium",
+    worksheet: "Werkblad",
     write: "Schrijven",
   },
   title: "Voortgang",

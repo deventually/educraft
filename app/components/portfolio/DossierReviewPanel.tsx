@@ -81,7 +81,7 @@ export function DossierReviewPanel({
                   })}
                 </p>
                 <Link
-                  to={outcomeHref(dossierId, r.outcomeId, "review", "coach-title")}
+                  to={outcomeHref(dossierId, r.outcomeId, "overview", "coach-title")}
                   className="mt-2 inline-block text-sm font-medium text-violet-700 underline underline-offset-2"
                 >
                   {fmt(t.open, { outcome: label })}

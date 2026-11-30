@@ -2,11 +2,15 @@
  * The tabs of a dossier and of one learning outcome, like a course's (`courses/tabs.ts`): each
  * holds one task, so the teacher sees a few blocks at a time. The tab lives in the URL
  * (`?tab=`), so every tab can be linked to and a form posts back to the tab it was on.
+ *
+ * A learning outcome opens on its worksheet ("overview"): the chapter beside the criteria, the
+ * way an assessor reads them. Adding evidence has its own tab. A link to a tab that is gone
+ * (the old chapter and assessment tabs) opens the worksheet.
  */
 export const DOSSIER_TABS = ["overview", "write", "finish"] as const;
 export type DossierTab = (typeof DOSSIER_TABS)[number];
 
-export const OUTCOME_TABS = ["overview", "evidence", "chapter", "review"] as const;
+export const OUTCOME_TABS = ["overview", "evidence"] as const;
 export type OutcomeTab = (typeof OUTCOME_TABS)[number];
 
 const pick = <T extends string>(tabs: readonly T[], value: string | null): T =>

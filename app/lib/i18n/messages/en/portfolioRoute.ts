@@ -34,12 +34,6 @@ export const portfolioRoute = {
     },
   },
   next: "Next step: {step}",
-  outcomeAllDone:
-    "This learning outcome is done. You can export it on its own from the dossier, or go on with the next one.",
-  outcomeIntro:
-    "Four milestones for this learning outcome. Follow the next step, or jump to a part yourself.",
-  outcomeStepsLabel: "Milestones of this learning outcome",
-  outcomeTitle: "Progress of this learning outcome",
   practise: "Practise your final interview with a rehearsal assessment",
   required: {
     add: "Add new evidence",
@@ -72,16 +66,13 @@ export const portfolioRoute = {
   stepTodo: "Still to do",
   summary: "{done} of {total} steps done",
   tabs: {
-    chapter: "Chapter",
-    criteriaTitle: "What you need to show",
     dossierLabel: "Parts of your dossier",
     evidence: "Evidence",
     finish: "Finish",
     outcomeLabel: "Parts of this learning outcome",
     overview: "Overview",
     perCriterionTitle: "Evidence per criterion",
-    review: "Assessment",
-    statusTitle: "Your judgement per criterion",
+    worksheet: "Worksheet",
     write: "Write",
   },
   title: "Progress",
