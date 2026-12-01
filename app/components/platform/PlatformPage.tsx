@@ -6,6 +6,7 @@ import { AddInstitutionForm } from "./AddInstitutionForm";
 import { ArchiveTable } from "./ArchiveTable";
 import { InstitutionTable } from "./InstitutionTable";
 import type { ArchivedRow, InstitutionRow, PlatformResult } from "./types";
+import { PageTitle } from "~/components/ui";
 
 const h2 = "font-display text-lg font-medium tracking-tight text-slate-900";
 
@@ -57,12 +58,7 @@ export function PlatformPage({
     <div className="space-y-8">
       <section aria-labelledby="platform-heading" className="space-y-4">
         <div>
-          <h1
-            id="platform-heading"
-            className="font-display text-2xl font-medium tracking-tight text-slate-900"
-          >
-            {t.heading}
-          </h1>
+          <PageTitle id="platform-heading">{t.heading}</PageTitle>
           <p className="mt-1 max-w-2xl text-sm text-slate-600">{t.intro}</p>
         </div>
         <AddInstitutionForm added={added} />

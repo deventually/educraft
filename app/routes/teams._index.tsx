@@ -8,7 +8,7 @@ import { useT } from "~/lib/i18n/useT";
 import { teamError } from "~/components/teams/teamError";
 import { NewDialog } from "~/components/connections/NewDialog";
 import { useFormToast } from "~/components/Toast";
-import { Button, Input, Label } from "~/components/ui";
+import { Button, Input, Label, PageTitle } from "~/components/ui";
 import { HelpLink } from "~/components/HelpLink";
 
 const SearchSchema = z.string().trim().max(100).catch("");
@@ -77,9 +77,7 @@ export default function Teams({ loaderData }: Route.ComponentProps) {
     <div className="w-full min-w-0 space-y-6">
       <header className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-            {tt.heading}
-          </h1>
+          <PageTitle>{tt.heading}</PageTitle>
           <p className="mt-1 max-w-2xl text-sm text-slate-600">
             {canCreate ? tt.adminIntro : tt.overviewIntro}
           </p>

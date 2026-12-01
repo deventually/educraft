@@ -18,7 +18,7 @@ import { getLocale } from "~/lib/i18n/locale.server";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
 import { useFormToast } from "~/components/Toast";
-import { Button, Card, Input, Label } from "~/components/ui";
+import { Button, Card, Input, Label, PageTitle } from "~/components/ui";
 
 export function meta({ matches }: Route.MetaArgs) {
   const root = matches.find((m) => m?.id === "root")?.loaderData as { locale?: Locale } | undefined;
@@ -153,9 +153,7 @@ export default function AccountTwoFactor({ loaderData }: Route.ComponentProps) {
         <ArrowLeft className="size-4" aria-hidden />
         {f.backToAccount}
       </Link>
-      <h1 className="mt-3 font-display text-2xl font-medium tracking-tight text-slate-900">
-        {f.heading}
-      </h1>
+      <PageTitle className="mt-3">{f.heading}</PageTitle>
       <p className="mt-2 text-slate-600">{f.intro}</p>
       <p className="mt-1 text-sm text-slate-600">{f.appExamples}</p>
       {required && !enabled && (

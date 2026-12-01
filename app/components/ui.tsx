@@ -117,3 +117,22 @@ export function HelpText({ id, children }: { id?: string; children: React.ReactN
     </p>
   );
 }
+
+/**
+ * The h1 of every screen, at the size of the Tools page (2026-12-01). Its own classes come last,
+ * so a className can place it (a margin, an outline) but never resize or recolour it.
+ */
+export const PageTitle = React.forwardRef<
+  HTMLHeadingElement,
+  React.HTMLAttributes<HTMLHeadingElement>
+>(({ className, ...props }, ref) => (
+  <h1
+    ref={ref}
+    className={cn(
+      className,
+      "font-display text-[clamp(1.7rem,4vw,2.05rem)] font-medium tracking-tight text-balance text-slate-900",
+    )}
+    {...props}
+  />
+));
+PageTitle.displayName = "PageTitle";

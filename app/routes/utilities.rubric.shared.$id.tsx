@@ -3,7 +3,7 @@ import { ArrowLeft, CopyPlus, Scale } from "lucide-react";
 import type { Route } from "./+types/utilities.rubric.shared.$id";
 import { requireFeatureUser } from "~/server/features.server";
 import { copySharedItem, getSharedRubric } from "~/server/repositories/shares.server";
-import { Button } from "~/components/ui";
+import { Button, PageTitle } from "~/components/ui";
 import { formatNumber } from "~/components/utilities/format";
 import { useLocale, useT } from "~/lib/i18n/useT";
 import { fmt } from "~/lib/i18n/format";
@@ -46,9 +46,7 @@ export default function SharedRubricPage({ loaderData }: Route.ComponentProps) {
         <ArrowLeft className="size-4" aria-hidden />
         {r.back}
       </Link>
-      <h1 className="mt-4 font-display text-[clamp(1.7rem,4vw,2.05rem)] font-medium tracking-tight text-balance text-slate-900">
-        {rubric.name}
-      </h1>
+      <PageTitle className="mt-4">{rubric.name}</PageTitle>
       <p className="mt-2 max-w-[65ch] text-slate-600">
         {fmt(s.readOnly, { owner: rubric.ownerName })}
       </p>

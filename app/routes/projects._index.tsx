@@ -14,7 +14,7 @@ import { workLabel } from "~/lib/tool/workLabel";
 import { ResultPanel } from "~/components/ResultPanel";
 import { ExportMenu } from "~/components/export/ExportMenu";
 import { FeedbackWidget } from "~/components/FeedbackWidget";
-import { Badge, Button, Label, Select } from "~/components/ui";
+import { Badge, Button, Label, PageTitle, Select } from "~/components/ui";
 import { EmptyState } from "~/components/EmptyState";
 import { ConfirmDialog } from "~/components/ConfirmDialog";
 import { useFormToast } from "~/components/Toast";
@@ -93,9 +93,7 @@ export default function Projects({ loaderData }: Route.ComponentProps) {
   });
   return (
     <div className="w-full min-w-0">
-      <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-        {t.nav.projects}
-      </h1>
+      <PageTitle>{t.nav.projects}</PageTitle>
       <p className="mt-2 text-slate-600">{t.projects.subtitle}</p>
       <HelpLink topic="saved-work" />
 

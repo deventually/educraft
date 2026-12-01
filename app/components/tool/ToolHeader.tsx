@@ -19,6 +19,7 @@ import type { useT } from "~/lib/i18n/useT";
 import { fmt } from "~/lib/i18n/format";
 import { loc, type LocalizedText } from "~/lib/i18n/localized";
 import type { Locale } from "~/lib/i18n";
+import { PageTitle } from "~/components/ui";
 
 type T = ReturnType<typeof useT>;
 /** The book's own prompt text, per stage. */
@@ -93,14 +94,7 @@ export function ToolHeader({
                 compact ? "gap-x-2 gap-y-0.5" : "gap-2.5",
               )}
             >
-              <h1
-                className={cn(
-                  "font-display font-medium tracking-tight text-slate-900",
-                  compact ? "text-lg leading-tight" : "text-2xl",
-                )}
-              >
-                {loc(tool.name, locale)}
-              </h1>
+              <PageTitle>{loc(tool.name, locale)}</PageTitle>
               <KindPill kind={mode.kind} stages={tool.stages.length} t={t} />
             </div>
             <ToolSubtitle

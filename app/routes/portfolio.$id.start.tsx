@@ -16,7 +16,7 @@ import {
   StepFooter,
   TrackStep,
 } from "~/components/portfolio/StartWizard";
-import { Button, Card } from "~/components/ui";
+import { Button, Card, PageTitle } from "~/components/ui";
 import { useFormToast } from "~/components/Toast";
 import { useT } from "~/lib/i18n/useT";
 import { fmt } from "~/lib/i18n/format";
@@ -105,9 +105,7 @@ export default function PortfolioStart({ loaderData }: Route.ComponentProps) {
         <ArrowLeft className="size-4" aria-hidden />
         {t.portfolio.backToDossier}
       </Link>
-      <h1 className="mt-2 font-display text-2xl font-medium tracking-tight text-slate-900">
-        {ts.heading}
-      </h1>
+      <PageTitle className="mt-2">{ts.heading}</PageTitle>
       <p className="mt-1 text-sm text-slate-600">{name}</p>
       <p className="mt-2 max-w-prose text-slate-600">{ts.intro}</p>
       <StartSteps dossierId={id} current={step} />

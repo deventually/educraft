@@ -7,7 +7,7 @@ import { LIMITS } from "~/lib/portfolio/schema";
 import { frameworkInUse } from "~/lib/portfolio/extract";
 import { FrameworkExtract } from "~/components/portfolio/FrameworkExtract";
 import type { Criterion, Outcome } from "~/lib/portfolio/types";
-import { Button, Card, Input, Label, Textarea } from "~/components/ui";
+import { Button, Card, Input, Label, PageTitle, Textarea } from "~/components/ui";
 import { useFormToast } from "~/components/Toast";
 import { useLocale, useT } from "~/lib/i18n/useT";
 import { fmt } from "~/lib/i18n/format";
@@ -76,9 +76,9 @@ export default function PortfolioFramework({ loaderData }: Route.ComponentProps)
         <ArrowLeft className="size-4" aria-hidden />
         {t.portfolio.backToDossier}
       </Link>
-      <h1 className="mt-2 font-display text-2xl font-medium tracking-tight text-slate-900">
+      <PageTitle className="mt-2">
         {tf.heading} · {name}
-      </h1>
+      </PageTitle>
       <p className="mt-2 text-slate-600">{tf.intro}</p>
 
       {canExtract && <FrameworkExtract replaces={framework.outcomes.length > 0} />}
