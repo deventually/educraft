@@ -30,7 +30,7 @@ export function ToolHelpPanel() {
     <section
       id="tool-help"
       aria-labelledby={headingId}
-      className="flex flex-col overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm"
+      className="flex flex-col overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm [&_.md]:text-sm!"
     >
       <div className="flex items-start gap-3 px-5 pt-5 pb-3">
         <div className="min-w-0 flex-1">
@@ -84,11 +84,11 @@ export function ToolHelpPanel() {
           to={`/help/${help.tool.id}`}
           target="_blank"
           rel="noreferrer"
-          className="inline-flex items-center gap-1.5 text-sm font-semibold text-violet-600 hover:underline"
+          aria-label={`${t.toolHelp.fullHelp}${t.toolHelp.newTab}`}
+          className="inline-flex min-h-6 items-center gap-1.5 text-sm font-semibold text-violet-600 hover:underline"
         >
           {t.toolHelp.fullHelp}
           <ExternalLink className="size-4" aria-hidden />
-          <span className="sr-only">{t.toolHelp.newTab}</span>
         </Link>
         <span className="text-xs text-slate-600">{t.toolHelp.formStays}</span>
       </div>
@@ -113,9 +113,13 @@ function Steps({ help, t }: { help: HelpState; t: T }) {
     const first = [...help.lit][0];
     if (!first || !window.matchMedia?.("(min-width: 64rem)").matches) return;
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    document
-      .querySelector(`[data-help-field="${first}"]`)
-      ?.scrollIntoView?.({ block: "nearest", behavior: reduce ? "auto" : "smooth" });
+    // After this commit: a "Meer" that holds the field opens in the same one.
+    const frame = requestAnimationFrame(() =>
+      document
+        .querySelector(`[data-help-field="${first}"]`)
+        ?.scrollIntoView?.({ block: "nearest", behavior: reduce ? "auto" : "smooth" }),
+    );
+    return () => cancelAnimationFrame(frame);
   }, [help.lit]);
 
   return (

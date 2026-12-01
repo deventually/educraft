@@ -53,6 +53,18 @@ describe("parseToolHelp", () => {
     ]);
   });
 
+  it("drops the comma after a bold title that ends mid-sentence", () => {
+    const one = parseToolHelp(
+      "## Hoe werkt het?\n\n1. **Zeg wat je wilt leren**, zo concreet mogelijk.\n",
+      "nl",
+    );
+    expect(one.steps[0]).toEqual({
+      title: "Zeg wat je wilt leren",
+      detail: "zo concreet mogelijk.",
+      fields: [],
+    });
+  });
+
   it("reads what the tool does and does not do, and the tips, as separate items", () => {
     expect(help.does).toEqual(["Onderbouwt met **citaten**.", "Meldt wat ontbreekt."]);
     expect(help.doesNot).toEqual(["Een cijfer geven."]);

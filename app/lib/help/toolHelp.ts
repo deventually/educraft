@@ -81,7 +81,7 @@ function step(item: string): ToolHelpStep {
   if (!bold) return { title: text, detail: "", fields };
   return {
     title: (bold[1] ?? "").replace(/[.:]$/, "").trim(),
-    detail: (bold[2] ?? "").replace(/^[—–:-]\s*/, "").trim(),
+    detail: (bold[2] ?? "").replace(/^[,—–:-]\s*/, "").trim(),
     fields,
   };
 }

@@ -43,11 +43,21 @@ export function FormResultLayout({ form, canFold, formWidth = "wide", children }
       className={cn(
         "grid grid-cols-1 gap-6",
         !folded && FORM_COLUMN[formWidth],
-        beside && "lg:grid-rows-[auto_1fr]",
+        // The panel spans the column beside the form, so it can stay in sight while the page
+        // scrolls to a lit field; the results follow under it.
+        beside && "lg:[&>*:last-child]:col-start-2 lg:[&>*:last-child]:row-start-2",
       )}
     >
       {help ? (
-        <div className={cn("min-w-0", beside && "lg:col-start-2 lg:row-start-1")}>{help}</div>
+        <div
+          className={cn(
+            "min-w-0",
+            beside &&
+              "lg:sticky lg:top-3 lg:z-10 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-h-[calc(100dvh-5.5rem-1px)] lg:self-start lg:overflow-y-auto",
+          )}
+        >
+          {help}
+        </div>
       ) : null}
       {/* A flex gap, not space-y: margins would still space the hidden form. */}
       <div

@@ -145,7 +145,7 @@ export function HelpFrame({ fill = false, children }: { fill?: boolean; children
       )}
     >
       {aside ? (
-        <div className="min-w-0 lg:col-start-2 lg:row-start-1">
+        <div className="min-w-0 lg:sticky lg:top-3 lg:col-start-2 lg:row-start-1 lg:max-h-[calc(100dvh-5.5rem-1px)] lg:self-start lg:overflow-y-auto">
           <ToolHelpPanel />
         </div>
       ) : null}
