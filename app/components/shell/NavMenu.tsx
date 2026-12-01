@@ -3,7 +3,7 @@ import { NavLink } from "react-router";
 import { ChevronDown } from "lucide-react";
 import { cn } from "~/lib/utils";
 import type { MenuEntry, MenuGroup } from "~/lib/nav/menu";
-import { navLinkClass } from "./nav";
+import { menuLinkClass, navLinkClass } from "./nav";
 import { useDisclosure } from "./useDisclosure";
 
 type Submenu = Extract<MenuEntry, { kind: "menu" }>;
@@ -50,7 +50,7 @@ export function NavMenu({
           ref={panel}
           id={panelId}
           className={cn(
-            "absolute left-0 z-20 mt-2 max-w-[calc(100vw-2rem)] rounded-xl border border-slate-200 bg-white p-2 shadow-lg",
+            "absolute left-0 z-20 mt-3 max-w-[calc(100vw-2rem)] rounded-[22px] border border-slate-200 bg-white p-2 shadow-lg",
             // A long menu (Beheer) in two columns, so it fits on a laptop screen.
             wide ? "w-[40rem]" : "w-72",
           )}
@@ -108,7 +108,7 @@ export function MenuGroups({
                     aria-describedby={
                       link.description ? descriptionId(idPrefix, link.to) : undefined
                     }
-                    className={({ isActive }) => cn(navLinkClass(isActive), "block")}
+                    className={({ isActive }) => cn(menuLinkClass(isActive), "block")}
                   >
                     <span className="block">{link.label}</span>
                     {link.description && (

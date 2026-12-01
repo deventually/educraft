@@ -3,7 +3,7 @@ import { Form, NavLink } from "react-router";
 import { LogOut } from "lucide-react";
 import { cn } from "~/lib/utils";
 import type { MenuLink } from "~/lib/nav/menu";
-import { navLinkClass } from "./nav";
+import { menuLinkClass } from "./nav";
 import { useDisclosure } from "./useDisclosure";
 
 /**
@@ -44,14 +44,14 @@ export function UserArea({
         <summary
           ref={summary}
           title={loggedInAs.replace("{name}", name)}
-          className="block max-w-[10rem] cursor-pointer list-none truncate rounded-md px-1.5 py-1 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 [&::-webkit-details-marker]:hidden"
+          className="block max-w-[10rem] cursor-pointer list-none truncate rounded-full px-2.5 py-1.5 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 [&::-webkit-details-marker]:hidden"
         >
           {name}
         </summary>
         <nav
           ref={panel}
           aria-label={accountLabel}
-          className="absolute right-0 z-20 mt-2 w-56 rounded-xl border border-slate-200 bg-white p-2 shadow-lg"
+          className="absolute right-0 z-20 mt-2 w-56 rounded-[22px] border border-slate-200 bg-white p-2 shadow-lg"
         >
           <ul className="flex flex-col gap-1">
             {links.map((item) => (
@@ -60,7 +60,7 @@ export function UserArea({
                   to={item.to}
                   end={item.end}
                   onClick={close}
-                  className={({ isActive }) => cn(navLinkClass(isActive), "block")}
+                  className={({ isActive }) => cn(menuLinkClass(isActive), "block")}
                 >
                   {item.label}
                 </NavLink>
@@ -73,7 +73,7 @@ export function UserArea({
         <button
           type="submit"
           aria-label={logoutLabel}
-          className="grid size-9 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900"
+          className="grid size-9 shrink-0 place-items-center rounded-full border border-slate-200 bg-white text-slate-700 transition-colors hover:border-slate-900 hover:text-slate-900"
         >
           <LogOut className="size-4" aria-hidden />
         </button>

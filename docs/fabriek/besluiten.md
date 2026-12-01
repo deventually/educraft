@@ -956,3 +956,11 @@ in `geschiedenis.md` en de genoemde brief of ADR.
   voorstel een docent aanvinkt, aanpast of doorstreept en hoe vaak hij iets ongedaan maakt. Alleen
   aantallen: geen inhoud en niet wie het was. Bastiaan, 2026-11-30 ("Bewijs de kwaliteit van de
   echte voorstellen"; "2. ja").
+- **BESLUIT-2026-12-01-1:** **Huisstijl "Helder" vervangt "Grove" (BESLUIT-2026-06-2).** Papier en
+  inkt als basis, inkt voor de hoofdknop, een diep evergreen voor links, en de limoen van het logo
+  alleen voor "gekozen" en "nu". Koppen in Bricolage Grotesque, tekst in Inter; Newsreader gaat
+  eruit. Het ontwerp staat op het canvas "LimeOnIt nieuw ontwerp" en wordt in tien stukken
+  doorgevoerd, het fundament eerst. "Eerder gemaakt" heet voortaan "Mijn werk" en wordt de vijfde
+  knop in het hoofdmenu. Geen ongebruikte lettertypes of css-regels. Bastiaan, 2026-12-01 ("Ik ben
+  het eens met lettertype Bricolage Grotesque. Kan je overbodige lettertypes dan ook verwijderen?";
+  "Mijn werk vind ik goed en als vijfde knop").

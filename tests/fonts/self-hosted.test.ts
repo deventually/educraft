@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
@@ -13,12 +13,12 @@ const field = (face: string, name: string) =>
   face.match(new RegExp(`${name}:\\s*([^;]+);`))?.[1]?.trim();
 
 describe("self-hosted fonts", () => {
-  it("declares Inter and Newsreader, upright and italic", () => {
+  it("declares Inter upright and italic, and Bricolage Grotesque for headings", () => {
     const styles = faces.map((f) => `${field(f!, "font-family")} ${field(f!, "font-style")}`);
-    for (const family of ['"Inter"', '"Newsreader"']) {
-      expect(styles).toContain(`${family} normal`);
-      expect(styles).toContain(`${family} italic`);
-    }
+    expect(styles).toContain('"Inter" normal');
+    expect(styles).toContain('"Inter" italic');
+    expect(styles).toContain('"Bricolage Grotesque" normal');
+    expect(styles.some((s) => s.startsWith('"Newsreader"'))).toBe(false);
   });
 
   it("serves every face as a woff2 from public/fonts, with swap", () => {
@@ -29,6 +29,12 @@ describe("self-hosted fonts", () => {
       expect(existsSync(join(root, "public", url))).toBe(true);
       expect(field(face!, "font-display")).toBe("swap");
     }
+  });
+
+  it("ships no font file that no face uses", () => {
+    const used = faces.map((f) => field(f!, "src")?.match(/url\("?\/fonts\/([^")]+)"?\)/)?.[1]);
+    const shipped = readdirSync(join(root, "public/fonts")).filter((f) => f.endsWith(".woff2"));
+    expect(shipped.sort()).toEqual([...new Set(used)].sort());
   });
 
   it("ships the fonts' licence (SIL OFL 1.1) next to them", () => {
