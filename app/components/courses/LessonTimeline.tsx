@@ -62,10 +62,15 @@ export function LessonTimeline({
           <li
             key={p.key}
             style={grow(p.minutes)}
-            className="flex min-w-0 items-baseline gap-1.5 sm:grow-(--m) sm:basis-0 sm:flex-col sm:gap-0"
+            className="flex min-w-0 items-baseline gap-1.5 sm:grow-(--m) sm:basis-0 sm:flex-col sm:items-stretch sm:gap-0"
           >
             <span aria-hidden className={cn("size-2 shrink-0 rounded-full sm:hidden", p.bar)} />
-            <span className={cn("break-words", p.muted ? "text-slate-600" : "text-slate-800")}>
+            <span
+              className={cn(
+                "break-words hyphens-auto",
+                p.muted ? "text-slate-600" : "text-slate-800",
+              )}
+            >
               {p.label}
             </span>
             <span className="text-slate-600 tabular-nums">{minutes(p.minutes)}</span>

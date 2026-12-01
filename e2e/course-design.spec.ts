@@ -6,7 +6,8 @@ test.use({ storageState: storageStateOf("teacher") });
 
 /**
  * Design routes, steps 2 to 4: a course opens on the design, a lesson is a card that saves
- * itself, moves to another week by keyboard and takes a method by goal. axe finds nothing,
+ * itself, moves to another week by keyboard and takes a method by goal. A new lesson opens to
+ * edit; after a reload its card is closed to read and opens with Bewerken (stuk 8). axe finds nothing,
  * 320px does not scroll, no CSP errors.
  */
 test("a lesson card saves itself, moves to a week and takes a method by goal", async ({ page }) => {
@@ -38,15 +39,31 @@ test("a lesson card saves itself, moves to a week and takes a method by goal", a
   await week.focus();
   await week.selectOption("1");
   await expect(page.getByRole("heading", { level: 3, name: "Week 1" })).toBeVisible();
+  // Moved to another week, the card stays open.
   await details.getByRole("radio", { name: "Online" }).check();
-  await expect(card.getByText(/Week 1 · Online/)).toBeVisible();
+  await expect(card.locator("span", { hasText: /^Online$/ })).toBeVisible();
 
   await card.locator("summary", { hasText: "Kies een werkvorm bij een doel" }).click();
   await card.getByLabel("Doel of leerstrategie").selectOption({ label: "Kennis toepassen" });
   await card.getByRole("button", { name: /^Voeg toe\W+Casusbespreking$/ }).click();
-  await expect(card.getByText(/Week 1 · Online · Casusbespreking/)).toBeVisible();
+  await expect(
+    card.getByRole("list", { name: "Werkvormen" }).getByText("Casusbespreking"),
+  ).toBeVisible();
 
+  // After a reload the card is closed to read; Bewerken opens it by keyboard.
   await page.goto(url);
+  const closed = page.locator("li[id^=item-]").filter({
+    has: page.getByRole("heading", { level: 4, name: "Normaliseren" }),
+  });
+  await expect(
+    closed.locator("p", { hasText: "De student normaliseert een datamodel tot 3NF." }),
+  ).toBeVisible();
+  const edit = closed.getByRole("button", { name: /^Bewerken\W+Normaliseren$/ });
+  await expect(edit).toHaveAttribute("aria-expanded", "false");
+  await expectNoAxeViolations(page);
+  await edit.focus();
+  await page.keyboard.press("Enter");
+  await expect(closed.getByRole("button", { name: /^Sluiten\W+Normaliseren$/ })).toBeFocused();
   await expect(
     page.getByRole("form", { name: "Gegevens van Normaliseren" }).getByLabel("Lesdoel"),
   ).toHaveValue("De student normaliseert een datamodel tot 3NF.");
