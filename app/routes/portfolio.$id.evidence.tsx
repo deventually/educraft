@@ -11,6 +11,7 @@ import { PileNeeds, PileSorted } from "~/components/portfolio/PileNeeds";
 import { useFormToast } from "~/components/Toast";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
+import { PageTitle } from "~/components/ui";
 
 export function meta() {
   return [{ title: "BDB/BKE — LimeOnIt" }];
@@ -83,13 +84,9 @@ export default function PortfolioEvidence({ loaderData }: Route.ComponentProps) 
         <ArrowLeft className="size-4" aria-hidden />
         {tb.back}
       </Link>
-      <h1
-        ref={heading}
-        tabIndex={-1}
-        className="mt-2 font-display text-2xl font-medium tracking-tight text-slate-900 focus:outline-none"
-      >
+      <PageTitle ref={heading} tabIndex={-1} className="mt-2 focus:outline-none">
         {tb.title}
-      </h1>
+      </PageTitle>
       <p className="mt-1 text-sm text-slate-600">{name}</p>
       <p className="mt-3 max-w-prose text-slate-700">{tb.intro}</p>
       {/* Keyed on the evidence count: once the ticked items are added, the page starts fresh. */}

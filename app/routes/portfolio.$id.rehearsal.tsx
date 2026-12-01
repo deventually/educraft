@@ -22,7 +22,7 @@ import {
 import { outcomeLabel } from "~/lib/portfolio/format";
 import { ChatView } from "~/components/ChatView";
 import { RehearsalFeedback } from "~/components/portfolio/RehearsalFeedback";
-import { Button, Card } from "~/components/ui";
+import { Button, Card, PageTitle } from "~/components/ui";
 import { useT } from "~/lib/i18n/useT";
 
 const TOOL_SLUG = "portfolio-rehearsal";
@@ -131,9 +131,7 @@ export default function PortfolioRehearsal({ loaderData }: Route.ComponentProps)
         <ArrowLeft className="size-4" aria-hidden />
         {tr.back}
       </Link>
-      <h1 className="mt-2 font-display text-2xl font-medium tracking-tight text-slate-900">
-        {tr.title}
-      </h1>
+      <PageTitle className="mt-2">{tr.title}</PageTitle>
       <p className="mt-1 text-sm text-slate-600">{name}</p>
       {framework.provisional && <ProvisionalNotice className="mt-3 max-w-2xl" />}
 
