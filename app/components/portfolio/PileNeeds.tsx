@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { Copy } from "lucide-react";
 import { useToast } from "~/components/Toast";
-import { Button, Label } from "~/components/ui";
+import { Button, Label, Textarea } from "~/components/ui";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
 import { outcomeLabel } from "~/lib/portfolio/format";
@@ -27,13 +27,13 @@ function Request({ outcome }: { outcome: OutcomeView }) {
   return (
     <div className="mt-2 space-y-2">
       <Label htmlFor={id}>{fmt(t.letterLabel, { outcome: label })}</Label>
-      <textarea
+      <Textarea
         id={id}
         value={text}
         onChange={(e) => setText(e.target.value)}
         rows={12}
         aria-describedby={`${id}-note`}
-        className="block w-full rounded-lg border border-slate-300 bg-white p-2 text-sm text-slate-800 focus-visible:outline-2 focus-visible:outline-violet-700"
+        className="block"
       />
       <p id={`${id}-note`} className="text-slate-600">
         {t.letterNote}

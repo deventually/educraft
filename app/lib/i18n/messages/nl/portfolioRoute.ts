@@ -34,6 +34,7 @@ export const portfolioRoute = {
     legend: "Eén blokje per criterium:",
     status: "{shown} van {total} aangetoond · {words} woorden",
     title: "Je leeruitkomsten",
+    today: "Vandaag",
   },
   pile: {
     count: "{n} stukken bewijs.",
