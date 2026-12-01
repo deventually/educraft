@@ -47,27 +47,29 @@ export function SiteFooter({
   ];
 
   return (
-    <footer className="border-t border-black/10 bg-violet-700 text-violet-100 print:hidden">
+    <footer className="border-t border-slate-200 bg-slate-50 text-slate-700 print:hidden">
       <div className="mx-auto max-w-6xl px-4 py-12">
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="sm:col-span-2 lg:col-span-1">
-            <span className="font-display text-xl font-medium text-white">{t.appName}</span>
-            <p className="mt-2 max-w-xs text-sm leading-relaxed text-violet-200">
+            <span className="font-display text-xl font-semibold tracking-tight text-slate-900">
+              {t.appName}
+            </span>
+            <p className="mt-2 max-w-xs text-sm leading-relaxed text-slate-600">
               {t.footer.tagline}
             </p>
-            <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-violet-200">
+            <p className="mt-4 text-xs font-semibold uppercase tracking-wider text-slate-600">
               {t.footer.emailLabel}
             </p>
             <a
               href={`mailto:${SITE.contactEmail}`}
-              className="mt-1 inline-block text-sm text-violet-100 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-violet-700"
+              className="mt-1 inline-block text-sm text-slate-700 transition-colors hover:text-slate-900 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2"
             >
               {SITE.contactEmail}
             </a>
           </div>
           {columns.map((col) => (
             <div key={col.heading}>
-              <h2 className="text-xs font-semibold uppercase tracking-wider text-violet-200">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-600">
                 {col.heading}
               </h2>
               <ul className="mt-3 space-y-2">
@@ -75,7 +77,7 @@ export function SiteFooter({
                   <li key={link.to}>
                     <Link
                       to={link.to}
-                      className="text-sm text-violet-100 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-violet-700"
+                      className="text-sm text-slate-700 transition-colors hover:text-slate-900 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2"
                     >
                       {link.label}
                     </Link>
@@ -86,17 +88,17 @@ export function SiteFooter({
           ))}
         </div>
 
-        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-xs text-violet-200 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-4 border-t border-slate-200 pt-6 text-xs text-slate-600 sm:flex-row sm:items-center sm:justify-between">
           <p>
             © {SITE.year} {t.appName}. {t.footer.rights}
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
             <p>
-              {t.footer.prompts} <span className="text-violet-100">The Pedagogical Promptbook</span>{" "}
+              {t.footer.prompts} <span className="text-slate-900">The Pedagogical Promptbook</span>{" "}
               ({t.footer.by}), {t.footer.licensed}{" "}
               <a
                 href={LICENSE_URL}
-                className="text-white underline underline-offset-2 hover:no-underline"
+                className="text-slate-900 underline underline-offset-2 hover:no-underline"
                 target="_blank"
                 rel="noreferrer"
               >
@@ -106,7 +108,7 @@ export function SiteFooter({
             </p>
             <a
               href="#top"
-              className="inline-flex shrink-0 items-center gap-1 text-violet-100 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/60 focus-visible:ring-offset-2 focus-visible:ring-offset-violet-700"
+              className="inline-flex shrink-0 items-center gap-1 text-slate-700 transition-colors hover:text-slate-900 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2"
             >
               <ArrowUp className="size-3.5" aria-hidden />
               {t.footer.backToTop}

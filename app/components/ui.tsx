@@ -11,17 +11,17 @@ export function Button({
   size?: "sm" | "md";
 }) {
   const variants = {
-    primary: "bg-violet-600 text-white hover:bg-violet-700 disabled:bg-violet-300 shadow-sm",
+    primary: "bg-slate-900 text-white hover:bg-slate-800 disabled:opacity-40",
     secondary:
-      "bg-white text-slate-800 border border-slate-300 hover:bg-slate-50 disabled:opacity-50",
-    ghost: "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
+      "bg-white text-slate-900 border border-slate-300 hover:border-slate-900 disabled:opacity-50",
+    ghost: "text-slate-700 hover:bg-slate-100 hover:text-slate-900",
     danger: "bg-white text-red-600 border border-red-200 hover:bg-red-50",
   };
-  const sizes = { sm: "h-8 px-3 text-sm", md: "h-10 px-4 text-sm" };
+  const sizes = { sm: "h-9 px-3.5 text-sm", md: "h-11 px-5 text-[15px]" };
   return (
     <button
       className={cn(
-        "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2 disabled:cursor-not-allowed",
+        "inline-flex items-center justify-center gap-2 rounded-full font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed",
         variants[variant],
         sizes[size],
         className,
@@ -34,7 +34,7 @@ export function Button({
 export function Card({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
   return (
     <div
-      className={cn("rounded-2xl border border-slate-200 bg-white shadow-sm", className)}
+      className={cn("rounded-[22px] border border-slate-200 bg-white shadow-sm", className)}
       {...props}
     />
   );
@@ -44,7 +44,7 @@ export function Badge({ className, ...props }: React.HTMLAttributes<HTMLSpanElem
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border border-slate-200 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-slate-600",
+        "inline-flex items-center rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-semibold text-slate-700",
         className,
       )}
       {...props}
@@ -84,7 +84,7 @@ export function Label({
 }
 
 const fieldBase =
-  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 shadow-sm transition-colors placeholder:text-slate-500 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/30";
+  "w-full rounded-[14px] border border-slate-400 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-500 focus:border-violet-600 focus:outline-none focus:ring-2 focus:ring-violet-600/30";
 
 export const Input = React.forwardRef<
   HTMLInputElement,

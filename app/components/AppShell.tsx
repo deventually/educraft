@@ -8,7 +8,7 @@ import type { Tool } from "~/lib/registry/types";
 import type { ShownAnnouncement } from "~/lib/announcements";
 import { AnnouncementBanner } from "./shell/AnnouncementBanner";
 import { LanguageSwitcher } from "./shell/LanguageSwitcher";
-import { navLinkClass } from "./shell/nav";
+import { menuLinkClass, navLinkClass } from "./shell/nav";
 import { MenuGroups, NavMenu } from "./shell/NavMenu";
 import { accountMenu, isMenuActive, mainMenu, type MenuEntry, type MenuLink } from "~/lib/nav/menu";
 import { RouteAnnouncer } from "./shell/RouteAnnouncer";
@@ -114,7 +114,7 @@ export default function AppShell() {
       </a>
       <RouteAnnouncer />
 
-      <header className="z-10 border-b border-slate-200 bg-white/80 backdrop-blur print:hidden">
+      <header className="z-10 border-b border-slate-200 bg-slate-50/85 backdrop-blur print:hidden">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4">
           <NavLink
             to={platform ? "/platform" : "/"}
@@ -127,7 +127,7 @@ export default function AppShell() {
           <div className="flex items-center gap-1 sm:gap-2">
             {/* Inline nav — visible from md upward. */}
             <nav aria-label={t.nav.label} className="hidden md:block">
-              <ul className="flex items-center gap-1">
+              <ul className="flex items-center gap-0.5 rounded-full bg-slate-100 p-1">
                 {nav.map((entry) =>
                   entry.kind === "link" ? (
                     <li key={entry.id}>
@@ -157,7 +157,7 @@ export default function AppShell() {
                 to="/help"
                 aria-label={t.nav.help}
                 title={t.nav.help}
-                className="grid size-9 shrink-0 place-items-center rounded-lg text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+                className="grid size-9 shrink-0 place-items-center rounded-full text-slate-700 transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
               >
                 <CircleHelp className="size-5" aria-hidden />
               </Link>
@@ -180,7 +180,7 @@ export default function AppShell() {
               aria-controls={MOBILE_NAV_ID}
               aria-label={menuOpen ? t.nav.closeMenu : t.nav.openMenu}
               onClick={() => setMenuOpen((open) => !open)}
-              className="grid size-9 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 md:hidden"
+              className="grid size-9 shrink-0 place-items-center rounded-full border border-slate-200 bg-white text-slate-700 transition-colors hover:border-slate-900 hover:text-slate-900 md:hidden"
             >
               {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
             </button>
@@ -194,7 +194,7 @@ export default function AppShell() {
             id={MOBILE_NAV_ID}
             onKeyDown={mobileMenu.onKeyDown}
             aria-label={t.nav.menuLabel}
-            className="border-t border-slate-200 bg-white px-4 py-2 md:hidden"
+            className="border-t border-slate-200 bg-white px-4 py-3 md:hidden"
           >
             <ul className="flex flex-col gap-1">
               {nav.map((entry) =>
@@ -204,7 +204,7 @@ export default function AppShell() {
                       to={entry.link.to}
                       end={entry.link.end}
                       onClick={() => setMenuOpen(false)}
-                      className={({ isActive }) => cn(navLinkClass(isActive), "block")}
+                      className={({ isActive }) => cn(menuLinkClass(isActive), "block")}
                     >
                       {entry.label}
                     </NavLink>
@@ -229,7 +229,7 @@ export default function AppShell() {
                       to={item.to}
                       end={item.end}
                       onClick={() => setMenuOpen(false)}
-                      className={({ isActive }) => cn(navLinkClass(isActive), "block")}
+                      className={({ isActive }) => cn(menuLinkClass(isActive), "block")}
                     >
                       {item.label}
                     </NavLink>

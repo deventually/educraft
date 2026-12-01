@@ -7,7 +7,7 @@ export function LanguageSwitcher({ current, redirectTo }: { current: string; red
     <Form
       method="post"
       action="/set-locale"
-      className="flex items-center rounded-lg sm:ml-1 border border-slate-200 bg-white p-0.5"
+      className="flex items-center rounded-full sm:ml-1 border border-slate-200 bg-white p-0.5"
     >
       <input type="hidden" name="redirectTo" value={redirectTo} />
       {LOCALES.map((loc) => (
@@ -18,8 +18,8 @@ export function LanguageSwitcher({ current, redirectTo }: { current: string; red
           value={loc}
           aria-pressed={current === loc}
           className={cn(
-            "rounded-md px-2 py-1 text-xs font-semibold uppercase transition-colors",
-            current === loc ? "bg-violet-600 text-white" : "text-slate-500 hover:bg-slate-100",
+            "rounded-full px-2 py-1 text-xs font-semibold uppercase transition-colors",
+            current === loc ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100",
           )}
         >
           {loc}

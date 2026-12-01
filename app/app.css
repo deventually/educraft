@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Self-hosted fonts (OFL 1.1, see public/fonts/OFL.txt): Inter and Newsreader as
+/* Self-hosted fonts (OFL 1.1, see public/fonts/OFL.txt): Inter and Bricolage Grotesque as
    variable woff2, latin + latin-ext subsets, so no request leaves for Google and the
    CSP allows only our own origin for styles and fonts. */
 /* Inter italic, latin-ext */
@@ -39,89 +39,75 @@
   src: url("/fonts/inter-normal-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
-/* Newsreader italic, latin-ext */
+/* Bricolage Grotesque normal, latin-ext (headings; weight and optical size axes) */
 @font-face {
-  font-family: "Newsreader";
-  font-style: italic;
-  font-weight: 400 500;
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-weight: 200 800;
   font-display: swap;
-  src: url("/fonts/newsreader-italic-latin-ext.woff2") format("woff2");
+  src: url("/fonts/bricolage-grotesque-normal-latin-ext.woff2") format("woff2");
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
-/* Newsreader italic, latin */
+/* Bricolage Grotesque normal, latin */
 @font-face {
-  font-family: "Newsreader";
-  font-style: italic;
-  font-weight: 400 500;
-  font-display: swap;
-  src: url("/fonts/newsreader-italic-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-/* Newsreader normal, latin-ext */
-@font-face {
-  font-family: "Newsreader";
+  font-family: "Bricolage Grotesque";
   font-style: normal;
-  font-weight: 400 600;
+  font-weight: 200 800;
   font-display: swap;
-  src: url("/fonts/newsreader-normal-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-/* Newsreader normal, latin */
-@font-face {
-  font-family: "Newsreader";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/newsreader-normal-latin.woff2") format("woff2");
+  src: url("/fonts/bricolage-grotesque-normal-latin.woff2") format("woff2");
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 
 /* ============================================================================
-   "Grove" house style (from limeonit-design-system handoff).
-   Re-pitched around the LimeOnIt lime + check logo — but deliberately NOT
-   "all green": a deep evergreen brand carries the actions, warm sage-stone
-   paper neutrals do the heavy lifting on big surfaces, honey gold is a sparing
-   scholarly accent, and the vivid logo lime is reserved for the mark and tiny
-   "verified" sparks. The Tailwind token *names* (slate/violet/brass) are kept
-   so every existing utility class cascades from these values; only the values
-   change.
+   "Helder" house style (new design, 2026-12-01; the canvas "LimeOnIt nieuw ontwerp").
+   Paper and ink do the heavy lifting: warm paper for the page, white surfaces, near-black
+   ink for text and for the primary action. A deep evergreen carries links and quiet brand
+   accents. The logo lime is reserved for "chosen" and "now" (the active step, today, a
+   selected row), always with its own dark ink. Headings in Bricolage Grotesque, text in
+   Inter. The Tailwind token *names* (slate/violet/brass/leaf) are kept so every existing
+   utility class follows these values; only the values change.
    ============================================================================ */
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
     "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
-  /* Editorial display serif for the largest titles + wordmark. */
-  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  /* Headings and the wordmark: a friendly grotesque with optical sizes. */
+  --font-display: "Bricolage Grotesque", "Inter", ui-sans-serif, system-ui, sans-serif;
 
-  /* Neutrals — sage stone: warm paper with the faintest green cast. The calm
-     spine that keeps the green in check (not cold blue-grey, not muddy taupe). */
-  --color-slate-50: #f6f7f1;
-  --color-slate-100: #eef0e7;
-  --color-slate-200: #e1e4d9;
-  --color-slate-300: #ccd1c2;
-  --color-slate-400: #a5ab97;
-  --color-slate-500: #676d5d;
-  --color-slate-600: #5b6151;
-  --color-slate-700: #43493b;
-  --color-slate-800: #2c3126;
-  --color-slate-900: #1b1f17;
+  /* Neutrals: paper and ink. 50 is the page, 100 a sunken fill, 200/300 decorative lines, 400 the
+     edge of a field (3:1 on 50 and white, WCAG 1.4.11),
+     500+ text (500 and 600 meet 4.5:1 on 50, 100 and white; tests/contrast.test.ts). */
+  --color-slate-50: #f4f5ef;
+  --color-slate-100: #eaede2;
+  --color-slate-200: #e0e4d6;
+  --color-slate-300: #c6cdb8;
+  --color-slate-400: #828a77;
+  --color-slate-500: #5f6853;
+  --color-slate-600: #4f5745;
+  --color-slate-700: #434b3a;
+  --color-slate-800: #2a3320;
+  --color-slate-900: #141a10;
 
-  /* Brand — deep evergreen (a deepened evolution of the logo's "OnIt" green):
-     primary buttons, links, active states, required asterisks, icon glyphs. */
-  --color-violet-50: #ecf4ee;
-  --color-violet-100: #d6e8dc;
-  --color-violet-200: #aad2b7;
-  --color-violet-300: #79b78d;
-  --color-violet-500: #2d8a54;
-  --color-violet-600: #136a39;
-  --color-violet-700: #0c5430;
+  /* Brand: deep evergreen. Links, focus rings, quiet active states, icon glyphs. */
+  --color-violet-50: #e3f1e6;
+  --color-violet-100: #cfe6d5;
+  --color-violet-200: #a6d0b2;
+  --color-violet-300: #74b088;
+  --color-violet-500: #1f7a46;
+  --color-violet-600: #0b5a32;
+  --color-violet-700: #08462a;
 
-  /* Accent — honey gold (gold leaf), used sparingly for eyebrows/legends. */
+  /* Accent: honey gold, sparingly, for eyebrows and legends. */
   --color-brass-500: #b88a3a;
   --color-brass-600: #8a6526;
 
-  /* Brand-mark spark — vivid logo lime. Reserved for the mark + tiny
-     "done / verified" accents; leaf-600 is the legible lime text-on-light. */
+  /* The logo lime: only for "chosen" and "now". Text on lime is lime-ink. */
+  --color-lime: #c4ee4f;
+  --color-lime-deep: #a5d82b;
+  --color-lime-soft: #eff8d0;
+  --color-lime-ink: #1c2a06;
+
+  /* Logo-lime scale kept for existing "done / verified" accents. */
   --color-leaf-50: #f3f8df;
   --color-leaf-100: #e8f2c2;
   --color-leaf-200: #d6e996;
@@ -194,7 +180,7 @@ body {
 .md pre code {
   @apply bg-transparent p-0 text-slate-100;
 }
-/* highlight.js token colours, tuned for the dark (slate-900) code block. */
+/* highlight.js 11 token colours, tuned for the dark (slate-900) code block. */
 .md .hljs-comment,
 .md .hljs-quote {
   @apply italic text-slate-400;
@@ -202,12 +188,10 @@ body {
 .md .hljs-keyword,
 .md .hljs-selector-tag,
 .md .hljs-literal,
-.md .hljs-meta-keyword,
 .md .hljs-doctag {
   @apply text-violet-300;
 }
 .md .hljs-built_in,
-.md .hljs-class .hljs-title,
 .md .hljs-title.class_,
 .md .hljs-type {
   @apply text-teal-300;
@@ -215,8 +199,7 @@ body {
 .md .hljs-string,
 .md .hljs-regexp,
 .md .hljs-addition,
-.md .hljs-attribute,
-.md .hljs-meta-string {
+.md .hljs-attribute {
   @apply text-emerald-300;
 }
 .md .hljs-number,
