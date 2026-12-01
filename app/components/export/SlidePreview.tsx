@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import type { SlideDeck } from "~/lib/export/slides";
+import { type SlideDeck, withCover } from "~/lib/export/slides";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
 
@@ -9,14 +9,15 @@ const BUTTON =
 
 /**
  * The slides of an export (brief P30.4), one at a time as a card, from the same deck the
- * PowerPoint file is made of. Previous / next are buttons that stay focusable at either end
+ * PowerPoint file is made of, title slide first. Previous / next are buttons that stay focusable at either end
  * (`aria-disabled`), and the position is announced politely.
  */
 export function SlidePreview({ deck }: { deck: SlideDeck }) {
   const m = useT().exportResult.slides;
   const [index, setIndex] = useState(0);
-  const total = deck.slides.length;
-  const slide = deck.slides[Math.min(index, total - 1)];
+  const slides = withCover(deck);
+  const total = slides.length;
+  const slide = slides[Math.min(index, total - 1)];
   if (!slide) return null;
   const first = index === 0;
   const last = index >= total - 1;
@@ -27,8 +28,15 @@ export function SlidePreview({ deck }: { deck: SlideDeck }) {
       {/* A slide grows with its text (reflow, 200% text) instead of scrolling inside the card. */}
       <div className="flex min-h-48 flex-col rounded-lg border border-slate-300 bg-white shadow-sm sm:min-h-72">
         <div aria-hidden className="h-1.5 shrink-0 rounded-t-lg bg-lime-500" />
-        <div lang={deck.locale} className="flex-1 break-words p-4 sm:p-6">
-          <h4 className="text-lg font-bold text-lime-800 sm:text-2xl">{slide.title}</h4>
+        <div
+          lang={deck.locale}
+          className={`flex-1 break-words p-4 sm:p-6 ${slide.cover ? "flex items-center" : ""}`}
+        >
+          <h4
+            className={`font-bold text-lime-800 ${slide.cover ? "text-xl sm:text-3xl" : "text-lg sm:text-2xl"}`}
+          >
+            {slide.title}
+          </h4>
           {slide.points.length > 0 && (
             <ul className="mt-3 list-disc space-y-1 pl-6 text-sm text-slate-900 sm:text-base">
               {slide.points.map((p) => (

@@ -2,24 +2,55 @@
  * The PowerPoint writer (brief P30.4, `pptxgenjs`). It lays out the deck of `slides.ts`, so
  * the file holds what the preview shows. Accessible by design: every slide's title sits in a
  * real title placeholder (a screen reader reads it as the slide's heading), the reading order
- * is title then points, and the text carries the document language. One plain master in
- * LimeOnIt's colours for now; the house style (30.7) fills the theme later.
+ * is title then points, and the text carries the document language. A title slide opens the
+ * deck. Without a template: LimeOnIt's own plain masters; with one, the school's (P30.7b).
  */
 import JSZip from "jszip";
 import PptxGenJS from "pptxgenjs";
 import type { ExportDoc } from "./doc";
 import { LANGUAGE } from "./docx";
 import { fillPptxTemplate } from "./pptxTemplate";
-import { toSlideDeck } from "./slides";
+import { toSlideDeck, withCover } from "./slides";
 
 export const PPTX_TYPE =
   "application/vnd.openxmlformats-officedocument.presentationml.presentation";
 
 const MASTER = "LIMEONIT";
+const COVER = "LIMEONIT_TITLE";
 const FONT = "Calibri";
 /** lime-800 on white and slate-900 on white: both far above 4.5:1. */
 const TITLE_COLOUR = "3F6212";
 const TEXT_COLOUR = "0F172A";
+
+/** The title slide: the result's title, large, on the same white with the lime band. */
+function coverMaster(pptx: PptxGenJS) {
+  pptx.defineSlideMaster({
+    title: COVER,
+    background: { color: "FFFFFF" },
+    objects: [
+      { rect: { x: 0, y: 0, w: "100%", h: 0.12, fill: { color: "84CC16" } } },
+      {
+        placeholder: {
+          options: {
+            name: "title",
+            type: "title",
+            x: 0.9,
+            y: 2.4,
+            w: 11.5,
+            h: 2.2,
+            fontFace: FONT,
+            fontSize: 40,
+            bold: true,
+            color: TITLE_COLOUR,
+            valign: "middle",
+            align: "left",
+          },
+          text: "",
+        },
+      },
+    ],
+  });
+}
 
 function master(pptx: PptxGenJS) {
   pptx.defineSlideMaster({
@@ -114,11 +145,15 @@ export async function exportDocToPptx(
   pptx.company = "LimeOnIt";
   pptx.theme = { headFontFace: FONT, bodyFontFace: FONT };
   master(pptx);
+  coverMaster(pptx);
 
-  // A lesson plan without the headings still opens: one slide with its title.
-  const slides = deck.slides.length ? deck.slides : [{ title: deck.title, points: [], notes: "" }];
+  // A lesson plan without the headings still opens: only the title slide.
+  const covered = withCover(deck);
+  const slides = covered.length
+    ? covered
+    : [{ title: deck.title, points: [], notes: "", cover: true as const }];
   for (const s of slides) {
-    const slide = pptx.addSlide({ masterName: MASTER });
+    const slide = pptx.addSlide({ masterName: s.cover ? COVER : MASTER });
     slide.addText(s.title, { placeholder: "title", lang });
     if (s.points.length)
       slide.addText(
@@ -132,5 +167,11 @@ export async function exportDocToPptx(
     lang,
   );
   if (!template) return own;
-  return fillPptxTemplate(template, { title: deck.title, lang, slides, notesSource: own });
+  return fillPptxTemplate(template, {
+    title: deck.title,
+    locale: deck.locale,
+    lang,
+    slides,
+    notesSource: own,
+  });
 }

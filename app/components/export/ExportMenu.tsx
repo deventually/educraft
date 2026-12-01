@@ -23,7 +23,7 @@ interface ExportData {
   doc: ExportDoc;
   downloads: { format: ExportFormat; href: string }[];
   /** PowerPoint templates the teacher may choose (P30.7b); absent or empty: only the standard. */
-  templates?: { id: string; name: string; scope: "own" | "team"; teamName?: string }[];
+  templates?: { id: string; name: string; scope: "own" | "team" | "school"; teamName?: string }[];
 }
 
 /** The download link, with the chosen template for a PowerPoint. */
@@ -53,8 +53,10 @@ export function ExportPanel({ url, label }: { url: string; label?: string }) {
   const fetcher = useFetcher<ExportData>();
   const regionId = useId();
   const templateId = useId();
-  const [template, setTemplate] = useState("");
+  // Until the teacher chooses: the first template they have (own, team, school), else the standard.
+  const [picked, setTemplate] = useState<string | null>(null);
   const data = fetcher.data;
+  const template = picked ?? data?.templates?.[0]?.id ?? "";
   const deck = data ? toSlideDeck(data.doc) : null;
 
   function onToggle(e: React.SyntheticEvent<HTMLDetailsElement>) {
@@ -101,9 +103,9 @@ export function ExportPanel({ url, label }: { url: string; label?: string }) {
                   <option value="">{m.templates.standard}</option>
                   {data.templates.map((t) => (
                     <option key={t.id} value={t.id}>
-                      {t.scope === "own"
-                        ? fmt(m.templates.own, { name: t.name })
-                        : fmt(m.templates.team, { name: t.name, team: t.teamName ?? "" })}
+                      {t.scope === "team"
+                        ? fmt(m.templates.team, { name: t.name, team: t.teamName ?? "" })
+                        : fmt(m.templates[t.scope], { name: t.name })}
                     </option>
                   ))}
                 </select>

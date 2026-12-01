@@ -24,4 +24,6 @@ export const admin: RouteArea = {
       route("errors", "routes/admin.errors.tsx"), // recent errors, owner only (P1)
     ]),
   ],
+  // The school's PowerPoint template: upload and remove (resource route, form on Organisatie).
+  standalone: [route("admin/slide-template", "routes/admin.slide-template.tsx")],
 };

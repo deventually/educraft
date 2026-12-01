@@ -785,15 +785,24 @@ Bigger features keep the same shape: a pure domain module, a thin route, one ser
   `OutputFormat.slides` (opening, phases, closing; required for `slides`, validated at boot): an
   opening slide, a slide per phase with its list items as points, a closing slide, more than six
   points split over a next slide. The teacher's text goes in the speaker notes; the time plan and
-  the check never go on a slide. `pptx.ts` (`pptxgenjs`) and `SlidePreview` both read the deck.
+  the check never go on a slide. `pptx.ts` (`pptxgenjs`) and `SlidePreview` both read the deck,
+  through `withCover`: a title slide with the result's title opens it.
   **A PowerPoint template (30.7b):** a teacher uploads one on `/account`, a team's lead one on the
-  team page (`slide_templates`, at most one per teacher and per team; `slideTemplates.server.ts`
-  reads only one's own or one's teams' templates in the WHERE clause). `checkPptxTemplate` checks
-  the bytes at the boundary (a real package, no macros, a cap on the unpacked size, a layout with a
-  title and a body placeholder). In the export panel the teacher picks one (`?template=<id>`, a 404
-  for anyone who may not use it); `fillPptxTemplate` (`pptxTemplate.ts`, JSZip, no extra library)
-  removes the template's own slides and writes each slide in its "Title and Content" layout, so the
-  master's logo, colours and fonts come along; the notes come from the `pptxgenjs` file.
+  team page, an admin the school's on Beheer → Organisatie (`/admin/slide-template`)
+  (`slide_templates`, at most one per teacher, per team and for the school;
+  `slideTemplates.server.ts` reads only one's own, one's teams' and the school's templates in the
+  WHERE clause). `checkPptxTemplate` checks the bytes at the boundary (a real package, no macros, a
+  cap on the unpacked size, a layout with a title and a body placeholder). In the export panel the
+  teacher's first template (own, team, school) is chosen until they pick another or the standard
+  (`?template=<id>`, a 404 for anyone who may not use it); `fillPptxTemplate` (`pptxTemplate.ts`,
+  JSZip, no extra library) removes the template's own slides and writes the deck in the
+  template's own layouts (`pptxLayouts.ts`): the title slide in its title layout, the rest in its
+  "Title and Content" layout (by type, else by name, never the title layout), with the content
+  placeholder named as the layout names it. So the master's logo, colours and fonts come along and
+  nothing sets its own font. `fitPoints` estimates from the layout and master (area, insets, font
+  size, line and paragraph spacing) how many points fit and moves the rest to a "(continued)"
+  slide, never smaller: PowerPoint only shrinks text to fit once someone edits it. The notes
+  come from the `pptxgenjs` file.
   **Excel (30.3)** is offered for `table` and `rubric`, and only when the result holds a table
   (`exportFormats`). `xlsx.ts` (`exceljs`, loaded only when used) makes a sheet per table, named
   after the heading above it (31 characters, unique), the header bold and frozen; `cellValue`

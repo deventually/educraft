@@ -115,8 +115,8 @@ describe("export routes (P30.1)", () => {
       /^attachment; filename="Les voorbereiden .*\.pptx"/,
     );
     const zip = await JSZip.loadAsync(new Uint8Array(await res.arrayBuffer()));
-    expect(zip.file("ppt/slides/slide2.xml")).toBeTruthy();
-    expect(await zip.file("ppt/slides/slide2.xml")?.async("string")).toContain("Exitvraag");
+    expect(zip.file("ppt/slides/slide3.xml")).toBeTruthy();
+    expect(await zip.file("ppt/slides/slide3.xml")?.async("string")).toContain("Exitvraag");
   });
 
   it("returns a result with a table as Excel, a sheet per table (P30.3)", async () => {
@@ -178,7 +178,7 @@ describe("export routes (P30.1)", () => {
     const own = data.templates[0]!.id;
     const res = await loadFile(lesson.id, "pptx", `?template=${own}`);
     const zip = await JSZip.loadAsync(new Uint8Array(await res.arrayBuffer()));
-    expect(await zip.file("ppt/slides/_rels/slide1.xml.rels")?.async("string")).toContain(
+    expect(await zip.file("ppt/slides/_rels/slide2.xml.rels")?.async("string")).toContain(
       "slideLayout2.xml",
     );
     expect(await zip.file("ppt/slideMasters/slideMaster1.xml")?.async("string")).toContain(

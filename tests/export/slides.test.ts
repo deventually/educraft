@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { toExportDoc } from "~/lib/export/doc";
-import { MAX_POINTS, toSlideDeck } from "~/lib/export/slides";
+import { MAX_POINTS, toSlideDeck, withCover } from "~/lib/export/slides";
 
 const outline = {
   opening: "Leerdoel en succescriterium",
@@ -153,5 +153,17 @@ describe("toSlideDeck (P30.4)", () => {
     });
     expect(toSlideDeck(doc).slides[0]?.title).toBe("Leerdoel en succescriterium");
     expect(JSON.stringify(toSlideDeck(doc))).not.toContain("Niet dit");
+  });
+});
+
+describe("withCover: the deck as it is shown and written", () => {
+  it("opens with a cover slide that carries the result's title", () => {
+    const slides = withCover(deckOf(lesson));
+    expect(slides[0]).toEqual({ title: "Les voorbereiden", points: [], notes: "", cover: true });
+    expect(slides.slice(1)).toEqual(deckOf(lesson).slides);
+  });
+
+  it("adds no cover to a deck without slides", () => {
+    expect(withCover(deckOf(""))).toEqual([]);
   });
 });

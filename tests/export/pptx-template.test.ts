@@ -67,18 +67,18 @@ async function open(bytes: Uint8Array) {
 const fill = (template: Uint8Array) => exportDocToPptx(doc, template);
 
 describe("filling a PowerPoint template (P30.7b)", () => {
-  it("replaces the template's own slides with the deck, one slide each", async () => {
+  it("replaces the template's own slides with the deck: a title slide, then one slide each", async () => {
     const file = await open(await fill(school));
-    expect(file.slides).toHaveLength(3);
+    expect(file.slides).toHaveLength(4);
     expect(file.slides.join("")).not.toContain("Voorbeelddia van de school");
-    expect(file.presentation.match(/<p:sldId /g)).toHaveLength(3);
-    expect(file.presentationRels.match(/relationships\/slide"/g)).toHaveLength(3);
-    expect(file.types.match(/presentationml\.slide\+xml/g)).toHaveLength(3);
+    expect(file.presentation.match(/<p:sldId /g)).toHaveLength(4);
+    expect(file.presentationRels.match(/relationships\/slide"/g)).toHaveLength(4);
+    expect(file.types.match(/presentationml\.slide\+xml/g)).toHaveLength(4);
   });
 
-  it("puts every slide in the template's own Title and Content layout", async () => {
+  it("puts every content slide in the template's own Title and Content layout", async () => {
     const file = await open(await fill(school));
-    for (const rels of file.slideRels)
+    for (const rels of file.slideRels.slice(1))
       expect(rels).toContain('Target="../slideLayouts/slideLayout2.xml"');
   });
 
@@ -90,7 +90,7 @@ describe("filling a PowerPoint template (P30.7b)", () => {
 
   it("fills the title and body placeholders, escaped and in the document language", async () => {
     const file = await open(await fill(school));
-    const [opening, phase] = file.slides;
+    const [, opening, phase] = file.slides;
     expect(opening).toMatch(/<p:ph type="title"\/>/);
     expect(opening).toContain("<a:t>Leerdoel</a:t>");
     expect(opening).toContain("<a:t>De student legt fotosynthese uit &amp; tekent het.</a:t>");
@@ -123,7 +123,7 @@ describe("filling a PowerPoint template (P30.7b)", () => {
     const file = await open(await fill(fixture("template-school.potx")));
     expect(file.types).toContain("presentationml.presentation.main+xml");
     expect(file.types).not.toContain("presentationml.template.main+xml");
-    expect(file.slides).toHaveLength(3);
+    expect(file.slides).toHaveLength(4);
   });
 
   it("names the presentation after the result", async () => {

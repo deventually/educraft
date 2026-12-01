@@ -1,16 +1,19 @@
 /**
- * A teacher's or team's own PowerPoint template (brief P30.7b), filled without a new library:
- * the template stays the package, its own slides go out, and the deck's slides come in, each
- * in the template's own "Title and Content" layout. So the master, the theme, the logos and the
- * fonts are the school's; we only write the text into the layout's placeholders and let the
- * layout decide the rest. The speaker notes need a notes master; a template without one gets
+ * A teacher's, team's or school's own PowerPoint template (brief P30.7b), filled without a new
+ * library: the template stays the package, its own slides go out, and the deck's slides come in:
+ * the title slide in the template's title layout, the rest in its "Title and Content" layout
+ * (`pptxLayouts.ts` finds them and splits what does not fit). So the master, the theme, the
+ * logos and the fonts are the school's; we only write the text into the layout's placeholders
+ * and let the layout decide the rest. The speaker notes need a notes master; a template without one gets
  * the one `pptxgenjs` writes.
  *
  * `checkPptxTemplate` is the boundary for an upload: size, a real PowerPoint package, no macros,
  * no zip bomb, and a layout we can fill.
  */
 import JSZip from "jszip";
-import type { Slide } from "./slides";
+import type { Locale } from "~/lib/i18n";
+import { type ContentLayout, findLayouts, fitPoints, type LayoutUse } from "./pptxLayouts";
+import { continuedTitle, MAX_POINTS, type Slide } from "./slides";
 
 export const MAX_TEMPLATE_BYTES = 10 * 1024 * 1024;
 /** Unpacked, a template may be this big at most: beyond it the zip is not a template but a bomb. */
@@ -33,16 +36,12 @@ export type TemplateCheck = { ok: true } | { ok: false; error: TemplateError };
 /** What `fillPptxTemplate` needs besides the template: the deck, its language and a notes master. */
 export interface FillInput {
   title: string;
+  /** The deck's language, for "(continued)", and as a language tag for the text. */
+  locale: Locale;
   lang: string;
   slides: Slide[];
   /** A package that has a notes master (`pptxgenjs` output), for a template without one. */
   notesSource: Uint8Array;
-}
-
-interface Layout {
-  file: string;
-  titleType: string;
-  bodyIdx: string;
 }
 
 const escapeXml = (text: string) =>
@@ -54,36 +53,6 @@ const read = async (zip: JSZip, name: string) => (await zip.file(name)?.async("s
 function unpackedSize(file: JSZip.JSZipObject): number {
   const data = (file as unknown as { _data?: { uncompressedSize?: number } })._data;
   return data?.uncompressedSize ?? 0;
-}
-
-/** The first layout with a title and a content placeholder: "Title and Content" (`obj`) first. */
-async function findLayout(zip: JSZip): Promise<Layout | null> {
-  const files = Object.keys(zip.files)
-    .filter((n) => /^ppt\/slideLayouts\/slideLayout\d+\.xml$/.test(n))
-    .sort((a, b) => Number(a.match(/\d+/g)?.at(-1)) - Number(b.match(/\d+/g)?.at(-1)));
-  const found: (Layout & { obj: boolean })[] = [];
-  for (const file of files) {
-    const xml = await read(zip, file);
-    const title = xml.match(/<p:ph\b[^>]*type="(title|ctrTitle)"/);
-    const body = [...xml.matchAll(/<p:ph\b([^>]*)\/?>/g)]
-      .map((m) => m[1] ?? "")
-      .find(
-        (attrs) =>
-          /idx="\d+"/.test(attrs) && (!/type="/.test(attrs) || /type="(body|obj)"/.test(attrs)),
-      );
-    const idx = body?.match(/idx="(\d+)"/)?.[1];
-    if (title?.[1] && idx)
-      found.push({
-        file,
-        titleType: title[1],
-        bodyIdx: idx,
-        obj: /<p:sldLayout\b[^>]*type="obj"/.test(xml),
-      });
-  }
-  const layout = found.find((l) => l.obj) ?? found[0];
-  return layout
-    ? { file: layout.file, titleType: layout.titleType, bodyIdx: layout.bodyIdx }
-    : null;
 }
 
 export async function checkPptxTemplate(bytes: Uint8Array): Promise<TemplateCheck> {
@@ -103,7 +72,7 @@ export async function checkPptxTemplate(bytes: Uint8Array): Promise<TemplateChec
     return { ok: false, error: "macros" };
   if (!(types.includes(MAIN) || types.includes(TEMPLATE_MAIN)) || !zip.file("ppt/presentation.xml"))
     return { ok: false, error: "notPowerPoint" };
-  return (await findLayout(zip)) ? { ok: true } : { ok: false, error: "noLayout" };
+  return (await findLayouts(zip)) ? { ok: true } : { ok: false, error: "noLayout" };
 }
 
 const RUN = (lang: string, text: string) =>
@@ -118,16 +87,17 @@ function placeholder(id: number, name: string, ph: string, body: string) {
   return `<p:sp><p:nvSpPr><p:cNvPr id="${id}" name="${name}"/><p:cNvSpPr><a:spLocks noGrp="1"/></p:cNvSpPr><p:nvPr>${ph}</p:nvPr></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle/>${body}</p:txBody></p:sp>`;
 }
 
-function slideXml(slide: Slide, layout: Layout, lang: string): string {
+function slideXml(slide: Slide, layout: LayoutUse & { bodyPh?: string }, lang: string): string {
   const title = placeholder(
     2,
     "Title 1",
     `<p:ph type="${layout.titleType}"/>`,
     paragraphs(lang, [slide.title]),
   );
-  const body = slide.points.length
-    ? placeholder(3, "Content 2", `<p:ph idx="${layout.bodyIdx}"/>`, paragraphs(lang, slide.points))
-    : "";
+  const body =
+    slide.points.length && layout.bodyPh
+      ? placeholder(3, "Content 2", `<p:ph ${layout.bodyPh}/>`, paragraphs(lang, slide.points))
+      : "";
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><p:sld xmlns:a="${NS.a}" xmlns:r="${NS.r}" xmlns:p="${NS.p}"><p:cSld><p:spTree>${GROUP}${title}${body}</p:spTree></p:cSld><p:clrMapOvr><a:masterClrMapping/></p:clrMapOvr></p:sld>`;
 }
 
@@ -184,14 +154,46 @@ async function ensureNotesMaster(
   return "notesMasters/notesMaster1.xml";
 }
 
+/**
+ * The deck's content slides, split where the template's content area is full instead of at
+ * every `MAX_POINTS`: a part and its "(continued)" slides are one part again first.
+ */
+function placeSlides(slides: Slide[], content: ContentLayout, locale: Locale): Slide[] {
+  const parts: Slide[] = [];
+  for (const slide of slides) {
+    const last = parts.at(-1);
+    if (
+      last &&
+      !last.cover &&
+      slide.title === continuedTitle(last.title, locale) &&
+      slide.notes === last.notes
+    )
+      last.points = [...last.points, ...slide.points];
+    else parts.push({ ...slide });
+  }
+  return parts.flatMap((slide) =>
+    slide.cover
+      ? [slide]
+      : fitPoints(slide.points, content.room, MAX_POINTS).map((points, i) => ({
+          ...slide,
+          title: i === 0 ? slide.title : continuedTitle(slide.title, locale),
+          points,
+        })),
+  );
+}
+
 /** The template with its own slides replaced by `input.slides`. Run `checkPptxTemplate` first. */
 export async function fillPptxTemplate(
   template: Uint8Array,
   input: FillInput,
 ): Promise<Uint8Array<ArrayBuffer>> {
   const zip = await JSZip.loadAsync(template);
-  const layout = await findLayout(zip);
-  if (!layout) throw new Error("template without a usable layout");
+  const layouts = await findLayouts(zip);
+  if (!layouts) throw new Error("template without a usable layout");
+  const placed = placeSlides(input.slides, layouts.content, input.locale).map((slide) => ({
+    slide,
+    layout: slide.cover ? layouts.cover : layouts.content,
+  }));
 
   // Out with the template's own slides, their notes and everything pointing at them.
   for (const name of Object.keys(zip.files))
@@ -231,7 +233,7 @@ export async function fillPptxTemplate(
     Object.keys(zip.files).find((n) => /^ppt\/notesMasters\/notesMaster\d+\.xml$/.test(n)) ?? "";
 
   const ids: string[] = [];
-  input.slides.forEach((slide, i) => {
+  placed.forEach(({ slide, layout }, i) => {
     const n = i + 1;
     const id = `rId${nextRel++}`;
     zip.file(`ppt/slides/slide${n}.xml`, slideXml(slide, layout, input.lang));

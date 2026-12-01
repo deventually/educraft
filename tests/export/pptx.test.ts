@@ -60,27 +60,27 @@ describe("exportDocToPptx (P30.4)", () => {
       "application/vnd.openxmlformats-officedocument.presentationml.presentation",
     );
     const file = await open(await exportDocToPptx(doc(lesson)));
-    expect(file.slides).toHaveLength(4);
+    expect(file.slides).toHaveLength(5);
   });
 
   it("gives every slide a real title placeholder, so a screen reader reads it as a heading", async () => {
     const { slides } = await open(await exportDocToPptx(doc(lesson)));
     for (const xml of slides) expect(xml).toMatch(/<p:ph\s[^>]*type="title"/);
-    expect(slides[1]).toContain("Voorkennis ophalen (10 min)");
+    expect(slides[2]).toContain("Voorkennis ophalen (10 min)");
   });
 
   it("writes a point with bold in it as one valid paragraph: one pPr, plain text", async () => {
     const { slides } = await open(await exportDocToPptx(doc(lesson)));
     // The title is one paragraph, the learning goal the other; each opens with one pPr.
-    expect(slides[0]?.match(/<a:p>/g)).toHaveLength(2);
-    expect(slides[0]?.match(/<a:pPr[ >]/g)).toHaveLength(2);
-    expect(slides[0]).toContain("De student legt fotosynthese uit.");
+    expect(slides[1]?.match(/<a:p>/g)).toHaveLength(2);
+    expect(slides[1]?.match(/<a:pPr[ >]/g)).toHaveLength(2);
+    expect(slides[1]).toContain("De student legt fotosynthese uit.");
   });
 
   it("puts the steps on the slide and the teacher's text in the notes", async () => {
     const { slides, notes } = await open(await exportDocToPptx(doc(lesson)));
-    expect(slides[1]).toContain("Wat heeft een plant nodig?");
-    expect(slides[1]).not.toContain("De docent vraagt");
+    expect(slides[2]).toContain("Wat heeft een plant nodig?");
+    expect(slides[2]).not.toContain("De docent vraagt");
     expect(notes.join("")).toContain("De docent vraagt wat planten nodig hebben.");
   });
 
@@ -96,14 +96,20 @@ describe("exportDocToPptx (P30.4)", () => {
 
   it("marks the text with the document language", async () => {
     const nl = await open(await exportDocToPptx(doc(lesson)));
-    expect(nl.slides[1]).toContain('lang="nl-NL"');
+    expect(nl.slides[2]).toContain('lang="nl-NL"');
     const en = await open(await exportDocToPptx(doc(lesson, "en")));
-    expect(en.slides[1]).toContain('lang="en-GB"');
+    expect(en.slides[2]).toContain('lang="en-GB"');
   });
 
   it("names the presentation after the result", async () => {
     const { core } = await open(await exportDocToPptx(doc(lesson)));
     expect(core).toContain("<dc:title>Les voorbereiden</dc:title>");
+  });
+
+  it("opens with a title slide that carries the result's title", async () => {
+    const { slides } = await open(await exportDocToPptx(doc(lesson)));
+    expect(slides[0]).toContain("<a:t>Les voorbereiden</a:t>");
+    expect(slides[0]).not.toContain("Leerdoel");
   });
 
   it("still opens with one title slide when the lesson plan has no slides", async () => {

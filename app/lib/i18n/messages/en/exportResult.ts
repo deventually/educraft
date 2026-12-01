@@ -40,12 +40,16 @@ export const exportResult = {
     },
     field: "Template (.pptx or .potx, max. 10 MB)",
     heading: "PowerPoint template",
+    headingSchool: "The school's PowerPoint template",
     introOwn:
-      "Upload your school's PowerPoint template. When you export slides, you choose whether LimeOnIt uses it: your slides then get the \"Title and Content\" layout, with the template's logo, colours and fonts.",
+      "Upload your school's PowerPoint template. When you export slides, you choose whether LimeOnIt uses it: your slides then get the template's title slide and its \"Title and Content\" layout, with its logo, colours and fonts. What does not fit the text area continues on a next slide; the text is never made smaller.",
+    introSchool:
+      "Upload the school's PowerPoint template. Every teacher can choose it when exporting slides; anyone without a template of their own or their team's gets it without choosing. The slides get the template's title slide and its \"Title and Content\" layout, with its logo, colours and fonts.",
     introTeam:
       "Upload a PowerPoint template for this team. Every member can choose it when exporting slides.",
     own: "My template: {name}",
     saved: "Template {name} saved.",
+    school: "From the school: {name}",
     standard: "LimeOnIt (default)",
     team: "{team}: {name}",
     upload: "Upload template",

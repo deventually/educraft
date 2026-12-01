@@ -30,21 +30,29 @@ function show() {
 }
 
 describe("SlidePreview (P30.4)", () => {
-  it("shows the first slide: its title as a heading, its points, and where it is", () => {
+  it("opens with the title slide, as the file does, and says where it is", () => {
     show();
+    expect(screen.getByRole("heading", { name: "Les voorbereiden" })).toBeTruthy();
+    expect(screen.queryByRole("listitem")).toBeNull();
+    expect(screen.getByText("Dia 1 van 4").getAttribute("aria-live")).toBe("polite");
+  });
+
+  it("shows a slide's title as a heading and its points", () => {
+    show();
+    fireEvent.click(screen.getByRole("button", { name: "Volgende dia" }));
     expect(screen.getByRole("heading", { name: "Leerdoel en succescriterium" })).toBeTruthy();
     expect(screen.getByRole("listitem").textContent).toBe("De student rekent.");
-    expect(screen.getByText("Dia 1 van 3").getAttribute("aria-live")).toBe("polite");
   });
 
   it("goes to the next and previous slide, and shows the speaker notes", () => {
     show();
     fireEvent.click(screen.getByRole("button", { name: "Volgende dia" }));
+    fireEvent.click(screen.getByRole("button", { name: "Volgende dia" }));
     expect(screen.getByRole("heading", { name: "Voorkennis ophalen (10 min)" })).toBeTruthy();
-    expect(screen.getByText("Dia 2 van 3")).toBeTruthy();
+    expect(screen.getByText("Dia 3 van 4")).toBeTruthy();
     expect(screen.getByText("De docent stelt drie vragen.")).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Vorige dia" }));
-    expect(screen.getByText("Dia 1 van 3")).toBeTruthy();
+    expect(screen.getByText("Dia 2 van 4")).toBeTruthy();
   });
 
   it("stays put at either end, without taking the button away from the keyboard", () => {
@@ -53,12 +61,10 @@ describe("SlidePreview (P30.4)", () => {
     expect(previous).toHaveAttribute("aria-disabled", "true");
     expect(previous).not.toHaveAttribute("disabled");
     fireEvent.click(previous);
-    expect(screen.getByText("Dia 1 van 3")).toBeTruthy();
+    expect(screen.getByText("Dia 1 van 4")).toBeTruthy();
     const next = screen.getByRole("button", { name: "Volgende dia" });
-    fireEvent.click(next);
-    fireEvent.click(next);
-    fireEvent.click(next);
-    expect(screen.getByText("Dia 3 van 3")).toBeTruthy();
+    for (let i = 0; i < 4; i++) fireEvent.click(next);
+    expect(screen.getByText("Dia 4 van 4")).toBeTruthy();
     expect(next).toHaveAttribute("aria-disabled", "true");
   });
 
@@ -70,9 +76,9 @@ describe("SlidePreview (P30.4)", () => {
     await user.tab();
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Volgende dia" }));
     await user.keyboard("{Enter}");
-    expect(screen.getByText("Dia 2 van 3")).toBeTruthy();
+    expect(screen.getByText("Dia 2 van 4")).toBeTruthy();
     await user.keyboard(" ");
-    expect(screen.getByText("Dia 3 van 3")).toBeTruthy();
+    expect(screen.getByText("Dia 3 van 4")).toBeTruthy();
     expect(document.activeElement).toBe(screen.getByRole("button", { name: "Volgende dia" }));
   });
 
