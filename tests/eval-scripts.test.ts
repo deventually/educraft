@@ -22,6 +22,7 @@ describe("eval scripts", () => {
   for (const name of [
     "eval",
     "eval:coach",
+    "eval:coherence",
     "eval:agents",
     "eval:import",
     "eval:framework",
