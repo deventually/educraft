@@ -28,3 +28,5 @@ valkuil). De cases zijn geschreven vóór de eerste meting en niet op de uitslag
 
 **Drempel om te bouwen:** in drie herhalingen elke geplante bevinding minstens 2 van de 3 keer, nul
 weggelaten citaten, en hoogstens één vals alarm over alle schone dossiers samen.
+
+**Correctie op de scoring (na de meting van v2):** `promise-active-learning` eiste eerst een citaat met het woord "activerend". v2 citeerde in alle drie runs de zin "laat ik in al mijn onderwijs studenten het werk doen" uit LU5 en de hoorcolleges uit LU3: de juiste bevinding, die de tekstcheck afkeurde. De case eist nu citaten uit LU3 én LU5, zonder woord. Dat is strenger op de plek, losser op de formulering. Beide rapporten staan in `evals/reports/`.
