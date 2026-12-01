@@ -67,10 +67,10 @@ describe("tool: group-feedback", () => {
     expect(UTILITIES.find((u) => u.id === "rubric")?.explainWith).toBe("group-feedback");
   });
 
-  it("is an original LimeOnIt tool, findable under assessing", () => {
+  it("is an original LimeOnIt tool, findable at its moment", () => {
     expect(tool().attribution.original).toBe(true);
     expect(getPrompt("group-feedback@v1").verbatim).toMatch(/LimeOnIt/);
-    expect(TOOL_GOALS["group-feedback"]).toBe("assess");
+    expect(TOOL_GOALS["group-feedback"]).toBe("after");
     expect(TOOL_KEYWORDS["group-feedback"]).toEqual(
       expect.arrayContaining(["groepsfeedback", "nabespreking", "feedforward", "group feedback"]),
     );

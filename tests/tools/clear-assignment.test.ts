@@ -59,8 +59,8 @@ describe("tool: clear-assignment", () => {
     expect(t.theory.keyCitations).toEqual(["Council of Europe (2020)", "CAST (2024)"]);
   });
 
-  it("is findable under planning, by 'opdracht', 'b1' and 'taalniveau'", () => {
-    expect(TOOL_GOALS["clear-assignment"]).toBe("design");
+  it("is findable at its moment, by 'opdracht', 'b1' and 'taalniveau'", () => {
+    expect(TOOL_GOALS["clear-assignment"]).toBe("lesson");
     expect(TOOL_KEYWORDS["clear-assignment"]).toEqual(
       expect.arrayContaining(["opdracht", "assignment", "b1", "taalniveau", "handleiding", "udl"]),
     );

@@ -8,6 +8,7 @@ import Start from "~/routes/start";
 type Data = ComponentProps<typeof Start>["loaderData"];
 
 const base: Data = {
+  begin: { canDesign: true, tools: {} },
   query: "",
   course: null,
   results: [],
@@ -64,19 +65,21 @@ describe("Start (P27.3)", () => {
     expect(await screen.findByRole("region", { name: /hoe gaat de pilot/i })).toBeInTheDocument();
   });
 
-  it("shows the three blocks in order: question box, this week, your courses", async () => {
+  it("shows the blocks in order: the doors, the question box, this week, your courses", async () => {
     renderStart(full);
-    const h1 = await screen.findByRole("heading", {
-      level: 1,
-      name: "Waar wil je mee aan de slag?",
-    });
+    await screen.findByRole("heading", { level: 1, name: "Waar begin je mee?" });
     const headings = [
       ...screen.getAllByRole("heading", { level: 1 }),
       ...screen.getAllByRole("heading", { level: 2 }),
     ]
       .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1))
       .map((h) => h.textContent);
-    expect(headings.slice(0, 3)).toEqual([h1.textContent, "Deze week", "Je cursussen"]);
+    expect(headings.slice(0, 4)).toEqual([
+      "Waar begin je mee?",
+      "Waar wil je mee aan de slag?",
+      "Deze week",
+      "Je cursussen",
+    ]);
   });
 
   it("asks with a GET form whose field is labelled, with an optional course", async () => {
@@ -171,7 +174,7 @@ describe("Start (P27.3)", () => {
   it("renders in English", async () => {
     renderStart(full, "en");
     expect(
-      await screen.findByRole("heading", { level: 1, name: "What do you want to work on?" }),
+      await screen.findByRole("heading", { level: 2, name: "What do you want to work on?" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "This week" })).toBeInTheDocument();
   });

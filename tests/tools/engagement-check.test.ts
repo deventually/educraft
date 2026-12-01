@@ -75,8 +75,8 @@ describe("tool: engagement-check", () => {
     }
   });
 
-  it("is findable under planning, by 'actief leren', 'retrieval practice' and 'leerprincipes'", () => {
-    expect(TOOL_GOALS["engagement-check"]).toBe("design");
+  it("is findable at its moment, by 'actief leren', 'retrieval practice' and 'leerprincipes'", () => {
+    expect(TOOL_GOALS["engagement-check"]).toBe("lesson");
     expect(TOOL_KEYWORDS["engagement-check"]).toEqual(
       expect.arrayContaining([
         "actief leren",

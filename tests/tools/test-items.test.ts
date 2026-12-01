@@ -86,8 +86,8 @@ describe("tool: test-items", () => {
     );
   });
 
-  it("is findable under assessing, by 'toetsmatrijs', 'toetsvragen' and 'meerkeuze'", () => {
-    expect(TOOL_GOALS["test-items"]).toBe("assess");
+  it("is findable at its moment, by 'toetsmatrijs', 'toetsvragen' and 'meerkeuze'", () => {
+    expect(TOOL_GOALS["test-items"]).toBe("test");
     expect(TOOL_KEYWORDS["test-items"]).toEqual(
       expect.arrayContaining([
         "toetsmatrijs",

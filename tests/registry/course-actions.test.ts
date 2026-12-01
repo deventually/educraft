@@ -43,6 +43,10 @@ describe("Tool.courseActions — the data (P27.4)", () => {
     ["test-items", ["assessment"]],
     ["rubric-builder", ["assessment"]],
     ["test-analysis", ["assessment"]],
+    // Design routes, step 6: "Verdiep met" on more cards.
+    ["cognitive-architect", ["activity"]],
+    ["group-feedback", ["assessment"]],
+    ["defense-review", ["assessment"]],
   ])("%s → %j", (slug, expected) => {
     expect(kinds(slug)).toEqual(expected);
   });
@@ -50,6 +54,7 @@ describe("Tool.courseActions — the data (P27.4)", () => {
   it("toolsForKind puts the preferred tool first, then registry order", () => {
     expect(toolsForKind(ALL_TOOLS, "activity").map((t) => t.slug)).toEqual([
       "lesson-plan",
+      "cognitive-architect",
       "clear-assignment",
       "differentiation",
       "engagement-check",
@@ -58,6 +63,8 @@ describe("Tool.courseActions — the data (P27.4)", () => {
       "test-items",
       "rubric-builder",
       "test-analysis",
+      "group-feedback",
+      "defense-review",
     ]);
     expect(toolsForKind(ALL_TOOLS, "outcome").map((t) => t.slug)).toEqual([
       "authentic-assessment",

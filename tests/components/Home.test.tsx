@@ -43,7 +43,7 @@ const tools: ToolData[] = [
     userType: "student",
     mode: "chat",
     theory: { nl: "Cognitief Leermeesterschap", en: "Cognitive Apprenticeship" },
-    goal: "coach",
+    goal: "students",
     search: "mentorai mentor leermeester apprenticeship coaching",
   },
 ];
@@ -55,11 +55,27 @@ function renderHome(utilities = true) {
 }
 
 describe("Home / tools page", () => {
-  it("groups tools by teaching goal by default", () => {
+  it("groups tools by the moment you use them, in that order (design routes, step 6)", () => {
     renderHome();
-    expect(screen.getByText("Plannen & ontwerpen")).toBeInTheDocument();
-    expect(screen.getByText("Zelf leren met een coach")).toBeInTheDocument();
+    expect(
+      screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent?.replace(/\d+$/, "")),
+    ).toEqual(["Ontwerpen", "Werkvorm met AI", "Hulpmiddelen"]);
+    expect(
+      screen.getByText("Gesprekspartners voor studenten. Jij zet ze in een les en deelt de link."),
+    ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Begeleide reflectie/ })).toBeInTheDocument();
+  });
+
+  it("says the tools stand where you use them", () => {
+    renderHome();
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Elke tool op het moment dat je hem gebruikt",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/Je hoeft geen tool te kiezen/)).toBeInTheDocument();
+    expect(screen.queryByText(/Ontworpen voor het hbo/)).toBeNull();
   });
 
   it("shows the book name as a subtitle on the card", () => {
@@ -69,8 +85,8 @@ describe("Home / tools page", () => {
 
   it("does not render goals that have no tools", () => {
     renderHome();
-    // "Motiveren & activeren" has no tool in this fixture.
-    expect(screen.queryByText("Motiveren & activeren")).toBeNull();
+    // "Een toets maken" has no tool in this fixture.
+    expect(screen.queryByText("Een toets maken")).toBeNull();
   });
 
   it("shows no technique chips on the cards (P27.3)", () => {
@@ -103,7 +119,7 @@ describe("Home / tools page", () => {
     await user.type(screen.getByRole("searchbox"), "mentor");
     expect(screen.getByText("1 tool")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Terug naar doel-weergave/ })).toBeInTheDocument();
-    expect(screen.queryByText("Plannen & ontwerpen")).toBeNull();
+    expect(screen.queryByText("Ontwerpen")).toBeNull();
     expect(screen.getByRole("link", { name: /MentorAI/ })).toBeInTheDocument();
   });
 
@@ -182,7 +198,7 @@ describe("Home / tools page", () => {
       "/utilities",
     );
     // Below the goal sections.
-    const goals = screen.getByRole("region", { name: "Tools per onderwijsdoel" });
+    const goals = screen.getByRole("region", { name: "Tools per moment" });
     expect(goals.compareDocumentPosition(section) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 

@@ -47,6 +47,7 @@ export const groupFeedback: Tool = {
   defaultModel: DEFAULT_MODEL,
   defaultMaxTokens: 4096,
   defaultTemperature: 0.4,
+  courseActions: ["assessment"],
   enabled: true,
   phase: 1,
   inputs: [

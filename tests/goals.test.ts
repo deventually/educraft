@@ -36,6 +36,36 @@ describe("teaching-goal taxonomy", () => {
     }
   });
 
+  it("orders the tool page by the moment you use a tool (design routes, step 6)", () => {
+    expect(GOAL_ORDER).toEqual(["design", "lesson", "test", "after", "students", "self"]);
+    expect(GOAL_ORDER.map((g) => (GOALS[g].name as { nl: string }).nl)).toEqual([
+      "Ontwerpen",
+      "Een les maken",
+      "Een toets maken",
+      "Nakijken en terugkoppelen",
+      "Werkvorm met AI",
+      "Begeleiden en voor jezelf",
+    ]);
+  });
+
+  it.each([
+    ["lesson-plan", "lesson"],
+    ["arcs-reactor", "lesson"],
+    ["test-items", "test"],
+    ["stage-assessment", "after"],
+    ["test-analysis", "after"],
+    ["socratic-partner", "students"],
+    ["visit-report", "self"],
+    ["difficult-conversation", "self"],
+  ])("%s belongs to %s", (slug, moment) => {
+    expect(TOOL_GOALS[slug]).toBe(moment);
+  });
+
+  it("puts every tool for students under Werkvorm met AI", () => {
+    for (const tool of enabled.filter((t) => t.userType === "student"))
+      expect(TOOL_GOALS[tool.slug], tool.slug).toBe("students");
+  });
+
   it("every enabled tool has non-empty search keywords", () => {
     for (const tool of enabled) {
       const keywords = TOOL_KEYWORDS[tool.slug];

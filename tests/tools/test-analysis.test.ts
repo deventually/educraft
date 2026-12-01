@@ -53,8 +53,8 @@ describe("tool: test-analysis", () => {
     );
   });
 
-  it("is findable under assessing, by 'toetsanalyse', 'rit' and 'cronbach'", () => {
-    expect(TOOL_GOALS["test-analysis"]).toBe("assess");
+  it("is findable at its moment, by 'toetsanalyse', 'rit' and 'cronbach'", () => {
+    expect(TOOL_GOALS["test-analysis"]).toBe("after");
     expect(TOOL_KEYWORDS["test-analysis"]).toEqual(
       expect.arrayContaining(["toetsanalyse", "itemanalyse", "p-waarde", "rit", "cronbach"]),
     );

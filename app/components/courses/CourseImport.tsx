@@ -10,6 +10,7 @@ import { AiCallField } from "~/components/AiLeaveGuard";
 import { SendRound } from "~/components/privacy/SendRound";
 import { useSendRound } from "~/lib/hooks/useSendRound";
 import type { PrivacyPage } from "~/lib/privacy/live";
+import { takeDocument } from "~/lib/start/handoff";
 import { AiNotes, ProposalForm } from "./ProposalForm";
 
 type ImportAction = { ok: boolean; intent?: string; proposal?: unknown } | undefined;
@@ -62,6 +63,14 @@ export function CourseImport({
   const busy = nav.state === "submitting" && nav.formData?.get("intent") === "import-extract";
   const [value, setValue] = useState("");
   const [failed, setFailed] = useState(false);
+  // Material read on Start (door 4) arrives here once, ready to import.
+  const [handed, setHanded] = useState(false);
+  useEffect(() => {
+    const text = takeDocument();
+    if (!text) return;
+    setValue(text.slice(0, IMPORT_DOCUMENT_MAX));
+    setHanded(true);
+  }, []);
   const fileRef = useRef<HTMLInputElement>(null);
   const id = useId();
 
@@ -82,7 +91,7 @@ export function CourseImport({
   return (
     <section id="course-import" aria-labelledby={`${id}-title`}>
       <Card className="p-4">
-        <details open={startOpen || !!proposal || !!notes}>
+        <details open={startOpen || handed || !!proposal || !!notes}>
           <summary className="cursor-pointer text-lg font-medium text-slate-900">
             <span id={`${id}-title`}>{ti.title}</span>
           </summary>

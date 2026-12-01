@@ -64,8 +64,8 @@ describe("tool: rubric-builder", () => {
     );
   });
 
-  it("is findable under assessing, by 'rubric' and 'beoordelingsmodel'", () => {
-    expect(TOOL_GOALS["rubric-builder"]).toBe("assess");
+  it("is findable at its moment, by 'rubric' and 'beoordelingsmodel'", () => {
+    expect(TOOL_GOALS["rubric-builder"]).toBe("test");
     expect(TOOL_KEYWORDS["rubric-builder"]).toEqual(
       expect.arrayContaining(["rubric", "beoordelingsmodel", "cesuur", "knock-out"]),
     );

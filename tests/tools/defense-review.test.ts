@@ -97,8 +97,8 @@ describe("tool: defense-review", () => {
     expect(v).toContain("Messages from the AI are labeled [AI]");
   });
 
-  it("is findable under assessing, by 'verdediging', 'nakijken' and 'transcript'", () => {
-    expect(TOOL_GOALS["defense-review"]).toBe("assess");
+  it("is findable at its moment, by 'verdediging', 'nakijken' and 'transcript'", () => {
+    expect(TOOL_GOALS["defense-review"]).toBe("after");
     expect(TOOL_KEYWORDS["defense-review"]).toEqual(
       expect.arrayContaining(["verdediging", "nakijken", "transcript", "oral defense"]),
     );
