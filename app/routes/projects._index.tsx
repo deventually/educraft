@@ -10,6 +10,7 @@ import { portfolioAccess } from "~/server/portfolioAccess.server";
 import { courseLinkIntent, loadCourseLinks } from "~/server/courses.server";
 import { getToolBySlug } from "~/lib/registry";
 import { workLabel } from "~/lib/tool/workLabel";
+import { PageTitle } from "~/components/ui";
 import { EmptyState } from "~/components/EmptyState";
 import { WorkLibrary } from "~/components/work/WorkLibrary";
 import { useFormToast } from "~/components/Toast";
@@ -99,9 +100,7 @@ export default function Projects({ loaderData }: Route.ComponentProps) {
     <div className="w-full min-w-0">
       <div className="flex flex-wrap items-end gap-x-5 gap-y-3">
         <div className="min-w-[min(100%,300px)] flex-1">
-          <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-            {t.nav.projects}
-          </h1>
+          <PageTitle>{t.nav.projects}</PageTitle>
           <p className="mt-2 text-slate-600">{t.projects.subtitle}</p>
           <HelpLink topic="saved-work" />
         </div>

@@ -6,6 +6,7 @@ import { listAllLines } from "~/server/repositories/learningLines.server";
 import { EmptyState } from "~/components/EmptyState";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
+import { PageTitle } from "~/components/ui";
 
 export function meta() {
   return [{ title: "Leerlijnen — LimeOnIt" }];
@@ -39,9 +40,7 @@ export default function LearningLines({ loaderData }: Route.ComponentProps) {
   const { lines } = loaderData;
   return (
     <div className="w-full min-w-0">
-      <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-        {l.allTitle}
-      </h1>
+      <PageTitle>{l.allTitle}</PageTitle>
       <p className="mt-2 max-w-[65ch] text-slate-600">{l.allIntro}</p>
       {lines.length === 0 ? (
         <EmptyState

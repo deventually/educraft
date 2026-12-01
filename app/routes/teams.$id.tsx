@@ -7,7 +7,7 @@ import { TeamMembers } from "~/components/teams/TeamMembers";
 import { TeamBelongsForm } from "~/components/teams/TeamBelongsForm";
 import { useT } from "~/lib/i18n/useT";
 import { useFormToast } from "~/components/Toast";
-import { Button, Input, Label } from "~/components/ui";
+import { Button, Input, Label, PageTitle } from "~/components/ui";
 import { ConfirmDialog } from "~/components/ConfirmDialog";
 import { AutoSaveForm } from "~/components/admin/AutoSaveForm";
 import { Breadcrumb } from "~/components/Breadcrumb";
@@ -63,9 +63,7 @@ export default function TeamPage({ loaderData }: Route.ComponentProps) {
           items={[{ label: tt.heading, to: "/teams" }, { label: team.name }]}
         />
         <div className="mt-2 flex flex-wrap items-start justify-between gap-3">
-          <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-            {team.name}
-          </h1>
+          <PageTitle>{team.name}</PageTitle>
           {role === "admin" && (
             <ConfirmDialog
               triggerLabel={tt.delete}

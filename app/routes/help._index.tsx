@@ -13,6 +13,7 @@ import { getLocale } from "~/lib/i18n/locale.server";
 import { useT, useLocale } from "~/lib/i18n/useT";
 import { fmt } from "~/lib/i18n/format";
 import { loc } from "~/lib/i18n/localized";
+import { PageTitle } from "~/components/ui";
 
 export async function loader({ request }: Route.LoaderArgs) {
   const user = await requireUser(request);
@@ -73,9 +74,7 @@ export default function HelpIndex({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="w-full min-w-0">
-      <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-        {t.help.heading}
-      </h1>
+      <PageTitle>{t.help.heading}</PageTitle>
       <p className="mt-2 max-w-[65ch] text-slate-600">{t.help.intro}</p>
 
       <div className="relative mt-6 max-w-xl">

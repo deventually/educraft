@@ -10,7 +10,7 @@ import { SharedWithMe } from "~/components/sharing/SharedWithMe";
 import { maxPoints, newRubricData, RUBRIC_LIMITS } from "~/lib/utilities/rubric";
 import { getUtilityBySlug } from "~/lib/utilities";
 import { EmptyState } from "~/components/EmptyState";
-import { Input, Label } from "~/components/ui";
+import { Input, Label, PageTitle } from "~/components/ui";
 import { ConfirmDialog } from "~/components/ConfirmDialog";
 import { getLocale } from "~/lib/i18n/locale.server";
 import { DEFAULT_LOCALE, getMessages, type Locale } from "~/lib/i18n";
@@ -84,9 +84,7 @@ export default function RubricList({ loaderData }: Route.ComponentProps) {
       </Link>
       <div className="mb-6 mt-4 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-[clamp(1.7rem,4vw,2.05rem)] font-medium tracking-tight text-balance text-slate-900">
-            {loc(utility?.name, locale)}
-          </h1>
+          <PageTitle>{loc(utility?.name, locale)}</PageTitle>
           <p className="mt-3 max-w-[60ch] text-pretty text-slate-600">{r.listIntro}</p>
         </div>
         {rubrics.length > 0 && <NewRubricDialog />}

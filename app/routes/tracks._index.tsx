@@ -14,7 +14,7 @@ import {
   TrackInputSchema,
   type TrackKind,
 } from "~/lib/tracks";
-import { Button, Card, Input, Label, Select } from "~/components/ui";
+import { Button, Card, Input, Label, PageTitle, Select } from "~/components/ui";
 import { EmptyState } from "~/components/EmptyState";
 import { ConfirmDialog } from "~/components/ConfirmDialog";
 import { useFormToast } from "~/components/Toast";
@@ -105,9 +105,7 @@ export default function TrackList({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="w-full min-w-0">
-      <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-        {m.heading}
-      </h1>
+      <PageTitle>{m.heading}</PageTitle>
       <p className="mt-2 max-w-[70ch] text-slate-600">{m.intro}</p>
       <p className="mt-2 text-sm">
         <Link

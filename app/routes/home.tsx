@@ -14,6 +14,7 @@ import { loc, type LocalizedText } from "~/lib/i18n/localized";
 import { ToolSubtitle } from "~/components/ToolTitle";
 import { UTILITIES, utilitySearchText } from "~/lib/utilities";
 import { UtilityCard } from "~/components/utilities/UtilityCard";
+import { PageTitle } from "~/components/ui";
 
 // Utilities are static data (no AI, always on), so the search haystack is built once.
 const UTILITY_SEARCH = UTILITIES.map((u) => ({ utility: u, search: utilitySearchText(u) }));
@@ -80,9 +81,7 @@ export default function Home({ loaderData }: Route.ComponentProps) {
   return (
     <div>
       <div className="mb-10">
-        <h1 className="font-display text-[clamp(1.7rem,4vw,2.05rem)] font-medium tracking-tight text-balance text-slate-900">
-          {t.home.heading}
-        </h1>
+        <PageTitle>{t.home.heading}</PageTitle>
         <p className="mt-3 max-w-[60ch] text-pretty text-slate-600">{t.home.intro}</p>
         <p className="mt-2 text-sm">
           <Link to="/projects" className="font-medium text-violet-700 hover:underline">
