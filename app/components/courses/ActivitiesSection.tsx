@@ -2,6 +2,7 @@
  * The design on one page (design routes, steps 2 and 3): the lessons and tests per course week,
  * each as a card, those without a week at the end, and below them adding a lesson or a test.
  * The current week stands out. With disciplines, the board shows one discipline at a time.
+ * A card is closed to read and opens to edit (new design, stuk 8); the board keeps which are open.
  */
 import { useId, useState } from "react";
 import { Form } from "react-router";
@@ -12,10 +13,11 @@ import { forDiscipline, weekPlan } from "~/lib/courses/weekPlan";
 import { type CourseTools, NO_COURSE_TOOLS } from "~/lib/registry/courseActions";
 import { Button, Card, Input, Label, Select } from "~/components/ui";
 import { useT } from "~/lib/i18n/useT";
-import { cn } from "~/lib/utils";
+import { fmt } from "~/lib/i18n/format";
 import { AssessmentForm, TestCard } from "./AssessmentsSection";
 import { NumberField, OutcomeChecks, WeekLabel } from "./fields";
 import { LessonCard, type WeekWork } from "./LessonCard";
+import { useOpenCards } from "./useOpenCards";
 
 /** A new lesson or assignment; once added, its card is where it changes. */
 function ActivityForm({ data }: { data: CourseData }) {
@@ -137,7 +139,12 @@ export function ActivitiesSection({
       ? [{ key: "all", title: <>{m.parts}</>, items: all, current: false }]
       : [];
   const title = data.size && data.size !== "course" ? m.sizeTitle[data.size] : m.title;
+  const cards = useOpenCards(
+    data.activities.map((a) => a.id).concat(data.assessments.map((a) => a.id)),
+  );
   const card = (item: (typeof groups)[number]["items"][number]) => {
+    const open = cards.isOpen(item.id);
+    const onToggle = () => cards.toggle(item.id);
     if (item.kind === "assessment") {
       const test = data.assessments.find((a) => a.id === item.id);
       return test ? (
@@ -146,8 +153,9 @@ export function ActivitiesSection({
           courseId={courseId ?? ""}
           data={data}
           assessment={test}
-          weekDates={weekDates}
           tools={tools.assessment}
+          open={open}
+          onToggle={onToggle}
         />
       ) : null;
     }
@@ -158,19 +166,39 @@ export function ActivitiesSection({
         courseId={courseId}
         data={data}
         lesson={lesson}
-        weekDates={weekDates}
         work={work.filter((w) => w.itemId === lesson.id)}
         tools={tools.activity}
         ai={ai}
+        open={open}
+        onToggle={onToggle}
       />
     ) : null;
   };
+  /** "2 lessen · 1 toets": what a week holds, next to its heading. */
+  const count = (items: (typeof groups)[number]["items"]) => {
+    const w = m.weekCount;
+    const n = (k: "lesson" | "assignment" | "test") =>
+      items.filter((i) =>
+        k === "test"
+          ? i.kind === "assessment"
+          : i.kind === "activity" && data.activities.find((a) => a.id === i.id)?.kind === k,
+      ).length;
+    const part = (k: number, one: string, many: string) =>
+      k === 0 ? null : k === 1 ? one : fmt(many, { n: k });
+    return [
+      part(n("lesson"), w.lesson, w.lessons),
+      part(n("assignment"), w.assignment, w.assignments),
+      part(n("test"), w.test, w.tests),
+    ]
+      .filter(Boolean)
+      .join(" · ");
+  };
   return (
     <section id="course-board" aria-labelledby={id} className="scroll-mt-20">
-      <h2 id={id} className="text-lg font-medium text-slate-900">
+      <h2 id={id} className="font-display text-xl font-semibold text-slate-900">
         {title}
       </h2>
-      <p className="mt-1 text-sm text-slate-600">{m.intro}</p>
+      <p className="mt-1 max-w-[65ch] text-sm text-slate-600">{m.intro}</p>
       {disciplines.length > 0 && (
         <div className="mt-3 max-w-xs">
           <Label htmlFor={`${id}-discipline`}>{m.discipline}</Label>
@@ -194,25 +222,19 @@ export function ActivitiesSection({
           {m.empty}
         </p>
       ) : (
-        <ol className="mt-4 list-none space-y-6 p-0">
+        <ol className="mt-5 list-none space-y-7 p-0">
           {groups.map((g) => (
             <li key={g.key} aria-current={g.current ? "date" : undefined}>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <h3
-                  className={cn(
-                    "text-sm font-semibold",
-                    g.current ? "text-violet-700" : "text-slate-700",
-                  )}
-                >
-                  {g.title}
-                </h3>
+              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <h3 className="font-display text-xl font-semibold text-slate-900">{g.title}</h3>
+                <span className="text-sm text-slate-600">{count(g.items)}</span>
                 {g.current && (
-                  <span className="rounded-full bg-violet-600 px-2 py-0.5 text-[11px] font-semibold tracking-wide text-white uppercase">
+                  <span className="self-center rounded-full bg-lime px-2.5 py-0.5 text-xs font-semibold text-lime-ink">
                     {m.thisWeek}
                   </span>
                 )}
               </div>
-              <ul className="mt-2 grid list-none gap-3 p-0">{g.items.map(card)}</ul>
+              <ul className="mt-3 grid list-none gap-3 p-0">{g.items.map(card)}</ul>
             </li>
           ))}
         </ol>
