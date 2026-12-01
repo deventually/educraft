@@ -55,10 +55,10 @@ describe("Disciplines (optional)", () => {
     renderIn(<ActivitiesSection data={alignedCourse()} />);
     expect(screen.queryByLabelText("Discipline")).toBeNull();
     const { container } = renderIn(<ActivitiesSection data={withDisciplines()} />);
-    const regions = screen.getAllByRole("region", { name: "Onderwijsactiviteiten" });
+    const regions = screen.getAllByRole("region", { name: "Lessen en toetsen per week" });
     const region = regions[regions.length - 1]!;
     const selects = within(region).getAllByLabelText("Discipline");
-    // One per existing activity, plus the form for a new one.
+    // One per card (under Meer), plus the form for a new one.
     expect(selects).toHaveLength(3);
     expect(selects[0]).toHaveValue("web");
     expect(within(selects[2]!).getByRole("option", { name: "Geen" })).toHaveValue("");

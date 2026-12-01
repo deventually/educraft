@@ -2,6 +2,7 @@
  * The course per week (P27.4): its lessons and tests grouped by course week, those
  * without a week at the bottom. Pure and derived, never stored.
  */
+import { COURSE_LIMITS } from "./schema";
 import type { CourseData } from "./types";
 
 export interface PlanItem {
@@ -59,4 +60,18 @@ export function forDiscipline(plan: WeekPlan, disciplineId: string | null): Week
       .filter((w) => w.items.length > 0),
     unscheduled: keep(plan.unscheduled),
   };
+}
+
+/**
+ * The weeks a card can move to (design routes, step 3): the weeks of the schedule, and one past
+ * the last week in use, so a lesson can always go to a new week. At least week 1, at most the
+ * limit.
+ */
+export function weekChoices(data: CourseData): number[] {
+  const used = [...data.activities, ...data.assessments].map((i) => i.week ?? 0);
+  const last = Math.min(
+    COURSE_LIMITS.week,
+    Math.max(data.schedule?.weeks ?? 0, Math.max(0, ...used) + 1),
+  );
+  return Array.from({ length: last }, (_, i) => i + 1);
 }

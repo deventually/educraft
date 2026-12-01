@@ -18,6 +18,7 @@ For the full strategic picture, read the [Vision](../docs/VISION.md).
 | [Vision](../docs/VISION.md) | The long-term ambition: one universal app across levels, sectors, and countries. |
 | [Architecture](Architecture.md) | Stack, the "tools are data" model, prompt pipeline, providers, repo map. |
 | [Tools](Tools.md) | The current tool catalog, the stage model, and what's planned. |
+| [Design routes](Design-Routes.md) | The course as one design: three tabs, lessons as cards, methods by goal. |
 | [Context Model](Context-Model.md) | The orthogonal context dimensions and the pack system. |
 | [Authentication](Authentication.md) | Invite auth, the two roles, sessions, and per-user data scoping. |
 | [Qualification Frameworks](Qualification-Frameworks.md) | EQF/ISCED + national frameworks per target country. |

@@ -13,11 +13,11 @@ export const resultActions: Messages["resultActions"] = {
   savedIn: "Kept with {course}",
   saveToCourse: "Keep with course",
   toastEvidence: "Added to your dossier.",
-  toastLesson: "Added as a lesson under Lessons and tests.",
+  toastLesson: "Added as a lesson to the course design.",
   toastSaved: "Kept with the course.",
   useAsEvidence: "Use as evidence",
   viewInCourse: "View in the course",
-  viewLesson: "View under Lessons and tests",
+  viewLesson: "View in the design",
   wholeCourse: "{course} (whole course)",
   wholeDossier: "{dossier} (no criterion yet)",
 };

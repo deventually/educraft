@@ -163,7 +163,7 @@ describe("CourseDesignAssessments (wizard step 2)", () => {
     expect(later.getAttribute("type")).toBe("button");
     expect(later.getAttribute("aria-describedby")).toBeTruthy();
     expect(document.getElementById(later.getAttribute("aria-describedby")!)?.textContent).toMatch(
-      /blijft hier op Overzicht staan/,
+      /blijft hier op Ontwerp staan/,
     );
     fireEvent.click(later);
     expect(onLater).toHaveBeenCalledOnce();

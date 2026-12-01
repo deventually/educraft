@@ -8,7 +8,7 @@ Geef je SLB in groepsbijeenkomsten, zet het dan op als een gewone cursus:
 
 1. Klik bij **Cursussen** op **Nieuwe cursus** en geef hem een naam, bijvoorbeeld "SLB jaar 1".
 2. Kies **In grote lijnen ontwerpen** en beschrijf in een paar zinnen waar de bijeenkomsten over gaan. Noem de drie lijnen die SLB meestal heeft: **zelfsturing** (plannen, reflecteren, hulp vragen), **beroepsbeeld** (wat het beroep vraagt en of het bij de student past) en **studievaardigheden** (studeren, samenwerken, feedback gebruiken). De AI stelt leeruitkomsten voor; jij kiest wat je houdt en past de tekst aan.
-3. Zet bij het tabblad Overzicht je bijeenkomsten in het lesrooster en laat met **Volgende stap: de lessenreeks** een reeks bijeenkomsten voorstellen.
+3. Zet bij het tabblad Instellingen en delen je bijeenkomsten in het lesrooster en laat met **Volgende stap: de lessenreeks** een reeks bijeenkomsten voorstellen.
 4. Werk elke bijeenkomst uit met *Les voorbereiden*.
 
 Toetst je opleiding SLB met een portfolio of reflectie, zet die dan bij de toetsen van de cursus. Zie ook [Cursussen en de rode draad](/help/courses).

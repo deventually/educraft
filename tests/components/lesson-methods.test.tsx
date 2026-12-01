@@ -204,7 +204,10 @@ describe("Methods of a lesson", () => {
     const review = await screen.findByRole("form", { name: /Voorstel: werkvormen/ });
     fireEvent.click(within(review).getByRole("button", { name: "Niet nu" }));
     expect(screen.queryByRole("form", { name: /Voorstel: werkvormen/ })).toBeNull();
-    expect(lessonItem().querySelector("summary")).toHaveFocus();
+    const ask = within(lessonItem()).getByText("Werkvormen laten voorstellen", {
+      selector: "summary",
+    });
+    await waitFor(() => expect(ask).toHaveFocus());
   });
 
   it("says what the AI needs at the lesson that asked, when it proposed nothing", async () => {

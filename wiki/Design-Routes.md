@@ -1,0 +1,46 @@
+# Design routes
+
+The design routes (BESLUIT-2026-11-30-1) make LimeOnIt simpler: everything a teacher makes is one
+design with six building blocks (learning outcomes, test, learning strategy, methods, schedule and
+material), and the app proposes while the teacher ticks and steers. This page describes what is
+built; the plan and the decisions are in `docs/fabriek/besluiten.md` (BESLUIT-2026-11-30-1 to -10).
+
+## The course page opens on the design (step 2)
+
+`app/lib/courses/tabs.ts` has three tabs: `design`, `check` and `settings`. The five former tab
+names (`overview`, `outcomes`, `plan`, `documents`) are still read and linked: `courseTab` and
+`courseTabHref` map them to the tab that holds them now, so old links, bookmarks and callers keep
+working. `courseProgress` points every step at the design (`#course-outcomes`, `#course-board`)
+except the course details (`settings#course-settings`) and the check.
+
+- **Design:** the wizard steps, the progress, `OutcomesSection` (each outcome says in how many
+  lessons and tests it comes back) with `DesignBalance` beside the board (`ActivitiesSection`),
+  and the import.
+- **Check:** unchanged.
+- **Settings:** the course details, schedule, disciplines, documents, evidence, linked work,
+  programmes, sharing, members and the copy for a new run.
+
+## The lesson as a card (step 3)
+
+`ActivitiesSection` is the board: the lessons and tests per course week (`weekPlan`), each as a
+card, those without a week at the end, and the forms to add a lesson or a test below it.
+
+- `LessonCard` puts the lesson's own fields in one `AutoSaveForm` (`update-activity` with every
+  field, so nothing is cleared): goal, "Verplaats naar week" (`weekChoices`: the schedule's weeks
+  and one past the last week in use), the place and the outcomes are visible; title, kind, hours
+  and discipline wait under "Meer". Then `LessonMethods` (methods, the AI proposal, "Geef deze
+  les"), `MethodPicker`, the material (linked work) and "Verdiep met" (`DeepenWith`, the
+  registry's course tools).
+- `TestCard` keeps "Bewerken" for a test (its coverage carries a Bloom level per outcome), with
+  the question matrix, the documents and "Verdiep met".
+
+## Method, learning strategy and on site or online (step 4)
+
+- `Activity.place` (`on-site` | `online`) is an optional field of the course JSON: no migration.
+- `app/lib/methods/goals.ts` is the lookup table behind "Wat wil je bereiken?" (Bastiaan's table,
+  catalogue ids only) and `methodsForStrategy`, the catalogue's methods per learning strategy;
+  spaced practice offers the retrieval methods, since spacing is a way to plan.
+- `designBalance` (`app/lib/courses/balance.ts`) counts per strategy the lessons that use it and
+  the lessons per place. Pure and advisory; `DesignBalance` shows it.
+
+No step here calls an AI model.

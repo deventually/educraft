@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { forDiscipline, weekPlan } from "~/lib/courses/weekPlan";
+import { forDiscipline, weekChoices, weekPlan } from "~/lib/courses/weekPlan";
 import { alignedCourse, ACT1, ACT2, QUIZ, TEST1 } from "./fixtures";
 
 /** P27.4: the course per week, derived and never stored. */
@@ -72,5 +72,22 @@ describe("forDiscipline", () => {
   it("leaves the plan as it is without a discipline", () => {
     const plan = weekPlan(twoDisciplines());
     expect(forDiscipline(plan, null)).toEqual(plan);
+  });
+});
+
+/** Design routes, step 3: "Verplaats naar week" on a card. */
+describe("weekChoices", () => {
+  it("offers the weeks of the schedule, and one past the last week used", () => {
+    const d = alignedCourse();
+    expect(weekChoices(d)).toEqual([1, 2, 3, 4, 5]);
+    d.schedule = { weeks: 8 };
+    expect(weekChoices(d)).toEqual([1, 2, 3, 4, 5, 6, 7, 8]);
+  });
+
+  it("offers week 1 for an empty course, and never more than the limit", () => {
+    expect(weekChoices({ outcomes: [], activities: [], assessments: [] })).toEqual([1]);
+    const d = alignedCourse();
+    d.activities[0]!.week = 60;
+    expect(weekChoices(d).at(-1)).toBe(60);
   });
 });

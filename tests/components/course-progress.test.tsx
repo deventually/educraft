@@ -37,9 +37,9 @@ describe("Course progress: guided through the steps, free to go deeper", () => {
     renderFor({ ...alignedCourse(), ec: 5, activities: [] });
     const next = screen.getByRole("region", { name: "Volgende stap: Lessen en opdrachten" });
     expect(within(next).getByText(/werken naar de toets toe/)).toBeVisible();
-    expect(within(next).getByRole("link", { name: "Naar Lessen en toetsen" })).toHaveAttribute(
+    expect(within(next).getByRole("link", { name: "Naar Lessen en opdrachten" })).toHaveAttribute(
       "href",
-      "/courses/c1?tab=plan",
+      "/courses/c1#course-board",
     );
   });
 
@@ -56,16 +56,16 @@ describe("Course progress: guided through the steps, free to go deeper", () => {
     expect(steps[0]).not.toHaveAttribute("aria-current");
     expect(within(steps[2]!).getByRole("link", { name: "Toetsen" })).toHaveAttribute(
       "href",
-      "/courses/c1?tab=plan",
+      "/courses/c1#course-board",
     );
   });
 
-  it("starts an empty course at its details, on the overview", () => {
+  it("starts an empty course at its details, under settings and sharing", () => {
     renderFor(emptyCourseData());
     const next = screen.getByRole("region", { name: "Volgende stap: Cursusgegevens" });
     expect(within(next).getByRole("link", { name: "Naar Cursusgegevens" })).toHaveAttribute(
       "href",
-      "/courses/c1#course-settings",
+      "/courses/c1?tab=settings#course-settings",
     );
   });
 
