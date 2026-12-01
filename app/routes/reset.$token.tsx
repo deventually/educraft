@@ -10,7 +10,7 @@ import {
 import { hashPassword, passwordProblem } from "~/server/password.server";
 import { DEFAULT_LOCALE, getMessages, type Locale } from "~/lib/i18n";
 import { getLocale } from "~/lib/i18n/locale.server";
-import { Button, Card, Input, Label } from "~/components/ui";
+import { Button, Card, Input, Label, PageTitle } from "~/components/ui";
 import { useT } from "~/lib/i18n/useT";
 
 export function meta({ matches }: Route.MetaArgs) {
@@ -71,9 +71,7 @@ export default function ResetPassword({ loaderData }: Route.ComponentProps) {
   if (!loaderData.valid) {
     return (
       <div className="mx-auto flex min-h-full max-w-md flex-col justify-center py-10">
-        <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-          {t.auth.resetInvalidTitle}
-        </h1>
+        <PageTitle>{t.auth.resetInvalidTitle}</PageTitle>
         <Card className="mt-6 p-6">
           <p className="text-sm text-slate-600" role="alert">
             {t.auth.resetInvalid}
@@ -87,9 +85,7 @@ export default function ResetPassword({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="mx-auto flex min-h-full max-w-md flex-col justify-center py-10">
-      <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-        {t.auth.resetHeading}
-      </h1>
+      <PageTitle>{t.auth.resetHeading}</PageTitle>
       <p className="mt-2 text-slate-600">{t.auth.resetIntro}</p>
 
       <Card className="mt-6 p-6">

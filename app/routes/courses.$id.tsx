@@ -58,6 +58,7 @@ import { privacyPageFor } from "~/server/privacyGate.server";
 import { NO_COURSE_TOOLS } from "~/lib/registry/courseActions";
 import { useT } from "~/lib/i18n/useT";
 import { fmt } from "~/lib/i18n/format";
+import { PageTitle } from "~/components/ui";
 
 export function meta({ loaderData: data }: Route.MetaArgs) {
   return [{ title: `${data?.course.name ?? "Cursus"} — LimeOnIt` }];
@@ -257,9 +258,7 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
         <ArrowLeft className="size-4" aria-hidden />
         {c.back}
       </Link>
-      <h1 className="mt-2 font-display text-2xl font-medium tracking-tight text-slate-900">
-        {course.name}
-      </h1>
+      <PageTitle className="mt-2">{course.name}</PageTitle>
       {members && members.myRole !== "owner" && (
         <p className="mt-2 max-w-[65ch] text-sm text-slate-600">
           {fmt(t.courseMembers.youAre, {

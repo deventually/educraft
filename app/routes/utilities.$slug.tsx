@@ -10,6 +10,7 @@ import { isToolAvailable } from "~/server/availability.server";
 import { useLocale, useT } from "~/lib/i18n/useT";
 import { loc } from "~/lib/i18n/localized";
 import { DEFAULT_LOCALE, type Locale } from "~/lib/i18n";
+import { PageTitle } from "~/components/ui";
 
 /** The utility for a slug, or a 404 Response. */
 export function resolveUtility(slug: string | undefined): Utility {
@@ -69,9 +70,7 @@ export default function UtilityPage({ loaderData }: Route.ComponentProps) {
         {t.utilities.back}
       </Link>
       <div className="mb-8 mt-4">
-        <h1 className="font-display text-[clamp(1.7rem,4vw,2.05rem)] font-medium tracking-tight text-balance text-slate-900">
-          {loc(utility.name, locale)}
-        </h1>
+        <PageTitle>{loc(utility.name, locale)}</PageTitle>
         <p className="mt-3 max-w-[60ch] text-pretty text-slate-600 print:hidden">
           {loc(utility.summary, locale)}
         </p>

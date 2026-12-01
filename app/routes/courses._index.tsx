@@ -14,7 +14,7 @@ import type { CourseData } from "~/lib/courses/types";
 import { COURSE_LIMITS, emptyCourseData } from "~/lib/courses/schema";
 import { sizeFromForm } from "~/lib/courses/size";
 import { SizeChoice } from "~/components/courses/SizeChoice";
-import { Input, Label, Select } from "~/components/ui";
+import { Input, Label, PageTitle, Select } from "~/components/ui";
 import { EmptyState } from "~/components/EmptyState";
 import { ConfirmDialog } from "~/components/ConfirmDialog";
 import { useFormToast } from "~/components/Toast";
@@ -103,9 +103,7 @@ export default function CourseList({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="w-full min-w-0">
-      <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-        {c.heading}
-      </h1>
+      <PageTitle>{c.heading}</PageTitle>
       <p className="mt-2 max-w-[65ch] text-slate-600">{c.intro}</p>
       <p className="mt-2 text-sm">
         <Link

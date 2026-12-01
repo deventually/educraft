@@ -8,7 +8,7 @@ import { joinTeamFromInvite } from "~/server/repositories/teams.server";
 import { hashPassword, passwordProblem } from "~/server/password.server";
 import { DEFAULT_LOCALE, getMessages, type Locale } from "~/lib/i18n";
 import { getLocale } from "~/lib/i18n/locale.server";
-import { Button, Card, HelpText, Input, Label } from "~/components/ui";
+import { Button, Card, HelpText, Input, Label, PageTitle } from "~/components/ui";
 import { useT } from "~/lib/i18n/useT";
 
 export function meta({ matches }: Route.MetaArgs) {
@@ -86,9 +86,7 @@ export default function Invite({ loaderData }: Route.ComponentProps) {
   if (!loaderData.valid) {
     return (
       <div className="mx-auto flex min-h-full max-w-md flex-col justify-center py-10">
-        <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-          {t.auth.inviteInvalidTitle}
-        </h1>
+        <PageTitle>{t.auth.inviteInvalidTitle}</PageTitle>
         <Card className="mt-6 p-6">
           <p className="text-sm text-slate-600" role="alert">
             {t.auth.inviteInvalid}
@@ -101,9 +99,7 @@ export default function Invite({ loaderData }: Route.ComponentProps) {
   const error = actionData?.error;
   return (
     <div className="mx-auto flex min-h-full max-w-md flex-col justify-center py-10">
-      <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-        {t.auth.inviteHeading}
-      </h1>
+      <PageTitle>{t.auth.inviteHeading}</PageTitle>
       <p className="mt-2 text-slate-600">{t.auth.inviteIntro}</p>
 
       <Card className="mt-6 p-6">

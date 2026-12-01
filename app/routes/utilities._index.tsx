@@ -5,6 +5,7 @@ import { UtilityCard } from "~/components/utilities/UtilityCard";
 import { useT } from "~/lib/i18n/useT";
 import { DEFAULT_LOCALE, getMessages, type Locale } from "~/lib/i18n";
 import { HelpLink } from "~/components/HelpLink";
+import { PageTitle } from "~/components/ui";
 
 export async function loader({ request }: Route.LoaderArgs) {
   await requireFeatureUser(request, "utilities");
@@ -22,9 +23,7 @@ export default function UtilitiesIndex() {
   return (
     <div>
       <div className="mb-8">
-        <h1 className="font-display text-[clamp(1.7rem,4vw,2.05rem)] font-medium tracking-tight text-balance text-slate-900">
-          {t.utilities.heading}
-        </h1>
+        <PageTitle>{t.utilities.heading}</PageTitle>
         <p className="mt-3 max-w-[60ch] text-pretty text-slate-600">{t.utilities.intro}</p>
         <HelpLink topic="utilities" />
       </div>
