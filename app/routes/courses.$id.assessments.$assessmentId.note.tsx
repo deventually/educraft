@@ -6,6 +6,7 @@ import { DossierNoteEditor } from "~/components/courses/DossierNoteEditor";
 import { useFormToast } from "~/components/Toast";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
+import { PageTitle } from "~/components/ui";
 
 export function meta({ loaderData: data }: Route.MetaArgs) {
   return [{ title: `${data?.assessment.title ?? ""} — LimeOnIt` }];
@@ -49,9 +50,7 @@ export default function DossierNotePage({ loaderData }: Route.ComponentProps) {
         <ArrowLeft className="size-4" aria-hidden />
         {m.back}
       </Link>
-      <h1 className="mt-2 font-display text-2xl font-medium tracking-tight text-slate-900">
-        {fmt(m.title, { test: assessment.title })}
-      </h1>
+      <PageTitle className="mt-2">{fmt(m.title, { test: assessment.title })}</PageTitle>
       <p className="mt-1 text-sm text-slate-600">{course.name}</p>
       <DossierNoteEditor
         analysis={loaderData.analysis}

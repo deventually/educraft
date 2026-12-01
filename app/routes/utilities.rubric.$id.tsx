@@ -14,7 +14,7 @@ import { ShareWithTeam } from "~/components/sharing/ShareWithTeam";
 import { RubricGroup } from "~/components/utilities/RubricGroup";
 import { RubricEditor } from "~/components/utilities/RubricEditor";
 import { ConfirmDialog } from "~/components/ConfirmDialog";
-import { Button } from "~/components/ui";
+import { Button, PageTitle } from "~/components/ui";
 import { useFormToast } from "~/components/Toast";
 import { getLocale } from "~/lib/i18n/locale.server";
 import { getMessages } from "~/lib/i18n";
@@ -118,9 +118,7 @@ export default function RubricPage({ loaderData }: Route.ComponentProps) {
         {r.back}
       </Link>
       <div className="mb-6 mt-4 flex flex-wrap items-start justify-between gap-4">
-        <h1 className="font-display text-[clamp(1.7rem,4vw,2.05rem)] font-medium tracking-tight text-balance text-slate-900">
-          {rubric.name}
-        </h1>
+        <PageTitle>{rubric.name}</PageTitle>
         <div className="flex flex-wrap gap-2">
           <Link
             to={`/utilities/rubric/${rubric.id}/fill`}

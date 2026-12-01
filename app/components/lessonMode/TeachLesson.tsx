@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router";
 import { ArrowLeft, ExternalLink } from "lucide-react";
-import { Button, Card } from "~/components/ui";
+import { Button, Card, PageTitle } from "~/components/ui";
 import { useToast } from "~/components/Toast";
 import { courseTabHref } from "~/lib/courses/tabs";
 import { endsAt, overBy, runFromLesson } from "~/lib/lessonMode/run";
@@ -66,9 +66,7 @@ export function TeachLesson({ course, lesson, limit, last }: TeachLessonProps) {
       <p className="mt-3 text-xs font-semibold uppercase tracking-wide text-violet-700">
         {fmt(m.eyebrow, { course: course.name })}
       </p>
-      <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-        {lesson.title}
-      </h1>
+      <PageTitle>{lesson.title}</PageTitle>
       {lesson.goal && <p className="mt-1 text-sm text-slate-700">{lesson.goal}</p>}
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <p className="mr-auto text-sm text-slate-600">

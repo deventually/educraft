@@ -9,6 +9,7 @@ import { useT } from "~/lib/i18n/useT";
 import { cn } from "~/lib/utils";
 import { HelpLink } from "~/components/HelpLink";
 import { adminMenu } from "~/lib/nav/menu";
+import { PageTitle } from "~/components/ui";
 
 export function meta({ matches }: Route.MetaArgs) {
   const root = matches.find((m) => m?.id === "root")?.loaderData as { locale?: Locale } | undefined;
@@ -36,9 +37,7 @@ export default function AdminLayout({ loaderData }: Route.ComponentProps) {
   return (
     <div className="w-full min-w-0">
       <header className="mb-6">
-        <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-          {t.admin.console.title}
-        </h1>
+        <PageTitle>{t.admin.console.title}</PageTitle>
         <p className="mt-1 text-sm text-slate-600">{t.admin.console.subtitle}</p>
         <HelpLink topic="admin" />
       </header>

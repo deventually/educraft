@@ -8,7 +8,7 @@ import { useId, useState } from "react";
 import { Form, Link } from "react-router";
 import { DictateButton } from "~/components/DictateButton";
 import { FileInput } from "~/components/FileInput";
-import { Button, HelpText, Label, Textarea } from "~/components/ui";
+import { Button, HelpText, Label, PageTitle, Textarea } from "~/components/ui";
 import { DOC_ACCEPT_ATTR, filesToDocumentText } from "~/lib/documents/extract";
 import { IMPORT_DOCUMENT_MAX } from "~/lib/courses/import";
 import { fmt } from "~/lib/i18n/format";
@@ -85,9 +85,9 @@ export function StartDoors({ canDesign, tools }: { canDesign: boolean; tools: Do
   return (
     <section aria-labelledby={`${id}-title`} className="flex flex-col gap-4">
       <div>
-        <h1 id={`${id}-title`} className="font-display text-2xl font-medium tracking-tight">
+        <PageTitle id={`${id}-title`} className="font-display text-2xl font-medium tracking-tight">
           {b.title}
-        </h1>
+        </PageTitle>
         <p className="mt-1 max-w-[65ch] text-sm text-slate-600">{b.intro}</p>
       </div>
       {canDesign ? (

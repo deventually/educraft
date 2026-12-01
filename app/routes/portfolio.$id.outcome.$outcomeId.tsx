@@ -7,7 +7,7 @@ import { LIMITS } from "~/lib/portfolio/schema";
 import type { DossierData } from "~/lib/portfolio/types";
 import { guidedView } from "~/lib/portfolio/guided";
 import { GuidedWriting, guidedDone, guidedPending } from "~/components/portfolio/GuidedWriting";
-import { Button } from "~/components/ui";
+import { Button, PageTitle } from "~/components/ui";
 import { useFormToast } from "~/components/Toast";
 import { ChapterEditor } from "~/components/portfolio/ChapterEditor";
 import { EvidenceNeeds } from "~/components/portfolio/EvidenceNeeds";
@@ -196,9 +196,7 @@ export default function PortfolioOutcome({ loaderData }: Route.ComponentProps) {
         <ArrowLeft className="size-4" aria-hidden />
         {t.portfolio.backToDossier}
       </Link>
-      <h1 className="mt-2 font-display text-2xl font-medium tracking-tight text-slate-900">
-        {outcomeLabel(outcome)}
-      </h1>
+      <PageTitle className="mt-2">{outcomeLabel(outcome)}</PageTitle>
       {provisional && <ProvisionalNotice className="mt-3" />}
 
       <div className="mt-6">
