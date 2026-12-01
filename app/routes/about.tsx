@@ -1,7 +1,7 @@
 import type { Route } from "./+types/about";
 import { requireUser } from "~/server/auth.server";
 import { BOOK, LICENSE_URL } from "~/lib/prompts/attribution";
-import { Card } from "~/components/ui";
+import { Card, PageTitle } from "~/components/ui";
 import { useT } from "~/lib/i18n/useT";
 import { fmt } from "~/lib/i18n/format";
 
@@ -14,9 +14,7 @@ export default function About() {
   const t = useT();
   return (
     <div className="w-full min-w-0 max-w-3xl">
-      <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-        {t.about.heading}
-      </h1>
+      <PageTitle>{t.about.heading}</PageTitle>
       <p className="mt-3 text-slate-600">
         {t.about.intro1} <span className="font-medium">{BOOK.bookTitle}</span>{" "}
         {fmt(t.about.intro2, { editor: BOOK.editor, year: BOOK.year })}

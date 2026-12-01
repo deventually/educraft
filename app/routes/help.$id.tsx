@@ -19,6 +19,7 @@ import { Markdown } from "~/components/Markdown";
 import { useT, useLocale } from "~/lib/i18n/useT";
 import { loc } from "~/lib/i18n/localized";
 import { ToolSubtitle } from "~/components/ToolTitle";
+import { PageTitle } from "~/components/ui";
 
 export async function loader({ request, params }: Route.LoaderArgs) {
   const user = await requireUser(request);
@@ -58,9 +59,7 @@ export default function HelpPage({ loaderData }: Route.ComponentProps) {
         <>
           <header className="mb-6 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-                {loc(loaderData.tool.name, locale)}
-              </h1>
+              <PageTitle>{loc(loaderData.tool.name, locale)}</PageTitle>
               <ToolSubtitle
                 subtitle={loaderData.tool.subtitle}
                 locale={locale}

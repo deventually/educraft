@@ -40,6 +40,7 @@ import {
 } from "~/server/repositories/organisation.server";
 import { divisionWord } from "~/lib/organisation/kinds";
 import { loc } from "~/lib/i18n/localized";
+import { PageTitle } from "~/components/ui";
 
 export function meta({ loaderData: data }: Route.MetaArgs) {
   return [{ title: `${data?.programme.name ?? "Opleiding"} — LimeOnIt` }];
@@ -231,9 +232,7 @@ export default function ProgrammePage({ loaderData }: Route.ComponentProps) {
         label={t.menu.breadcrumb}
         items={[{ label: p.heading, to: "/programmes" }, { label: programme.name }]}
       />
-      <h1 className="mt-2 font-display text-2xl font-medium tracking-tight text-slate-900">
-        {programme.name}
-      </h1>
+      <PageTitle className="mt-2">{programme.name}</PageTitle>
       <p className="mt-1 text-slate-600">
         {[
           programme.kindLabel,

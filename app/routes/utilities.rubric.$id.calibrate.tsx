@@ -11,6 +11,7 @@ import { useActionToast } from "~/components/Toast";
 import { RubricCalibrate } from "~/components/utilities/RubricCalibrate";
 import { useT } from "~/lib/i18n/useT";
 import { fmt } from "~/lib/i18n/format";
+import { PageTitle } from "~/components/ui";
 
 /** An own rubric, or one shared with your team (read only, P28.4); anything else is a 404. */
 async function loadRubric(request: Request, id: string) {
@@ -65,9 +66,7 @@ export default function RubricCalibratePage({ loaderData, actionData }: Route.Co
         <ArrowLeft className="size-4" aria-hidden />
         {s.back}
       </Link>
-      <h1 className="mb-4 mt-4 font-display text-[clamp(1.7rem,4vw,2.05rem)] font-medium tracking-tight text-balance text-slate-900">
-        {fmt(s.heading, { name: rubric.name })}
-      </h1>
+      <PageTitle className="mb-4 mt-4">{fmt(s.heading, { name: rubric.name })}</PageTitle>
       {shared && <p className="mb-3 max-w-[70ch] text-sm text-slate-600">{s.shared}</p>}
       <RubricCalibrate key={rubric.id} rubric={rubric} dossiers={dossiers} today={today} />
     </div>

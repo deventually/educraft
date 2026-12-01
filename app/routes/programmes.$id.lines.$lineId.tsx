@@ -14,7 +14,7 @@ import {
 import { getProgramme, listProgrammes } from "~/server/repositories/programmes.server";
 import { LineProgrammes } from "~/components/programmes/LineProgrammes";
 import { learningLineOverview } from "~/lib/programmes/learningLine";
-import { Button, Card, Input, Label } from "~/components/ui";
+import { Button, Card, Input, Label, PageTitle } from "~/components/ui";
 import { AddDialog } from "~/components/connections/AddDialog";
 import { ConnectionList } from "~/components/connections/ConnectionList";
 import { ConfirmDialog } from "~/components/ConfirmDialog";
@@ -149,9 +149,7 @@ export default function LearningLinePage({ loaderData }: Route.ComponentProps) {
           { label: line.name },
         ]}
       />
-      <h1 className="mt-2 font-display text-2xl font-medium tracking-tight text-slate-900">
-        {line.name}
-      </h1>
+      <PageTitle className="mt-2">{line.name}</PageTitle>
       <p className="mt-1 text-slate-600">
         {line.programmeName} · {t.programmes.team} {line.teamName}
       </p>

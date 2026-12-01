@@ -21,7 +21,7 @@ import { getMessages } from "~/lib/i18n";
 import { getLocale } from "~/lib/i18n/locale.server";
 import { loc } from "~/lib/i18n/localized";
 import { useT } from "~/lib/i18n/useT";
-import { Badge, Button, Card, Label, Select } from "~/components/ui";
+import { Badge, Button, Card, Label, PageTitle, Select } from "~/components/ui";
 import { EmptyState } from "~/components/EmptyState";
 import { ConfirmDialog } from "~/components/ConfirmDialog";
 import { useFormToast } from "~/components/Toast";
@@ -170,9 +170,7 @@ export default function AssessmentModels({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="w-full min-w-0">
-      <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-        {m.heading}
-      </h1>
+      <PageTitle>{m.heading}</PageTitle>
       <p className="mt-2 max-w-3xl text-slate-600">{m.intro}</p>
 
       {models.length === 0 && !editor && (

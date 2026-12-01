@@ -14,7 +14,7 @@ import { isRole } from "~/lib/registry/access";
 import { DEFAULT_LOCALE, getMessages, type Locale } from "~/lib/i18n";
 import { getLocale } from "~/lib/i18n/locale.server";
 import { useT } from "~/lib/i18n/useT";
-import { Button, Card, Input, Label } from "~/components/ui";
+import { Button, Card, Input, Label, PageTitle } from "~/components/ui";
 
 export function meta({ matches }: Route.MetaArgs) {
   const root = matches.find((m) => m?.id === "root")?.loaderData as { locale?: Locale } | undefined;
@@ -79,9 +79,7 @@ export default function LoginTwoFactor() {
 
   return (
     <main className="mx-auto flex min-h-full max-w-md flex-col justify-center py-10">
-      <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-        {t.twoFactor.loginHeading}
-      </h1>
+      <PageTitle>{t.twoFactor.loginHeading}</PageTitle>
       <p className="mt-2 text-slate-600">{t.twoFactor.loginIntro}</p>
 
       <Card className="mt-6 p-6">
