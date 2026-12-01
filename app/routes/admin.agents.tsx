@@ -14,7 +14,7 @@ import { useT, useLocale } from "~/lib/i18n/useT";
 import { loc } from "~/lib/i18n/localized";
 import { fmt } from "~/lib/i18n/format";
 import { AutoSaveForm } from "~/components/admin/AutoSaveForm";
-import { OnOffSelect, StandSelect } from "~/components/features/selects";
+import { StandChoice } from "~/components/features/selects";
 
 const MAIN_DEFAULT = FEATURES.find((f) => f.id === "roleAgents")?.defaultStand ?? "on";
 
@@ -71,10 +71,10 @@ export default function AdminAgents({ loaderData }: Route.ComponentProps) {
       <div>
         <p className="max-w-2xl text-sm text-slate-600">{a.intro}</p>
         <AutoSaveForm intent="main" errorMessage={invalid} className="mt-4">
-          <label className="flex flex-wrap items-center gap-3 text-sm font-medium text-slate-800">
-            <span>{a.mainLabel}</span>
-            <StandSelect label={a.mainLabel} defaultValue={main} />
-          </label>
+          <div className="flex flex-wrap items-center gap-3 text-sm font-medium text-slate-800">
+            <span aria-hidden>{a.mainLabel}</span>
+            <StandChoice label={a.mainLabel} defaultValue={main} />
+          </div>
         </AutoSaveForm>
         <p className="mt-2 max-w-2xl text-xs text-slate-500">{a.mainHint}</p>
         {main === "off" && (
@@ -118,9 +118,10 @@ export default function AdminAgents({ loaderData }: Route.ComponentProps) {
                     </td>
                     <td className="px-4 py-2.5">
                       <AutoSaveForm intent="agent" hidden={{ id: agent.id }} errorMessage={invalid}>
-                        <OnOffSelect
+                        <StandChoice
                           label={fmt(a.standLabel, { name })}
                           defaultValue={agent.stand}
+                          stands={["off", "on"]}
                         />
                       </AutoSaveForm>
                     </td>

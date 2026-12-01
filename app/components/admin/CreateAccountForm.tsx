@@ -125,7 +125,7 @@ export function CreateAccountForm({
                 value={value}
                 checked={mode === value}
                 onChange={() => setMode(value)}
-                className="size-4 border-slate-300 text-violet-600 focus-visible:ring-2 focus-visible:ring-violet-500"
+                className="size-4 border-slate-400 text-violet-600 focus-visible:ring-2 focus-visible:ring-violet-500"
               />
               {label}
             </label>

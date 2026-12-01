@@ -191,6 +191,18 @@ describe("Admin user list (P28.1)", () => {
     expect(screen.getByLabelText(/^team$/i)).toHaveValue("team-2");
   });
 
+  it("leaves the title to the frame of Beheer, and names the table", () => {
+    renderRoute();
+    expect(screen.queryByRole("heading", { name: "Gebruikers" })).toBeNull();
+    expect(screen.getByRole("table", { name: "Gebruikers" })).toBeInTheDocument();
+  });
+
+  it("gives every tick box a border with 3:1 contrast (slate-400, not slate-300)", () => {
+    renderRoute();
+    for (const box of screen.getAllByRole("checkbox"))
+      expect(box.className).toContain("border-slate-400");
+  });
+
   it("says so when nobody matches", () => {
     renderRoute(undefined, { people: [] });
     expect(screen.getByText(/niemand gevonden/i)).toBeInTheDocument();
@@ -265,6 +277,15 @@ describe("Admin user list — one Add button (P28.1)", () => {
     expect(screen.queryByRole("button", { name: /uitnodiging aanmaken/i })).toBeNull();
     expect(screen.getByRole("button", { name: /^account aanmaken$/i })).toBeInTheDocument();
     expect(screen.getByLabelText(/^rol$/i, { selector: "#create-role" })).toBeInTheDocument();
+  });
+
+  it("gives every choice in the Add form a border with 3:1 contrast", async () => {
+    const user = userEvent.setup();
+    renderRoute();
+    await openAdd(user);
+    await user.click(screen.getByRole("radio", { name: /account met wachtwoord/i }));
+    const choices = [...screen.getAllByRole("radio"), ...screen.queryAllByRole("checkbox")];
+    for (const c of choices) expect(c.className, c.outerHTML).not.toContain("border-slate-300");
   });
 
   it("posts a direct account as a link by default and shows the link card", async () => {

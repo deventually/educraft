@@ -17,7 +17,7 @@ import { fmt } from "~/lib/i18n/format";
 import { Badge, Button, Input, Label, Select } from "~/components/ui";
 import { useActionToast } from "~/components/Toast";
 import { AutoSaveForm } from "~/components/admin/AutoSaveForm";
-import { StandSelect } from "~/components/features/selects";
+import { StandChoice } from "~/components/features/selects";
 import { JevSwitch } from "~/components/admin/JevSwitch";
 import { jevSwitchState, switchJev } from "~/server/jev.server";
 import { isModelIntent, modelAdminAction, modelAdminData } from "~/server/modelAdmin.server";
@@ -38,7 +38,8 @@ function TabNav({ current }: { current: Tab }) {
   const labels = t.admin.tools.tabs;
   return (
     <nav aria-label={labels.label} className="-mx-4 overflow-x-auto px-4 md:mx-0 md:px-0">
-      <ul className="flex gap-1 border-b border-slate-200">
+      {/* Pill tabs (Helder): the current one is white with a ring and aria-current. */}
+      <ul className="inline-flex gap-0.5 rounded-full bg-slate-100 p-1">
         {TABS.map((tab) => (
           <li key={tab}>
             <Link
@@ -46,10 +47,10 @@ function TabNav({ current }: { current: Tab }) {
               aria-current={tab === current ? "page" : undefined}
               preventScrollReset
               className={cn(
-                "-mb-px inline-block whitespace-nowrap border-b-2 px-3 py-2 text-sm font-medium focus-visible:outline-2 focus-visible:outline-violet-500",
+                "inline-flex min-h-9 items-center whitespace-nowrap rounded-full px-3.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600",
                 tab === current
-                  ? "border-violet-600 text-violet-800"
-                  : "border-transparent text-slate-600 hover:border-slate-300 hover:text-slate-900",
+                  ? "bg-white text-slate-900 shadow-sm ring-1 ring-slate-400"
+                  : "text-slate-600 hover:text-slate-900",
               )}
             >
               {labels[tab]}
@@ -234,7 +235,7 @@ export default function AdminTools({ loaderData }: Route.ComponentProps) {
                         hidden={{ id: feature.id }}
                         errorMessage={() => t.error.invalidRequest}
                       >
-                        <StandSelect
+                        <StandChoice
                           label={fmt(f.standLabel, { name })}
                           defaultValue={feature.stand}
                         />
@@ -334,7 +335,7 @@ export default function AdminTools({ loaderData }: Route.ComponentProps) {
                         hidden={{ slug: r.slug }}
                         errorMessage={() => t.error.invalidRequest}
                       >
-                        <StandSelect label={fmt(f.standLabel, { name })} defaultValue={r.stand} />
+                        <StandChoice label={fmt(f.standLabel, { name })} defaultValue={r.stand} />
                       </AutoSaveForm>
                     </td>
                   </tr>

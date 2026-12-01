@@ -43,6 +43,17 @@ function renderRoute(action?: (args: { request: Request }) => unknown) {
   return render(<Stub initialEntries={["/admin/agents"]} />);
 }
 
+// A stand is a group of radio pills (stuk 11), not a select.
+const checkedIn = (group: HTMLElement) =>
+  within(group)
+    .getAllByRole("radio")
+    .find((r) => (r as HTMLInputElement).checked)
+    ?.getAttribute("value");
+const choices = (group: HTMLElement) =>
+  within(group)
+    .getAllByRole("radio")
+    .map((r) => r.closest("label")?.textContent);
+
 describe("Admin role agents", () => {
   const table = () => screen.getByRole("table", { name: /reviewers/i });
 
@@ -50,13 +61,9 @@ describe("Admin role agents", () => {
     renderRoute();
     // The frame of Beheer titles the page; the page does not say it twice.
     expect(screen.queryByRole("heading", { name: "Reviewteam" })).toBeNull();
-    const main = screen.getByRole("combobox", { name: /reviewteam voor docenten/i });
-    expect(main).toHaveValue("on");
-    expect(
-      within(main)
-        .getAllByRole("option")
-        .map((o) => o.textContent),
-    ).toEqual(["Aan", "Op aanvraag", "Uit"]);
+    const main = screen.getByRole("group", { name: /reviewteam voor docenten/i });
+    expect(checkedIn(main)).toBe("on");
+    expect(choices(main)).toEqual(["Uit", "Op aanvraag", "Aan"]);
   });
 
   it("says that teams cannot switch the role agents (BESLUIT-2026-11-05-11)", () => {
@@ -68,14 +75,10 @@ describe("Admin role agents", () => {
     renderRoute();
     const assessor = within(table()).getByRole("row", { name: /toetsdeskundige/i });
     expect(within(assessor).getByText(/cursus, gekoppelde toetsvragen/i)).toBeVisible();
-    expect(within(assessor).getByRole("combobox", { name: /toetsdeskundige/i })).toHaveValue("on");
-    const designer = within(table()).getByRole("combobox", { name: /ontwerper/i });
-    expect(designer).toHaveValue("off");
-    expect(
-      within(designer)
-        .getAllByRole("option")
-        .map((o) => o.textContent),
-    ).toEqual(["Aan", "Uit"]);
+    expect(checkedIn(within(assessor).getByRole("group", { name: /toetsdeskundige/i }))).toBe("on");
+    const designer = within(table()).getByRole("group", { name: /ontwerper/i });
+    expect(checkedIn(designer)).toBe("off");
+    expect(choices(designer)).toEqual(["Uit", "Aan"]);
   });
 
   it("autosaves a hat with its id and one toast, no save button", async () => {
@@ -86,7 +89,11 @@ describe("Admin role agents", () => {
       return { saved: true };
     });
     expect(screen.queryAllByRole("button")).toHaveLength(0);
-    await user.selectOptions(within(table()).getByRole("combobox", { name: /ontwerper/i }), "on");
+    await user.click(
+      within(within(table()).getByRole("group", { name: /ontwerper/i })).getByRole("radio", {
+        name: "Aan",
+      }),
+    );
     await waitFor(() => expect(screen.getByRole("status")).toHaveTextContent(/opgeslagen/i));
     expect(body?.get("intent")).toBe("agent");
     expect(body?.get("id")).toBe("designer");
@@ -100,9 +107,10 @@ describe("Admin role agents", () => {
       body = await request.formData();
       return { saved: true };
     });
-    await user.selectOptions(
-      screen.getByRole("combobox", { name: /reviewteam voor docenten/i }),
-      "off",
+    await user.click(
+      within(screen.getByRole("group", { name: /reviewteam voor docenten/i })).getByRole("radio", {
+        name: "Uit",
+      }),
     );
     await waitFor(() => expect(body?.get("intent")).toBe("main"));
     expect(body?.get("stand")).toBe("off");
