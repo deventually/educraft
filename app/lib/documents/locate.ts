@@ -218,3 +218,9 @@ export function quoteSpans(text: string): QuoteSpan[] {
   }
   return kept;
 }
+
+/** A quote the document viewer found in the original, with its page when the file has pages. */
+export interface FoundQuote {
+  quote: string;
+  page?: number;
+}

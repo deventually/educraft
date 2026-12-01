@@ -51,20 +51,20 @@ describe("GeneratorView with a document field", () => {
       <GeneratorView tool={tool} profiles={[{ id: "p1", name: "Stage" }]} defaultProfileId="p1" />,
     );
 
-    expect(screen.queryByRole("region", { name: "Original" })).toBeNull();
+    expect(screen.queryByRole("tabpanel", { name: "Original" })).toBeNull();
 
     const input = screen.getByLabelText("Upload PDF or Word") as HTMLInputElement;
     const file = new File(["%PDF"], "verslag.pdf", { type: "application/pdf" });
     fireEvent.change(input, { target: { files: [file] } });
 
-    expect(await screen.findByRole("region", { name: "Original" })).toBeInTheDocument();
+    expect(await screen.findByRole("tabpanel", { name: "Original" })).toBeInTheDocument();
     expect(await screen.findByText("Page 1 of 1")).toBeInTheDocument();
-    expect(gridBlowoutRisks(screen.getByRole("region", { name: "Original" }), container)).toEqual(
+    expect(gridBlowoutRisks(screen.getByRole("tabpanel", { name: "Original" }), container)).toEqual(
       [],
     );
     // A long document scrolls inside the viewer instead of growing past its column: the
     // viewer's box has a height (a share of the screen on a phone, the column on desktop).
-    const box = screen.getByRole("region", { name: "Original" }).closest("[data-viewer-box]");
+    const box = screen.getByRole("tabpanel", { name: "Original" }).closest("[data-viewer-box]");
     expect(box?.className).toMatch(/(^|\s)h-\[\d+dvh\](\s|$)/);
     expect(box?.className).toMatch(/(^|\s)lg:h-full(\s|$)/);
 
@@ -85,7 +85,7 @@ describe("GeneratorView with a document field", () => {
     expect(column?.className).toMatch(/(^|\s)lg:overflow-y-auto(\s|$)/);
     expect(column?.className).toMatch(/(^|\s)lg:overscroll-contain(\s|$)/);
     // Scrolling inside the viewer stops at its end instead of dragging the page along.
-    const pane = screen.getByRole("region", { name: "Original" }).querySelector("[tabindex='0']");
+    const pane = screen.getByRole("tabpanel", { name: "Original" }).querySelector("[tabindex='0']");
     expect(pane?.className).toMatch(/(^|\s)overscroll-contain(\s|$)/);
     expect(streamPost).not.toHaveBeenCalled();
     expect(fetchSpy).not.toHaveBeenCalled();
@@ -126,16 +126,21 @@ describe("GeneratorView with a document field", () => {
     await user.click(screen.getByRole("button", { name: /generate/i }));
     await waitFor(() => expect(streamPost).toHaveBeenCalled());
 
-    const original = screen.getByRole("region", { name: "Original" });
+    const original = screen.getByRole("tabpanel", { name: "Original" });
     // Next to a result, a wide document still fits the page (no grid blow-out).
     expect(gridBlowoutRisks(original, document.body)).toEqual([]);
     // The quote in the result itself is the link; clicking it marks the place in the original.
     const quote = await screen.findByRole("link", {
-      name: /ik heb de klant elke week gesproken.*show in document/i,
+      name: /ik heb de klant elke week gesproken.*show on page 1/i,
     });
     expect(original.contains(quote)).toBe(false);
+    // The feedback comes first and the document after it, in reading and tab order too.
+    const viewer = screen.getByRole("region", { name: "Document" });
+    expect(quote.compareDocumentPosition(viewer) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     await user.click(quote);
     expect(await screen.findByText(/Found on page 1/i)).toBeInTheDocument();
+    // The quote shown now is marked in the feedback.
+    expect(quote).toHaveAttribute("aria-current", "true");
     expect(document.querySelector('[data-located="true"]')).toHaveTextContent("Page 1 of 1");
 
     // On a phone the viewer scrolls into view; one tap brings you back to the same quote.
@@ -164,8 +169,9 @@ describe("GeneratorView with a document field", () => {
       target: { files: [new File(["%PDF"], "verslag.pdf", { type: "application/pdf" })] },
     });
     await screen.findByText("Page 1 of 1");
-    const aiPanel = () =>
-      screen.getByRole("tabpanel", { name: "What the AI receives", hidden: true });
+    // One view at a time: choose the text for the AI.
+    await user.click(screen.getByRole("tab", { name: "What the AI receives" }));
+    const aiPanel = () => screen.getByRole("tabpanel", { name: "What the AI receives" });
     // Before anonymising, the panel shows the form's text.
     expect(aiPanel()).toHaveTextContent("Reflectie van Jan de Vries");
 
@@ -226,7 +232,7 @@ describe("GeneratorView with a document field", () => {
     // The form keeps its values while folded (it is hidden, not removed).
     expect(form).toContainElement(screen.getByLabelText("Upload PDF or Word"));
     // With the form folded, viewer and result stand side by side from laptop width.
-    const box = screen.getByRole("region", { name: "Original" }).closest("[data-viewer-box]");
+    const box = screen.getByRole("tabpanel", { name: "Original" }).closest("[data-viewer-box]");
     expect(box?.parentElement?.className).toMatch(/(^|\s)lg:grid-cols-2(\s|$)/);
     // Folded, the toggle sits on its own row: no side column eats the width.
     const page = box?.parentElement?.parentElement?.parentElement;
