@@ -92,8 +92,9 @@ export type AnchorsResult =
   | { ok: false; error: string };
 
 /**
- * The wizard's anchors form: per outcome `anchor-<id>` (a course choice, "" for none) and
- * `description-<id>`. Replaces every anchor; an outcome with neither has none.
+ * The anchors form on an outcome: per outcome `anchor-<id>` (a course choice, "" for none) and
+ * `description-<id>`. Replaces the anchor of every outcome the form holds fields for (an outcome
+ * left empty has none) and keeps the anchors of the others.
  */
 export async function saveAnchors(
   user: User,
@@ -106,6 +107,11 @@ export async function saveAnchors(
   let added = 0;
   const anchors: Record<string, Anchor> = {};
   for (const o of dossier.data.framework.outcomes) {
+    if (!fd.has(`anchor-${o.id}`) && !fd.has(`description-${o.id}`)) {
+      const kept = dossier.data.anchors?.[o.id];
+      if (kept) anchors[o.id] = kept;
+      continue;
+    }
     const value = String(fd.get(`anchor-${o.id}`) ?? "");
     const ref = parseAnchorValue(value);
     if (value && !ref) return { ok: false, error: m.errorInvalid };

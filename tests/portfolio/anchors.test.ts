@@ -179,9 +179,10 @@ describe("the question per outcome", () => {
 });
 
 describe("the wizard's steps and the deadline", () => {
-  it("has four steps, each with its own address", () => {
-    expect(START_STEPS).toEqual(["track", "framework", "anchors", "planning"]);
-    expect(startStep("anchors")).toBe("anchors");
+  it("has four questions, each with its own address; the anchor is asked on the outcome", () => {
+    expect(START_STEPS).toEqual(["track", "framework", "mode", "planning"]);
+    expect(startStep("mode")).toBe("mode");
+    expect(startStep("anchors")).toBe("track");
     expect(startStep("nope")).toBe("track");
     expect(startHref("d 1", "planning")).toBe("/portfolio/d%201/start?step=planning");
   });
