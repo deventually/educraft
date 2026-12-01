@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ALL_TOOLS } from "~/lib/registry";
 import type { Tool } from "~/lib/registry/types";
-import { rawToolHelpOverlay } from "~/lib/help/registry";
+import { getToolHelpOverlay, rawToolHelpOverlay } from "~/lib/help/registry";
 import { parseToolHelp, toolHelpFor, toolHelpIssues } from "~/lib/help/toolHelp";
 
 // Stuk 3 of the new design: the help panel on a tool page (Stappen, Wel en niet, Onderbouwing).
@@ -136,6 +136,18 @@ describe("the new help for every tool", () => {
       expect(nl.steps.some((s) => s.fields.length > 0)).toBe(true);
     },
   );
+});
+
+describe("the help as shown on /help/<id>", () => {
+  it.each(ALL_TOOLS.map((t) => [t.id]))("%s shows no comment, and keeps every step", (id) => {
+    for (const lang of ["nl", "en"] as const) {
+      const shown = getToolHelpOverlay(id, lang) ?? "";
+      expect(shown).not.toContain("<!--");
+      expect(parseToolHelp(shown, lang).steps.map((s) => s.title)).toEqual(
+        parseToolHelp(rawToolHelpOverlay(id, lang) ?? "", lang).steps.map((s) => s.title),
+      );
+    }
+  });
 });
 
 describe("toolHelpFor", () => {

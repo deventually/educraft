@@ -48,9 +48,20 @@ export function rawToolHelpOverlay(id: string, lang: HelpLang): string | null {
   return o?.[lang] ?? o?.nl ?? o?.en ?? null;
 }
 
-/** Hand-authored "how to use" overlay for a tool, ready to show (no comments), or null. */
+/**
+ * Hand-authored "how to use" overlay for a tool, ready to show, or null. A `<!-- fields: … -->`
+ * comment ends its step's line, so the line is cut where it starts: no pattern over markup.
+ */
 export function getToolHelpOverlay(id: string, lang: HelpLang): string | null {
-  return rawToolHelpOverlay(id, lang)?.replace(/[ \t]*<!--[\s\S]*?-->/g, "") ?? null;
+  const raw = rawToolHelpOverlay(id, lang);
+  if (raw === null) return null;
+  return raw
+    .split("\n")
+    .map((line) => {
+      const at = line.indexOf("<!-- fields:");
+      return at === -1 ? line : line.slice(0, at).trimEnd();
+    })
+    .join("\n");
 }
 
 /** Tool ids that ship a hand-authored overlay (for parity checks). */
