@@ -62,7 +62,7 @@ describe("Work kept at a lesson", () => {
     const lesson = container.querySelector(`#item-${first!.id}`) as HTMLElement;
     expect(within(lesson).getByText("Materiaal")).toBeVisible();
     expect(within(lesson).getByText(/Les voorbereiden/)).toBeVisible();
-    expect(within(lesson).getByRole("link", { name: "Bekijk in Eerder gemaakt" })).toHaveAttribute(
+    expect(within(lesson).getByRole("link", { name: "Bekijk in Mijn werk" })).toHaveAttribute(
       "href",
       "/projects",
     );

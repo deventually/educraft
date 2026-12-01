@@ -18,9 +18,16 @@ describe("help follows the menu", () => {
     expect(topic("usage", "en")).toContain("**My AI use**");
   });
 
-  it("finds earlier work under Tools", () => {
-    expect(topic("saved-work", "nl")).toContain("in het menu **Tools**");
-    expect(topic("saved-work", "en")).toContain("in the **Tools** menu");
+  it("finds your work under Mijn werk, its own place in the main menu", () => {
+    expect(topic("saved-work", "nl")).toContain("in het hoofdmenu onder **Mijn werk**");
+    expect(topic("saved-work", "en")).toContain("in the main menu under **My work**");
+  });
+
+  it("calls the saved work 'Mijn werk' everywhere in the help", () => {
+    for (const id of ["saved-work", "getting-started", "using-tools", "courses"]) {
+      expect(topic(id, "nl")).not.toContain("Eerder gemaakt");
+      expect(topic(id, "en")).not.toContain("Earlier work");
+    }
   });
 
   it("calls the own teaching context 'Mijn onderwijscontext'", () => {

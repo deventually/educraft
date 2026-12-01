@@ -56,6 +56,7 @@ export const lessonMode = {
       mixed: "Oranje: twijfel",
       red: "Rood: oneens, ik snap het niet",
     },
+    onScreen: "Staat op het scherm",
     prepareCount: "Stellingen klaarzetten ({n})",
     readAgain: "{first}, daarna {again}",
     readings: { green: "Vooral groen", mixed: "Gemengd", red: "Vooral rood" },

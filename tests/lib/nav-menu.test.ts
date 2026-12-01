@@ -15,8 +15,14 @@ const links = (entry: MenuEntry | undefined) =>
   entry?.kind === "menu" ? entry.groups.flatMap((g) => g.links) : [];
 
 describe("main menu", () => {
-  it("has four items for a teacher: Start, Onderwijs, BDB/BKE, Tools", () => {
-    expect(labels(mainMenu(nl, teacher))).toEqual(["Start", "Onderwijs", "BDB/BKE", "Tools"]);
+  it("has five items for a teacher: Start, Onderwijs, BDB/BKE, Tools, Mijn werk", () => {
+    expect(labels(mainMenu(nl, teacher))).toEqual([
+      "Start",
+      "Onderwijs",
+      "BDB/BKE",
+      "Tools",
+      "Mijn werk",
+    ]);
   });
 
   it("puts Beheer first for an admin", () => {
@@ -26,13 +32,15 @@ describe("main menu", () => {
       "Onderwijs",
       "BDB/BKE",
       "Tools",
+      "Mijn werk",
     ]);
   });
 
-  it("makes Start and BDB/BKE plain links", () => {
-    const [start, , bdb] = mainMenu(nl, teacher);
+  it("makes Start, BDB/BKE and Mijn werk plain links", () => {
+    const [start, , bdb, , work] = mainMenu(nl, teacher);
     expect(start).toMatchObject({ kind: "link", link: { to: "/start", end: true } });
     expect(bdb).toMatchObject({ kind: "link", link: { to: "/portfolio" } });
+    expect(work).toMatchObject({ kind: "link", link: { to: "/projects" } });
   });
 
   it("opens Onderwijs on courses, programmes, learning lines and teams, each with a line that says what it is", () => {
@@ -46,13 +54,12 @@ describe("main menu", () => {
     for (const link of links(onderwijs)) expect(link.description).toBeTruthy();
   });
 
-  it("opens Tools on all tools, utilities, assessment models and earlier work", () => {
+  it("opens Tools on all tools, utilities and assessment models; Mijn werk has its own place", () => {
     const tools = mainMenu(nl, teacher).find((e) => e.label === "Tools");
     expect(links(tools).map((l) => [l.label, l.to])).toEqual([
       ["Alle tools", "/tools"],
       ["Hulpmiddelen", "/utilities"],
       ["Beoordelingsmodellen", "/assessment-models"],
-      ["Eerder gemaakt", "/projects"],
     ]);
   });
 
@@ -60,11 +67,18 @@ describe("main menu", () => {
     expect(labels(mainMenu(nl, { ...teacher, courses: false, portfolio: false }))).toEqual([
       "Start",
       "Tools",
+      "Mijn werk",
     ]);
   });
 
   it("is in English too", () => {
-    expect(labels(mainMenu(en, teacher))).toEqual(["Start", "Education", "BDB/BKE", "Tools"]);
+    expect(labels(mainMenu(en, teacher))).toEqual([
+      "Start",
+      "Education",
+      "BDB/BKE",
+      "Tools",
+      "My work",
+    ]);
   });
 
   it("gives every submenu a stable id for its panel", () => {

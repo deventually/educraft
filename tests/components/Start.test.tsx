@@ -4,7 +4,6 @@ import { render, screen, within } from "@testing-library/react";
 import { axe } from "vitest-axe";
 import { createRoutesStub } from "react-router";
 import Start from "~/routes/start";
-import { getMessages } from "~/lib/i18n";
 
 type Data = ComponentProps<typeof Start>["loaderData"];
 
@@ -142,10 +141,12 @@ describe("Start (P27.3)", () => {
     expect(within(list).getByText("2 aandachtspunten")).toBeInTheDocument();
   });
 
-  it("offers saved work and all tools from Start", async () => {
+  it("offers 'Mijn werk' and all tools from Start", async () => {
     renderStart(full);
-    const saved = getMessages("nl").nav.projects;
-    expect(await screen.findByRole("link", { name: saved })).toHaveAttribute("href", "/projects");
+    expect(await screen.findByRole("link", { name: "Mijn werk" })).toHaveAttribute(
+      "href",
+      "/projects",
+    );
     expect(screen.getAllByRole("link", { name: "Alle tools" })[0]).toHaveAttribute(
       "href",
       "/tools",
@@ -211,8 +212,7 @@ describe("Start (P27.3)", () => {
     renderStart(full);
     const week = await screen.findByRole("region", { name: "Deze week" });
     expect(within(week).getByText("4 nov")).toHaveAttribute("datetime", "2026-11-04T10:00:00.000Z");
-    const saved = getMessages("nl").nav.projects;
-    expect(within(week).getByRole("link", { name: `Alles in ${saved}` })).toHaveAttribute(
+    expect(within(week).getByRole("link", { name: "Alles in Mijn werk" })).toHaveAttribute(
       "href",
       "/projects",
     );

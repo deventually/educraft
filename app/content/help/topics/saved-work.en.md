@@ -1,10 +1,14 @@
-# Earlier work: find it and export it
+# My work: find it and export it
 
-Everything you make with the tools is saved automatically under **Earlier work**. You find it in the **Tools** menu, on **Start** and at the bottom of every page.
+Everything you make with the tools is saved automatically under **My work**. You find it in the main menu under **My work**, on **Start** and at the bottom of every page.
 
 ## Finding it again
 
-The newest is at the top. Each result is titled with a bit of what you filled in yourself, such as your subject or learning goal, with the tool's name and the date below it. That keeps three results of the same tool apart. If you filled nothing in, you see the result's first heading, or the tool's name. Open a result to read it again or copy it.
+The newest is at the top, in groups: **Today**, **This week**, **Last week** and **Earlier**. Each result is titled with a bit of what you filled in yourself, such as your subject or learning goal, with the tool's name and the course it is linked to below it. That keeps three results of the same tool apart. If you filled nothing in, you see the result's first heading, or the tool's name.
+
+- **Search:** type a word from the title, the tool's name or a course's name.
+- **Show:** choose what you want to see: all, lessons and assignments, tests and rubrics, assessments or conversations.
+- **Preview:** pick a result in the list. Beside it (below it on a phone) you read it again, copy it and find everything you can do with it.
 
 ## Exporting to Word or PDF
 
