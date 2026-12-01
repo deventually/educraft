@@ -200,6 +200,32 @@ describe("Start (P27.3)", () => {
     expect((await axe(empty.container, axeOpts)).violations).toEqual([]);
   });
 
+  it("searches with a placeholder that says what the field is for", async () => {
+    renderStart(full);
+    expect(await screen.findByLabelText("Waar wil je mee aan de slag?")).toHaveAttribute(
+      "placeholder",
+      "Zoek een tool",
+    );
+  });
+
+  it("dates recent work briefly and leads from it to all saved work (Helder)", async () => {
+    renderStart(full);
+    const week = await screen.findByRole("region", { name: "Deze week" });
+    expect(within(week).getByText("4 nov")).toHaveAttribute("datetime", "2026-11-04T10:00:00.000Z");
+    expect(within(week).getByRole("link", { name: "Alles in Mijn werk" })).toHaveAttribute(
+      "href",
+      "/projects",
+    );
+  });
+
+  it("says in words whether a course has findings, not only in colour (Helder)", async () => {
+    renderStart(full);
+    const list = await screen.findByRole("region", { name: "Je cursussen" });
+    expect(within(list).getByRole("link", { name: /Netwerken/ })).toHaveTextContent(
+      "Geen aandachtspunten",
+    );
+  });
+
   it("hints at a start date when no course has one (P22.3)", async () => {
     renderStart({ ...full, startDateHint: { courseId: "c1" } });
     const week = await screen.findByRole("region", { name: "Deze week" });

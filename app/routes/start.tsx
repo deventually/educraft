@@ -219,7 +219,7 @@ export default function Start({ loaderData }: Route.ComponentProps) {
   const hasCourses = (courses?.length ?? 0) > 0;
 
   return (
-    <div className="flex w-full min-w-0 flex-col gap-10">
+    <div className="flex w-full min-w-0 flex-col gap-[clamp(40px,6vw,72px)]">
       {begin && <StartDoors canDesign={begin.canDesign} tools={begin.tools} />}
       <QuestionBox t={t} query={query} course={course} courses={courses ?? []} results={results} />
 
@@ -228,27 +228,44 @@ export default function Start({ loaderData }: Route.ComponentProps) {
       {courses && !hasCourses && (
         <section
           aria-labelledby="start-first-course"
-          className="rounded-2xl border border-dashed border-slate-300 bg-white/60 px-6 py-8"
+          className="rounded-[22px] border border-dashed border-slate-400 bg-white/60 px-6 py-8"
         >
-          <h2 id="start-first-course" className="font-display text-lg font-medium text-slate-900">
+          <h2
+            id="start-first-course"
+            className="font-display text-[1.4rem] font-semibold tracking-tight"
+          >
             {s.firstCourseTitle}
           </h2>
           <p className="mt-1 max-w-[60ch] text-sm text-slate-600">{s.firstCourseBody}</p>
           <Link
             to="/courses"
-            className="mt-4 inline-flex h-10 items-center gap-2 rounded-lg bg-violet-600 px-4 text-sm font-medium text-white shadow-sm transition-colors hover:bg-violet-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-2"
+            className="mt-4 inline-flex h-11 items-center gap-2 rounded-full bg-slate-900 px-5 text-[15px] font-semibold text-white transition-colors hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2"
           >
             {s.firstCourse}
           </Link>
         </section>
       )}
 
-      {hasCourses && teacherWeek && (
-        <TeacherWeekView now={teacherWeek.now} next={teacherWeek.next} tools={teacherWeek.tools} />
-      )}
-      {hasCourses && !teacherWeek && <Week t={t} week={week} hint={startDateHint} />}
-      {hasCourses && courses && <Courses t={t} courses={courses} />}
-      {supervision && <SupervisionBlock tracks={supervision.tracks} />}
+      <div className="flex flex-col gap-5">
+        {hasCourses && teacherWeek && (
+          <TeacherWeekView
+            now={teacherWeek.now}
+            next={teacherWeek.next}
+            tools={teacherWeek.tools}
+          />
+        )}
+        {hasCourses && (
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(min(420px,100%),1fr))] gap-5">
+            {!teacherWeek && <Week t={t} week={week} hint={startDateHint} />}
+            {courses && <Courses t={t} courses={courses} />}
+          </div>
+        )}
+        {supervision && (
+          <div className="rounded-[22px] border border-slate-200 bg-white px-[22px] py-[18px] shadow-sm">
+            <SupervisionBlock tracks={supervision.tracks} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
