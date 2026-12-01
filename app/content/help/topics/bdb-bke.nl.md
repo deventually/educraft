@@ -98,6 +98,15 @@ Per leeruitkomst schrijf je één hoofdstuk. De woordenteller loopt mee, met het
 
 **Klaar als:** de check nergens rood is en je je documenten hebt gedownload.
 
+## De rode draad
+
+Een commissie leest je hele dossier achter elkaar. Staat in het ene hoofdstuk dat je klas 28 studenten telt en in het andere 32, of schrijf je dat je altijd activerend lesgeeft terwijl je bewijs alleen hoorcolleges laat zien, dan valt dat op. Op het tabblad *Inleveren* staat daarom *Zoek tegenstrijdigheden*. LimeOnIt leest je hoofdstukken naast elkaar en laat zien waar ze elkaar tegenspreken, of waar je iets belooft dat je elders niet waarmaakt.
+
+- Elk punt staat er met de zinnen uit je eigen hoofdstukken, letterlijk, en een link naar elk hoofdstuk. Een punt waarvan het citaat niet letterlijk in je tekst staat, laat LimeOnIt weg.
+- Een ontwikkelpunt dat nog loopt, telt niet als gebroken belofte.
+- Het kan zodra minstens twee hoofdstukken tekst hebben.
+- Het is alleen advies: er verandert niets in je dossier en er wordt niets bewaard. Jij beslist wat je aanpast.
+
 ## Open plekken en het ingeleverde werk
 
 Een open plek mag in je dossier staan zolang je werkt, maar nooit in wat je inlevert. Een open plek is:

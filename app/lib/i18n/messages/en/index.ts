@@ -49,6 +49,7 @@ import { pilot } from "./pilot";
 import { platform } from "./platform";
 import { portfolio } from "./portfolio";
 import { portfolioBatch } from "./portfolioBatch";
+import { portfolioCoherence } from "./portfolioCoherence";
 import { portfolioExport } from "./portfolioExport";
 import { portfolioFacts } from "./portfolioFacts";
 import { portfolioGrill } from "./portfolioGrill";
@@ -139,6 +140,7 @@ export const en: Messages = {
   platform,
   portfolio,
   portfolioBatch,
+  portfolioCoherence,
   portfolioExport,
   portfolioFacts,
   portfolioGrill,

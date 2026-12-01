@@ -26,6 +26,7 @@
     "reset-2fa": "tsx scripts/reset-2fa.ts",
     "eval": "vite-node -c scripts/eval.config.ts scripts/eval.ts",
     "eval:coach": "vite-node -c scripts/eval.config.ts scripts/eval-coach.ts",
+    "eval:coherence": "vite-node -c scripts/eval.config.ts scripts/eval-coherence.ts",
     "eval:agents": "vite-node -c scripts/eval.config.ts scripts/eval-agents.ts",
     "eval:framework": "vite-node -c scripts/eval.config.ts scripts/eval-framework.ts",
     "eval:guided": "vite-node -c scripts/eval.config.ts scripts/eval-guided.ts",

@@ -98,6 +98,15 @@ You write one chapter per learning outcome. The word counter runs along, with yo
 
 **Done when:** the check is nowhere red and you have downloaded your documents.
 
+## The red thread
+
+A committee reads your whole dossier from start to finish. If one chapter says your class has 28 students and another says 32, or you write that you always teach actively while your evidence only shows lectures, they will notice. That is why the *Hand in* tab has *Look for contradictions*. LimeOnIt reads your chapters side by side and shows where they contradict each other, or where you promise something you do not deliver elsewhere.
+
+- Each point comes with the sentences from your own chapters, word for word, and a link to each chapter. A point whose quote is not word for word in your text is left out.
+- A development point still in progress does not count as a broken promise.
+- It works once at least two chapters have text.
+- It is advice only: nothing in your dossier changes and nothing is stored. You decide what to change.
+
 ## Open spots and the work you hand in
 
 An open spot may be in your dossier while you work, but never in what you hand in. An open spot is:

@@ -5,6 +5,7 @@ import { useT } from "~/lib/i18n/useT";
 import type { ReadinessItem } from "~/lib/portfolio/readiness";
 import { LIMITS } from "~/lib/portfolio/schema";
 import type { Framework, Reference } from "~/lib/portfolio/types";
+import { CoherencePanel } from "./CoherencePanel";
 import { DossierExport } from "./DossierExport";
 import { DossierReviewPanel } from "./DossierReviewPanel";
 import { ReadinessCheck } from "./ReadinessCheck";
@@ -29,6 +30,7 @@ export function DossierFinish({
   practise,
   dossierReview,
   canReviewAll,
+  coherenceReady,
   chapters,
   references,
 }: {
@@ -43,6 +45,8 @@ export function DossierFinish({
   practise: string;
   dossierReview: Parameters<typeof DossierReviewPanel>[0]["rows"];
   canReviewAll: boolean;
+  /** De rode draad (step 7): at least two chapters with text. */
+  coherenceReady: boolean;
   chapters: { outcomeId: string; text: string }[];
   references: Reference[];
 }) {
@@ -84,6 +88,8 @@ export function DossierFinish({
         rows={dossierReview}
         canRun={canReviewAll}
       />
+
+      <CoherencePanel dossierId={dossierId} outcomes={framework.outcomes} ready={coherenceReady} />
 
       <details className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-4">
         <summary className="cursor-pointer font-medium text-slate-900">{tf.more}</summary>
