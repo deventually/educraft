@@ -7,12 +7,11 @@ import PortfolioList from "~/routes/portfolio._index";
 import PortfolioOverview from "~/routes/portfolio.$id";
 import PortfolioFramework from "~/routes/portfolio.$id.framework";
 import PortfolioOutcome from "~/routes/portfolio.$id.outcome.$outcomeId";
-import { outcomeProgress } from "~/lib/portfolio/progress";
 import { emptyDossier } from "~/lib/portfolio/schema";
-import { dossierRoute } from "~/lib/portfolio/route";
+import { criterionBlocks, todayItems } from "~/lib/portfolio/today";
 import { criterionThreads } from "~/lib/portfolio/thread";
 import type { CoachReview } from "~/lib/portfolio/types";
-import { readinessCheck } from "~/lib/portfolio/readiness";
+import { readinessCheck, readinessSummary } from "~/lib/portfolio/readiness";
 import { requirementChecklist } from "~/lib/portfolio/requirements";
 import { openSpots } from "~/lib/portfolio/openSpots";
 import { dossierPart } from "~/lib/portfolio/dossierPart";
@@ -34,21 +33,24 @@ function renderRoute(Component: ComponentType<any>, loaderData: unknown, tab?: s
 const ID = "dossier-1";
 
 function overviewData(d = sampleDossier()) {
+  const readiness = readinessCheck(d);
   return {
     id: ID,
     name: "Mijn BDB",
     framework: d.framework,
-    progress: outcomeProgress(d),
-    route: dossierRoute(d),
+    todayItems: todayItems(d),
+    blocks: Object.fromEntries(d.framework.outcomes.map((o) => [o.id, criterionBlocks(d, o)])),
+    words: {} as Record<string, number>,
+    evidenceCount: d.evidence.length,
     references: d.references,
     chapters: d.chapters.map(({ outcomeId, text }) => ({ outcomeId, text })),
     coachMode: d.coachMode,
+    grill: [],
     aiUsed: d.aiLog.length > 0,
     aiRequired: !!d.framework.requirements.aiDisclosureRequired,
-    nextTools: [] as { slug: string; name: string }[],
-    nextCriterion: undefined as string | undefined,
     practise: `/portfolio/${ID}/rehearsal`,
-    readiness: readinessCheck(d),
+    readiness,
+    readinessOpen: readinessSummary(readiness).open,
     dossierReview: [] as unknown[],
     canReviewAll: false,
     openSpots: openSpots(d).length,
@@ -121,22 +123,6 @@ describe("Portfolio list", () => {
 });
 
 describe("Portfolio overview", () => {
-  it("shows one next step, progress per outcome and missing evidence", async () => {
-    const { container } = renderRoute(PortfolioOverview, overviewData());
-    expect(screen.getByRole("heading", { name: "Volgende stap: Kader" })).toBeInTheDocument();
-    const list = screen.getByRole("region", { name: "Leeruitkomsten" });
-    expect(within(list).getByRole("link", { name: "LU1 Doceren" })).toHaveAttribute(
-      "href",
-      `/portfolio/${ID}/outcome/${LU}`,
-    );
-    expect(screen.getByText(/1 van 2 criteria aangetoond/)).toBeInTheDocument();
-    expect(screen.getByText(/Nog geen bewijs voor: Opname van de les/)).toBeInTheDocument();
-    // The old "Aandachtspunten" block is gone: "Klaar om in te leveren?" names it (P29.1).
-    expect(screen.queryByRole("heading", { name: "Aandachtspunten" })).toBeNull();
-    expect(screen.getByRole("radio", { name: /Alleen feedback/ })).toBeChecked();
-    expect((await axe(container, axeOpts)).violations).toEqual([]);
-  });
-
   it("finishes on its own tab: references and the export", () => {
     renderRoute(PortfolioOverview, overviewData(), "finish");
     expect(screen.getByLabelText("Bron (APA)")).toBeInTheDocument();
@@ -145,72 +131,11 @@ describe("Portfolio overview", () => {
     // No AI used yet: no disclosure checkbox.
     expect(screen.queryByRole("checkbox", { name: /verantwoording/ })).toBeNull();
   });
-
-  it("says when the framework is only provisional (BDB/BKE plan, PR 3)", () => {
-    const d = sampleDossier();
-    d.framework = { ...d.framework, national: true, provisional: true, confirmedAt: 1 };
-    renderRoute(PortfolioOverview, overviewData(d));
-    expect(screen.getByText(/Voorlopig kader, bevestigd op/)).toBeInTheDocument();
-  });
 });
 
 describe("Portfolio progress (guided route)", () => {
   /** Confirmed: C1 has evidence and is shown, C2 has neither. */
   const confirmed = () => edit.confirmFramework(sampleDossier(), 1);
-
-  it("shows the steps with a bar, and leads to the outcome at its next milestone", async () => {
-    const { container } = renderRoute(PortfolioOverview, overviewData(confirmed()));
-    const bar = screen.getByRole("progressbar");
-    expect(bar).toHaveAttribute("aria-valuenow", "1");
-    expect(bar).toHaveAttribute("aria-valuemax", "3");
-    expect(screen.getByText("1 van 3 stappen klaar")).toBeInTheDocument();
-    const steps = screen.getByRole("list", { name: "Stappen van je dossier" });
-    expect(within(steps).getAllByRole("listitem")).toHaveLength(3);
-    expect(within(steps).getByRole("link", { name: "Kader" })).toHaveAttribute(
-      "href",
-      `/portfolio/${ID}/framework`,
-    );
-    expect(within(steps).getByText("2 van 4 bewijspunten klaar")).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: "Volgende stap: LU1 Doceren" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Naar LU1 Doceren" })).toHaveAttribute(
-      "href",
-      `/portfolio/${ID}/outcome/${LU}?tab=evidence#evidence-title`,
-    );
-    expect((await axe(container, axeOpts)).violations).toEqual([]);
-  });
-
-  it("shows the day plan and the hours left per outcome", () => {
-    renderRoute(PortfolioOverview, overviewData(confirmed()));
-    expect(screen.getByRole("region", { name: "Dagplan" })).toBeInTheDocument();
-    const list = screen.getByRole("region", { name: "Leeruitkomsten" });
-    // Evidence 2 × 15, coach 20 and the mark 5 minutes: about an hour.
-    expect(within(list).getByText(/Nog ongeveer 1 uur/)).toBeInTheDocument();
-  });
-
-  it("links the guide to the step you are at", () => {
-    renderRoute(PortfolioOverview, overviewData(confirmed()));
-    expect(
-      screen.getByRole("link", { name: "Uitleg bij deze stap in de handleiding" }),
-    ).toHaveAttribute("href", "/help/bdb-bke#stap-2-verzamel-wat-je-al-hebt");
-  });
-
-  it("leads to finishing and the interview practice once every outcome is done", async () => {
-    let d = confirmed();
-    d.evidence[0]!.criterionIds = [C1, C2];
-    d.evidence[0]!.requirements = [{ outcomeId: LU, line: "Opname van de les" }];
-    // One point still blocks handing in: the chapter is over the word limit.
-    d.framework.requirements.maxWords = 3;
-    d = edit.setStatus(d, C2, "shown");
-    const { container } = renderRoute(PortfolioOverview, overviewData(d));
-    expect(screen.getByRole("heading", { name: "Volgende stap: Afronden" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Naar Afronden" }).getAttribute("href")).toMatch(
-      /#readiness$/,
-    );
-    expect(
-      screen.getByRole("link", { name: "Oefen je eindgesprek met een proefassessment" }),
-    ).toHaveAttribute("href", `/portfolio/${ID}/rehearsal`);
-    expect((await axe(container, axeOpts)).violations).toEqual([]);
-  });
 
   it("opens a learning outcome on its worksheet: the chapter beside the criteria", async () => {
     const { container } = renderRoute(PortfolioOutcome, outcomeData(confirmed()));
@@ -423,18 +348,6 @@ describe("Portfolio — which tool helps now", () => {
     expect(screen.queryByText("Hulp uit LimeOnIt")).toBeNull();
     expect(screen.queryByText("Denkhulp bij het schrijven")).toBeNull();
   });
-
-  it("puts the fitting tool under the next step of the overview", async () => {
-    const { container } = renderRoute(PortfolioOverview, {
-      ...overviewData(edit.confirmFramework(sampleDossier(), 1)),
-      nextTools: [{ slug: "authentic-assessment", name: "Authentiek toetsen" }],
-      nextCriterion: C2,
-    });
-    expect(
-      screen.getByRole("link", { name: "Open Authentiek toetsen" }).getAttribute("href"),
-    ).toMatch(/^\/tools\/authentic-assessment\?.*criterion=/);
-    expect((await axe(container, axeOpts)).violations).toEqual([]);
-  });
 });
 
 describe("Portfolio outcome page", () => {
@@ -582,40 +495,6 @@ describe("Portfolio overview — no open spot in the handed-in work", () => {
   });
 });
 
-describe("Portfolio overview — each learning outcome on its own", () => {
-  it("offers every outcome as its own Word and PDF, as a draft while it has an open spot", async () => {
-    const d = sampleDossier();
-    d.framework.outcomes.push({
-      id: "lu-2",
-      code: "LU2",
-      title: "Toetsen",
-      criteria: [],
-      requiredEvidence: [],
-    });
-    const { container } = renderRoute(PortfolioOverview, overviewData(d));
-    const lu1 = screen.getByRole("group", { name: "LU1 Doceren apart inleveren" });
-    expect(within(lu1).getByRole("link", { name: "Word" })).toHaveAttribute(
-      "href",
-      `/portfolio/${ID}/export?lu=${LU}`,
-    );
-    expect(within(lu1).getByRole("link", { name: "PDF" })).toHaveAttribute(
-      "href",
-      `/portfolio/${ID}/print?lu=${LU}`,
-    );
-    const lu2 = screen.getByRole("group", { name: "LU2 Toetsen apart inleveren" });
-    expect(within(lu2).getByText(/Concept: nog 1 open plek/)).toBeInTheDocument();
-    expect(within(lu2).getByRole("link", { name: "Word (concept)" })).toHaveAttribute(
-      "href",
-      `/portfolio/${ID}/export?lu=lu-2&draft=1`,
-    );
-    expect(within(lu2).getByRole("link", { name: "PDF (concept)" })).toHaveAttribute(
-      "href",
-      `/portfolio/${ID}/print?lu=lu-2&draft=1`,
-    );
-    expect((await axe(container, axeOpts)).violations).toEqual([]);
-  });
-});
-
 describe("Portfolio overview — AI disclosure in the export", () => {
   it("offers the disclosure once the coach was used, ticked when the form asks for it", async () => {
     const { container } = renderRoute(
@@ -734,6 +613,7 @@ describe("Portfolio outcome page — coach", () => {
       covers: [1],
       questions: ["Hoe begon je de les?", "Hoe sloot je af?"],
       answers: ["", ""],
+      known: [],
     },
     {
       id: C2,
@@ -744,6 +624,7 @@ describe("Portfolio outcome page — coach", () => {
       covers: [2],
       questions: [],
       answers: [],
+      known: [],
     },
   ];
 
@@ -754,11 +635,10 @@ describe("Portfolio outcome page — coach", () => {
     expect(answer.closest("form")).toBe(
       screen.getByRole("textbox", { name: "Je tekst bij deze leeruitkomst" }).closest("form"),
     );
-    expect(screen.queryByRole("button", { name: /Maak er een alinea van/ })).toBeNull();
-    expect(screen.queryByRole("button", { name: /Stel een alinea op/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /eerste versie/ })).toBeNull();
   });
 
-  it("in draft mode shows one neutral notice and a paragraph button per section with questions", async () => {
+  it("in draft mode shows one neutral notice and a first-version button per part with questions", async () => {
     const { container } = renderRoute(PortfolioOutcome, {
       ...outcomeData(),
       coachMode: "draft",
@@ -768,12 +648,11 @@ describe("Portfolio outcome page — coach", () => {
     expect(screen.getByText(/eigen regels hebben voor AI-gebruik/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Begrepen" })).toBeInTheDocument();
     expect(
-      screen.getByRole("button", { name: "Maak er een alinea van: Criterium 1" }),
+      screen.getByRole("button", { name: "Maak hier een eerste versie van: Criterium 1" }),
     ).toHaveAttribute("value", `guideDraft:${C1}`);
-    expect(screen.getByRole("button", { name: "Stel me vragen over Criterium 2" })).toHaveAttribute(
-      "value",
-      `guideQuestions:${C2}`,
-    );
+    expect(
+      screen.getByRole("button", { name: "Begin met de vragen van de coach: Criterium 2" }),
+    ).toHaveAttribute("value", `guideQuestions:${C2}`);
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 });
@@ -1016,18 +895,6 @@ describe("Portfolio tabs", () => {
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
-  it("leads from the dossier to the worksheet for the chapter", () => {
-    const d = confirmed();
-    d.evidence[0]!.criterionIds = [C1, C2];
-    d.evidence[0]!.requirements = [{ outcomeId: LU, line: "Opname van de les" }];
-    d.chapters = [];
-    renderRoute(PortfolioOverview, overviewData(d));
-    expect(screen.getByRole("link", { name: "Naar LU1 Doceren" })).toHaveAttribute(
-      "href",
-      `/portfolio/${ID}/outcome/${LU}#chapter-title`,
-    );
-  });
-
   it("holds the evidence on its own tab, and the chapter with the criteria on the worksheet", async () => {
     const evidence = renderRoute(PortfolioOutcome, outcomeData(), "evidence");
     expect(screen.getByRole("button", { name: "Bewijs toevoegen" })).toBeInTheDocument();
@@ -1045,23 +912,6 @@ describe("Portfolio tabs", () => {
     expect(document.getElementById(`status-${C2}`)).toHaveAttribute("type", "checkbox");
     expect(screen.queryByRole("button", { name: "Bewijs toevoegen" })).toBeNull();
     expect((await axe(worksheet.container, axeOpts)).violations).toEqual([]);
-  });
-
-  it("splits the dossier into an overview, writing and finishing", async () => {
-    const { container } = renderRoute(PortfolioOverview, overviewData(confirmed()));
-    const nav = screen.getByRole("navigation", { name: "Onderdelen van je dossier" });
-    expect(
-      within(nav)
-        .getAllByRole("link")
-        .map((a) => a.textContent),
-    ).toEqual(["Overzicht", "Schrijven", "Afronden"]);
-    expect(within(nav).getByRole("link", { name: "Afronden" })).toHaveAttribute(
-      "href",
-      `/portfolio/${ID}?tab=finish`,
-    );
-    expect(screen.queryByRole("heading", { name: "Klaar om in te leveren?" })).toBeNull();
-    expect(screen.getByRole("region", { name: "Leeruitkomsten" })).toBeInTheDocument();
-    expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
   it("puts the check, the export and the references on Afronden", async () => {

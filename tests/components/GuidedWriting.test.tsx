@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { render as rtlRender, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { createRoutesStub } from "react-router";
 import { axe } from "vitest-axe";
 import { GuidedWriting, guidedDone, guidedPending } from "~/components/portfolio/GuidedWriting";
@@ -26,6 +27,7 @@ const sections: GuidedSectionView[] = [
     questions: ["Welke groep had je?", "Wat konden ze al?"],
     answers: ["Tweedejaars.", ""],
     drafted: false,
+    known: [],
   },
   {
     id: "s2",
@@ -37,26 +39,80 @@ const sections: GuidedSectionView[] = [
     questions: [],
     answers: [],
     drafted: false,
+    known: ["Lesopzet les 4", "Feedback werkplekbegeleider"],
   },
 ];
 
-describe("GuidedWriting", () => {
-  it("lists each section with what it asks and the criteria it covers", async () => {
+describe("GuidedWriting: the coach asks, you tell", () => {
+  it("lists each part with what it asks and the criteria it covers", async () => {
     const { container } = render(<GuidedWriting sections={sections} draftMode={false} />);
-    const region = screen.getByRole("region", { name: "Schrijf per onderdeel" });
+    const region = screen.getByRole("region", { name: "Vertel per onderdeel" });
     const items = within(region).getAllByRole("listitem");
     expect(items).toHaveLength(2);
     expect(within(items[0]!).getByRole("heading", { name: "Beginsituatie" })).toBeInTheDocument();
     expect(within(items[0]!).getByText("Beschrijf de groep.")).toBeInTheDocument();
     expect(within(items[0]!).getByText("Dekt criterium 2")).toBeInTheDocument();
+    expect(within(region).getByText(/De coach vraagt, jij vertelt/)).toBeInTheDocument();
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
-  it("asks for questions on a section without them", () => {
+  it("an empty part begins with the coach's questions, or with writing it yourself", () => {
     render(<GuidedWriting sections={sections} draftMode={false} />);
-    const ask = screen.getByRole("button", { name: "Stel me vragen over Opbouw van de les" });
+    const ask = screen.getByRole("button", {
+      name: "Begin met de vragen van de coach: Opbouw van de les",
+    });
     expect(ask).toHaveAttribute("name", "intent");
     expect(ask).toHaveAttribute("value", "guideQuestions:s2");
+    expect(
+      screen.getByRole("button", { name: "Ik schrijf het zelf: Opbouw van de les" }),
+    ).toHaveAttribute("type", "button");
+  });
+
+  it("says what LimeOnIt already knows from the evidence, so the coach does not ask it", () => {
+    render(<GuidedWriting sections={sections} draftMode={false} />);
+    const items = within(screen.getByRole("region", { name: "Vertel per onderdeel" })).getAllByRole(
+      "listitem",
+    );
+    expect(
+      within(items[1]!).getByText(
+        "Dit weet LimeOnIt al uit je bewijs en vraagt het dus niet: Lesopzet les 4, Feedback werkplekbegeleider.",
+      ),
+    ).toBeInTheDocument();
+    expect(within(items[0]!).queryByText(/Dit weet LimeOnIt al/)).toBeNull();
+  });
+
+  it("names the course too, when the chapter has one", () => {
+    render(<GuidedWriting sections={sections} draftMode={false} course="Databases" />);
+    expect(
+      screen.getByText(
+        "Dit weet LimeOnIt al uit je bewijs en uit je cursus Databases, en vraagt het dus niet: Lesopzet les 4, Feedback werkplekbegeleider.",
+      ),
+    ).toBeInTheDocument();
+    // "Uit je cursus" already says what the course holds: no line of its own per part.
+    expect(screen.queryByText(/Wat je cursus/)).toBeNull();
+  });
+
+  it("writing it yourself folds the part away and puts you in your text", async () => {
+    render(
+      <>
+        <GuidedWriting sections={sections} draftMode={false} />
+        <textarea name="text" aria-label="Je tekst" />
+      </>,
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "Ik schrijf het zelf: Opbouw van de les" }),
+    );
+    expect(screen.getByRole("textbox", { name: "Je tekst" })).toHaveFocus();
+    expect(
+      screen.queryByRole("button", { name: /Begin met de vragen van de coach: Opbouw/ }),
+    ).toBeNull();
+    expect(screen.getByText("Je schrijft dit onderdeel zelf.")).toBeInTheDocument();
+    await userEvent.click(
+      screen.getByRole("button", { name: "Toch de vragen: Opbouw van de les" }),
+    );
+    expect(
+      screen.getByRole("button", { name: "Begin met de vragen van de coach: Opbouw van de les" }),
+    ).toBeInTheDocument();
   });
 
   it("gives every question its own labelled answer field, with what was saved", () => {
@@ -67,21 +123,27 @@ describe("GuidedWriting", () => {
     expect(screen.getByRole("textbox", { name: "Wat konden ze al?" })).toHaveValue("");
   });
 
-  it("in coaching mode keeps the answers as notes: no paragraph button", () => {
+  it("in coaching mode keeps the answers as notes: no first-version button", () => {
     render(<GuidedWriting sections={sections} draftMode={false} />);
-    expect(screen.queryByRole("button", { name: /Maak er een alinea van/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /eerste versie/ })).toBeNull();
     expect(screen.getByText(/Schrijf je hoofdstuk zelf/)).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Ik schrijf het zelf: Beginsituatie" }),
+    ).toBeInTheDocument();
   });
 
-  it("in draft mode offers a paragraph from the answers, per section with questions", async () => {
+  it("in draft mode offers a first version from the answers, per part with questions", async () => {
     const { container } = render(<GuidedWriting sections={sections} draftMode />);
-    const make = screen.getByRole("button", { name: "Maak er een alinea van: Beginsituatie" });
+    const make = screen.getByRole("button", {
+      name: "Maak hier een eerste versie van: Beginsituatie",
+    });
     expect(make).toHaveAttribute("value", "guideDraft:s1");
-    expect(screen.queryByRole("button", { name: /alinea van: Opbouw/ })).toBeNull();
+    expect(screen.queryByRole("button", { name: /eerste versie van: Opbouw/ })).toBeNull();
+    expect(screen.getByText(/Wat ontbreekt, blijft een gele open plek/)).toBeInTheDocument();
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
-  it("names a criterion section by its number when the form gives no outline", () => {
+  it("names a criterion part by its number when the form gives no outline", () => {
     render(
       <GuidedWriting
         sections={[
@@ -95,6 +157,7 @@ describe("GuidedWriting", () => {
             questions: [],
             answers: [],
             drafted: false,
+            known: [],
           },
         ]}
         draftMode={false}
@@ -105,38 +168,41 @@ describe("GuidedWriting", () => {
     expect(screen.queryByText("Dekt criterium 1")).toBeNull();
   });
 
-  it("asks the questions of every section in one go, until all have them", () => {
-    const { unmount } = render(<GuidedWriting sections={sections} draftMode={false} />);
-    const all = screen.getByRole("button", { name: "Stel alle vragen" });
-    expect(all).toHaveAttribute("name", "intent");
-    expect(all).toHaveAttribute("value", "guideQuestionsAll");
-    unmount();
-    const asked = sections.map((s) => ({ ...s, questions: ["Wat deed je?", "Waarom?"] }));
-    render(<GuidedWriting sections={asked} draftMode={false} />);
-    expect(screen.queryByRole("button", { name: "Stel alle vragen" })).toBeNull();
+  it("folds a part that is in the chapter: the answers stay one click away", () => {
+    const written = sections.map((s) => ({ ...s, drafted: true }));
+    render(<GuidedWriting sections={written} draftMode />);
+    expect(screen.getAllByText("Staat in je hoofdstuk.")).toHaveLength(2);
+    const fold = screen.getAllByText("Je antwoorden")[0]!.closest("details");
+    expect(fold).not.toHaveAttribute("open");
   });
+});
 
-  it("in draft mode writes the whole chapter with one button, section by section", async () => {
+describe("GuidedWriting: all parts at once, under More", () => {
+  it("keeps asking everything, Grill me and the whole chapter in one fold", async () => {
     const { container } = render(<GuidedWriting sections={sections} draftMode />);
-    const write = screen.getByRole("button", { name: "Stel het hoofdstuk op" });
+    const more = screen.getByText("Alle onderdelen tegelijk").closest("details");
+    expect(more).not.toHaveAttribute("open");
+    const all = within(more!).getByRole("button", { name: "Stel alle vragen" });
+    expect(all).toHaveAttribute("value", "guideQuestionsAll");
+    const grill = within(more!).getByRole("button", { name: "Grill me" });
+    expect(grill).toHaveAttribute("value", "guideGrill");
+    expect(grill).toHaveAccessibleDescription(/vraagt door waar je antwoord vaag is/);
+    const write = within(more!).getByRole("button", { name: "Stel het hoofdstuk op" });
     expect(write).toHaveAttribute("value", "guideDraftAll");
-    expect(screen.getByText(/één voor één, in volgorde/)).toBeInTheDocument();
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
-  it("offers no chapter button in coaching mode or when every section is written", () => {
-    const { unmount } = render(<GuidedWriting sections={sections} draftMode={false} />);
+  it("offers no ask-all once every part has questions, and no chapter button in coaching mode", () => {
+    const asked = sections.map((s) => ({ ...s, questions: ["Wat deed je?", "Waarom?"] }));
+    render(<GuidedWriting sections={asked} draftMode={false} />);
+    expect(screen.queryByRole("button", { name: "Stel alle vragen" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Stel het hoofdstuk op" })).toBeNull();
-    unmount();
-    const written = sections.map((s) => ({ ...s, drafted: true }));
-    render(<GuidedWriting sections={written} draftMode />);
-    expect(screen.queryByRole("button", { name: "Stel het hoofdstuk op" })).toBeNull();
-    expect(screen.getAllByText("Staat in je hoofdstuk.")).toHaveLength(2);
+    expect(screen.getByRole("button", { name: "Grill me" })).toBeInTheDocument();
   });
 });
 
 describe("GuidedWriting: following up", () => {
-  it("offers to follow up on a section with an answer", () => {
+  it("offers to follow up on a part with an answer", () => {
     render(<GuidedWriting sections={sections} draftMode={true} />);
     const more = screen.getByRole("button", { name: "Vraag door over Beginsituatie" });
     expect(more).toHaveAttribute("value", "guideFollowUp:s1");
@@ -154,18 +220,8 @@ describe("GuidedWriting: following up", () => {
     );
     expect(guidedDone({ intent: "guideFollowUp", followUps: 0 }, t)).toBe(t.followUpNone);
   });
-});
 
-describe("GuidedWriting: grill me", () => {
-  it("offers one button that goes through every part of the chapter", async () => {
-    const { container } = render(<GuidedWriting sections={sections} draftMode={true} />);
-    const grill = screen.getByRole("button", { name: "Grill me" });
-    expect(grill).toHaveAttribute("value", "guideGrill");
-    expect(grill).toHaveAccessibleDescription(/vraagt door waar je antwoord vaag is/);
-    expect((await axe(container, axeOpts)).violations).toEqual([]);
-  });
-
-  it("says how the round went", () => {
+  it("says how a Grill me round went", () => {
     const t = nl.portfolioGuided;
     expect(guidedPending("guideGrill", t)).toBe(t.pendingGrill);
     expect(guidedDone({ intent: "guideGrill", followUps: 5 }, t)).toBe(

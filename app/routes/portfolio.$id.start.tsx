@@ -2,16 +2,15 @@ import { Form, Link, useActionData, useSearchParams } from "react-router";
 import { ArrowLeft } from "lucide-react";
 import type { Route } from "./+types/portfolio.$id.start";
 import { loadDossier, saveIntent } from "~/server/portfolio.server";
-import { anchorCourses } from "~/server/dossierAnchors.server";
 import { daysUntil } from "~/lib/portfolio/anchors";
 import { dayPlan, isoDay } from "~/lib/portfolio/plan";
 import { frameworkInUse } from "~/lib/portfolio/extract";
 import { START_STEPS, startStep } from "~/lib/portfolio/start";
 import { FrameworkExtract } from "~/components/portfolio/FrameworkExtract";
-import { AnchorForm } from "~/components/portfolio/AnchorForm";
 import { DayPlan } from "~/components/portfolio/DayPlan";
 import {
   FrameworkSummary,
+  ModeStep,
   PlanningStep,
   StartSteps,
   StepFooter,
@@ -27,12 +26,12 @@ export function meta({ loaderData: data }: Route.MetaArgs) {
 }
 
 /**
- * The start wizard of a dossier (step 4 of the guided route): track, framework, an anchor per
- * learning outcome, and the hand-in date. Every step has its own address and may be skipped;
- * each form posts through the dossier's one save path.
+ * The start of a dossier (BDB/BKE step 5): four short questions, namely what you go for, your
+ * form, how you write and your planning. Every one has its own address and may be skipped; each
+ * form posts through the dossier's one save path. What a chapter is about is asked on the outcome.
  */
 export async function loader({ request, params }: Route.LoaderArgs) {
-  const { user, dossier } = await loadDossier(request, params.id);
+  const { dossier } = await loadDossier(request, params.id);
   const d = dossier.data;
   const step = startStep(new URL(request.url).searchParams.get("step"));
   const today = isoDay(Date.now());
@@ -43,9 +42,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     tracks: d.tracks,
     framework: d.framework,
     canExtract: !frameworkInUse(d),
-    anchors: d.anchors ?? {},
-    // The courses only where they are chosen.
-    courses: step === "anchors" ? await anchorCourses(user.id) : [],
+    coachMode: d.coachMode,
     deadline: d.deadline,
     daysLeft: d.deadline ? daysUntil(d.deadline, Date.now()) : undefined,
     hoursPerDay: d.hoursPerDay,
@@ -77,11 +74,6 @@ export default function PortfolioStart({ loaderData }: Route.ComponentProps) {
           variant: "success",
           message: r.flagged ? fmt(tf.extractDoneCheck, { n: String(r.flagged) }) : tf.extractDone,
         };
-      if (r.intent === "anchors")
-        return {
-          variant: "success",
-          message: r.added ? fmt(ts.anchors.savedWithEvidence, { n: r.added }) : ts.anchors.saved,
-        };
       if (r.intent === "confirm")
         return { variant: "success", message: t.portfolio.toastConfirmed };
       return { variant: "success", message: t.portfolio.toastSaved };
@@ -93,8 +85,7 @@ export default function PortfolioStart({ loaderData }: Route.ComponentProps) {
     tracks,
     framework,
     canExtract,
-    anchors,
-    courses,
+    coachMode,
     deadline,
     daysLeft,
     hoursPerDay,
@@ -104,7 +95,6 @@ export default function PortfolioStart({ loaderData }: Route.ComponentProps) {
   // The step follows the URL, so the links between steps work without a reload.
   const [params] = useSearchParams();
   const step = startStep(params.get("step"));
-  const criteria = framework.outcomes.reduce((n, o) => n + o.criteria.length, 0);
 
   return (
     <div className="w-full min-w-0">
@@ -116,9 +106,10 @@ export default function PortfolioStart({ loaderData }: Route.ComponentProps) {
         {t.portfolio.backToDossier}
       </Link>
       <h1 className="mt-2 font-display text-2xl font-medium tracking-tight text-slate-900">
-        {ts.heading} · {name}
+        {ts.heading}
       </h1>
-      <p className="mt-2 text-slate-600">{ts.intro}</p>
+      <p className="mt-1 text-sm text-slate-600">{name}</p>
+      <p className="mt-2 max-w-prose text-slate-600">{ts.intro}</p>
       <StartSteps dossierId={id} current={step} />
       <p className="mt-4 text-sm font-medium text-slate-700">
         {fmt(ts.stepOf, { n: START_STEPS.indexOf(step) + 1, total: START_STEPS.length })}
@@ -131,8 +122,7 @@ export default function PortfolioStart({ loaderData }: Route.ComponentProps) {
           {framework.outcomes.length > 0 && (
             <FrameworkSummary
               dossierId={id}
-              outcomes={framework.outcomes.length}
-              criteria={criteria}
+              framework={framework}
               confirmed={framework.confirmedAt !== undefined && !framework.provisional}
             />
           )}
@@ -152,9 +142,7 @@ export default function PortfolioStart({ loaderData }: Route.ComponentProps) {
         </>
       )}
 
-      {step === "anchors" && (
-        <AnchorForm outcomes={framework.outcomes} anchors={anchors} courses={courses} />
-      )}
+      {step === "mode" && <ModeStep coachMode={coachMode} />}
 
       {step === "planning" && (
         <>

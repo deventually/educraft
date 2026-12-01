@@ -132,20 +132,21 @@ describe("/portfolio/:id and its pages", () => {
     ).toBe(404);
   });
 
-  it("gives the overview its progress, readiness and next step", async () => {
+  it("gives the overview its next step, blocks per criterion and readiness", async () => {
     const mine = await repo.createDossier("teacher-a", "A", sampleDossier());
     const data = await overview.loader({ request: get("/x"), params: { id: mine.id } } as never);
-    expect(data.progress[0]).toMatchObject({ outcomeId: LU, criteria: 2, shown: 1 });
+    // "Vandaag" (BDB step 3): the framework comes first.
+    expect(data.todayItems[0]).toEqual({ kind: "framework", minutes: 10 });
+    expect(data.blocks[LU]).toEqual(["mine", "empty"]);
     // The readiness check replaced the separate findings (Bastiaan, 2026-11-05).
     expect(data).not.toHaveProperty("findings");
-    expect(data.route.next).toMatchObject({ id: "framework", kind: "framework" });
     // P29.1: "Klaar om in te leveren?", where finishing leads.
     expect(data.readiness).toContainEqual({
       code: "framework-unconfirmed",
       level: "block",
       fix: { to: "framework" },
     });
-    expect(data.route.steps.at(-1)).toMatchObject({ id: "finish", complete: false });
+    expect(data.readinessOpen).toBeGreaterThan(0);
   });
 
   it("ticks a self-check only in the caller's own dossier (P29.1)", async () => {
@@ -201,14 +202,11 @@ describe("/portfolio/:id and its pages", () => {
     } as never);
     expect(data.threads.find((th) => th.criterionId === C2)?.shown).toBe(true);
   });
-  it("names the available tool that helps with the next criterion, on both pages", async () => {
+  it("names the available tool that helps with a criterion without evidence", async () => {
     const d = sampleDossier();
     d.framework.confirmedAt = 1;
     d.framework.outcomes[0]!.criteria[1]!.text = "Je motiveert studenten tijdens de les.";
     const mine = await repo.createDossier("teacher-a", "A", d);
-    const page = await overview.loader({ request: get("/x"), params: { id: mine.id } } as never);
-    expect(page.nextCriterion).toBe(C2);
-    expect(page.nextTools[0]).toEqual({ slug: "arcs-reactor", name: expect.any(String) });
     const data = await outcome.loader({
       request: get("/x"),
       params: { id: mine.id, outcomeId: LU },

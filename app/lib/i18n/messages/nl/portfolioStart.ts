@@ -1,4 +1,4 @@
-/** The start wizard of a BDB/BKE dossier: four steps, every one may be skipped. */
+/** The start of a BDB/BKE dossier: four short questions, every one may be skipped. */
 export const portfolioStart = {
   anchors: {
     choose: "Uit een cursus",
@@ -13,29 +13,46 @@ export const portfolioStart = {
       test: "Welke toets laat je zien? Kies een toets uit een cursus.",
     },
     intro:
-      "Kies per leeruitkomst waar je hoofdstuk over gaat. Tools die je bij die leeruitkomst opent, beginnen met die les, module of toets. Een module of toets komt meteen als bewijs in je dossier.",
+      "Kies de les, module of toets uit je cursus, of beschrijf het kort. Dan vraagt de coach gerichter, en beginnen tools bij deze leeruitkomst met die les, module of toets. Een module of toets komt meteen als bewijs in je dossier. Overslaan mag.",
     kindLesson: "Les of opdracht",
     kindModule: "De hele cursus, als module",
     kindTest: "Toets",
+    later: "Kies de les, module of toets, of beschrijf het kort",
     noCourses: "Je hebt nog geen cursus. Beschrijf het kort, of maak eerst een cursus.",
     noCoursesLink: "Naar Cursussen",
     none: "Geen cursus",
-    noOutcomes: "Er zijn nog geen leeruitkomsten. Haal eerst het kader op.",
-    save: "Ankers opslaan",
-    saved: "Ankers opgeslagen.",
-    savedWithEvidence: "Ankers opgeslagen. Als bewijs toegevoegd uit je cursus: {n}.",
-    title: "Je anker per leeruitkomst",
+    save: "Bewaar",
+    saved: "Bewaard.",
+    savedWithEvidence: "Bewaard. Als bewijs toegevoegd uit je cursus: {n}.",
+    title: "Waar gaat dit hoofdstuk over?",
   },
   done: "Klaar, naar je dossier",
   framework: {
+    allVerbatim: "Alles staat letterlijk in je formulier.",
+    check: "{n} staan letterlijk in je formulier. {m} loop je na:",
+    checkLabel: "Na te lopen",
+    checkLink: "Loop na",
+    checkOne: "{n} staat letterlijk in je formulier. {m} loop je na:",
     confirmed: "Je kader is bevestigd.",
+    criterion: "{outcome}, criterium {n}",
     found: "{outcomes} leeruitkomsten met samen {criteria} criteria.",
+    others: "Bekijk de andere criteria ({n})",
     review: "Controleer en pas aan",
     title: "Je kader",
   },
-  heading: "Beginnen",
+  heading: "Vier korte vragen, dan kun je beginnen",
   intro:
-    "Vier korte stappen, samen ongeveer een half uur. Elke stap mag je overslaan en later doen.",
+    "Ongeveer tien minuten. Elke vraag kun je overslaan en later doen. Waar je hoofdstuk over gaat, vraagt LimeOnIt pas als je aan een leeruitkomst begint.",
+  mode: {
+    coach: "Ik schrijf zelf, de coach leest mee",
+    coachHint: "De coach stelt vragen en geeft feedback. Hij schrijft geen zin voor je.",
+    draft: "De coach mag een eerste versie maken",
+    draftHint:
+      "Alleen uit jouw antwoorden en je bewijs, en alleen als jij erom vraagt. Het komt in je AI-verantwoording.",
+    intro: "Kijk wat je hogeschool over AI-gebruik zegt. Je kunt dit later wijzigen onder Meer.",
+    save: "Opslaan",
+    title: "Hoe wil je schrijven?",
+  },
   next: "Volgende stap",
   open: "Startwizard",
   outcome: {
@@ -62,10 +79,10 @@ export const portfolioStart = {
   skip: "Overslaan",
   stepOf: "Stap {n} van {total}",
   steps: {
-    anchors: "Ankers",
-    framework: "Kader",
-    planning: "Planning",
-    track: "Traject",
+    framework: "Je formulier",
+    mode: "Hoe je schrijft",
+    planning: "Je planning",
+    track: "Wat ga je halen",
   },
   stepsLabel: "Stappen van de start",
   track: {

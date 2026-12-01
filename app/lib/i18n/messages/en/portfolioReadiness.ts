@@ -2,6 +2,19 @@ export const portfolioReadiness = {
   allDone: "Everything is ready to hand in.",
   blocking: ", {n} of them blocking",
   counted: "Counted in your linked tests: {count}.",
+  done: "{n} points are in order",
+  doneOne: "1 point is in order",
+  finish: {
+    downloadIntro:
+      "While an open spot is left, you get a draft version with DRAFT on every page. Handy to share with your workplace supervisor.",
+    downloadTitle: "Download your dossier",
+    intro:
+      "You only see what is still open, with Fix it to the place where you fix it. What is in order is folded away.",
+    more: "Continue in Word, and back again",
+    practise: "Practise your final interview with a rehearsal assessment",
+    practiseIntro: "A role-played committee that has read your dossier. It never gives a grade.",
+    practiseTitle: "Practise your final interview",
+  },
   fix: "Fix it",
   intro:
     "Advice, with one firm rule: an open spot never ends up in the work you hand in. While one is left, you can only download a draft version. Otherwise only what your institution's framework asks for is checked.",

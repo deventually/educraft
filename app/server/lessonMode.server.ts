@@ -1,19 +1,64 @@
 /**
- * Lesson mode (step L1): the teacher page and the presenter screen of one lesson. Same access as
- * the course (`loadCourse`): the owner and the course's members. Only a lesson with methods can
- * be taught; the run itself lives in the teacher's browser.
+ * Lesson mode: the teacher page and the presenter screen of one lesson. Same access as the
+ * course (`loadCourse`): the owner and the course's members. Only a lesson with methods can be
+ * taught; the run itself lives in the teacher's browser until "Rond de les af", when the teacher
+ * keeps it with the lesson (step L3, their own, never shared).
  */
 import { loadCourse } from "./courses.server";
+import { lastLessonRun, saveLessonRun } from "./repositories/lessonRuns.server";
+import { LessonLookSchema } from "~/lib/lessonMode/look";
 
-export async function lessonModePage(request: Request, params: { id?: string; lessonId?: string }) {
-  const { course } = await loadCourse(request, params.id);
+async function loadLesson(request: Request, params: { id?: string; lessonId?: string }) {
+  const { user, course } = await loadCourse(request, params.id);
   const lesson = course.data.activities.find(
     (a) => a.id === params.lessonId && a.kind === "lesson",
   );
   if (!lesson?.methods?.length) throw new Response("Not Found", { status: 404 });
+  return { user, course, lesson };
+}
+
+export async function lessonModePage(request: Request, params: { id?: string; lessonId?: string }) {
+  const { user, course, lesson } = await loadLesson(request, params);
+  const last = await lastLessonRun(user.id, course.id, lesson.id);
   return {
     course: { id: course.id, name: course.name },
     lesson: { id: lesson.id, title: lesson.title, goal: lesson.goal, methods: lesson.methods },
     limit: course.data.schedule?.sessionMinutes,
+    last: last ? { look: last.look, at: last.createdAt.toISOString() } : null,
   };
+}
+
+/** The presenter screen gets the lesson only: never the teacher's notes of last time. */
+export async function lessonScreenPage(
+  request: Request,
+  params: { id?: string; lessonId?: string },
+) {
+  const { course, lesson } = await loadLesson(request, params);
+  return {
+    course: { id: course.id, name: course.name },
+    lesson: { id: lesson.id, title: lesson.title, goal: lesson.goal, methods: lesson.methods },
+  };
+}
+
+export type SaveRunResult = { ok: boolean; intent: "save-run" };
+
+/** `save-run`: keeps the lesson as it was given, re-parsed at the boundary. */
+export async function lessonModeAction(
+  request: Request,
+  params: { id?: string; lessonId?: string },
+): Promise<SaveRunResult> {
+  const { user, course, lesson } = await loadLesson(request, params);
+  const fd = await request.formData();
+  const result = { intent: "save-run" as const };
+  if (fd.get("intent") !== "save-run") return { ok: false, ...result };
+  let raw: unknown;
+  try {
+    raw = JSON.parse(String(fd.get("look") ?? ""));
+  } catch {
+    return { ok: false, ...result };
+  }
+  const look = LessonLookSchema.safeParse(raw);
+  if (!look.success) return { ok: false, ...result };
+  await saveLessonRun(user.id, course.id, lesson.id, look.data);
+  return { ok: true, ...result };
 }

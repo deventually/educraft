@@ -11,15 +11,38 @@ describe("help topic courses: giving a lesson", () => {
     for (const s of [
       "**Geef deze les**",
       "**Open presenteerscherm**",
-      "alleen op dit apparaat",
+      "**Bewaar bij de les**",
+      "*De vorige keer*",
       "Zonder AI",
     ])
       expect(nl, s).toContain(s);
     for (const s of [
       "**Teach this lesson**",
       "**Open presenter screen**",
-      "only on this device",
+      "**Keep with the lesson**",
+      "*Last time*",
       "No AI",
+    ])
+      expect(en, s).toContain(s);
+  });
+});
+
+describe("help topic courses: statements with colours", () => {
+  it("explains the colours, the advice and that no student answer is kept", () => {
+    const nl = getTopic("courses", "nl") ?? "";
+    const en = getTopic("courses", "en") ?? "";
+    for (const s of [
+      "**stellingen**",
+      "**Op het scherm**",
+      "*Gemengd*",
+      "nooit een antwoord van een student",
+    ])
+      expect(nl, s).toContain(s);
+    for (const s of [
+      "**statements**",
+      "**On the screen**",
+      "*Mixed*",
+      "never an answer of a student",
     ])
       expect(en, s).toContain(s);
   });

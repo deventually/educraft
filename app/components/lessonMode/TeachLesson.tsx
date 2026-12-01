@@ -14,6 +14,9 @@ import type { Activity } from "~/lib/courses/types";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
 import { useMethodNames } from "~/components/courses/useMethodNames";
+import type { LessonLook } from "~/lib/lessonMode/look";
+import { LastTime } from "./LastTime";
+import { LivePrompts } from "./LivePrompts";
 import { RunNotes } from "./RunNotes";
 import { RunNow } from "./RunNow";
 import { RunSummary } from "./RunSummary";
@@ -27,9 +30,11 @@ export interface TeachLessonProps {
   lesson: Pick<Activity, "id" | "title" | "goal" | "methods">;
   /** The schedule's lesson length in minutes. */
   limit?: number;
+  /** What the teacher kept the last time they gave this lesson. */
+  last?: { look: LessonLook; at: string } | null;
 }
 
-export function TeachLesson({ course, lesson, limit }: TeachLessonProps) {
+export function TeachLesson({ course, lesson, limit, last }: TeachLessonProps) {
   const t = useT();
   const m = t.lessonMode;
   const names = useMethodNames();
@@ -110,6 +115,7 @@ export function TeachLesson({ course, lesson, limit }: TeachLessonProps) {
         )}
       </div>
 
+      {run.stage === "ready" && last && <LastTime look={last.look} at={last.at} />}
       {run.stage === "ready" && (
         <Card className="mt-4 p-4">
           <h2 tabIndex={-1} data-focus-target className="font-medium text-slate-900">
@@ -125,6 +131,15 @@ export function TeachLesson({ course, lesson, limit }: TeachLessonProps) {
                 <span className="font-medium text-slate-800">{names.method(p.methodId)}</span>
                 {p.note && <span className="text-slate-600">{p.note}</span>}
                 <span className="ml-auto text-slate-600">{fmt(m.minutes, { n: p.plan })}</span>
+                <details className="mt-1 basis-full [&[open]>summary]:mb-2">
+                  <summary className="cursor-pointer text-violet-700 focus-visible:outline-2 focus-visible:outline-violet-500">
+                    {fmt(m.live.prepareCount, {
+                      n: run.live.prompts.filter((x) => x.phase === i).length,
+                    })}
+                    <span className="sr-only">: {names.method(p.methodId)}</span>
+                  </summary>
+                  <LivePrompts run={run} dispatch={dispatch} phase={i} live={false} />
+                </details>
               </li>
             ))}
           </ol>

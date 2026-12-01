@@ -5,7 +5,7 @@ import { createRoutesStub } from "react-router";
 import { TeachLesson, type TeachLessonProps } from "~/components/lessonMode/TeachLesson";
 import { PresenterScreen } from "~/components/lessonMode/PresenterScreen";
 import { runKey } from "~/components/lessonMode/useLessonRun";
-import { ActivitiesSection } from "~/components/courses/ActivitiesSection";
+import { LessonMethods } from "~/components/courses/LessonMethods";
 import { runFromLesson, runReducer } from "~/lib/lessonMode/run";
 
 const axeOpts = { rules: { "color-contrast": { enabled: false } } };
@@ -26,9 +26,18 @@ const props: TeachLessonProps = {
 };
 const KEY = runKey("c1", "l1");
 
-function teach() {
+let saved: unknown[] = [];
+function teach(extra: Partial<TeachLessonProps> = {}, ok = true) {
   const Stub = createRoutesStub([
-    { path: "/courses/:id/lessons/:lessonId/teach", Component: () => <TeachLesson {...props} /> },
+    {
+      path: "/courses/:id/lessons/:lessonId/teach",
+      Component: () => <TeachLesson {...props} {...extra} />,
+      action: async ({ request }) => {
+        const fd = await request.formData();
+        saved.push(JSON.parse(String(fd.get("look"))));
+        return { ok, intent: "save-run" };
+      },
+    },
   ]);
   return render(<Stub initialEntries={["/courses/c1/lessons/l1/teach"]} />);
 }
@@ -48,7 +57,10 @@ function present(withTeacher = false) {
 }
 const click = (name: string | RegExp) => fireEvent.click(screen.getByRole("button", { name }));
 
-beforeEach(() => localStorage.clear());
+beforeEach(() => {
+  localStorage.clear();
+  saved = [];
+});
 afterEach(() => vi.useRealTimers());
 
 describe("TeachLesson", () => {
@@ -96,7 +108,7 @@ describe("TeachLesson", () => {
     click("Terug in de les");
     expect(document.activeElement).toBe(screen.getByRole("heading", { name: /^Exit ticket/ }));
     click("Rond de les af");
-    click("Klaar, wis deze les van dit apparaat");
+    click("Wis zonder bewaren");
     expect(document.activeElement).toBe(
       screen.getByRole("heading", { name: "De les staat klaar" }),
     );
@@ -148,9 +160,49 @@ describe("TeachLesson", () => {
     expect(screen.getByText("Werkte goed")).toBeInTheDocument();
     expect((await axe(container, axeOpts)).violations).toEqual([]);
     expect(localStorage.getItem(KEY)).not.toBeNull();
-    click("Klaar, wis deze les van dit apparaat");
+    click("Wis zonder bewaren");
     expect(localStorage.getItem(KEY)).toBeNull();
     expect(screen.getByRole("button", { name: "Start de les" })).toBeInTheDocument();
+  });
+
+  it("keeps the lesson with the lesson, and then clears it from the device", async () => {
+    teach();
+    click("Start de les");
+    click("Werkte goed");
+    click("Rond de les af");
+    click("Bewaar bij de les");
+    expect(await screen.findByRole("heading", { name: "De les staat klaar" })).toBeInTheDocument();
+    expect(saved).toEqual([expect.objectContaining({ notes: ["Werkte goed"] })]);
+    expect(localStorage.getItem(KEY)).toBeNull();
+  });
+
+  it("keeps the lesson on the device when keeping it fails", async () => {
+    teach({}, false);
+    click("Start de les");
+    click("Rond de les af");
+    click("Bewaar bij de les");
+    await screen.findByRole("button", { name: "Bewaar bij de les" });
+    expect(screen.getByRole("heading", { name: "Zo ging de les" })).toBeInTheDocument();
+    expect(localStorage.getItem(KEY)).not.toBeNull();
+  });
+
+  it("shows what was kept last time before the lesson", async () => {
+    const { container } = teach({
+      last: {
+        at: "2026-11-24T10:00:00.000Z",
+        look: {
+          phases: [{ methodId: "retrieval-quiz", plan: 10, used: 15 }],
+          minutes: 40,
+          notes: ["Vraag 3 opnieuw uitleggen"],
+          statements: [{ text: "Een sleutel is uniek.", first: "red", again: "red" }],
+        },
+      },
+    });
+    const last = screen.getByRole("region", { name: /De vorige keer, 24 november/ });
+    expect(last).toHaveTextContent("Ophaalquiz liep 5 min uit");
+    expect(last).toHaveTextContent("Een sleutel is uniek.");
+    expect(last).toHaveTextContent("Vraag 3 opnieuw uitleggen");
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
   it("takes back a lesson kept in this browser, paused", () => {
@@ -178,6 +230,57 @@ class FakeChannel {
     FakeChannel.open = FakeChannel.open.filter((c) => c !== this);
   }
 }
+
+describe("statements with colours", () => {
+  it("are prepared before the lesson, per phase", () => {
+    teach();
+    fireEvent.click(screen.getAllByText(/Stellingen klaarzetten \(0\)/)[0]!);
+    fireEvent.change(screen.getAllByLabelText("Stelling of vraag")[0]!, {
+      target: { value: "Een sleutel is altijd uniek." },
+    });
+    fireEvent.click(screen.getAllByRole("button", { name: "Toevoegen" })[0]!);
+    expect(screen.getByText(/Stellingen klaarzetten \(1\)/)).toBeInTheDocument();
+    click("Start de les");
+    expect(screen.getByText("1. Een sleutel is altijd uniek.")).toBeInTheDocument();
+  });
+
+  it("go on the screen, and what the teacher sees gives advice", async () => {
+    const { container } = teach();
+    click("Start de les");
+    fireEvent.change(screen.getByLabelText("Stelling of vraag"), {
+      target: { value: "Een sleutel is altijd uniek." },
+    });
+    click("Toevoegen");
+    const show = screen.getByRole("button", {
+      name: /^Op het scherm.*Een sleutel is altijd uniek\./,
+    });
+    fireEvent.click(show);
+    expect(
+      screen.getByRole("button", { name: /^Van het scherm.*Een sleutel is altijd uniek\./ }),
+    ).toHaveAttribute("aria-pressed", "true");
+    const first = screen.getByRole("group", { name: "Wat zie je?" });
+    fireEvent.click(within(first).getByLabelText("Gemengd"));
+    expect(screen.getByText(/laat ze twee minuten overleggen/)).toBeInTheDocument();
+    const again = screen.getByRole("group", { name: "Opnieuw: wat zie je nu?" });
+    fireEvent.click(within(again).getByLabelText("Vooral groen"));
+    expect(screen.getByText("Door naar de volgende stelling.")).toBeInTheDocument();
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+    click("Rond de les af");
+    expect(screen.getByText("Gemengd, daarna vooral groen")).toBeInTheDocument();
+  });
+
+  it("advise to explain again when it is mostly red", () => {
+    teach();
+    click("Start de les");
+    fireEvent.change(screen.getByLabelText("Stelling of vraag"), { target: { value: "A" } });
+    click("Toevoegen");
+    fireEvent.click(screen.getByLabelText("Vooral rood"));
+    expect(screen.getByText(/Leg het eerst opnieuw uit/)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /^Weghalen/ }));
+    expect(screen.queryByText("1. A")).toBeNull();
+    expect(document.activeElement).toBe(screen.getByLabelText("Stelling of vraag"));
+  });
+});
 
 describe("PresenterScreen", () => {
   beforeEach(() => {
@@ -215,6 +318,27 @@ describe("PresenterScreen", () => {
     expect(screen.getByRole("heading", { name: "Het scherm is leeg." })).toBeTruthy();
   });
 
+  it("shows a statement with the three colours in words", () => {
+    present();
+    const teacher = new FakeChannel(KEY);
+    act(() =>
+      teacher.postMessage({
+        type: "state",
+        state: {
+          current: 0,
+          left: 75,
+          running: true,
+          blank: false,
+          done: false,
+          prompt: "Een sleutel is uniek.",
+        },
+      }),
+    );
+    expect(screen.getByText("Een sleutel is uniek.")).toBeInTheDocument();
+    expect(screen.getByText("Oranje: twijfel")).toBeInTheDocument();
+    expect(screen.queryByText(/Eerder geleerde kennis/)).toBeNull();
+  });
+
   it("asks the teacher page for the state when it opens", () => {
     const heard: unknown[] = [];
     const teacher = new FakeChannel(KEY);
@@ -236,16 +360,16 @@ describe("the way in", () => {
       {
         path: "/courses/:id",
         Component: () => (
-          <ActivitiesSection
-            data={{
-              outcomes: [],
-              activities: [
-                { ...props.lesson, kind: "lesson", outcomeIds: [] },
-                { id: "l2", title: "Leeg", kind: "lesson", outcomeIds: [] },
-              ],
-              assessments: [],
-            }}
-          />
+          <>
+            <LessonMethods
+              lesson={{ ...props.lesson, kind: "lesson", outcomeIds: [] }}
+              ai={false}
+            />
+            <LessonMethods
+              lesson={{ id: "l2", title: "Leeg", kind: "lesson", outcomeIds: [] }}
+              ai={false}
+            />
+          </>
         ),
       },
     ]);

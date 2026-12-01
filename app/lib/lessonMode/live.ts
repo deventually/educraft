@@ -1,0 +1,99 @@
+/**
+ * Lesson mode, live methods (step L2): statements or questions the teacher puts on the
+ * presenter screen, and what they saw when students held up a colour (green, orange, red, for
+ * example on their own phone). Students are not connected to LimeOnIt: the teacher records one
+ * reading for the class, never an answer of a student. Pure, no AI.
+ */
+import { z } from "zod";
+
+export const READINGS = ["green", "mixed", "red"] as const;
+export type Reading = (typeof READINGS)[number];
+
+export interface Prompt {
+  id: number;
+  /** The phase it belongs to. */
+  phase: number;
+  text: string;
+  /** What the teacher saw the first time. */
+  first?: Reading;
+  /** What the teacher saw after the class discussed it or after a new explanation. */
+  again?: Reading;
+}
+
+export interface LiveState {
+  prompts: Prompt[];
+  /** The statement on the presenter screen now. */
+  shown: number | null;
+  /** The id the next statement gets. */
+  next: number;
+}
+
+export type LiveAction =
+  | { type: "prompt"; phase: number; text: string }
+  | { type: "drop"; id: number }
+  | { type: "show"; id: number | null }
+  | { type: "read"; id: number; round: 1 | 2; value: Reading };
+
+export const PROMPT_MAX = 300;
+const PROMPTS_MAX = 60;
+
+export const emptyLive = (): LiveState => ({ prompts: [], shown: null, next: 1 });
+
+export function liveReducer(s: LiveState, a: LiveAction): LiveState {
+  switch (a.type) {
+    case "prompt": {
+      const text = a.text.trim().slice(0, PROMPT_MAX);
+      if (!text || s.prompts.length >= PROMPTS_MAX) return s;
+      return {
+        ...s,
+        prompts: [...s.prompts, { id: s.next, phase: a.phase, text }],
+        next: s.next + 1,
+      };
+    }
+    case "drop":
+      return {
+        ...s,
+        prompts: s.prompts.filter((p) => p.id !== a.id),
+        shown: s.shown === a.id ? null : s.shown,
+      };
+    case "show":
+      return a.id === null || s.prompts.some((p) => p.id === a.id) ? { ...s, shown: a.id } : s;
+    case "read":
+      return {
+        ...s,
+        prompts: s.prompts.map((p) =>
+          p.id === a.id ? { ...p, [a.round === 1 ? "first" : "again"]: a.value } : p,
+        ),
+      };
+  }
+}
+
+export type Advice = "next" | "discuss" | "explain" | "followUp";
+
+/**
+ * What the app suggests after a reading; the teacher decides. Mixed: let students discuss it
+ * with a neighbour and show the colours again. Mostly red: explain it again first. Still red
+ * after that: come back to it in a later lesson.
+ */
+export function adviceOf(p: Prompt): Advice | null {
+  if (p.again) return p.again === "red" ? "followUp" : "next";
+  if (!p.first) return null;
+  return p.first === "green" ? "next" : p.first === "mixed" ? "discuss" : "explain";
+}
+
+const Reading = z.enum(READINGS);
+export const LiveSchema = z.object({
+  prompts: z
+    .array(
+      z.object({
+        id: z.number().int().min(1),
+        phase: z.number().int().min(0),
+        text: z.string().min(1).max(PROMPT_MAX),
+        first: Reading.optional(),
+        again: Reading.optional(),
+      }),
+    )
+    .max(PROMPTS_MAX),
+  shown: z.number().int().nullable(),
+  next: z.number().int().min(1),
+});

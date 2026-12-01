@@ -1,7 +1,7 @@
 /** Quotes from feedback per criterion (BDB/BKE): proposed by LimeOnIt, chosen by the candidate. */
 export const portfolioQuotes = {
   back: "Back to your dossier",
-  batchLink: "Evidence in one go",
+  batchLink: "The pile",
   chosen: "Chosen",
   chosenNone: "No quotes chosen yet.",
   criterion: "{outcome} · criterion {n}",
@@ -9,7 +9,7 @@ export const portfolioQuotes = {
   dropped: "{n} proposals left out: they were not word for word in the feedback.",
   droppedOne: "1 proposal left out: it was not word for word in the feedback.",
   empty:
-    "Your dossier has no feedback from someone else yet. Add the answers to your feedback questions as evidence of the kind Feedback, for example through Evidence in one go.",
+    "Your dossier has no feedback from someone else yet. Add the answers to your feedback questions as evidence of the kind Feedback, for example through the pile.",
   errors: {
     empty: "This item has no text yet. Paste the answers into it first.",
     failed: "The proposal could not be read. Please try again.",

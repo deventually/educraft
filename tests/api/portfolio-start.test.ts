@@ -97,21 +97,43 @@ describe("/portfolio/:id/start", () => {
     expect(await status(startAction(theirs.id, { intent: "deadline", deadline: "" }))).toBe(404);
   });
 
-  it("offers the own courses' modules, lessons and tests as anchors", async () => {
+  it("offers the own courses' modules, lessons and tests as anchors, on the outcome", async () => {
     const mine = await courses.createCourse("teacher-a", { name: "Databases", data: courseData() });
     await courses.createCourse("teacher-b", { name: "Van B", data: courseData() });
-    const d = await repo.createDossier("teacher-a", "BDB", sampleDossier());
-    const data = await start.loader({
-      request: get(`/portfolio/${d.id}/start?step=anchors`),
-      params: { id: d.id },
+    const d = sampleDossier();
+    d.anchors = { [LU]: { description: "Les 3" } };
+    const saved = await repo.createDossier("teacher-a", "BDB", d);
+    const data = await outcome.loader({
+      request: get("/x"),
+      params: { id: saved.id, outcomeId: LU },
     } as never);
-    expect(data.step).toBe("anchors");
-    expect(data.courses.map((c) => c.name)).toEqual(["Databases"]);
-    expect(data.courses[0]!.options.map((o) => o.value)).toEqual([
+    expect(data.anchorCourses.map((c) => c.name)).toEqual(["Databases"]);
+    expect(data.anchorCourses[0]!.options.map((o) => o.value)).toEqual([
       mine.id,
       `${mine.id}:les-1`,
       `${mine.id}:toets-1`,
     ]);
+    expect(data.anchorSaved).toEqual({ description: "Les 3" });
+  });
+
+  it("changes one outcome's anchor and keeps the others", async () => {
+    const d = sampleDossier();
+    const other = {
+      id: "lu-2",
+      code: "LU2",
+      title: "Begeleiden",
+      criteria: [],
+      requiredEvidence: [],
+    };
+    d.framework.outcomes.push(other);
+    d.anchors = { "lu-2": { description: "Mijn begeleiding" } };
+    const saved = await repo.createDossier("teacher-a", "BDB", d);
+    await startAction(saved.id, { intent: "anchors", [`description-${LU}`]: "Les 3" });
+    const after = (await repo.getDossier("teacher-a", saved.id))!.data;
+    expect(after.anchors).toEqual({
+      [LU]: { description: "Les 3" },
+      "lu-2": { description: "Mijn begeleiding" },
+    });
   });
 
   it("saves a test as anchor and takes the test into the dossier once", async () => {

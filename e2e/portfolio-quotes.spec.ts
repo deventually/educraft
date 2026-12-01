@@ -16,6 +16,8 @@ test("asks who gave the feedback and shows what goes to the AI first", async ({ 
   await page.goto("/portfolio");
   await page.getByRole("link", { name: E2E_DOSSIER, exact: true }).first().click();
   await page.waitForURL(/\/portfolio\/[^/?]+$/);
+  // Quotes from feedback sit under More on the dossier (BDB/BKE step 3).
+  await page.getByText("Meer: alles wat je zelden nodig hebt").click();
   await page.getByRole("link", { name: "Citaten uit feedback" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Citaten uit feedback");
   await expect(page.getByRole("heading", { name: "Feedback werkplekbegeleider" })).toBeVisible();

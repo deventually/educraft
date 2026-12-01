@@ -1,8 +1,8 @@
 /**
- * The start wizard of a dossier (step 4 of the guided route): four screens, each with its own
+ * The start of a dossier (BDB/BKE step 5): four short questions, each with its own
  * address (`?step=`), and every one may be skipped.
  */
-export const START_STEPS = ["track", "framework", "anchors", "planning"] as const;
+export const START_STEPS = ["track", "framework", "mode", "planning"] as const;
 export type StartStep = (typeof START_STEPS)[number];
 
 /** The step a `?step=` value names; anything else is the first. */

@@ -6,9 +6,10 @@ import { storageStateOf } from "./users";
 test.use({ storageState: storageStateOf("admin") });
 
 /**
- * A new dossier opens the start wizard: the framework (the national starting point here), an
- * anchor per learning outcome, the hand-in date and the day plan. Axe finds nothing on any step, the steps work
- * by keyboard, and nothing scrolls sideways at 320px.
+ * A new dossier opens the start: four short questions. The framework (the national starting
+ * point here), how you write, the hand-in date and the day plan; what a chapter is about is
+ * asked on the learning outcome. Axe finds nothing on any step, the steps work by keyboard, and
+ * nothing scrolls sideways at 320px.
  */
 test("a new dossier walks through the start wizard", async ({ page }) => {
   const csp = watchCsp(page);
@@ -25,11 +26,11 @@ test("a new dossier walks through the start wizard", async ({ page }) => {
   const next = page.getByRole("link", { name: "Volgende stap" });
   await next.focus();
   await page.keyboard.press("Enter");
-  await page.waitForURL(/step=anchors$/);
-  const first = page.getByRole("group", { name: "BDB-1 Doceren" });
-  await first.getByLabel("Of beschrijf het kort").fill("Mijn les over normaliseren");
-  await page.getByRole("button", { name: "Ankers opslaan" }).click();
-  await expect(page.getByText("Ankers opgeslagen.")).toBeVisible();
+  await page.waitForURL(/step=mode$/);
+  const mode = page.getByRole("group", { name: "Hoe wil je schrijven?" });
+  await mode.getByRole("radio", { name: /Ik schrijf zelf, de coach leest mee/ }).check();
+  await page.getByRole("button", { name: "Opslaan" }).click();
+  await expect(page.getByText("Opgeslagen.")).toBeVisible();
   await expectNoAxeViolations(page);
 
   await page.getByRole("link", { name: "Volgende stap" }).click();
@@ -42,13 +43,28 @@ test("a new dossier walks through the start wizard", async ({ page }) => {
   await expect(page.getByText(/werkdag(en)? van 4 uur/)).toBeVisible();
   await expectNoAxeViolations(page);
 
-  // The overview carries the same plan; its rates open by keyboard.
+  // The dossier carries the same plan under More; its rates open by keyboard.
   await page.getByRole("link", { name: "Klaar, naar je dossier" }).click();
+  await expect(page.getByText(/Vandaag · ongeveer \d+ minuten/)).toBeVisible();
+  await page.getByText("Meer: alles wat je zelden nodig hebt").click();
   const plan = page.getByRole("region", { name: "Dagplan" });
   await expect(plan).toBeVisible();
   await plan.getByText("Hoe LimeOnIt rekent").focus();
   await page.keyboard.press("Enter");
   await expect(plan.getByText(/Vaste richtwaarden/)).toBeVisible();
+  await expectNoAxeViolations(page);
+
+  // What the chapter is about is asked when you begin the learning outcome.
+  await page
+    .getByRole("region", { name: "Je leeruitkomsten" })
+    .getByRole("link", { name: /^BDB-1 Doceren/ })
+    .click();
+  const anchor = page.getByRole("region", { name: "Waar gaat dit hoofdstuk over?" });
+  await anchor.getByLabel("Of beschrijf het kort").fill("Mijn les over normaliseren");
+  await anchor.getByRole("button", { name: "Bewaar" }).click();
+  await expect(page.getByText("Bewaard.")).toBeVisible();
+  const about = page.getByRole("region", { name: "Waar gaat dit over?" });
+  await expect(about.locator("p", { hasText: "Mijn les over normaliseren" })).toBeVisible();
   await expectNoAxeViolations(page);
 
   await page.setViewportSize({ width: 320, height: 800 });

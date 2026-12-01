@@ -55,6 +55,17 @@ test("a lesson is given with a presenter screen that follows", async ({ page, co
   await expectNoAxeViolations(page);
   await expectNoAxeViolations(screen);
 
+  // A statement with colours goes on the screen.
+  await page.getByLabel("Stelling of vraag").fill("Een sleutel is altijd uniek.");
+  await page.getByRole("button", { name: "Toevoegen" }).click();
+  await page.getByRole("button", { name: /^Op het scherm/ }).click();
+  await expect(screen.getByText("Een sleutel is altijd uniek.")).toBeVisible();
+  await expect(screen.getByText("Oranje: twijfel")).toBeVisible();
+  await page.getByText("Gemengd", { exact: true }).click();
+  await expect(page.getByText(/laat ze twee minuten overleggen/)).toBeVisible();
+  await expectNoAxeViolations(page);
+  await expectNoAxeViolations(screen);
+
   await page.getByRole("button", { name: /Volgende: Exit ticket/ }).click();
   await expect(screen.getByRole("heading", { level: 1, name: /Exit ticket/ })).toBeVisible();
 
@@ -62,6 +73,14 @@ test("a lesson is given with a presenter screen that follows", async ({ page, co
   await page.reload();
   await expect(page.getByText("Nu · fase 2 van 2")).toBeVisible();
   await expect(page.getByRole("button", { name: "Verder" })).toBeVisible();
+
+  // Kept with the lesson, it shows the next time.
+  await page.getByRole("button", { name: "Rond de les af" }).click();
+  await page.getByRole("button", { name: "Bewaar bij de les" }).click();
+  await expect(page.getByRole("heading", { name: "De les staat klaar" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("region", { name: /De vorige keer/ })).toContainText("min gebruikt");
+  await expectNoAxeViolations(page);
 
   await page.setViewportSize({ width: 320, height: 800 });
   const overflow = await page.evaluate(
