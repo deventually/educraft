@@ -130,10 +130,7 @@ export default function AdminAudit({ loaderData }: Route.ComponentProps) {
 
   return (
     <section>
-      <h2 className="font-display text-lg font-medium tracking-tight text-slate-900">
-        {t.auditLog.heading}
-      </h2>
-      <p className="mt-1 text-sm text-slate-600">{fmt(t.auditLog.intro, { n: SHOWN })}</p>
+      <p className="text-sm text-slate-600">{fmt(t.auditLog.intro, { n: SHOWN })}</p>
 
       {entries.length === 0 ? (
         <p className="mt-6 text-sm text-slate-500">{t.auditLog.empty}</p>
@@ -205,7 +202,9 @@ function CleanupPanel({ canClean }: { canClean: boolean }) {
   const c = t.auditLog.cleanup;
   return (
     <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <h3 className="text-sm font-semibold text-slate-900">{c.heading}</h3>
+      <h2 className="font-display text-lg font-semibold tracking-tight text-slate-900">
+        {c.heading}
+      </h2>
       <p className="mt-1 text-sm text-slate-600">{c.intro}</p>
       {canClean && (
         <div className="mt-4">

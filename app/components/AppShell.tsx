@@ -80,7 +80,7 @@ export default function AppShell() {
     });
 
   // The menu is data (`~/lib/nav/menu`): Start · Onderwijs · BDB/BKE · Tools, Beheer first for
-  // an admin; Onderwijs, Tools and Beheer open a submenu. Help is the question mark at the top
+  // an admin; Onderwijs and Tools open a submenu. Help is the question mark at the top
   // right; the footer keeps its own list of links.
   const nav: MenuEntry[] = platform
     ? [

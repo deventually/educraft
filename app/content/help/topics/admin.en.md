@@ -2,11 +2,11 @@
 
 Under **Admin** you set what teachers can use on this installation. Only administrators see this topic. [Two-step verification](/help/account) is required for administrators.
 
-In the menu, Admin opens as a list in four groups: **People**, **Organisation**, **AI** and **Oversight**. The same groups are on the left of every admin page.
+**Admin** in the main menu takes you to the overview. On the left of every admin page is the menu of Admin, in four groups: **People**, **Organisation**, **AI** and **Oversight**. On a narrow screen it is one row that you scroll sideways. At the bottom of the menu, one line says whether all is well, or what needs attention.
 
 ## Overview and setup
 
-This is where you start. At the top are six steps to set up the institution, from top to bottom: choose the word for the layer under the institution (for example faculty), create the faculties, invite colleagues, create teams and add colleagues, create the programmes, and put every programme under a faculty. Each step shows whether it is done, with a link to the place where you do it. The faculty steps are optional. Below that are all admin pages, each with what it is for.
+This is where you start. At the top is the step that is up next, with a button to the place where you do it. Below it are six steps to set up the institution, from top to bottom: choose the word for the layer under the institution (for example faculty), create the faculties, invite colleagues, create teams and add colleagues, create the programmes, and put every programme under a faculty. Each step shows whether it is done, with a link to the place where you do it. The faculty steps are optional. Next to them are the key numbers and the health of the server.
 
 ## Users
 
@@ -64,4 +64,4 @@ The audit log shows who changed what about roles, passwords, accounts, invites a
 
 ## Health
 
-At the top of every admin page is the state of the server: the last backup, the size of the database and the free disk space. If the last backup is older than 36 hours, you see a warning. Below it is how often the anonymiser gate found something in the past week, per kind (colleagues, email addresses, phone numbers …) and next to the week before: counts only, never which words. If one kind suddenly goes off far more often, you see a warning about that too. The owner also sees **Recent errors**.
+The overview shows the state of the server: the last backup, the size of the database and the free disk space. If the last backup is older than 36 hours, you see a warning. Below it is how often the anonymiser gate found something in the past week, per kind (colleagues, email addresses, phone numbers …) and next to the week before: counts only, never which words. If one kind suddenly goes off far more often, you see a warning about that too. The owner also sees **Recent errors**.

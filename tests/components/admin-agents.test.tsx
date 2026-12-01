@@ -48,7 +48,8 @@ describe("Admin role agents", () => {
 
   it("shows the main switch with the three stands", () => {
     renderRoute();
-    expect(screen.getByRole("heading", { name: "Reviewteam" })).toBeVisible();
+    // The frame of Beheer titles the page; the page does not say it twice.
+    expect(screen.queryByRole("heading", { name: "Reviewteam" })).toBeNull();
     const main = screen.getByRole("combobox", { name: /reviewteam voor docenten/i });
     expect(main).toHaveValue("on");
     expect(

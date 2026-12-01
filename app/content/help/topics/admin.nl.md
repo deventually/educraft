@@ -2,11 +2,11 @@
 
 Onder **Beheer** stel je in wat docenten op deze installatie kunnen gebruiken. Alleen beheerders zien dit onderwerp. Voor beheerders is [tweestapsverificatie](/help/account) verplicht.
 
-Beheer opent in het menu als een lijstje in vier groepen: **Mensen**, **Organisatie**, **AI** en **Controle**. Links op elke beheerpagina staan dezelfde groepen.
+**Beheer** in het hoofdmenu brengt je naar het overzicht. Links op elke beheerpagina staat het menu van Beheer, in vier groepen: **Mensen**, **Organisatie**, **AI** en **Controle**. Op een smal scherm is dat één rij die je opzij schuift. Onderaan het menu staat in één regel of alles werkt, of wat aandacht vraagt.
 
 ## Overzicht en inrichten
 
-Hier begin je. Bovenaan staan zes stappen om de instelling in te richten, van boven naar beneden: het woord voor de laag onder de instelling kiezen (bijvoorbeeld faculteit), de faculteiten aanmaken, collega's uitnodigen, teams maken en collega's erin zetten, de opleidingen aanmaken, en elke opleiding onder een faculteit zetten. Bij elke stap zie je of hij klaar is, en een link naar de plek waar je hem doet. De stappen over faculteiten zijn optioneel. Daaronder staan alle beheerpagina's, met per pagina waar hij voor is.
+Hier begin je. Bovenaan staat de stap die nu aan de beurt is, met een knop naar de plek waar je hem doet. Daaronder staan zes stappen om de instelling in te richten, van boven naar beneden: het woord voor de laag onder de instelling kiezen (bijvoorbeeld faculteit), de faculteiten aanmaken, collega's uitnodigen, teams maken en collega's erin zetten, de opleidingen aanmaken, en elke opleiding onder een faculteit zetten. Bij elke stap zie je of hij klaar is, en een link naar de plek waar je hem doet. De stappen over faculteiten zijn optioneel. Ernaast staan de belangrijkste aantallen en de gezondheid van de server.
 
 ## Gebruikers
 
@@ -64,4 +64,4 @@ Het logboek laat zien wie wat veranderde aan rollen, wachtwoorden, accounts, uit
 
 ## Gezondheid
 
-Bovenaan elke beheerpagina staat de stand van de server: de laatste back-up, de grootte van de database en de vrije schijfruimte. Is de laatste back-up ouder dan 36 uur, dan zie je een waarschuwing. Daaronder staat hoe vaak de anonimiseerpoort de afgelopen week iets vond, per soort (collega's, e-mailadressen, telefoonnummers …) en naast de week ervoor: alleen aantallen, nooit welke woorden. Gaat één soort ineens veel vaker af, dan zie je ook daarvan een waarschuwing. De superbeheerder ziet ook **Recente fouten**.
+Op het overzicht staat de stand van de server: de laatste back-up, de grootte van de database en de vrije schijfruimte. Is de laatste back-up ouder dan 36 uur, dan zie je een waarschuwing. Daaronder staat hoe vaak de anonimiseerpoort de afgelopen week iets vond, per soort (collega's, e-mailadressen, telefoonnummers …) en naast de week ervoor: alleen aantallen, nooit welke woorden. Gaat één soort ineens veel vaker af, dan zie je ook daarvan een waarschuwing. De superbeheerder ziet ook **Recente fouten**.

@@ -6,7 +6,6 @@ export const adminErrors: Messages["adminErrors"] = {
   colTime: "Time",
   details: "Technical details",
   empty: "No errors since the last restart.",
-  heading: "Recent errors",
   intro:
     "The last {max} unexpected errors since the last restart, newest first. Only you, as the super admin, see this page.",
   logHint:

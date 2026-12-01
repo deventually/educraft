@@ -8,7 +8,6 @@ export const agents = {
     hatsHeading: "Reviewers",
     hatsIntro:
       "Een reviewer die uit staat, kijkt niet meer mee. Zijn eerdere adviezen blijven bewaard en komen terug als je hem weer aanzet.",
-    heading: "Reviewteam",
     intro:
       "Het reviewteam bestaat uit kritische collega's (AI) die docenten advies geven bij hun cursus. Zet hier het hele onderdeel aan of uit, en elke reviewer apart.",
     mainHint:

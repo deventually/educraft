@@ -49,6 +49,12 @@ describe("/admin (Beheer → Overzicht en inrichten)", () => {
     await expect(load()).rejects.toBeInstanceOf(Response);
   });
 
+  it("carries the health of the instance, which is shown only here (stuk 11)", async () => {
+    const data = await load();
+    expect(data.health.version).toMatch(/\d+\.\d+/);
+    expect(data.gate.kinds.length).toBeGreaterThan(0);
+  });
+
   it("is a page now, no longer a redirect to Gebruikers", async () => {
     const data = await load();
     expect(data.steps.map((s) => s.id)).toEqual([

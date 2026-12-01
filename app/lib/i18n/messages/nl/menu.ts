@@ -22,7 +22,7 @@ export const menu = {
     organisation: "Faculteiten en opleidingen",
     organisationDescription: "Hoe de instelling is ingedeeld, en welke opleiding waaronder valt.",
     overview: "Overzicht en inrichten",
-    overviewDescription: "Waar je staat met inrichten, en alles van Beheer op één plek.",
+    overviewDescription: "Waar je staat met inrichten, en hoe LimeOnIt erbij staat.",
     teams: "Teams van collega's, hun teamleiders en hun opleidingen.",
     tools: "Welke tools en AI-modellen er zijn.",
     users: "Accounts, rollen en uitnodigingen.",

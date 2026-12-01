@@ -55,7 +55,8 @@ function renderPage(action?: (fd: FormData) => unknown) {
 describe("Admin announcements", () => {
   it("has a labelled form: text, kind, audience, last day and return interval", () => {
     renderPage();
-    expect(screen.getByRole("heading", { name: "Mededelingen" })).toBeVisible();
+    // The frame of Beheer titles the page "Mededelingen"; the form has its own heading.
+    expect(screen.getByRole("heading", { name: "Nieuwe mededeling" })).toBeVisible();
     expect(screen.getByRole("textbox", { name: /tekst/i })).toBeRequired();
     const kind = screen.getByRole("group", { name: "Soort" });
     expect(within(kind).getByRole("radio", { name: "Mededeling" })).toBeChecked();

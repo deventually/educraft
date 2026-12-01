@@ -36,11 +36,16 @@ async function renderPage(data: Data) {
     { path: "/admin/errors", Component: AdminErrors as never, loader: () => data },
   ]);
   const view = render(<Stub initialEntries={["/admin/errors"]} />);
-  await screen.findByRole("heading", { name: "Recente fouten" });
+  await screen.findByText(/onverwachte fouten/);
   return view;
 }
 
 describe("Recente fouten (owner only)", () => {
+  it("leaves the title to the frame of Beheer, so it is not said twice", async () => {
+    await renderPage({ errors: [], max: 50, timeZone: "Europe/Amsterdam" });
+    expect(screen.queryByRole("heading", { name: "Recente fouten" })).toBeNull();
+  });
+
   it("lists each error with its request id, the page and the message, newest first", async () => {
     await renderPage({ errors, max: 50, timeZone: "Europe/Amsterdam" });
     const rows = screen.getAllByRole("listitem");

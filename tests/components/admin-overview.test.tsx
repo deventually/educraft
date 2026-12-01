@@ -4,9 +4,10 @@ import { axe } from "vitest-axe";
 import { createRoutesStub } from "react-router";
 import AdminOverview from "~/routes/admin._index";
 import { setupSteps } from "~/lib/admin/setup";
+import type { AdminHealth } from "~/lib/health";
 
-// Beheer → Overzicht en inrichten: where a lay admin starts. The setup list says in which order
-// to set up the institution and what is done; below it, every admin page with what it is for.
+// Beheer → Overzicht en inrichten: where a lay admin starts. On top the next setup step, below it
+// the setup list (in which order, what is done), the key numbers and the health of the instance.
 
 const axeOpts = { rules: { "color-contrast": { enabled: false } } };
 
@@ -22,14 +23,20 @@ const steps = setupSteps({
 });
 
 const counts = { users: 5, teams: 1, programmes: 0, divisions: 2 };
+const health: AdminHealth = {
+  backup: { state: "none" },
+  databaseBytes: null,
+  freeDiskBytes: null,
+  version: "1.2.3",
+};
 
-function page(isOwner = false) {
+function page(stepsShown = steps) {
   const Stub = createRoutesStub([
     {
       path: "/admin",
       Component: () => (
         <AdminOverview
-          {...({ loaderData: { steps, isOwner, counts } } as object as Parameters<
+          {...({ loaderData: { steps: stepsShown, counts, health } } as object as Parameters<
             typeof AdminOverview
           >[0])}
         />
@@ -67,29 +74,38 @@ describe("Beheer overview", () => {
     expect(items[4]).toHaveTextContent("Nog te doen");
   });
 
-  it("counts the required steps that are done", () => {
+  it("puts the next required step on top, with where to do it", () => {
     page();
-    expect(screen.getByText("1 van 4 vaste stappen klaar")).toBeInTheDocument();
+    const next = screen.getByRole("region", { name: "Maak de opleidingen aan" });
+    expect(within(next).getByText("Inrichten · 1 van 4 vaste stappen klaar")).toBeInTheDocument();
+    expect(
+      within(next).getByRole("link", { name: "Naar Faculteiten en opleidingen" }),
+    ).toHaveAttribute("href", "/admin/organisation");
   });
 
-  it("shows every admin page with a line on what it is for", () => {
+  it("marks that step in the list in words, not by colour alone", () => {
     page();
-    const all = screen.getByRole("region", { name: "Alles van Beheer" });
-    expect(within(all).getByRole("link", { name: "Faculteiten en opleidingen" })).toHaveAttribute(
-      "href",
-      "/admin/organisation",
-    );
-    expect(within(all).getByText("Accounts, rollen en uitnodigingen.")).toBeInTheDocument();
-    expect(within(all).queryByRole("link", { name: "Overzicht en inrichten" })).toBeNull();
-    expect(within(all).queryByRole("link", { name: "Recente fouten" })).toBeNull();
+    const items = within(screen.getByRole("list", { name: "Inrichten" })).getAllByRole("listitem");
+    expect(items[2]).toHaveAttribute("aria-current", "step");
+    expect(items[2]).toHaveTextContent("Nu aan de beurt");
+    expect(items.filter((li) => li.getAttribute("aria-current"))).toHaveLength(1);
   });
 
-  it("shows Recente fouten to the owner", () => {
-    page(true);
-    expect(screen.getByRole("link", { name: "Recente fouten" })).toHaveAttribute(
-      "href",
-      "/admin/errors",
-    );
+  it("says setup is done when every required step is", () => {
+    page(steps.map((step) => ({ ...step, done: true })));
+    expect(screen.getByRole("region", { name: "Klaar met inrichten" })).toBeInTheDocument();
+    expect(screen.queryByText("Nu aan de beurt")).toBeNull();
+  });
+
+  it("no longer repeats the menu of Beheer", () => {
+    page();
+    expect(screen.queryByRole("region", { name: "Alles van Beheer" })).toBeNull();
+  });
+
+  it("shows the health of the instance, only here", () => {
+    page();
+    expect(screen.getByRole("heading", { name: "Gezondheid" })).toBeInTheDocument();
+    expect(screen.getByText(/nog geen back-up gemaakt/)).toBeInTheDocument();
   });
 
   it("starts with the key numbers, each a link to its page", () => {

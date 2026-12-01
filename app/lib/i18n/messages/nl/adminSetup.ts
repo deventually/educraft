@@ -1,20 +1,24 @@
-/** Beheer → Overzicht en inrichten: the setup list and every admin page in one place. */
+/** Beheer → Overzicht en inrichten: the next setup step, the setup list and the key numbers. */
 export const adminSetup = {
-  all: "Alles van Beheer",
+  allDone: {
+    body: "Alle vaste stappen zijn klaar. Nieuwe collega's, teams en opleidingen voeg je op hun eigen pagina toe.",
+    title: "Klaar met inrichten",
+  },
   heading: "Inrichten in zes stappen",
   intro:
     "Richt de instelling in van boven naar beneden. Een stap is klaar zodra hij gedaan is; de optionele stappen sla je over als je instelling geen faculteiten heeft.",
   list: "Inrichten",
   numbers: {
-    divisions: { one: "{n} faculteit", other: "{n} faculteiten" },
+    divisions: { one: "faculteit", other: "faculteiten" },
     heading: "In cijfers",
-    programmes: { one: "{n} opleiding", other: "{n} opleidingen" },
-    teams: { one: "{n} team", other: "{n} teams" },
-    users: { one: "{n} gebruiker", other: "{n} gebruikers" },
+    programmes: { one: "opleiding", other: "opleidingen" },
+    teams: { one: "team", other: "teams" },
+    users: { one: "gebruiker", other: "gebruikers" },
   },
   progress: "{done} van {total} vaste stappen klaar",
   status: {
     done: "Klaar",
+    next: "Nu aan de beurt",
     optional: "Optioneel",
     todo: "Nog te doen",
   },

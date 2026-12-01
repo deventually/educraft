@@ -4,7 +4,6 @@ export const adminErrors = {
   colTime: "Tijd",
   details: "Technische details",
   empty: "Geen fouten sinds de laatste herstart.",
-  heading: "Recente fouten",
   intro:
     "De laatste {max} onverwachte fouten sinds de laatste herstart, nieuwste eerst. Alleen jij als superbeheerder ziet deze pagina.",
   logHint:
