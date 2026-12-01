@@ -130,22 +130,31 @@ describe("Admin tools: one page, three tabs (tools, models, providers)", () => {
   });
 });
 
+// A stand is a group of radio pills, Uit / Op aanvraag / Aan (stuk 11), not a select.
+const checkedIn = (group: HTMLElement) =>
+  within(group)
+    .getAllByRole("radio")
+    .find((r) => (r as HTMLInputElement).checked)
+    ?.getAttribute("value");
+const choices = (group: HTMLElement) =>
+  within(group)
+    .getAllByRole("radio")
+    .map((r) => r.closest("label")?.textContent);
+
 describe("Admin tools", () => {
   const toolsTable = () => screen.getByRole("table", { name: /alle tools/i });
   const featuresTable = () => screen.getByRole("table", { name: /grote onderdelen/i });
 
   it("lists every registry tool with its three-way stand (P28.3)", () => {
     renderRoute();
-    expect(screen.getByText(firstName, { exact: false })).toBeInTheDocument();
-    const first = within(toolsTable()).getByRole("combobox", { name: new RegExp(firstName) });
-    expect(first).toHaveValue("on");
-    const second = within(toolsTable()).getByRole("combobox", { name: new RegExp(secondName) });
-    expect(second).toHaveValue("off");
     expect(
-      within(second)
-        .getAllByRole("option")
-        .map((o) => o.textContent),
-    ).toEqual(["Aan", "Op aanvraag", "Uit"]);
+      within(toolsTable()).getByRole("rowheader", { name: new RegExp(firstName) }),
+    ).toBeInTheDocument();
+    const first = within(toolsTable()).getByRole("group", { name: new RegExp(firstName) });
+    expect(checkedIn(first)).toBe("on");
+    const second = within(toolsTable()).getByRole("group", { name: new RegExp(secondName) });
+    expect(checkedIn(second)).toBe("off");
+    expect(choices(second)).toEqual(["Uit", "Op aanvraag", "Aan"]);
   });
 
   it("lists the features with their stand and autosaves one (P28.3)", async () => {
@@ -155,9 +164,9 @@ describe("Admin tools", () => {
       body = await request.formData();
       return { saved: true };
     });
-    const portfolio = within(featuresTable()).getByRole("combobox", { name: /bdb\/bke/i });
-    expect(portfolio).toHaveValue("request");
-    await user.selectOptions(portfolio, "on");
+    const portfolio = within(featuresTable()).getByRole("group", { name: /bdb\/bke/i });
+    expect(checkedIn(portfolio)).toBe("request");
+    await user.click(within(portfolio).getByRole("radio", { name: "Aan" }));
     await waitFor(() => expect(body?.get("intent")).toBe("feature"));
     expect(body?.get("id")).toBe("portfolio");
     expect(body?.get("stand")).toBe("on");
@@ -242,9 +251,11 @@ describe("Admin tools", () => {
       body = await request.formData();
       return { saved: true };
     });
-    await user.selectOptions(
-      within(toolsTable()).getByRole("combobox", { name: new RegExp(secondName) }),
-      "request",
+    await user.click(
+      within(within(toolsTable()).getByRole("group", { name: new RegExp(secondName) })).getByRole(
+        "radio",
+        { name: "Op aanvraag" },
+      ),
     );
     await waitFor(() => {
       expect(screen.getByRole("status")).toHaveTextContent(/opgeslagen|saved/i);
@@ -257,10 +268,10 @@ describe("Admin tools", () => {
   it("reverts a tool stand and says why when the action refuses", async () => {
     const user = userEvent.setup();
     renderRoute(() => ({ error: "invalid" }));
-    const select = within(toolsTable()).getByRole("combobox", { name: new RegExp(secondName) });
-    await user.selectOptions(select, "on");
+    const group = within(toolsTable()).getByRole("group", { name: new RegExp(secondName) });
+    await user.click(within(group).getByRole("radio", { name: "Aan" }));
     await waitFor(() => expect(screen.getByRole("alert")).toBeInTheDocument());
-    await waitFor(() => expect(select).toHaveValue("off"));
+    await waitFor(() => expect(checkedIn(group)).toBe("off"));
   });
 
   it("has no a11y violations", async () => {

@@ -1,45 +1,50 @@
+import { Check } from "lucide-react";
 import type { Choice, InstanceStand } from "~/lib/features/rule";
 import { useT } from "~/lib/i18n/useT";
 
 const selectClass =
-  "rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500";
+  "rounded-lg border border-slate-400 bg-white px-2.5 py-1.5 text-sm text-slate-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500";
 
-/** The instance stand of a feature or tool: On, On request, Off (P28.3). */
-export function StandSelect({
+/**
+ * A setting's stand as radio pills in a `fieldset` (stuk 11 of "Helder"): Uit / Op aanvraag / Aan
+ * on the instance, or Uit / Aan for a role agent. The legend (visually hidden) names the setting;
+ * the chosen pill is white with a ring and a check mark, so it shows without colour. Inside an
+ * `AutoSaveForm`, a click saves at once.
+ */
+export function StandChoice({
   name = "stand",
   label,
   defaultValue,
+  stands = ["off", "request", "on"],
 }: {
   name?: string;
   label: string;
   defaultValue: InstanceStand;
+  stands?: readonly InstanceStand[];
 }) {
   const f = useT().features;
   return (
-    <select name={name} aria-label={label} defaultValue={defaultValue} className={selectClass}>
-      <option value="on">{f.on}</option>
-      <option value="request">{f.request}</option>
-      <option value="off">{f.off}</option>
-    </select>
-  );
-}
-
-/** A role agent's stand on the instance: On or Off (an untouched hat is on). */
-export function OnOffSelect({
-  name = "stand",
-  label,
-  defaultValue,
-}: {
-  name?: string;
-  label: string;
-  defaultValue: "on" | "off";
-}) {
-  const f = useT().features;
-  return (
-    <select name={name} aria-label={label} defaultValue={defaultValue} className={selectClass}>
-      <option value="on">{f.on}</option>
-      <option value="off">{f.off}</option>
-    </select>
+    <fieldset className="min-w-0">
+      <legend className="sr-only">{label}</legend>
+      <div className="inline-flex flex-wrap gap-0.5 rounded-[22px] bg-slate-100 p-[3px]">
+        {stands.map((stand) => (
+          <label
+            key={stand}
+            className="relative inline-flex min-h-[34px] cursor-pointer items-center gap-1 whitespace-nowrap rounded-full px-3.5 text-[13.5px] font-semibold text-slate-700 hover:text-slate-900 has-[:checked]:bg-white has-[:checked]:text-slate-900 has-[:checked]:shadow-sm has-[:checked]:ring-1 has-[:checked]:ring-slate-400 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-violet-600"
+          >
+            <input
+              type="radio"
+              name={name}
+              value={stand}
+              defaultChecked={stand === defaultValue}
+              className="peer sr-only"
+            />
+            <Check aria-hidden className="hidden size-3.5 peer-checked:inline" />
+            {f[stand]}
+          </label>
+        ))}
+      </div>
+    </fieldset>
   );
 }
 
