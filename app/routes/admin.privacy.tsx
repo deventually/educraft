@@ -1,5 +1,5 @@
 import { useEffect, useRef } from "react";
-import { Form, useActionData } from "react-router";
+import { Form, useActionData, useNavigation } from "react-router";
 import type { Route } from "./+types/admin.privacy";
 import { requireRole } from "~/server/auth.server";
 import {
@@ -9,14 +9,15 @@ import {
   removeSharedKeepWord,
 } from "~/server/repositories/sharedKeepWords.server";
 import { useFormToast } from "~/components/Toast";
+import { Button, Input, Label } from "~/components/ui";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
 
 /**
  * The institution's never-words (anonymiseerpoort PR 5): which words teachers put on their
  * never-list, with how many chose each and never who, and one button to keep a word for everyone.
- * Below it the shared list, with a button to take a word off. The gate and every live preview read
- * the shared list.
+ * Below it the shared list, with a button to take a word off, and a field to add a word directly
+ * (stuk 11). The gate and every live preview read the shared list.
  */
 export async function loader({ request }: Route.LoaderArgs) {
   await requireRole(request, "admin");
@@ -28,7 +29,7 @@ export async function loader({ request }: Route.LoaderArgs) {
 }
 
 type Result =
-  | { ok: true; intent: "share" | "unshare"; word: string }
+  | { ok: true; intent: "share" | "add" | "unshare"; word: string }
   | { ok: false; error: "invalid" | "name" };
 
 export async function action({ request }: Route.ActionArgs): Promise<Result> {
@@ -36,7 +37,8 @@ export async function action({ request }: Route.ActionArgs): Promise<Result> {
   const fd = await request.formData();
   const intent = fd.get("intent");
   const word = String(fd.get("word") ?? "").slice(0, 200);
-  if (intent === "share") {
+  // "share" takes over a teacher's word; "add" is a word the admin types in.
+  if (intent === "share" || intent === "add") {
     const added = await addSharedKeepWord(word, admin.id);
     return added === "added"
       ? { ok: true, intent, word: word.trim() }
@@ -80,7 +82,7 @@ export default function AdminPrivacy({ loaderData }: Route.ComponentProps) {
       if (!r.ok) return { variant: "error", message: p.errors[r.error] };
       return {
         variant: "success",
-        message: fmt(r.intent === "share" ? p.shared : p.removed, { word: r.word }),
+        message: fmt(r.intent === "unshare" ? p.removed : p.shared, { word: r.word }),
       };
     },
   });
@@ -88,8 +90,17 @@ export default function AdminPrivacy({ loaderData }: Route.ComponentProps) {
   // The word's row or chip is gone after an action: focus goes to the heading of its list.
   const suggestionsRef = useRef<HTMLHeadingElement>(null);
   const sharedRef = useRef<HTMLHeadingElement>(null);
+  // A typed word: the field empties and keeps the focus, ready for the next one.
+  const addForm = useRef<HTMLFormElement>(null);
+  const addField = useRef<HTMLInputElement>(null);
+  const busy = useNavigation().state === "submitting";
   useEffect(() => {
     if (!actionData?.ok) return;
+    if (actionData.intent === "add") {
+      addForm.current?.reset();
+      addField.current?.focus();
+      return;
+    }
     (actionData.intent === "share" ? suggestionsRef : sharedRef).current?.focus();
   }, [actionData]);
 
@@ -100,6 +111,54 @@ export default function AdminPrivacy({ loaderData }: Route.ComponentProps) {
         <p className="mt-1 max-w-2xl text-sm text-slate-600">{p.intro}</p>
       </section>
 
+      <section aria-labelledby="privacy-shared">
+        <h2 id="privacy-shared" ref={sharedRef} tabIndex={-1} className={sectionHeading}>
+          {p.sharedHeading}
+        </h2>
+        <p className="mt-1 max-w-2xl text-sm text-slate-600">{p.sharedIntro}</p>
+        <Form ref={addForm} method="post" className="mt-4 flex max-w-2xl flex-wrap items-end gap-3">
+          <input type="hidden" name="intent" value="add" />
+          <div className="min-w-[min(100%,16rem)] flex-1">
+            <Label htmlFor="privacy-add">{p.addLabel}</Label>
+            <Input
+              ref={addField}
+              id="privacy-add"
+              name="word"
+              required
+              maxLength={200}
+              autoComplete="off"
+              aria-describedby="privacy-add-hint"
+              className="mt-1"
+            />
+          </div>
+          <Button type="submit" disabled={busy}>
+            {p.add}
+          </Button>
+          <p id="privacy-add-hint" className="basis-full text-xs text-slate-600">
+            {p.addHint}
+          </p>
+        </Form>
+        {shared.length === 0 ? (
+          <p className="mt-4 text-sm text-slate-600">{p.sharedEmpty}</p>
+        ) : (
+          <ul aria-labelledby="privacy-shared" className="mt-4 flex max-w-2xl flex-wrap gap-2">
+            {shared.map((word) => (
+              <li
+                key={word}
+                className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white py-1 pl-3 pr-1 text-sm"
+              >
+                <span className="font-medium text-slate-800">{word}</span>
+                <WordButton
+                  intent="unshare"
+                  word={word}
+                  label={p.removeLabel}
+                  name={fmt(p.remove, { word })}
+                />
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
       <section aria-labelledby="privacy-suggestions">
         <h2 id="privacy-suggestions" ref={suggestionsRef} tabIndex={-1} className={sectionHeading}>
           {p.suggestionsHeading}
@@ -146,33 +205,6 @@ export default function AdminPrivacy({ loaderData }: Route.ComponentProps) {
               </tbody>
             </table>
           </div>
-        )}
-      </section>
-
-      <section aria-labelledby="privacy-shared">
-        <h2 id="privacy-shared" ref={sharedRef} tabIndex={-1} className={sectionHeading}>
-          {p.sharedHeading}
-        </h2>
-        <p className="mt-1 max-w-2xl text-sm text-slate-600">{p.sharedIntro}</p>
-        {shared.length === 0 ? (
-          <p className="mt-4 text-sm text-slate-600">{p.sharedEmpty}</p>
-        ) : (
-          <ul aria-labelledby="privacy-shared" className="mt-4 flex max-w-2xl flex-wrap gap-2">
-            {shared.map((word) => (
-              <li
-                key={word}
-                className="flex items-center gap-2 rounded-xl border border-slate-200 bg-white py-1 pl-3 pr-1 text-sm"
-              >
-                <span className="font-medium text-slate-800">{word}</span>
-                <WordButton
-                  intent="unshare"
-                  word={word}
-                  label={p.removeLabel}
-                  name={fmt(p.remove, { word })}
-                />
-              </li>
-            ))}
-          </ul>
         )}
       </section>
     </div>
