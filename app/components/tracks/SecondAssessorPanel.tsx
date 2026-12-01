@@ -1,6 +1,6 @@
 import { useId, useState } from "react";
 import { Form, Link } from "react-router";
-import { Button, Card, Label, Select } from "~/components/ui";
+import { Button, Label, Select } from "~/components/ui";
 import { useT } from "~/lib/i18n/useT";
 
 interface RubricChoice {
@@ -27,11 +27,11 @@ export function SecondAssessorPanel({
   const [rubricId, setRubricId] = useState(rubrics[0]?.id ?? "");
   const rubric = rubrics.find((r) => r.id === rubricId);
   return (
-    <section aria-labelledby={id}>
-      <h3 id={id} className="text-base font-medium text-slate-900">
+    <section aria-labelledby={id} className="border-t border-slate-200 pt-6">
+      <h3 id={id} className="font-display text-lg font-semibold text-slate-900">
         {m.heading}
       </h3>
-      <Card className="mt-2 p-4">
+      <div className="mt-3">
         <p className="max-w-[65ch] text-sm text-slate-600">{m.intro}</p>
         {!rubric && !rubricsOn ? (
           <p className="mt-3 text-sm text-slate-700">{m.rubricsOff}</p>
@@ -100,7 +100,7 @@ export function SecondAssessorPanel({
             </Form>
           </>
         )}
-      </Card>
+      </div>
     </section>
   );
 }

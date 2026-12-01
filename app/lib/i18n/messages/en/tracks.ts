@@ -24,8 +24,10 @@ export const tracks: Messages["tracks"] = {
   code: "Student code",
   codeHint:
     "A code you link to the student, for example from OnStage. Do not use a name: LimeOnIt never stores who it is.",
+  codeOnly: "Only a code, never a name",
   codePlaceholder: "e.g. S-0423",
   course: "Course (optional)",
+  courseChip: "Course: {course}",
   create: "Open track",
   createTitle: "New track",
   delete: "Wipe now",
@@ -48,14 +50,18 @@ export const tracks: Messages["tracks"] = {
   kind: "Kind of track",
   kindInternship: "Internship",
   kindThesis: "Thesis",
-  linkedTo: "Course: {course} · Assessment model: {model}",
   listTitle: "Your tracks",
   milestone: {
     allDone: "All milestones are done. Close the track once you have filled it in in OnStage.",
     cta: "Go to {milestone}",
-    how: "Set the status and the hand-in date, and keep the feedback from the tool as a round.",
+    keepNote:
+      "The tool opens with this track above it; under the result, keep the feedback in the track. LimeOnIt does not keep the report itself, only your feedback and redacted text. OnStage stays the official place.",
     next: "Next: {milestone}",
+    nextLabel: "Next",
     noRounds: "No rounds for this milestone yet.",
+    now: "Now",
+    optional: "Optional",
+    position: "Milestone {n} of {total}",
     round: "Round {round}",
     rounds: "Rounds",
     save: "Save",
@@ -63,12 +69,10 @@ export const tracks: Messages["tracks"] = {
     statusDone: "Done",
     statusOpen: "Open",
     statusSkipped: "Does not apply",
-    toolHint:
-      "The tool opens with this track above it. Under the result, keep the feedback in the track; LimeOnIt does not keep the report itself.",
   },
   model: "Assessment model (optional)",
+  modelChip: "Assessment model: {model}",
   none: "None",
-  notLinked: "none",
   onstage: {
     confirm: "Confirm the texts",
     confirmed: "Confirmed",
@@ -84,12 +88,9 @@ export const tracks: Messages["tracks"] = {
     noCriteria:
       "Link an assessment model to this track. Then you see the text for OnStage here, per criterion.",
   },
-  optional: "{milestone} (optional)",
-  overview: "Overview",
-  overviewIntro:
-    "The six fixed milestones and the optional second assessor. If a milestone does not apply, choose Does not apply there.",
   progress: "{resolved} of {total} milestones done",
   progressShort: "{resolved} of {total} milestones",
+  route: "Milestones of the track",
   secondAssessor: {
     done: "The comparison is below as a round.",
     errors: {
@@ -120,8 +121,6 @@ export const tracks: Messages["tracks"] = {
     submit: "Compare and keep",
     theirs: "Second assessor's level",
   },
-  steps: "Milestones",
-  tabs: "Parts of the track",
   title: "Track {code}",
   toastDeleted: "Track wiped.",
   toastKept: "Feedback kept in the track.",
@@ -132,7 +131,7 @@ export const tracks: Messages["tracks"] = {
     done: "Visit recorded.",
     errorClosed: "This track is closed.",
     errorDate: "Pick a valid date.",
-    heading: "Visits",
+    heading: "Recorded visits",
     intro:
       "The track keeps only that there was a visit and when. Your preparation and the report go to Word or the clipboard, not into LimeOnIt.",
     none: "No visit recorded yet.",

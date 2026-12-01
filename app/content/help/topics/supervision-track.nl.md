@@ -10,7 +10,7 @@ Onder **Mijn begeleiding** houd je per student die je bij stage of afstuderen be
 
 ## De mijlpalen
 
-Een traject heeft zes vaste mijlpalen en een optionele: de tweede beoordelaar. Bij elke mijlpaal zet je de stand (open, klaar of overgeslagen) en eventueel een inleverdatum. Het overzicht zegt welke vaste mijlpaal nu aan de beurt is.
+Een traject heeft zes vaste mijlpalen en een optionele: de tweede beoordelaar. Bij elke mijlpaal zet je de stand (open, klaar of overgeslagen) en eventueel een inleverdatum. Bovenaan het traject staat welke vaste mijlpaal nu aan de beurt is; in de lijst van mijlpalen ernaast staat die als *Nu*.
 
 - **Start:** toets het plan van aanpak met *Studentwerk beoordelen*. Met *Bewaar de feedback in …* komt de feedback als ronde in het traject.
 - **Bezoeken:** bereid een bezoek voor met *Bezoek voorbereiden* (vragen uit de criteria) en maak een verslag met *Verslag uit steekwoorden*. Het verslag gaat naar Word of het klembord en wordt niet bewaard. Het traject onthoudt alleen de datum van het bezoek.
