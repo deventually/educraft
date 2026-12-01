@@ -22,6 +22,7 @@ import {
   courseTeams,
   courses,
   generations,
+  lessonRuns,
   programmeCourses,
   reviewDecisions,
   shares,
@@ -236,6 +237,8 @@ export async function deleteCourse(userId: string, id: string): Promise<boolean>
     tx.delete(courseLinks).where(eq(courseLinks.courseId, id)).run();
     tx.delete(courseMembers).where(eq(courseMembers.courseId, id)).run();
     tx.delete(courseTeams).where(eq(courseTeams.courseId, id)).run();
+    // Lesson mode: the lessons as they were given, by anyone who taught them.
+    tx.delete(lessonRuns).where(eq(lessonRuns.courseId, id)).run();
     tx.delete(shares)
       .where(and(eq(shares.kind, "course"), eq(shares.itemId, id)))
       .run();

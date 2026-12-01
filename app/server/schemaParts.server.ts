@@ -4,6 +4,7 @@ export * from "./schemaAiUsage.server";
 export * from "./schemaAnnouncements.server";
 export * from "./schemaAuth.server";
 export * from "./schemaCourseMembers.server";
+export * from "./schemaLessonRuns.server";
 export * from "./schemaProgrammes.server";
 export * from "./schemaSlideTemplates.server";
 export * from "./schemaTracks.server";

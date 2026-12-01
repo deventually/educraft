@@ -50,11 +50,11 @@ beforeEach(async () => {
 });
 
 type Page = typeof teach | typeof screen;
-const load = (page: Page, lessonId: string, id = courseId) =>
-  page.loader({
+const load = <P extends Page>(page: P, lessonId: string, id = courseId) =>
+  (page.loader as P["loader"])({
     request: signedRequest(`http://localhost/courses/${id}/lessons/${lessonId}/teach`),
     params: { id, lessonId },
-  } as never);
+  } as never) as ReturnType<P["loader"]>;
 
 async function status(p: Promise<unknown>): Promise<number | undefined> {
   try {
@@ -70,13 +70,14 @@ describe("lesson mode pages", () => {
     const page = await load(teach, "l1");
     expect(page.course).toEqual({ id: courseId, name: "Databases" });
     expect(page.lesson).toMatchObject({ id: "l1", title: "Normaliseren" });
-    expect(page.lesson.methods.map((m) => m.methodId)).toEqual(["retrieval-quiz", "exit-ticket"]);
+    expect(page.lesson.methods?.map((m) => m.methodId)).toEqual(["retrieval-quiz", "exit-ticket"]);
     expect(page.limit).toBe(90);
   });
 
   it("give the presenter screen the same lesson", async () => {
     const page = await load(screen, "l1");
     expect(page.lesson.title).toBe("Normaliseren");
+    expect(page).not.toHaveProperty("last");
   });
 
   it.each([
@@ -92,5 +93,45 @@ describe("lesson mode pages", () => {
     await signInAs({ id: "lm-b" });
     expect(await status(load(teach, "l1"))).toBe(404);
     expect(await status(load(screen, "l1"))).toBe(404);
+  });
+});
+
+const save = (look: unknown, lessonId = "l1", id = courseId) =>
+  teach.action({
+    request: signedRequest(`http://localhost/courses/${id}/lessons/${lessonId}/teach`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({ intent: "save-run", look: JSON.stringify(look) }).toString(),
+    }),
+    params: { id, lessonId },
+  } as never);
+
+const look = {
+  phases: [{ methodId: "retrieval-quiz", plan: 10, used: 14 }],
+  minutes: 14,
+  notes: ["Vraag 3 opnieuw uitleggen"],
+  statements: [{ text: "Een sleutel is uniek.", first: "red", again: "red" }],
+};
+
+describe("keeping a lesson as it was given", () => {
+  it("keeps it with the lesson, and the next time shows it", async () => {
+    expect((await load(teach, "l1")).last).toBeNull();
+    expect(await save(look)).toEqual({ ok: true, intent: "save-run" });
+    const page = await load(teach, "l1");
+    expect(page.last?.look.notes).toEqual(["Vraag 3 opnieuw uitleggen"]);
+    expect(typeof page.last?.at).toBe("string");
+  });
+
+  it("refuses a look that does not parse", async () => {
+    expect(await save({ ...look, notes: ["x".repeat(400)] })).toEqual({
+      ok: false,
+      intent: "save-run",
+    });
+    expect(await save("nope")).toMatchObject({ ok: false });
+  });
+
+  it("is not for someone else's course, and not theirs to read", async () => {
+    await signInAs({ id: "lm-b" });
+    expect(await status(save(look))).toBe(404);
   });
 });

@@ -1,7 +1,13 @@
-/** After the lesson: planned against used per phase, and the notes. Kept only on this device. */
+/**
+ * After the lesson: planned against used per phase, what the teacher saw and the notes. "Bewaar
+ * bij de les" keeps it with the lesson (step L3) and clears it from this device.
+ */
+import { useEffect, useRef } from "react";
+import { useFetcher } from "react-router";
 import { Button, Card } from "~/components/ui";
 import { useToast } from "~/components/Toast";
 import { useMethodNames } from "~/components/courses/useMethodNames";
+import { lookOf } from "~/lib/lessonMode/look";
 import { clock, type LessonRun } from "~/lib/lessonMode/run";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
@@ -22,6 +28,19 @@ export function RunSummary({
   const names = useMethodNames();
   const { showToast } = useToast();
   const planned = run.phases.reduce((n, p) => n + p.plan, 0);
+  const read = run.live.prompts.filter((p) => p.first);
+  const fetcher = useFetcher<{ ok: boolean }>();
+  const busy = fetcher.state !== "idle";
+  // Once per answer: the toast and the clearing happen for each save, not each render.
+  const handled = useRef<unknown>(null);
+  useEffect(() => {
+    if (fetcher.state !== "idle" || !fetcher.data || handled.current === fetcher.data) return;
+    handled.current = fetcher.data;
+    if (fetcher.data.ok) {
+      clear();
+      showToast({ variant: "success", message: d.saved });
+    } else showToast({ variant: "error", message: d.saveFailed });
+  }, [fetcher.state, fetcher.data, clear, showToast, d.saved, d.saveFailed]);
   return (
     <Card className="mt-4 p-4">
       <h2 tabIndex={-1} data-focus-target className="font-medium text-slate-900">
@@ -62,6 +81,26 @@ export function RunSummary({
           </tbody>
         </table>
       </div>
+      {read.length > 0 && (
+        <>
+          <h3 className="mt-4 text-sm font-medium text-slate-800">{m.live.heading}</h3>
+          <ul className="mt-1 grid gap-1 text-sm">
+            {read.map((p) => (
+              <li key={p.id}>
+                {p.text}
+                <span className="block text-slate-600">
+                  {p.first && p.again
+                    ? fmt(m.live.readAgain, {
+                        first: m.live.readings[p.first],
+                        again: m.live.readings[p.again].toLowerCase(),
+                      })
+                    : p.first && m.live.readings[p.first]}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       <h3 className="mt-4 text-sm font-medium text-slate-800">{m.notes.heading}</h3>
       {run.notes.length ? (
         <ul className="mt-1 grid gap-1 text-sm">
@@ -83,6 +122,20 @@ export function RunSummary({
         <Button
           type="button"
           size="sm"
+          disabled={busy}
+          onClick={() =>
+            fetcher.submit(
+              { intent: "save-run", look: JSON.stringify(lookOf(run)) },
+              { method: "post" },
+            )
+          }
+        >
+          {busy ? d.saving : d.save}
+        </Button>
+        <Button
+          type="button"
+          size="sm"
+          variant="ghost"
           onClick={() => {
             clear();
             showToast({ variant: "success", message: d.cleared });

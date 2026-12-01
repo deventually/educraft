@@ -11,6 +11,7 @@ import { fmt } from "~/lib/i18n/format";
 import { useLocale, useT } from "~/lib/i18n/useT";
 import { cn } from "~/lib/utils";
 import type { TeachLessonProps } from "./TeachLesson";
+import { ColourLegend } from "./LivePrompts";
 import { openChannel, runKey, type ScreenMessage } from "./useLessonRun";
 
 export function PresenterScreen({ course, lesson }: Omit<TeachLessonProps, "limit">) {
@@ -58,10 +59,26 @@ export function PresenterScreen({ course, lesson }: Omit<TeachLessonProps, "limi
             <h1 className="font-display text-4xl leading-tight sm:text-6xl">
               {names.method(phase.methodId)}
             </h1>
-            {phase.note && <p className="mt-4 max-w-[40ch] text-2xl sm:text-3xl">{phase.note}</p>}
-            <p className="mt-4 max-w-[45ch] text-xl text-slate-300 sm:text-2xl">
-              {getMethod(phase.methodId)?.description[locale]}
-            </p>
+            {state.prompt ? (
+              <>
+                <p className="mt-6 max-w-[38ch] text-3xl leading-snug sm:text-5xl">
+                  {state.prompt}
+                </p>
+                <div className="mt-8">
+                  <ColourLegend dark />
+                </div>
+                <p className="mt-6 text-lg text-slate-300 sm:text-xl">{m.live.screenTip}</p>
+              </>
+            ) : (
+              <>
+                {phase.note && (
+                  <p className="mt-4 max-w-[40ch] text-2xl sm:text-3xl">{phase.note}</p>
+                )}
+                <p className="mt-4 max-w-[45ch] text-xl text-slate-300 sm:text-2xl">
+                  {getMethod(phase.methodId)?.description[locale]}
+                </p>
+              </>
+            )}
           </>
         ) : (
           <h1 className={cn("text-2xl sm:text-4xl", state?.blank ? "sr-only" : "text-slate-200")}>

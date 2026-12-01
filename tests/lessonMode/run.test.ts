@@ -151,7 +151,14 @@ describe("screenOf", () => {
       { type: "note", text: "Jan let niet op" },
     );
     const s = screenOf(r);
-    expect(s).toEqual({ current: 0, left: 540, running: true, blank: false, done: false });
+    expect(s).toEqual({
+      current: 0,
+      left: 540,
+      running: true,
+      blank: false,
+      done: false,
+      prompt: null,
+    });
     expect(JSON.stringify(s)).not.toContain("Jan");
   });
 });
@@ -168,5 +175,30 @@ describe("parseRun", () => {
     expect(parseRun(saved, runFromLesson(other))).toBeNull();
     expect(parseRun({ stage: "running" }, runFromLesson(lesson))).toBeNull();
     expect(parseRun("x", runFromLesson(lesson))).toBeNull();
+  });
+});
+
+describe("statements on the screen", () => {
+  it("show the statement of this phase, and not one of another phase", () => {
+    let r = play(
+      started(),
+      { type: "prompt", phase: 0, text: "Een sleutel is uniek." },
+      { type: "show", id: 1 },
+    );
+    expect(screenOf(r).prompt).toBe("Een sleutel is uniek.");
+    r = play(r, { type: "next" });
+    expect(screenOf(r).prompt).toBeNull();
+  });
+
+  it("are kept with the run, and an older run without them still comes back", () => {
+    const r = play(started(), { type: "prompt", phase: 1, text: "B" });
+    const back = parseRun(JSON.parse(JSON.stringify(r)), runFromLesson(lesson, 45));
+    expect(back?.live.prompts).toEqual([{ id: 1, phase: 1, text: "B" }]);
+    const { live: _, ...old } = started();
+    expect(parseRun(JSON.parse(JSON.stringify(old)), runFromLesson(lesson, 45))?.live).toEqual({
+      prompts: [],
+      shown: null,
+      next: 1,
+    });
   });
 });
