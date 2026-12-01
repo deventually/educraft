@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildChatTranscript } from "~/lib/chat/transcript";
+import { buildChatTranscript, parseChatTranscript } from "~/lib/chat/transcript";
 import type { ChatMessage } from "~/lib/registry/types";
 
 const convo: ChatMessage[] = [
@@ -41,5 +41,24 @@ describe("buildChatTranscript", () => {
       "en",
     );
     expect(md).toBe("**Assistant:**\n\nHi there");
+  });
+});
+
+describe("parseChatTranscript (verder gaan vanuit Mijn werk)", () => {
+  it("reads a saved conversation back into its turns, in both languages", () => {
+    for (const lang of ["nl", "en"] as const)
+      expect(parseChatTranscript(buildChatTranscript(convo, lang), lang)).toEqual(convo);
+  });
+
+  it("keeps a bold line inside a turn as part of that turn", () => {
+    const turns: ChatMessage[] = [
+      { role: "user", content: "**Jij** bent aan de beurt.\n\nWat nu?" },
+      { role: "assistant", content: "Eerst dit:\n\n**Stap 1:** lees." },
+    ];
+    expect(parseChatTranscript(buildChatTranscript(turns, "nl"), "nl")).toEqual(turns);
+  });
+
+  it("reads nothing from text that is not a transcript", () => {
+    expect(parseChatTranscript("# Een les\n\nInhoud.", "nl")).toEqual([]);
   });
 });

@@ -10,6 +10,14 @@ Het nieuwste staat bovenaan, in groepen: **Vandaag**, **Deze week**, **Vorige we
 - **Toon:** kies wat je wilt zien: alles, lessen en opdrachten, toetsen en rubrics, beoordelingen of gesprekken.
 - **Voorbeeld:** kies een resultaat in de lijst. Ernaast (op een telefoon eronder) lees je het terug, kopieer je het en staat alles wat je ermee kunt doen.
 
+## Verder gaan in de tool
+
+Kies **Ga verder in de tool** bij een resultaat. De tool opent met je formulier en je resultaat zoals ze waren, en bij een gesprek met het hele gesprek, zodat je verder kunt waar je was. Namen die geanonimiseerd zijn, staan daar als code.
+
+Maak je daarna een nieuw resultaat, dan wordt dat een nieuwe **versie** van hetzelfde werk; er komt geen apart werk bij. In de lijst zie je hoeveel versies er zijn, en bovenaan het voorbeeld staat de nieuwste. Een gesprek dat je voortzet, blijft één gesprek dat langer wordt. Open je de tool zelf opnieuw, voor een ander onderwerp, dan krijg je wel nieuw werk.
+
+Onder het resultaat staan dichtgeklapt de **Eerdere versies**. Bij elke versie kun je verder gaan vanaf die versie, of alleen die versie verwijderen.
+
 ## Exporteren naar Word of PDF
 
 Kies **Exporteer** bij een resultaat. Je ziet eerst een voorbeeld van het bestand. Daarna kies je:
@@ -24,7 +32,7 @@ Je kunt werk koppelen aan een cursus: aan de hele cursus, of aan één les of to
 
 ## Verwijderen
 
-Met **Verwijderen** gooi je een resultaat definitief weg. De koppeling met een cursus verdwijnt dan ook.
+Met **Verwijderen** gooi je een resultaat definitief weg, met al zijn versies. De koppeling met een cursus verdwijnt dan ook. Wil je één versie kwijt, verwijder die dan bij **Eerdere versies**.
 
 ## Wat niemand anders ziet
 

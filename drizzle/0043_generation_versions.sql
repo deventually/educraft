@@ -1,0 +1,1 @@
+ALTER TABLE `generations` ADD `entry_id` text;

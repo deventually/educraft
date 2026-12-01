@@ -86,6 +86,8 @@ const StreamBodySchema = z.object({
   images: z.array(ImageInputSchema).max(10).optional(),
   /** The caller's own dossier, for a tool with `contextFrom: "dossier"` (P29.3). */
   dossierId: z.string().max(100).optional(),
+  /** Going on from "Mijn werk": the work this continues (owner-checked in the repository). */
+  entryId: z.string().max(100).optional(),
   /** What the teacher saw replaced (anonymiseerpoort); absent = the gate only counts. */
   privacy: PrivacyApprovalSchema.optional(),
 });
@@ -135,9 +137,8 @@ export async function action({ request }: Route.ActionArgs) {
   const locale = getLocale(request);
   const m = getMessages(locale);
 
-  // Authenticate first: an anonymous caller never reaches the model. The result
-  // is a localized SSE error (the client renders it in the result panel) rather
-  // than a redirect, which a fetch()-driven stream can't follow.
+  // Authenticate first: an anonymous caller never reaches the model. The result is a localized
+  // SSE error (shown in the result panel), not a redirect a fetch()-driven stream can't follow.
   const user = await getUser(request);
   if (!user) {
     return new Response(sseError(m.error.unauthorized), { headers: SSE_HEADERS });
@@ -156,8 +157,7 @@ export async function action({ request }: Route.ActionArgs) {
     return new Response(sseError(m.error.invalidRequest), { headers: SSE_HEADERS });
   }
 
-  // Validate the whole body at the boundary. Never echo Zod detail to the client;
-  // log it server-side for debugging.
+  // Validate the whole body at the boundary. Never echo Zod detail to the client; log it here.
   const parsed = StreamBodySchema.safeParse(raw);
   if (!parsed.success) {
     console.error("Rejected /api/stream body:", parsed.error.flatten());
@@ -169,9 +169,8 @@ export async function action({ request }: Route.ActionArgs) {
     const tool = getToolBySlug(body.slug);
     if (!tool) return new Response(sseError(m.error.unknownTool), { headers: SSE_HEADERS });
 
-    // Effective-availability gate (server-side, not just UI): a disabled tool or a
-    // tool outside a narrowed teacher's allow-list can't be driven via a
-    // hand-crafted POST.
+    // Effective-availability gate (server-side, not just UI): a disabled tool or a tool outside
+    // a narrowed teacher's allow-list can't be driven via a hand-crafted POST.
     if (!(await mayUse(user, tool))) {
       return new Response(sseError(m.error.notAllowed), { headers: SSE_HEADERS });
     }
@@ -353,6 +352,7 @@ export async function action({ request }: Route.ActionArgs) {
             });
           } else {
             const saved = await saveGeneration({
+              continues: body.entryId,
               userId: user.id,
               toolSlug: tool.slug,
               stageId: stage.id,

@@ -6,7 +6,7 @@ import { DynamicForm, missingRequired } from "./DynamicForm";
 import { imagesOf, toTemplateValues } from "~/lib/forms/values";
 import { useSandbox, type SandboxCourse } from "~/lib/hooks/useSandbox";
 import { useStreamAborts } from "~/lib/hooks/useStreamAborts";
-import { useEntryMemory } from "~/lib/hooks/useEntryMemory";
+import { useContinuedEntry, useEntryMemory } from "~/lib/hooks/useEntryMemory";
 import { GeneratorMemorySchema } from "~/lib/tool/memory";
 import { ToolControls, type PickerModel } from "./ToolControls";
 import { CoursePicker } from "./CoursePicker";
@@ -120,6 +120,8 @@ export function GeneratorView({
     {},
   );
   // A result that is still streaming is not kept: coming back shows the form without it.
+  // Going on from "Mijn werk": a new result is the next version of that piece of work.
+  const continued = useContinuedEntry();
   useEntryMemory(
     memoryKey,
     GeneratorMemorySchema,
@@ -216,6 +218,7 @@ export function GeneratorView({
         courseId: courseId || undefined,
         itemId: (courseId && itemId) || undefined,
         privacy: prepared.approval,
+        entryId: continued,
       },
       {
         onToken: (text) => setOutput((prev) => prev + text),

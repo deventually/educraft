@@ -1,7 +1,11 @@
 export const projects = {
   delete: "Verwijderen",
   deleteBody: "Dit resultaat wordt definitief verwijderd.",
+  deleteEntryBody: "Dit werk en alle {n} versies worden definitief verwijderd.",
   deleteTitle: "Resultaat verwijderen?",
+  deleteVersion: "Verwijder versie {n}",
+  deleteVersionBody: "Deze versie wordt definitief verwijderd. De andere versies blijven.",
+  deleteVersionTitle: "Versie verwijderen?",
   emptyAction: "Kies een tool",
   emptyBody:
     "Alles wat je met een tool maakt, komt hier vanzelf te staan. Je kunt het teruglezen, kopiëren, exporteren en verwijderen.",
@@ -26,10 +30,16 @@ export const projects = {
     thisWeek: "Deze week",
     today: "Vandaag",
   },
+  resume: "Ga verder in de tool",
+  resumeVersion: "Ga verder vanaf versie {n}",
   searchLabel: "Zoek in je werk",
   searchPlaceholder: "Zoek op titel, tool of cursus",
   showAll: "Toon alles",
   shown: "{shown} van {total} getoond",
   subtitle: "Alles wat je met een tool maakt, staat hier vanzelf.",
   toastDeleted: "Resultaat verwijderd.",
+  version: "Versie {n}",
+  versionLatest: "Versie {n}, de nieuwste",
+  versions: "{n} versies",
+  versionsEarlier: "Eerdere versies ({n})",
 };

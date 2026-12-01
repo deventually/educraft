@@ -256,6 +256,23 @@ describe("api.stream — persistence", () => {
     expect(upsertChatSpy).not.toHaveBeenCalled();
   });
 
+  it("a result after going on from Mijn werk names the work it continues", async () => {
+    const res = await invoke(
+      {
+        slug: "authentic-assessment",
+        values: fullValues("authentic-assessment"),
+        entryId: "version-2",
+      },
+      { userId: "persist-version" },
+    );
+    await res.text();
+    // The repository checks it is the caller's own work of this tool (generations-repo.test.ts).
+    expect(saveGenerationSpy.mock.calls[0]![0]).toMatchObject({
+      userId: "persist-version",
+      continues: "version-2",
+    });
+  });
+
   it("a stage's guard cleans the output before it is kept (P36.2: numbers only from the input)", async () => {
     streamChatSpy.mockImplementation(async function* () {
       yield "Bij Bronnen ging het mis: 7 van 12, en bij 9 werken ook.";

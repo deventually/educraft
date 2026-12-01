@@ -19,7 +19,7 @@ beforeEach(() => signInAs({ id: "lib-a", name: "A" }));
 type Data = {
   today: string;
   timeZone: string;
-  generations: { toolSlug: string; kind: string | null; day: string }[];
+  generations: { toolSlug: string; kind: string | null; day: string; resumable: boolean }[];
 };
 
 describe("/projects loader — Mijn werk", () => {
@@ -47,5 +47,47 @@ describe("/projects loader — Mijn werk", () => {
       "gone-tool": null,
     });
     for (const g of data.generations) expect(g.day).toBe(data.today);
+    // Going on in the tool: only where the tool still exists for this teacher.
+    const resumable = Object.fromEntries(data.generations.map((g) => [g.toolSlug, g.resumable]));
+    expect(resumable).toEqual({
+      "test-items": true,
+      "difficult-conversation": true,
+      "gone-tool": false,
+    });
+  });
+});
+
+describe("/projects — versions of one piece of work", () => {
+  const save = (continues?: string) =>
+    generations.saveGeneration({
+      userId: "ver-a",
+      toolSlug: "lesson-plan",
+      input: {},
+      outputMarkdown: "# Les",
+      model: "test",
+      outputLanguage: "nl",
+      continues,
+    });
+  const loaded = async () =>
+    (await projects.loader({ request: signedRequest("http://localhost/projects") } as never)) as {
+      generations: { id: string; entryId: string; earlier: { id: string }[] }[];
+    };
+
+  it("shows a piece of work once, with its earlier versions, and deletes it with all of them", async () => {
+    await signInAs({ id: "ver-a", name: "A" });
+    const first = await save();
+    const second = await save(first.id);
+    const { generations: work } = await loaded();
+    expect(work.map((w) => [w.id, w.entryId, w.earlier.map((v) => v.id)])).toEqual([
+      [second.id, first.id, [first.id]],
+    ]);
+
+    const request = signedRequest("http://localhost/projects", {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded", Cookie: "lang=nl" },
+      body: new URLSearchParams({ intent: "deleteEntry", id: first.id }).toString(),
+    });
+    expect(await projects.action({ request } as never)).toMatchObject({ ok: true });
+    expect((await loaded()).generations).toEqual([]);
   });
 });

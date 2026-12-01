@@ -23,6 +23,13 @@ describe("help follows the menu", () => {
     expect(topic("saved-work", "en")).toContain("in the main menu under **My work**");
   });
 
+  it("explains going on in the tool and the versions of a piece of work", () => {
+    expect(topic("saved-work", "nl")).toContain("**Ga verder in de tool**");
+    expect(topic("saved-work", "nl")).toContain("**Eerdere versies**");
+    expect(topic("saved-work", "en")).toContain("**Continue in the tool**");
+    expect(topic("saved-work", "en")).toContain("**Earlier versions**");
+  });
+
   it("calls the saved work 'Mijn werk' everywhere in the help", () => {
     for (const id of ["saved-work", "getting-started", "using-tools", "courses"]) {
       expect(topic(id, "nl")).not.toContain("Eerder gemaakt");

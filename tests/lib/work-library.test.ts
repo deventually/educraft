@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getToolBySlug } from "~/lib/registry";
-import { filterWork, groupByPeriod, periodOf, workKindOf } from "~/lib/work/library";
+import { filterWork, groupByPeriod, groupVersions, periodOf, workKindOf } from "~/lib/work/library";
 
 // "Mijn werk" (new design, piece 2): search, a filter per kind of work, and groups per period.
 // Pure: the loader passes the day of each piece of work in the institution's time zone.
@@ -100,6 +100,26 @@ describe("groupByPeriod", () => {
     expect(groups.map((g) => [g.period, g.items.map((i) => i.id)])).toEqual([
       ["today", ["a", "b"]],
       ["earlier", ["c"]],
+    ]);
+  });
+});
+
+describe("groupVersions", () => {
+  const row = (id: string, entryId: string | null = null) => ({ id, entryId });
+
+  it("keeps each piece of work once, newest version first, with its earlier versions", () => {
+    // Newest first, as the list comes from the database.
+    const entries = groupVersions([row("c", "a"), row("x"), row("b", "a"), row("a")]);
+    expect(entries.map((e) => [e.latest.id, e.entryId, e.earlier.map((v) => v.id)])).toEqual([
+      ["c", "a", ["b", "a"]],
+      ["x", "x", []],
+    ]);
+  });
+
+  it("still groups the versions when the first one is gone", () => {
+    const entries = groupVersions([row("c", "a"), row("b", "a")]);
+    expect(entries.map((e) => [e.latest.id, e.entryId, e.earlier.map((v) => v.id)])).toEqual([
+      ["c", "a", ["b"]],
     ]);
   });
 });

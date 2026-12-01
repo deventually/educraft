@@ -17,8 +17,7 @@ export const users = sqliteTable("users", {
   // Single active session (Phase 6 anti-sharing): bumped only on password change/reset and on
   // owner deactivation (P18.7), and carried in the session cookie; a stale cookie is treated as logged out.
   sessionVersion: integer("session_version").notNull().default(0),
-  // P18: owner-set deactivation; null = active. (An earlier student-only column of the same
-  // name was dropped in 0008.)
+  // P18: owner-set deactivation; null = active (an older student-only one went in 0008).
   disabledAt: integer("disabled_at", { mode: "timestamp_ms" }),
   createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
 });
@@ -63,6 +62,7 @@ export const generations = sqliteTable(
     outputLanguage: text("output_language").notNull().default("nl"),
     outputMarkdown: text("output_markdown").notNull(),
     createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
+    entryId: text("entry_id"), // a later version ("Mijn werk"): its entry's id; null = first
   },
   // Every query is owner-scoped and the history list orders by created_at.
   (t) => [index("generations_user_idx").on(t.userId, t.createdAt)],

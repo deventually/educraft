@@ -5,6 +5,13 @@ import type { WorkKind } from "~/lib/work/library";
 /** One piece of saved work as the "Mijn werk" loader hands it to the page. */
 export interface WorkItem {
   id: string;
+  toolSlug: string;
+  /** The tool still exists and is on: the work can be taken up again there. */
+  resumable?: boolean;
+  /** The piece of work this is the newest version of (going on makes versions). */
+  entryId?: string;
+  /** Its earlier versions, newest first. */
+  earlier?: { id: string; createdAt: Date | string }[];
   toolName: LocalizedText;
   label?: string | null;
   kind: WorkKind | string | null;

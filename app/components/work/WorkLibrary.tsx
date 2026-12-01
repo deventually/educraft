@@ -177,7 +177,13 @@ export function WorkLibrary({ items, today, timeZone, courses, dossiers }: Props
                         {s.title}
                       </span>
                       <span className="block text-[13px] text-slate-500">
-                        {[s.tool, ...s.courses].join(" · ")}
+                        {[
+                          s.tool,
+                          ...s.courses,
+                          ...(s.item.earlier?.length
+                            ? [fmt(m.versions, { n: s.item.earlier.length + 1 })]
+                            : []),
+                        ].join(" · ")}
                       </span>
                     </span>
                     <span className="shrink-0 text-[13px] whitespace-nowrap text-slate-500">
