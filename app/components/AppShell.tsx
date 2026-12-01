@@ -115,7 +115,8 @@ export default function AppShell() {
       <RouteAnnouncer />
 
       <header className="z-10 border-b border-slate-200 bg-slate-50/85 backdrop-blur print:hidden">
-        <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4 sm:gap-4">
+        {/* Wraps instead of overflowing: at 200% text the controls move to a second row (1.4.4). */}
+        <div className="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-1.5 sm:gap-4">
           <NavLink
             to={platform ? "/platform" : "/"}
             onClick={() => setMenuOpen(false)}
@@ -124,10 +125,10 @@ export default function AppShell() {
           >
             <img src="/logo.svg" alt={t.appName} className="h-[clamp(2rem,3.5vw,3.25rem)] w-auto" />
           </NavLink>
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="ml-auto flex flex-wrap items-center justify-end gap-1 sm:gap-2">
             {/* Inline nav — visible from md upward. */}
             <nav aria-label={t.nav.label} className="hidden md:block">
-              <ul className="flex items-center gap-0.5 rounded-full bg-slate-100 p-1">
+              <ul className="flex flex-wrap items-center gap-0.5 rounded-[22px] bg-slate-100 p-1">
                 {nav.map((entry) =>
                   entry.kind === "link" ? (
                     <li key={entry.id}>
