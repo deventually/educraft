@@ -12,6 +12,7 @@ import type { CourseData } from "~/lib/courses/types";
 import { alignedCourse, documentedCourse, itemizedCourse } from "../courses/fixtures";
 
 const axeOpts = { rules: { "color-contrast": { enabled: false } } };
+const BOARD = "Lessen en toetsen per week";
 
 // createRoutesStub doesn't inject loaderData in library mode; pass it through a wrapper.
 // biome-ignore lint/suspicious/noExplicitAny: route components take framework-typed props
@@ -58,6 +59,15 @@ describe("Course list (/courses)", () => {
     expect(within(dialog).getByLabelText("Naam")).toHaveFocus();
     expect(within(dialog).getByLabelText("Onderwijscontext")).toHaveDisplayValue("Geen");
     expect(within(dialog).getByRole("button", { name: "Cursus aanmaken" })).toBeVisible();
+    // The size of the design (design routes, step 6), a course unless chosen otherwise.
+    const size = within(dialog).getByRole("group", { name: "Wat maak je?" });
+    expect(
+      within(size)
+        .getAllByRole("radio")
+        .map((r) => r.getAttribute("value")),
+    ).toEqual(["course", "workshop", "lesson", "test"]);
+    expect(within(size).getByRole("radio", { name: "Een cursus" })).toBeChecked();
+    expect(within(size).getByRole("radio", { name: "Een losse toets" })).toBeTruthy();
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
@@ -88,59 +98,52 @@ describe("Course page — tabs", () => {
   const headings = () =>
     screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent?.trim());
 
-  it("offers five tabs as links, the overview current by default", async () => {
+  it("offers three tabs as links, the design current by default (design routes, step 2)", async () => {
     const { container } = renderRoute(CoursePage, pageData());
     const links = within(nav()).getAllByRole("link");
     expect(links.map((l) => l.textContent)).toEqual([
-      "Overzicht",
-      "Leeruitkomsten",
-      "Lessen en toetsen",
+      "Ontwerp",
       "Controle",
-      "Documenten en delen",
+      "Instellingen en delen",
     ]);
     expect(links.map((l) => l.getAttribute("href"))).toEqual([
       "/courses/c1",
-      "/courses/c1?tab=outcomes",
-      "/courses/c1?tab=plan",
       "/courses/c1?tab=check",
-      "/courses/c1?tab=documents",
+      "/courses/c1?tab=settings",
     ]);
-    expect(within(nav()).getByRole("link", { name: "Overzicht" })).toHaveAttribute(
+    expect(within(nav()).getByRole("link", { name: "Ontwerp" })).toHaveAttribute(
       "aria-current",
       "page",
     );
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
-  it("shows the settings, the schedule and the week on the overview, nothing else", () => {
-    renderRoute(CoursePage, pageData());
+  it("opens on the design: the outcomes beside the lessons and tests per week", async () => {
+    const { container } = renderRoute(CoursePage, pageData());
     expect(headings()).toEqual([
       "Voortgang",
-      "Cursusgegevens",
-      "Lesrooster",
-      "Disciplines",
-      "Per week",
-      "Kopiëren voor een nieuwe uitvoering",
+      "Leeruitkomsten",
+      "Leerstrategieën in je ontwerp",
+      "Lessen en toetsen per week",
     ]);
+    expect(screen.queryByRole("heading", { name: "Cursusgegevens" })).toBeNull();
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
-  it("shows the learning outcomes on their own tab", async () => {
-    const { container } = renderRoute(CoursePage, pageData(), "/?tab=outcomes");
-    expect(headings()).toEqual(["Leeruitkomsten"]);
-    expect(within(nav()).getByRole("link", { name: "Leeruitkomsten" })).toHaveAttribute(
+  it("opens the design for the five old tab names, so old links keep working", () => {
+    for (const old of ["overview", "outcomes", "plan"]) {
+      renderRoute(CoursePage, pageData(), `/?tab=${old}`);
+      expect(within(nav()).getByRole("link", { name: "Ontwerp" })).toHaveAttribute(
+        "aria-current",
+        "page",
+      );
+      cleanup();
+    }
+    renderRoute(CoursePage, pageData(), "/?tab=settings");
+    expect(within(nav()).getByRole("link", { name: "Instellingen en delen" })).toHaveAttribute(
       "aria-current",
       "page",
     );
-    expect(within(nav()).getByRole("link", { name: "Overzicht" })).not.toHaveAttribute(
-      "aria-current",
-    );
-    expect((await axe(container, axeOpts)).violations).toEqual([]);
-  });
-
-  it("puts lessons and tests together", async () => {
-    const { container } = renderRoute(CoursePage, pageData(), "/?tab=plan");
-    expect(headings()).toEqual(["Onderwijsactiviteiten", "Toetsen"]);
-    expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
   it("puts the improvements, the matrix and the findings together under Controle", async () => {
@@ -174,18 +177,29 @@ describe("Course page — tabs", () => {
       candidates: [],
       transferTo: [],
     };
-    const { unmount } = renderRoute(CoursePage, { ...pageData(), members });
+    const { unmount } = renderRoute(CoursePage, { ...pageData(), members }, "/?tab=settings");
     expect(headings()).not.toContain("Kopiëren voor een nieuwe uitvoering");
     unmount();
-    renderRoute(CoursePage, { ...pageData(), members: { ...members, myRole: "co-owner" } });
+    renderRoute(
+      CoursePage,
+      { ...pageData(), members: { ...members, myRole: "co-owner" } },
+      "/?tab=settings",
+    );
     expect(headings()).toContain("Kopiëren voor een nieuwe uitvoering");
   });
 
-  it("puts made work and sharing under Documenten en delen", async () => {
-    const { container } = renderRoute(CoursePage, pageData(), "/?tab=documents");
+  it("puts what a teacher rarely needs under Instellingen en delen", async () => {
+    const { container } = renderRoute(CoursePage, pageData(), "/?tab=settings");
+    expect(headings()).toEqual([
+      "Cursusgegevens",
+      "Lesrooster",
+      "Disciplines",
+      "Modulewijzer en modulehandleiding",
+      ...headings().slice(4, -1),
+      "Kopiëren voor een nieuwe uitvoering",
+    ]);
     expect(headings()).toContain("Gekoppeld werk");
-    expect(headings()).toContain("Modulewijzer en modulehandleiding");
-    expect(headings()).not.toContain("Cursusgegevens");
+    expect(headings()).not.toContain("Leeruitkomsten");
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
@@ -196,16 +210,12 @@ describe("Course page — tabs", () => {
     expect(within(nav()).getByRole("link", { name: "Controle (1)" })).toBeVisible();
   });
 
-  it("falls back to the overview for an unknown tab", () => {
+  it("falls back to the design for an unknown tab", () => {
     renderRoute(CoursePage, pageData(), "/?tab=nonsense");
-    expect(headings()).toEqual([
-      "Voortgang",
-      "Cursusgegevens",
-      "Lesrooster",
-      "Disciplines",
-      "Per week",
-      "Kopiëren voor een nieuwe uitvoering",
-    ]);
+    expect(within(nav()).getByRole("link", { name: "Ontwerp" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
   });
 });
 
@@ -219,7 +229,7 @@ describe("Course editor (/courses/:id)", () => {
   it("asks per assessment whether it is supervised, and shows the answer", async () => {
     const data = alignedCourse();
     data.assessments[1] = { ...data.assessments[1]!, supervised: false };
-    const { container } = renderRoute(CoursePage, pageData(data), "/?tab=plan");
+    const { container } = renderRoute(CoursePage, pageData(data), "/");
     const boxes = screen.getAllByRole("combobox", { name: "Onder toezicht" });
     // One per existing assessment, plus the form for a new one.
     expect(boxes).toHaveLength(3);
@@ -303,7 +313,7 @@ describe("Course editor (/courses/:id)", () => {
   });
 
   it("guides an empty course and asks for outcomes first", async () => {
-    const outcomes = renderRoute(CoursePage, pageData(emptyCourseData()), "/?tab=outcomes");
+    const outcomes = renderRoute(CoursePage, pageData(emptyCourseData()), "/");
     expect(screen.getByText("Nog geen leeruitkomsten.")).toBeVisible();
     expect((await axe(outcomes.container, axeOpts)).violations).toEqual([]);
     outcomes.unmount();
@@ -312,7 +322,7 @@ describe("Course editor (/courses/:id)", () => {
       screen.getByText("Voeg leeruitkomsten en activiteiten of toetsen toe om de matrix te zien."),
     ).toBeVisible();
     cleanup();
-    const { container } = renderRoute(CoursePage, pageData(emptyCourseData()), "/?tab=plan");
+    const { container } = renderRoute(CoursePage, pageData(emptyCourseData()), "/");
     expect(screen.getAllByText("Voeg eerst leeruitkomsten toe.").length).toBeGreaterThan(0);
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
@@ -334,7 +344,11 @@ describe("Course editor — real dates (P22.1)", () => {
   const weekDates = ["2026-11-09", "2026-11-16", "2026-11-30", "2026-12-07"];
 
   it("has a labelled start date field with a hint", async () => {
-    const { container } = renderRoute(CoursePage, { ...pageData(dated()), weekDates });
+    const { container } = renderRoute(
+      CoursePage,
+      { ...pageData(dated()), weekDates },
+      "/?tab=settings",
+    );
     const field = screen.getByLabelText("Startdatum") as HTMLInputElement;
     expect(field.type).toBe("date");
     expect(field.name).toBe("startDate");
@@ -344,29 +358,22 @@ describe("Course editor — real dates (P22.1)", () => {
   });
 
   it("shows the dates of each week next to the week number", () => {
-    const { container } = renderRoute(
-      CoursePage,
-      { ...pageData(dated()), weekDates },
-      "/?tab=plan",
-    );
-    const lesson = itemIn("Onderwijsactiviteiten", "Opdracht datamodel");
+    const { container } = renderRoute(CoursePage, { ...pageData(dated()), weekDates }, "/");
+    const lesson = itemIn(BOARD, "Opdracht datamodel");
     expect(lesson).toHaveTextContent(/Week 2 · 16.22 nov/);
     expect(container.querySelector('time[datetime="2026-11-16"]')).not.toBeNull();
-    const exam = itemIn("Toetsen", "Eindopdracht");
+    const exam = itemIn(BOARD, "Eindopdracht");
     expect(exam).toHaveTextContent(/Week 4 · 7.13 dec/);
   });
 
   it("gives each activity and assessment an anchor for the week on Start (P22.3)", () => {
-    renderRoute(CoursePage, { ...pageData(dated()), weekDates }, "/?tab=plan");
-    expect(itemIn("Onderwijsactiviteiten", "Opdracht datamodel")).toHaveAttribute(
-      "id",
-      "item-act-2",
-    );
-    expect(itemIn("Toetsen", "Eindopdracht")).toHaveAttribute("id", "item-test-1");
+    renderRoute(CoursePage, { ...pageData(dated()), weekDates }, "/");
+    expect(itemIn(BOARD, "Opdracht datamodel")).toHaveAttribute("id", "item-act-2");
+    expect(itemIn(BOARD, "Eindopdracht")).toHaveAttribute("id", "item-test-1");
   });
 
   it("offers the calendar file with a start date, and not without (P22.4)", () => {
-    renderRoute(CoursePage, { ...pageData(dated()), weekDates });
+    renderRoute(CoursePage, { ...pageData(dated()), weekDates }, "/?tab=settings");
     const link = screen.getByRole("link", { name: "Zet in je agenda" });
     expect(link).toHaveAttribute("href", "/courses/c1/calendar.ics");
     expect(link).toHaveAttribute("download");
@@ -374,16 +381,16 @@ describe("Course editor — real dates (P22.1)", () => {
   });
 
   it("has no calendar link without a start date (P22.4)", () => {
-    renderRoute(CoursePage, { ...pageData(), weekDates: null });
+    renderRoute(CoursePage, { ...pageData(), weekDates: null }, "/?tab=settings");
     expect(screen.queryByRole("link", { name: "Zet in je agenda" })).toBeNull();
   });
 
   it("shows only the week number without a start date", () => {
-    const overview = renderRoute(CoursePage, { ...pageData(), weekDates: null });
+    const overview = renderRoute(CoursePage, { ...pageData(), weekDates: null }, "/?tab=settings");
     expect(screen.getByLabelText("Startdatum")).toHaveValue("");
     overview.unmount();
-    const { container } = renderRoute(CoursePage, { ...pageData(), weekDates: null }, "/?tab=plan");
-    const lesson = itemIn("Onderwijsactiviteiten", "Opdracht datamodel");
+    const { container } = renderRoute(CoursePage, { ...pageData(), weekDates: null }, "/");
+    const lesson = itemIn(BOARD, "Opdracht datamodel");
     expect(lesson).toHaveTextContent("Week 2");
     expect(container.querySelector("time")).toBeNull();
   });
@@ -391,7 +398,7 @@ describe("Course editor — real dates (P22.1)", () => {
 
 describe("Course editor — question-level matrix (P26.1)", () => {
   it("shows each test's matrix as a real table with a caption and a total row", async () => {
-    const { container } = renderRoute(CoursePage, pageData(itemizedCourse()), "/?tab=plan");
+    const { container } = renderRoute(CoursePage, pageData(itemizedCourse()), "/");
     expect(screen.getByText("Vragen (4)", { exact: false })).toBeVisible();
     openMatrix("Vragen (4)");
     const table = screen.getByRole("table", { name: "Vragen: Eindopdracht" });
@@ -413,7 +420,7 @@ describe("Course editor — question-level matrix (P26.1)", () => {
   });
 
   it("offers a question form that works without JavaScript", () => {
-    renderRoute(CoursePage, pageData(itemizedCourse()), "/?tab=plan");
+    renderRoute(CoursePage, pageData(itemizedCourse()), "/");
     openMatrix("Vragen (4)");
     const add = screen.getByRole("button", { name: /Vraag toevoegen\W+Eindopdracht/ });
     const form = add.closest("form") as HTMLFormElement;
@@ -430,7 +437,7 @@ describe("Course editor — question-level matrix (P26.1)", () => {
     const row = within(table).getByRole("rowheader", { name: "LU1" }).closest("tr") as HTMLElement;
     expect(within(row).getAllByRole("cell")[3]).toHaveTextContent("2 vragen");
     cleanup();
-    renderRoute(CoursePage, pageData(itemizedCourse()), "/?tab=plan");
+    renderRoute(CoursePage, pageData(itemizedCourse()), "/");
     expect(
       screen.getAllByText("De dekking volgt uit de toetsmatrijs.", { exact: false }).length,
     ).toBeGreaterThan(0);
@@ -453,7 +460,7 @@ describe("Course editor — question-level matrix (P26.1)", () => {
 
 describe("Course page — linked work (20.4)", () => {
   it("guides an empty section to the tools and Eerder gemaakt", () => {
-    renderRoute(CoursePage, pageData(), "/?tab=documents");
+    renderRoute(CoursePage, pageData(), "/?tab=settings");
     const section = screen.getByRole("region", { name: "Gekoppeld werk" });
     expect(within(section).getByText(/Nog niets gekoppeld/)).toBeVisible();
   });
@@ -470,7 +477,7 @@ describe("Course page — linked work (20.4)", () => {
         },
       ],
     };
-    const { container } = renderRoute(CoursePage, data, "/?tab=documents");
+    const { container } = renderRoute(CoursePage, data, "/?tab=settings");
     const section = screen.getByRole("region", { name: "Gekoppeld werk" });
     expect(within(section).getByText("Authentieke toets ontwerpen")).toBeVisible();
     expect(within(section).getByText(/Eindopdracht/)).toBeVisible();
@@ -519,7 +526,7 @@ describe("Course page — blueprint into the course (P26.2)", () => {
   };
 
   it("offers a confirm form with the proposal selected, per row", async () => {
-    const { container } = renderRoute(CoursePage, work(offer), "/?tab=documents");
+    const { container } = renderRoute(CoursePage, work(offer), "/?tab=settings");
     const section = screen.getByRole("region", { name: "Gekoppeld werk" });
     const summary = within(section).getByText("Zet matrijs in cursus", { selector: "summary" });
     (summary.closest("details") as HTMLDetailsElement).open = true;
@@ -545,7 +552,7 @@ describe("Course page — blueprint into the course (P26.2)", () => {
   });
 
   it("says why a result cannot become a blueprint, without a button", () => {
-    renderRoute(CoursePage, work({ error: "no-table" }), "/?tab=documents");
+    renderRoute(CoursePage, work({ error: "no-table" }), "/?tab=settings");
     const section = screen.getByRole("region", { name: "Gekoppeld werk" });
     expect(
       within(section).getByText(
@@ -575,7 +582,7 @@ describe("Course page — use as evidence in BDB/BKE (P26.4)", () => {
     const { container } = renderRoute(
       CoursePage,
       { ...pageData(itemizedCourse()), dossiers },
-      "/?tab=documents",
+      "/?tab=settings",
     );
     const summary = screen.getByText("Gebruik als bewijs in BDB/BKE", { selector: "summary" });
     (summary.closest("details") as HTMLDetailsElement).open = true;
@@ -617,7 +624,7 @@ describe("Course page — use as evidence in BDB/BKE (P26.4)", () => {
     const { container } = renderRoute(
       CoursePage,
       { ...pageData(itemizedCourse()), dossiers: withHint },
-      "/?tab=documents",
+      "/?tab=settings",
     );
     const summary = screen.getByText("Gebruik als bewijs in BDB/BKE", { selector: "summary" });
     (summary.closest("details") as HTMLDetailsElement).open = true;
@@ -637,7 +644,7 @@ describe("Course page — use as evidence in BDB/BKE (P26.4)", () => {
   });
 
   it("is absent without dossiers", () => {
-    renderRoute(CoursePage, pageData(), "/?tab=documents");
+    renderRoute(CoursePage, pageData(), "/?tab=settings");
     expect(screen.queryByText("Gebruik als bewijs in BDB/BKE")).toBeNull();
   });
 });
@@ -651,7 +658,7 @@ describe("Course editor — pack tags on learning outcomes (P21.6)", () => {
   }
 
   it("shows the tags and offers the pack's fields in the outcome forms", async () => {
-    const { container } = renderRoute(CoursePage, await withPack(), "/?tab=outcomes");
+    const { container } = renderRoute(CoursePage, await withPack(), "/");
     expect(screen.getByText(/Beheersingsniveau: 3/)).toBeVisible();
     expect(screen.getAllByText(/Beroepsactiviteiten: Ontwerpen/).length).toBeGreaterThan(0);
     // The add form: a fieldset per multiselect, a select for the level.
@@ -672,7 +679,7 @@ describe("Course editor — pack tags on learning outcomes (P21.6)", () => {
   });
 
   it("offers no tag fields without a pack", () => {
-    renderRoute(CoursePage, pageData(), "/?tab=outcomes");
+    renderRoute(CoursePage, pageData(), "/");
     expect(screen.queryByLabelText("Beheersingsniveau")).toBeNull();
   });
 });
@@ -680,7 +687,7 @@ describe("Course editor — pack tags on learning outcomes (P21.6)", () => {
 describe("Course page — blueprint and marking model", () => {
   it("asks for the module details in the module guide, with its own form and export", async () => {
     const data = { ...documentedCourse(), leader: "Docent A", description: "Over databases." };
-    const { container } = renderRoute(CoursePage, pageData(data), "/?tab=documents");
+    const { container } = renderRoute(CoursePage, pageData(data), "/?tab=settings");
     const guide = screen.getByRole("region", { name: "Modulewijzer en modulehandleiding" });
     expect(within(guide).getByLabelText("Modulecode")).toHaveValue("DB1");
     expect(within(guide).getByLabelText("Studiejaar")).toHaveValue("2026-2027");
@@ -705,14 +712,22 @@ describe("Course page — blueprint and marking model", () => {
     ).toHaveAttribute("data-export-url", "/courses/c1/documents/module-handbook/export");
     expect((await axe(container, axeOpts)).violations).toEqual([]);
     cleanup();
-    // The settings on the overview no longer ask for the module code.
-    renderRoute(CoursePage, pageData(data));
+    // The course details no longer ask for the module code.
+    renderRoute(CoursePage, pageData(data), "/?tab=settings");
     const settings = screen.getByRole("region", { name: "Cursusgegevens" });
     expect(within(settings).queryByLabelText("Modulecode")).toBeNull();
   });
 
+  it("changes the size of the design under the course details (design routes, step 6)", () => {
+    renderRoute(CoursePage, pageData({ ...alignedCourse(), size: "workshop" }), "/?tab=settings");
+    const settings = screen.getByRole("region", { name: "Cursusgegevens" });
+    const size = within(settings).getByRole("group", { name: "Wat is het?" });
+    expect(within(size).getByRole("radio", { name: "Een workshop" })).toBeChecked();
+    expect(within(size).getByRole("radio", { name: "Een cursus" })).not.toBeChecked();
+  });
+
   it("asks for success criteria per learning outcome, one per line with a code", () => {
-    renderRoute(CoursePage, pageData(documentedCourse()), "/?tab=outcomes");
+    renderRoute(CoursePage, pageData(documentedCourse()), "/");
     const fields = screen.getAllByLabelText("Succescriteria");
     expect(fields[0]).toHaveValue(
       "S-An 1.1: De student registreert requirements.\nHet model is genormaliseerd.",
@@ -723,7 +738,7 @@ describe("Course page — blueprint and marking model", () => {
   });
 
   it("has a details form per test that works without JavaScript", async () => {
-    const { container } = renderRoute(CoursePage, pageData(documentedCourse()), "/?tab=plan");
+    const { container } = renderRoute(CoursePage, pageData(documentedCourse()), "/");
     // One per test; the final test is the second.
     const summary = screen.getAllByText("Gegevens voor toetsmatrijs en nakijkmodel", {
       selector: "summary",
@@ -741,7 +756,7 @@ describe("Course page — blueprint and marking model", () => {
   });
 
   it("lists the parts of a test, each editable, and a form to add one", async () => {
-    const { container } = renderRoute(CoursePage, pageData(documentedCourse()), "/?tab=plan");
+    const { container } = renderRoute(CoursePage, pageData(documentedCourse()), "/");
     const summary = screen.getByText("Onderdelen (2)", { selector: "summary" });
     const details = summary.closest("details") as HTMLElement;
     expect(within(details).getByText("Datamodel")).toBeInTheDocument();
@@ -754,7 +769,7 @@ describe("Course page — blueprint and marking model", () => {
   });
 
   it("offers the blueprint for every test, and the marking model where there are parts", () => {
-    renderRoute(CoursePage, pageData(documentedCourse()), "/?tab=plan");
+    renderRoute(CoursePage, pageData(documentedCourse()), "/");
     const panels = (name: string) =>
       screen
         .getAllByText(name, { selector: "summary" })
@@ -769,7 +784,7 @@ describe("Course page — blueprint and marking model", () => {
   });
 
   it("offers the test dossier for every summative test", () => {
-    renderRoute(CoursePage, pageData(documentedCourse()), "/?tab=plan");
+    renderRoute(CoursePage, pageData(documentedCourse()), "/");
     expect(
       screen
         .getAllByText("Toetsdossier exporteren", { selector: "summary" })
@@ -778,7 +793,7 @@ describe("Course page — blueprint and marking model", () => {
   });
 
   it("links to the teacher's own note on the analysis next to the test dossier (P35.2)", () => {
-    renderRoute(CoursePage, pageData(documentedCourse()), "/?tab=plan");
+    renderRoute(CoursePage, pageData(documentedCourse()), "/");
     expect(
       screen
         .getAllByRole("link", { name: /^Toelichting schrijven/ })

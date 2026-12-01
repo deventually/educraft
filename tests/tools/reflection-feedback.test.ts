@@ -59,10 +59,10 @@ describe("tool: reflection-feedback (P39.3)", () => {
     expect(t.stages[0]!.output.guard).toBe("no-judgement");
   });
 
-  it("is an original LimeOnIt tool, findable under assessing", () => {
+  it("is an original LimeOnIt tool, findable at its moment", () => {
     expect(tool().attribution.original).toBe(true);
     expect(getPrompt("feedforward@v2").verbatim).toMatch(/LimeOnIt/);
-    expect(TOOL_GOALS["reflection-feedback"]).toBe("assess");
+    expect(TOOL_GOALS["reflection-feedback"]).toBe("after");
     expect(TOOL_KEYWORDS["reflection-feedback"]).toEqual(
       expect.arrayContaining(["reflectie", "pop", "slb", "feedforward", "reflection"]),
     );

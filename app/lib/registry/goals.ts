@@ -1,20 +1,18 @@
 import type { LocalizedText } from "~/lib/i18n/localized";
 
 /**
- * Teaching-goal taxonomy — the findability layer for the Tools/Home page.
+ * The moments of the tool page (design routes, step 6): every tool stands at the moment a
+ * teacher uses it, the same moments as on the course design (designing, making a lesson or a
+ * test, marking and feeding back afterwards), plus AI partners for students and the tools that
+ * belong to coaching or to the teacher alone.
  *
- * The registry stays the single source of truth for *what a tool is* (its
- * prompt, inputs, mode). This module adds the orthogonal "job-to-be-done"
- * grouping that organises the catalogue for end users: a docent thinking
- * "my students aren't motivated" can find the ARCS Reactor without already
- * knowing its name. It is pure data (no control flow) so the catalogue can
- * grow by addition — see AGENTS.md "tools as data".
- *
- * Each enabled tool maps to exactly one goal (enforced by tests/goals.test.ts).
- * Its free-text search keywords live next door in `./keywords`.
+ * The registry stays the single source of truth for *what a tool is* (its prompt, inputs,
+ * mode). This module only places it; pure data, so the catalogue grows by addition (AGENTS.md
+ * "tools as data"). Each enabled tool has exactly one moment (tests/goals.test.ts). Its
+ * free-text search keywords live next door in `./keywords`.
  */
 
-export type TeachingGoal = "design" | "assess" | "motivate" | "coach" | "discuss";
+export type TeachingGoal = "design" | "lesson" | "test" | "after" | "students" | "self";
 
 export interface Goal {
   /** Lucide icon name (resolved via ToolIcon). */
@@ -23,82 +21,90 @@ export interface Goal {
   blurb: LocalizedText;
 }
 
-/** Goal catalogue. Order here is the display order on the page. */
+/** The moments; `GOAL_ORDER` is the display order on the page. */
 export const GOALS: Record<TeachingGoal, Goal> = {
   design: {
     icon: "compass",
-    name: { nl: "Plannen & ontwerpen", en: "Plan & design" },
+    name: { nl: "Ontwerpen", en: "Designing" },
     blurb: {
-      nl: "Bouw lessen, cursussen en AI-leeractiviteiten op vanuit je leeruitkomsten.",
-      en: "Build lessons, courses and AI learning activities backward from your outcomes.",
+      nl: "Leeruitkomsten en de grote lijn van je cursus. Op Start en in je cursusontwerp lopen ze mee.",
+      en: "Learning outcomes and the outline of your course. They also work along on Start and in your course design.",
     },
   },
-  assess: {
+  lesson: {
+    icon: "notebook-pen",
+    name: { nl: "Een les maken", en: "Making a lesson" },
+    blurb: {
+      nl: "Leerstrategie, werkvormen en materiaal. Op elke lessenkaart staan ze onder Verdiep met.",
+      en: "Learning strategy, teaching methods and material. On every lesson card they are under Deepen with.",
+    },
+  },
+  test: {
     icon: "clipboard-check",
-    name: { nl: "Beoordelen & feedback", en: "Assess & give feedback" },
+    name: { nl: "Een toets maken", en: "Making a test" },
     blurb: {
-      nl: "Ontwerp authentieke toetsen en beoordeel werk met bruikbare, eerlijke feedback.",
-      en: "Design authentic assessments and grade work with usable, fair feedback.",
+      nl: "Toets, vragen en beoordelingsmodel. Op elke toetskaart staan ze onder Verdiep met.",
+      en: "Test, questions and rubric. On every test card they are under Deepen with.",
     },
   },
-  motivate: {
-    icon: "zap",
-    name: { nl: "Motiveren & activeren", en: "Motivate & engage" },
+  after: {
+    icon: "chart-column",
+    name: { nl: "Nakijken en terugkoppelen", en: "Marking and feedback" },
     blurb: {
-      nl: "Diagnosticeer een motivatiebarrière en krijg concrete interventies.",
-      en: "Diagnose a motivational barrier and get concrete interventions.",
+      nl: "Na afloop van een les of toets: beoordelen, feedback geven en de uitslag begrijpen.",
+      en: "After a lesson or test: assessing, giving feedback and understanding the results.",
     },
   },
-  coach: {
-    icon: "brain",
-    name: { nl: "Zelf leren met een coach", en: "Learn with a coach" },
+  students: {
+    icon: "messages-square",
+    name: { nl: "Werkvorm met AI", en: "AI as a teaching method" },
     blurb: {
-      nl: "Oefen zelf met een AI-leermaatje dat je stap voor stap begeleidt, bijvoorbeeld voor je BDB of BKE.",
-      en: "Practise with an AI study companion that guides you step by step, for example for a teaching qualification.",
+      nl: "Gesprekspartners voor studenten. Jij zet ze in een les en deelt de link.",
+      en: "Conversation partners for students. You put them in a lesson and share the link.",
     },
   },
-  discuss: {
+  self: {
     icon: "users-round",
-    name: { nl: "Samen denken & bevragen", en: "Think & question together" },
+    name: { nl: "Begeleiden en voor jezelf", en: "Coaching and for yourself" },
     blurb: {
-      nl: "Denk dieper na over je vak en je onderwijs, met een AI-gesprekspartner die doorvraagt.",
-      en: "Think more deeply about your subject and your teaching, with an AI partner that keeps asking questions.",
+      nl: "Gesprekken en bezoeken voorbereiden, en zelf oefenen. Deze horen niet bij een ontwerp.",
+      en: "Preparing conversations and visits, and practising yourself. These are not part of a design.",
     },
   },
 };
 
-export const GOAL_ORDER: TeachingGoal[] = ["design", "assess", "motivate", "coach", "discuss"];
+export const GOAL_ORDER: TeachingGoal[] = ["design", "lesson", "test", "after", "students", "self"];
 
-/** Maps each tool slug to its teaching goal. */
+/** Maps each tool slug to the moment it is used. */
 export const TOOL_GOALS: Record<string, TeachingGoal> = {
   "guided-reflection": "design",
+  contextualization: "design",
   "cognitive-architect": "design",
   "bloom-by-design": "design",
-  contextualization: "design",
-  "clear-assignment": "design",
-  "lesson-plan": "design",
-  differentiation: "design",
-  "engagement-check": "design",
-  "authentic-assessment": "assess",
-  "forum-autograder": "assess",
-  "math-grading": "assess",
-  "stage-assessment": "assess",
-  "rubric-builder": "assess",
-  "test-items": "assess",
-  "test-analysis": "assess",
-  "group-feedback": "assess",
-  "reflection-feedback": "assess",
-  "defense-review": "assess",
-  "arcs-reactor": "motivate",
-  mentorai: "coach",
-  "scaffolding-feedback": "coach",
-  "difficult-conversation": "coach",
-  "conversation-prep": "coach",
-  "visit-prep": "coach",
-  "visit-report": "coach",
-  "socratic-partner": "discuss",
-  "defend-your-work": "discuss",
-  "think-pair-share": "discuss",
-  "dialogic-encounters": "discuss",
-  "peer-tutoring": "discuss",
+  "lesson-plan": "lesson",
+  "clear-assignment": "lesson",
+  differentiation: "lesson",
+  "engagement-check": "lesson",
+  "arcs-reactor": "lesson",
+  "test-items": "test",
+  "rubric-builder": "test",
+  "authentic-assessment": "test",
+  "stage-assessment": "after",
+  "group-feedback": "after",
+  "reflection-feedback": "after",
+  "forum-autograder": "after",
+  "math-grading": "after",
+  "test-analysis": "after",
+  "defense-review": "after",
+  "socratic-partner": "students",
+  "think-pair-share": "students",
+  "peer-tutoring": "students",
+  "dialogic-encounters": "students",
+  "defend-your-work": "students",
+  mentorai: "students",
+  "scaffolding-feedback": "students",
+  "conversation-prep": "self",
+  "visit-prep": "self",
+  "visit-report": "self",
+  "difficult-conversation": "self",
 };

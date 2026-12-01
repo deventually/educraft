@@ -135,6 +135,7 @@ export const courses = {
   },
   heading: "Cursussen",
   help: "Hoe werkt dit?",
+  helpDesign: "Zo werkt het ontwerp",
   hours: "Uren",
   import: {
     addTo: "Toevoegen aan de cursus",
@@ -260,7 +261,7 @@ export const courses = {
   profileNone: "Geen",
   progress: {
     allDone:
-      "Alle stappen zijn klaar. Maak bij Documenten en delen de modulewijzer, of laat bij Controle je reviewteam meekijken.",
+      "Alle stappen zijn klaar. Maak bij Instellingen en delen de modulewijzer, of laat bij Controle je reviewteam meekijken.",
     goTo: "Naar {place}",
     intro:
       "Zo bouw je de cursus op, van wat de student aan het eind kan terug naar de lessen. Volg de volgende stap, of ga zelf naar een tabblad.",
@@ -293,7 +294,7 @@ export const courses = {
         title: "Leeruitkomsten",
       },
       weeks: {
-        how: "Zet elke les en toets in een week. Op Overzicht zie je de cursus dan per week.",
+        how: "Zet elke les en toets in een week. Op Ontwerp staan ze dan per week.",
         status: "{done} van {total} in een week",
         title: "Weekplanning",
       },
@@ -329,15 +330,23 @@ export const courses = {
       "Week 1 begint in deze week. De vakantieweken van je school worden overgeslagen. Leeg = alleen weeknummers.",
     title: "Cursusgegevens",
   },
+  size: {
+    create: "Wat maak je?",
+    options: {
+      course: "Een cursus",
+      lesson: "Een losse les",
+      test: "Een losse toets",
+      workshop: "Een workshop",
+    },
+    settings: "Wat is het?",
+  },
   summary: "{outcomes} leeruitkomsten · {findings} aandachtspunten",
   tabs: {
     check: "Controle",
     checkCount: "Controle ({n})",
-    documents: "Documenten en delen",
+    design: "Ontwerp",
     label: "Onderdelen van de cursus",
-    outcomes: "Leeruitkomsten",
-    overview: "Overzicht",
-    plan: "Lessen en toetsen",
+    settings: "Instellingen en delen",
   },
   title: "Titel",
   toastDeleted: "Cursus verwijderd.",

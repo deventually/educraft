@@ -16,10 +16,12 @@ test("write and save the notes on a test analysis", async ({ page }) => {
   await page.getByLabel("Naam", { exact: true }).fill("Toelichting (e2e)");
   await page.getByRole("button", { name: "Cursus aanmaken" }).click();
   await page.waitForURL(/\/courses\/[^/?]+$/);
-  await page.goto(`${page.url()}?tab=plan`);
-  const tests = page.getByRole("region", { name: "Toetsen" });
-  await tests.getByLabel("Titel", { exact: true }).last().fill("Tentamen SQL");
-  await tests.getByRole("button", { name: "Toets toevoegen" }).click();
+  const addTest = page.getByRole("button", { name: "Toets toevoegen" });
+  await page
+    .locator("form", { has: addTest })
+    .getByLabel("Titel", { exact: true })
+    .fill("Tentamen SQL");
+  await addTest.click();
 
   const link = page.getByRole("link", { name: /^Toelichting schrijven\s*: Tentamen SQL$/ });
   await link.focus();

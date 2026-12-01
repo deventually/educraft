@@ -43,9 +43,9 @@ export function QuestionBox({
   return (
     <section>
       <Form method="get" className="flex flex-col gap-3">
-        <h1 className="font-display text-2xl font-medium tracking-tight">
+        <h2 className="font-display text-lg font-medium tracking-tight">
           <label htmlFor={`${id}-q`}>{s.ask}</label>
-        </h1>
+        </h2>
         <p id={hintId} className="text-sm text-slate-600">
           {s.askHint}
         </p>

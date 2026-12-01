@@ -6,6 +6,7 @@ import { packTagLines, TAG_PREFIX } from "~/lib/courses/packTags";
 import { fmt } from "~/lib/i18n/format";
 import { loc } from "~/lib/i18n/localized";
 import { bloomLabel } from "~/lib/courses/bloom";
+import { effectiveCoverage } from "~/lib/courses/alignment";
 import { COURSE_LIMITS } from "~/lib/courses/schema";
 import { Button, Card, Label, Select, Textarea } from "~/components/ui";
 import { useLocale, useT } from "~/lib/i18n/useT";
@@ -131,6 +132,22 @@ function OutcomeForm({ outcome, pack }: { outcome?: LearningOutcome; pack?: Doma
   );
 }
 
+/** Where an outcome comes back in the design: in how many lessons and tests (step 2). */
+function OutcomeUse({ data, outcomeId }: { data: CourseData; outcomeId: string }) {
+  const u = useT().courseTools.outcomeUse;
+  const lessons = data.activities.filter((a) => a.outcomeIds.includes(outcomeId)).length;
+  const tests = data.assessments.filter((a) =>
+    effectiveCoverage(a).some((c) => c.outcomeId === outcomeId),
+  ).length;
+  const say = (n: number, none: string, one: string, many: string) =>
+    n === 0 ? none : n === 1 ? one : fmt(many, { n });
+  return (
+    <p className={lessons && tests ? "text-sm text-slate-600" : "text-sm text-amber-800"}>
+      {say(lessons, u.noLesson, u.lesson, u.lessons)} · {say(tests, u.noTest, u.test, u.tests)}
+    </p>
+  );
+}
+
 export function OutcomesSection({
   data,
   pack,
@@ -148,7 +165,7 @@ export function OutcomesSection({
   const outcomeName = useOutcomeName();
   const id = useId();
   return (
-    <section aria-labelledby={id}>
+    <section id="course-outcomes" aria-labelledby={id} className="scroll-mt-20">
       <h2 id={id} className="text-lg font-medium text-slate-900">
         {t.courses.outcomes.title}
       </h2>
@@ -162,6 +179,7 @@ export function OutcomesSection({
               <p className="text-slate-900">
                 <strong className="font-medium">{outcomeName(i)}</strong> {o.text}
               </p>
+              <OutcomeUse data={data} outcomeId={o.id} />
               {o.bloom && (
                 <p className="text-sm text-slate-600">
                   {t.courses.bloomLabel}: {bloomLabel(o.bloom, locale)}

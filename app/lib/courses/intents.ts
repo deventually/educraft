@@ -24,6 +24,7 @@ import { parsePackTags } from "./packTags";
 import { COURSE_LIMITS } from "./schema";
 import {
   ACTIVITY_KINDS,
+  LESSON_PLACES,
   ASSESSMENT_KINDS,
   type CourseData,
   DELIVERY_MODES,
@@ -82,6 +83,11 @@ const activity = z.object({
   hours,
   outcomeIds: ids,
   disciplineId: optionalText(COURSE_LIMITS.id),
+  // An empty choice means "not said".
+  place: z
+    .enum([...LESSON_PLACES, ""])
+    .optional()
+    .transform((v) => (v ? v : undefined)),
 });
 const discipline = z.object({
   name: required(COURSE_LIMITS.title),
@@ -216,6 +222,7 @@ function run(
         hours: v.hours,
         outcomeIds: v.outcomeIds,
         disciplineId: v.disciplineId,
+        place: v.place,
       });
     }
     case "remove-activity": {

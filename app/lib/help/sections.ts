@@ -36,6 +36,7 @@ export const HELP_SECTIONS: readonly HelpSection[] = [
     topics: [
       "context-profiles",
       "courses",
+      "course-design",
       "programmes",
       "week",
       "review-team",

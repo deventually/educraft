@@ -60,7 +60,7 @@ describe("ResultActions (P27.1)", () => {
     show({ courseId: "c1" });
     expect(screen.getByRole("link", { name: "Bekijk in de cursus" })).toHaveAttribute(
       "href",
-      "/courses/c1?tab=documents#linked-work",
+      "/courses/c1?tab=settings#linked-work",
     );
   });
 

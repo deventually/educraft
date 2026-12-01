@@ -12,6 +12,17 @@ export type { BloomLevel } from "./bloom";
 export const ACTIVITY_KINDS = ["lesson", "assignment"] as const;
 export type ActivityKind = (typeof ACTIVITY_KINDS)[number];
 
+/** Where a lesson takes place (design routes, step 4); absent means not said. */
+/**
+ * The size of a design (design routes, step 6): a course over weeks, or a workshop, a single
+ * lesson or a single test without weeks. Absent means a course.
+ */
+export const COURSE_SIZES = ["course", "workshop", "lesson", "test"] as const;
+export type CourseSize = (typeof COURSE_SIZES)[number];
+
+export const LESSON_PLACES = ["on-site", "online"] as const;
+export type LessonPlace = (typeof LESSON_PLACES)[number];
+
 export const ASSESSMENT_KINDS = ["formative", "summative"] as const;
 export type AssessmentKind = (typeof ASSESSMENT_KINDS)[number];
 
@@ -48,6 +59,8 @@ export interface Activity {
   disciplineId?: string;
   /** What happens in the lesson, in order: methods from the catalogue (`~/lib/methods`). */
   methods?: LessonMethod[];
+  /** On site or online, per lesson (step 4); absent means not said. */
+  place?: LessonPlace;
 }
 
 /** One method in a lesson: a catalogue id, never free text (BESLUIT-2026-11-30-6). */
@@ -191,6 +204,8 @@ export interface Improvement {
 export const HOURS_PER_EC = 28;
 
 export interface CourseData {
+  /** A workshop, single lesson or single test; absent is a course over weeks. */
+  size?: CourseSize;
   /** The module code (modulecode), e.g. "HELWO". */
   code?: string;
   /** The study year, e.g. "2026-2027". */

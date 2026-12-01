@@ -91,10 +91,10 @@ describe("tool: conversation-prep", () => {
     expect(getToolBySlug("difficult-conversation")?.next).toEqual(["conversation-prep"]);
   });
 
-  it("is an original LimeOnIt tool, findable under coaching", () => {
+  it("is an original LimeOnIt tool, findable at its moment", () => {
     expect(tool().attribution.original).toBe(true);
     expect(getPrompt("conversation-prep@v2").verbatim).toMatch(/LimeOnIt/);
-    expect(TOOL_GOALS["conversation-prep"]).toBe("coach");
+    expect(TOOL_GOALS["conversation-prep"]).toBe("self");
     expect(TOOL_KEYWORDS["conversation-prep"]).toEqual(
       expect.arrayContaining(["slb", "gesprek voorbereiden", "bsa", "vragen"]),
     );

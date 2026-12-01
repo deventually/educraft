@@ -42,7 +42,7 @@ test("a new course asks how to start, and the design form works by keyboard", as
 });
 
 /**
- * Step 2: once the course has a learning outcome and no tests, the overview offers the test
+ * Step 2: once the course has a learning outcome and no tests, the design offers the test
  * programme; the form is reachable by keyboard, axe finds nothing and 320px does not scroll.
  */
 test("a course with outcomes and no tests offers the test programme", async ({ page }) => {
@@ -54,7 +54,7 @@ test("a course with outcomes and no tests offers the test programme", async ({ p
   await page.waitForURL(/\/courses\/[^/?]+$/);
   const url = page.url();
 
-  await page.goto(`${url}?tab=outcomes`);
+  await page.goto(url);
   await page.getByLabel("Leeruitkomst", { exact: true }).fill("De student ontwerpt een datamodel.");
   await page.getByRole("button", { name: "Leeruitkomst toevoegen" }).click();
   await expect(page.getByText("De student ontwerpt een datamodel.").first()).toBeVisible();
@@ -78,7 +78,7 @@ test("a course with outcomes and no tests offers the test programme", async ({ p
 });
 
 /**
- * Step 3: once the course has outcomes and tests and no lessons, the overview offers the lesson
+ * Step 3: once the course has outcomes and tests and no lessons, the design offers the lesson
  * series; it asks for the weeks and sessions while the timetable has none, the form is reachable
  * by keyboard, axe finds nothing and 320px does not scroll.
  */
@@ -91,17 +91,17 @@ test("a course with outcomes and tests offers the lesson series", async ({ page 
   await page.waitForURL(/\/courses\/[^/?]+$/);
   const url = page.url();
 
-  await page.goto(`${url}?tab=outcomes`);
+  await page.goto(url);
   await page.getByLabel("Leeruitkomst", { exact: true }).fill("De student ontwerpt een datamodel.");
   await page.getByRole("button", { name: "Leeruitkomst toevoegen" }).click();
   await expect(page.getByText("De student ontwerpt een datamodel.").first()).toBeVisible();
 
-  await page.goto(`${url}?tab=plan`);
+  await page.goto(url);
   const addTest = page.getByRole("button", { name: "Toets toevoegen" });
   const testForm = page.locator("form", { has: addTest });
   await testForm.getByLabel("Titel").fill("Beroepsproduct");
   await addTest.click();
-  await expect(page.getByText("Beroepsproduct").first()).toBeVisible();
+  await expect(page.getByRole("heading", { level: 4, name: "Beroepsproduct" })).toBeVisible();
 
   await page.goto(url);
   const step = page.getByRole("region", { name: "Volgende stap: de lessenreeks" });

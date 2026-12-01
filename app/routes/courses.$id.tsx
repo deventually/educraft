@@ -16,9 +16,8 @@ import { COURSE_LIMITS } from "~/lib/courses/schema";
 import { useFormToast } from "~/components/Toast";
 import { OutcomesSection } from "~/components/courses/OutcomesSection";
 import { ActivitiesSection } from "~/components/courses/ActivitiesSection";
-import { AssessmentsSection } from "~/components/courses/AssessmentsSection";
 import { CoverageMatrix } from "~/components/courses/CoverageMatrix";
-import { FindingsList, plannedHours } from "~/components/courses/FindingsList";
+import { FindingsList } from "~/components/courses/FindingsList";
 import { LinkedWorkSection } from "~/components/courses/LinkedWorkSection";
 import { CourseEvidence } from "~/components/courses/CourseEvidence";
 import { CourseDesignAssessments } from "~/components/courses/CourseDesignAssessments";
@@ -27,7 +26,8 @@ import { CourseImport, useImportProposal } from "~/components/courses/CourseImpo
 import { CourseStart } from "~/components/courses/CourseStart";
 import { useDesignChain } from "~/components/courses/useDesignChain";
 import { CourseReviewPanel } from "~/components/courses/CourseReviewPanel";
-import { CourseWeekView } from "~/components/courses/CourseWeekView";
+import { DesignBalance } from "~/components/courses/DesignBalance";
+import { designBalance } from "~/lib/courses/balance";
 import { ModuleGuideSection } from "~/components/courses/ModuleGuideSection";
 import { courseToolsFor } from "~/server/courseTools.server";
 import { isFeatureOn } from "~/server/availability.server";
@@ -147,9 +147,10 @@ export async function action({ request, params }: Route.ActionArgs) {
 }
 
 /**
- * One course (brief P20, 20.3), in tabs that each hold one task: the overview (settings,
- * import, the week), the learning outcomes, lessons and tests, the check (matrix, findings,
- * review team) and documents and sharing. The tab lives in the URL (`?tab=`).
+ * One course (brief P20, 20.3) in three tabs (design routes, step 2, BESLUIT-2026-11-30-1): the
+ * design on one page (how to start, the progress, the learning outcomes beside the lessons and
+ * tests per week as cards), the check (improvements, matrix, findings, review team), and the
+ * settings and sharing a teacher rarely needs. The tab lives in the URL (`?tab=`).
  */
 export default function CoursePage({ loaderData }: Route.ComponentProps) {
   const t = useT();
@@ -267,12 +268,18 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
           })}
         </p>
       )}
-      <p className="mt-2 text-sm">
+      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
         <Link
           to="/help/courses"
           className="font-medium text-violet-700 underline underline-offset-2"
         >
           {c.help}
+        </Link>
+        <Link
+          to="/help/course-design"
+          className="font-medium text-violet-700 underline underline-offset-2"
+        >
+          {c.helpDesign}
         </Link>
       </p>
 
@@ -281,7 +288,7 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
       </div>
 
       <div className="mt-6 space-y-10">
-        {tab === "overview" && (
+        {tab === "design" && (
           <>
             {isEmptyCourse(data) && (
               <CourseStart
@@ -308,18 +315,26 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
               />
             )}
             <CourseProgress courseId={course.id} progress={courseProgress(data, findings)} />
-            <CourseSettings
-              courseId={course.id}
-              name={course.name}
-              contextProfileId={course.contextProfileId}
-              ec={data.ec}
-              startDate={data.startDate}
-              hours={plannedHours(data)}
-              profiles={profiles}
-              isOwner={isOwner}
-            />
-            <CourseSchedule schedule={data.schedule} />
-            <DisciplinesSection data={data} />
+            <div className="grid gap-10 xl:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] xl:items-start">
+              <div className="grid gap-6">
+                <OutcomesSection
+                  data={data}
+                  pack={pack}
+                  courseId={course.id}
+                  tools={tools.outcome}
+                />
+                <DesignBalance balance={designBalance(data)} />
+              </div>
+              <ActivitiesSection
+                data={data}
+                courseId={course.id}
+                tools={tools}
+                work={linkedWork}
+                weekDates={weekDates}
+                currentWeek={currentWeek}
+                ai={lessonMethods}
+              />
+            </div>
             <CourseImport
               courseName={course.name}
               startOpen={data.outcomes.length === 0}
@@ -327,29 +342,6 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
               notes={aiNotes("import-extract")}
               {...round}
             />
-            <CourseWeekView
-              courseId={course.id}
-              data={data}
-              tools={tools}
-              work={linkedWork}
-              weekDates={weekDates}
-              currentWeek={currentWeek}
-            />
-            {members?.myRole !== "editor" && <CourseCopy name={course.name} data={data} />}
-          </>
-        )}
-        {tab === "outcomes" && (
-          <OutcomesSection data={data} pack={pack} courseId={course.id} tools={tools.outcome} />
-        )}
-        {tab === "plan" && (
-          <>
-            <ActivitiesSection
-              data={data}
-              weekDates={weekDates}
-              work={linkedWork}
-              ai={lessonMethods}
-            />
-            <AssessmentsSection courseId={course.id} data={data} weekDates={weekDates} />
           </>
         )}
         {tab === "check" && (
@@ -379,14 +371,25 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
             )}
           </>
         )}
-        {tab === "documents" && (
+        {tab === "settings" && (
           <>
+            <CourseSettings
+              courseId={course.id}
+              name={course.name}
+              contextProfileId={course.contextProfileId}
+              data={data}
+              profiles={profiles}
+              isOwner={isOwner}
+            />
+            <CourseSchedule schedule={data.schedule} />
+            <DisciplinesSection data={data} />
             <ModuleGuideSection courseId={course.id} data={data} />
             <CourseEvidence data={data} dossiers={dossiers} />
             <LinkedWorkSection work={linkedWork} data={data} />
             <CourseProgrammes {...programmes} />
             <ShareWithTeam {...sharing} />
             {members && <CourseMembers {...members} />}
+            {members?.myRole !== "editor" && <CourseCopy name={course.name} data={data} />}
           </>
         )}
       </div>

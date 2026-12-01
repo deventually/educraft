@@ -28,14 +28,13 @@ describe("Lesson goal (optional, one sentence)", () => {
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
-  it("shows a lesson's goal and fills it in when editing", async () => {
+  it("shows a lesson's goal on its card, to type in where it stands", async () => {
     const d = alignedCourse();
     d.activities[0] = { ...d.activities[0]!, goal: "Je kunt een ERD lezen." };
     const { container } = renderSection(d);
-    const region = screen.getByRole("region", { name: "Onderwijsactiviteiten" });
-    expect(within(region).getByText("Je kunt een ERD lezen.")).toBeVisible();
+    const region = screen.getByRole("region", { name: "Lessen en toetsen per week" });
     const goals = within(region).getAllByLabelText("Lesdoel");
-    // One per existing activity, plus the form for a new one.
+    // One per card, plus the form for a new one.
     expect(goals).toHaveLength(3);
     expect(goals[0]).toHaveValue("Je kunt een ERD lezen.");
     expect(goals[2]).toHaveValue("");
@@ -44,7 +43,7 @@ describe("Lesson goal (optional, one sentence)", () => {
 });
 
 describe("Work kept at a lesson", () => {
-  it("shows the work made for a lesson at that lesson, with where to open it", async () => {
+  it("shows the work made for a lesson on its card, under Materiaal, with where to open it", async () => {
     const d = alignedCourse();
     const [first, second] = d.activities;
     const work = [
@@ -61,6 +60,7 @@ describe("Work kept at a lesson", () => {
     ]);
     const { container } = render(<Stub initialEntries={["/"]} />);
     const lesson = container.querySelector(`#item-${first!.id}`) as HTMLElement;
+    expect(within(lesson).getByText("Materiaal")).toBeVisible();
     expect(within(lesson).getByText(/Les voorbereiden/)).toBeVisible();
     expect(within(lesson).getByRole("link", { name: "Bekijk in Eerder gemaakt" })).toHaveAttribute(
       "href",

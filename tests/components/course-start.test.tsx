@@ -62,7 +62,7 @@ describe("CourseStart", () => {
     ).toBe("#course-import");
     expect(
       within(section).getByRole("link", { name: "Naar leeruitkomsten" }).getAttribute("href"),
-    ).toBe("/courses/c1?tab=outcomes");
+    ).toBe("/courses/c1#course-outcomes");
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
@@ -81,6 +81,18 @@ describe("CourseStart", () => {
       "design-outcomes",
     );
     await expectAiCallId(submit);
+  });
+
+  it("opens the design form when the course already has its story (told on Start)", () => {
+    renderStart({ data: { ...emptyCourseData(), description: "Databases 1, drie weken." } });
+    const description = screen.getByLabelText("Waar gaat de cursus over?");
+    expect(description.closest("details")?.open).toBe(true);
+  });
+
+  it("keeps the design form closed for a course without a story", () => {
+    renderStart();
+    const description = screen.getByLabelText("Waar gaat de cursus over?");
+    expect(description.closest("details")?.open).toBe(false);
   });
 
   it("leaves out the design choice when the wizard is switched off", () => {

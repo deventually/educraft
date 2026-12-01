@@ -62,6 +62,7 @@ export const defenseReview: Tool = {
   defaultModel: DEFAULT_MODEL,
   defaultMaxTokens: 4096,
   defaultTemperature: 0.3, // Grading tool: grading-mode default.
+  courseActions: ["assessment"],
   enabled: true,
   phase: 1,
   inputs: [

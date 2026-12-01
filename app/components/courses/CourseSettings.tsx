@@ -1,29 +1,28 @@
 import { useId } from "react";
 import { Form } from "react-router";
 import { COURSE_LIMITS } from "~/lib/courses/schema";
-import { HOURS_PER_EC } from "~/lib/courses/types";
+import { type CourseData, HOURS_PER_EC } from "~/lib/courses/types";
+import { plannedHours } from "./FindingsList";
+import { SizeChoice } from "./SizeChoice";
 import { Button, Card, Input, Label, Select } from "~/components/ui";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
 import { NumberField } from "./fields";
 
-/** The course's own details (name, context, EC, start date), on the overview tab. */
+/** The course's own details (name, context, EC, start date, size), under settings. */
 export function CourseSettings({
   courseId,
   name,
   contextProfileId,
-  ec,
-  startDate,
-  hours,
+  data,
   profiles,
   isOwner,
 }: {
   courseId: string;
   name: string;
   contextProfileId: string | null;
-  ec?: number;
-  startDate?: string;
-  hours: number;
+  /** Its EC, start date, size and planned hours. */
+  data: CourseData;
   profiles: { id: string; name: string }[];
   /** Only the owner chooses the context profile; it is theirs. */
   isOwner: boolean;
@@ -31,6 +30,8 @@ export function CourseSettings({
   const t = useT();
   const c = t.courses;
   const id = useId();
+  const { ec, startDate } = data;
+  const hours = plannedHours(data);
   return (
     <section id="course-settings" aria-labelledby={id} className="scroll-mt-20">
       <h2 id={id} className="text-lg font-medium text-slate-900">
@@ -108,6 +109,7 @@ export function CourseSettings({
               </p>
             )}
           </div>
+          <SizeChoice legend={c.size.settings} value={data.size} />
           {ec !== undefined && (
             <p className="text-sm text-slate-600">
               {fmt(c.settings.planned, { hours, budget: ec * HOURS_PER_EC })}

@@ -46,10 +46,10 @@ export const courseDesign = {
   },
   later: "Later",
   laterHelp:
-    "Dit voorstel laat je liggen. De stap blijft hier op Overzicht staan, en je kunt hem altijd opnieuw starten.",
+    "Dit voorstel laat je liggen. De stap blijft hier op Ontwerp staan, en je kunt hem altijd opnieuw starten.",
   lessons: {
     added:
-      "{n} lessen en opdrachten toegevoegd. Je vindt ze bij Lessen en toetsen; vanuit elke les helpt Les voorbereiden verder.",
+      "{n} lessen en opdrachten toegevoegd. Je vindt ze per week op Ontwerp; vanuit elke les helpt Les voorbereiden verder.",
     apply: "Lessen toevoegen",
     errors: {
       failed:
