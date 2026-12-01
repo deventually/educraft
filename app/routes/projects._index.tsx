@@ -23,6 +23,8 @@ import { useT } from "~/lib/i18n/useT";
 import { todayIn } from "~/lib/calendar/weeks";
 import { groupVersions, workKindOf } from "~/lib/work/library";
 import { getTimeZone } from "~/server/repositories/settings.server";
+import { listWorkTitles, setWorkTitle } from "~/server/repositories/workTitles.server";
+import { getMessages } from "~/lib/i18n";
 import { HelpLink } from "~/components/HelpLink";
 
 export async function action({ request }: Route.ActionArgs) {
@@ -37,7 +39,19 @@ export async function action({ request }: Route.ActionArgs) {
   if (fd.get("intent") === "deleteEntry") {
     // A piece of work with all its versions; only the caller's own (in the repository).
     await deleteGenerationEntry(user.id, String(fd.get("id") ?? ""));
+    await setWorkTitle(user.id, String(fd.get("id") ?? ""), "");
     return { ok: true, intent: "delete" };
+  }
+  if (fd.get("intent") === "rename") {
+    // A title of the teacher's own, for every version of the work; empty = the chosen one.
+    const named = await setWorkTitle(
+      user.id,
+      String(fd.get("id") ?? ""),
+      String(fd.get("title") ?? ""),
+    );
+    return named
+      ? { ok: true, intent: "rename" }
+      : { ok: false, error: getMessages(getLocale(request)).projects.renameRefused };
   }
   if (fd.get("intent") === "addToDossier") {
     // "Voeg toe aan dossier" (P25, 25.3): the output becomes unlinked evidence;
@@ -54,7 +68,11 @@ export async function action({ request }: Route.ActionArgs) {
 
 export async function loader({ request }: Route.LoaderArgs) {
   const user = await requireUser(request);
-  const [links, timeZone] = await Promise.all([loadCourseLinks(user.id), getTimeZone()]);
+  const [links, timeZone, titles] = await Promise.all([
+    loadCourseLinks(user.id),
+    getTimeZone(),
+    listWorkTitles(user.id),
+  ]);
   const rows = await listGenerations(user.id, 100);
   // Going on in the tool: only where the tool still exists and is on for this teacher.
   const available = new Map<string, boolean>();
@@ -73,7 +91,9 @@ export async function loader({ request }: Route.LoaderArgs) {
         id: g.id,
         toolSlug: g.toolSlug,
         toolName: tool?.name ?? g.toolSlug,
-        label: workLabel(tool?.inputs ?? [], parseInput(g.inputJson), g.outputMarkdown),
+        label:
+          titles[entryId] ??
+          workLabel(tool?.inputs ?? [], parseInput(g.inputJson), g.outputMarkdown),
         kind: workKindOf(tool),
         resumable: available.get(g.toolSlug) ?? false,
         stageId: g.stageId,
@@ -115,7 +135,9 @@ export default function Projects({ loaderData }: Route.ComponentProps) {
               ? t.courses.links.toastLinked
               : d.intent === "unlinkCourse"
                 ? t.courses.links.toastUnlinked
-                : t.projects.toastDeleted,
+                : d.intent === "rename"
+                  ? t.projects.toastRenamed
+                  : t.projects.toastDeleted,
       };
     },
   });

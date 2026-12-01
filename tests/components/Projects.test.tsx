@@ -25,6 +25,8 @@ const gen = {
 
 type Gen = typeof gen & {
   label?: string;
+  entryId?: string;
+  earlier?: { id: string; createdAt: Date }[];
   courseLinks?: { courseId: string; courseName: string; itemTitle: string | null }[];
 };
 type Target = { courseId: string; courseName: string; items: { id: string; title: string }[] };
@@ -265,6 +267,26 @@ describe("Mijn werk — versies", () => {
     renderProjects([gen]);
     expect(rows()[0]).not.toHaveTextContent(/versies/);
     expect(within(preview()).queryByText(/Eerdere versies/)).toBeNull();
+  });
+});
+
+describe("Mijn werk — een eigen titel", () => {
+  it("lets the teacher give the work a title of their own", async () => {
+    const user = userEvent.setup();
+    const { container } = renderProjects([{ ...gen, label: "Lesplan SQL-joins", entryId: gen.id }]);
+    await user.click(within(preview()).getByRole("button", { name: "Wijzig titel" }));
+    const field = within(preview()).getByRole("textbox", { name: "Titel" });
+    expect(field).toHaveValue("Lesplan SQL-joins");
+    expect(field).toHaveFocus();
+    expect(field).toHaveAccessibleDescription("Leeg laten: LimeOnIt kiest de titel.");
+    expect(within(preview()).getByRole("button", { name: "Bewaar titel" })).toHaveAttribute(
+      "type",
+      "submit",
+    );
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+    await user.click(within(preview()).getByRole("button", { name: "Annuleer" }));
+    expect(within(preview()).queryByRole("textbox", { name: "Titel" })).toBeNull();
+    expect(within(preview()).getByRole("button", { name: "Wijzig titel" })).toHaveFocus();
   });
 });
 

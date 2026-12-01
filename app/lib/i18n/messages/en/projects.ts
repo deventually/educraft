@@ -1,6 +1,7 @@
 import type { Messages } from "../nl";
 
 export const projects: Messages["projects"] = {
+  cancel: "Cancel",
   delete: "Delete",
   deleteBody: "This result will be permanently deleted.",
   deleteEntryBody: "This work and all {n} versions will be permanently deleted.",
@@ -32,14 +33,20 @@ export const projects: Messages["projects"] = {
     thisWeek: "This week",
     today: "Today",
   },
+  rename: "Edit title",
+  renameRefused: "This title could not be saved.",
   resume: "Continue in the tool",
   resumeVersion: "Continue from version {n}",
+  saveTitle: "Save title",
   searchLabel: "Search your work",
   searchPlaceholder: "Search by title, tool or course",
   showAll: "Show all",
   shown: "{shown} of {total} shown",
   subtitle: "Everything you make with a tool shows up here by itself.",
+  titleHint: "Leave empty: LimeOnIt chooses the title.",
+  titleLabel: "Title",
   toastDeleted: "Result deleted.",
+  toastRenamed: "Title changed.",
   version: "Version {n}",
   versionLatest: "Version {n}, the newest",
   versions: "{n} versions",

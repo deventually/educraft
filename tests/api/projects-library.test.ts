@@ -90,4 +90,26 @@ describe("/projects — versions of one piece of work", () => {
     expect(await projects.action({ request } as never)).toMatchObject({ ok: true });
     expect((await loaded()).generations).toEqual([]);
   });
+
+  it("shows the title the teacher gave the work, for all its versions", async () => {
+    await signInAs({ id: "ver-a", name: "A" });
+    const first = await save();
+    await save(first.id);
+    const post = (fields: Record<string, string>) =>
+      projects.action({
+        request: signedRequest("http://localhost/projects", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded", Cookie: "lang=nl" },
+          body: new URLSearchParams(fields).toString(),
+        }),
+      } as never);
+    expect(await post({ intent: "rename", id: first.id, title: "SQL-joins, klas 2B" })).toEqual({
+      ok: true,
+      intent: "rename",
+    });
+    const [work] = (await loaded()).generations as unknown as { label: string }[];
+    expect(work?.label).toBe("SQL-joins, klas 2B");
+    // Not on someone else's work.
+    expect(await post({ intent: "rename", id: "nope", title: "x" })).toMatchObject({ ok: false });
+  });
 });

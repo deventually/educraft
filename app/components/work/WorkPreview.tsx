@@ -11,6 +11,7 @@ import { fmt } from "~/lib/i18n/format";
 import { useLocale, useT } from "~/lib/i18n/useT";
 import type { WorkItem, WorkTargets } from "./types";
 import { longWhen } from "./when";
+import { WorkTitle } from "./WorkTitle";
 import { WorkVersions } from "./WorkVersions";
 
 interface Props extends WorkTargets {
@@ -47,14 +48,7 @@ export function WorkPreview({
     >
       <div className="flex flex-col gap-2">
         <p className="text-xs font-semibold tracking-[0.08em] text-slate-500 uppercase">{tool}</p>
-        <h2
-          id={headingId}
-          ref={headingRef}
-          tabIndex={-1}
-          className="font-display text-[1.4rem] leading-tight font-semibold tracking-tight break-words text-slate-900 focus:outline-none"
-        >
-          {title}
-        </h2>
+        <WorkTitle id={headingId} headingRef={headingRef} title={title} entryId={item.entryId} />
         <div className="flex flex-wrap gap-1.5">
           <Badge>{longWhen(item.createdAt, locale, timeZone)}</Badge>
           {versions > 1 && (

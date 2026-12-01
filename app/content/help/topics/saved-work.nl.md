@@ -4,7 +4,7 @@ Alles wat je met de tools maakt, wordt vanzelf bewaard onder **Mijn werk**. Je v
 
 ## Terugvinden
 
-Het nieuwste staat bovenaan, in groepen: **Vandaag**, **Deze week**, **Vorige week** en **Eerder**. Elk resultaat heeft als titel een stukje van wat je zelf invulde, zoals je vak of leerdoel, met daaronder de naam van de tool en de cursus waaraan het gekoppeld is. Zo hou je drie resultaten van dezelfde tool uit elkaar. Vulde je niets in, dan staat er de eerste kop van het resultaat, of de naam van de tool.
+Het nieuwste staat bovenaan, in groepen: **Vandaag**, **Deze week**, **Vorige week** en **Eerder**. Elk resultaat heeft als titel een stukje van wat je zelf invulde, zoals je vak of leerdoel, met daaronder de naam van de tool en de cursus waaraan het gekoppeld is. Zo hou je drie resultaten van dezelfde tool uit elkaar. Velden die LimeOnIt vooraf invult, zoals je vakgebied, tellen pas daarna mee. Vulde je niets in, dan staat er de eerste kop van het resultaat, of de naam van de tool. Zegt de titel niet genoeg, kies dan het potlood naast de titel (**Wijzig titel**) en geef het werk een eigen titel; die geldt voor alle versies. Laat je het veld leeg, dan kiest LimeOnIt weer.
 
 - **Zoeken:** typ een woord uit de titel, de naam van de tool of de naam van een cursus.
 - **Toon:** kies wat je wilt zien: alles, lessen en opdrachten, toetsen en rubrics, beoordelingen of gesprekken.

@@ -28,6 +28,8 @@ describe("help follows the menu", () => {
     expect(topic("saved-work", "nl")).toContain("**Eerdere versies**");
     expect(topic("saved-work", "en")).toContain("**Continue in the tool**");
     expect(topic("saved-work", "en")).toContain("**Earlier versions**");
+    expect(topic("saved-work", "nl")).toContain("**Wijzig titel**");
+    expect(topic("saved-work", "en")).toContain("**Edit title**");
   });
 
   it("calls the saved work 'Mijn werk' everywhere in the help", () => {

@@ -4,3 +4,7 @@
   hetzelfde werk, geen apart werk. Eerdere versies staan dichtgeklapt onder het werk: vanaf elke
   versie kun je verder, en je kunt één versie of het hele werk verwijderen. Een gesprek dat je
   voortzet, blijft één gesprek.
+- **Herkenbare titels in Mijn werk:** de titel komt nu eerst uit wat je zelf typte, niet uit
+  velden die LimeOnIt vooraf invult (zoals je vakgebied), zodat werk van dezelfde tool niet meer
+  dezelfde titel krijgt. Met het potlood naast de titel geef je het werk een eigen titel, voor
+  alle versies.

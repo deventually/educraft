@@ -4,7 +4,7 @@ Everything you make with the tools is saved automatically under **My work**. You
 
 ## Finding it again
 
-The newest is at the top, in groups: **Today**, **This week**, **Last week** and **Earlier**. Each result is titled with a bit of what you filled in yourself, such as your subject or learning goal, with the tool's name and the course it is linked to below it. That keeps three results of the same tool apart. If you filled nothing in, you see the result's first heading, or the tool's name.
+The newest is at the top, in groups: **Today**, **This week**, **Last week** and **Earlier**. Each result is titled with a bit of what you filled in yourself, such as your subject or learning goal, with the tool's name and the course it is linked to below it. That keeps three results of the same tool apart. Fields LimeOnIt fills in for you, such as your discipline, only count after those. If you filled nothing in, you see the result's first heading, or the tool's name. If the title does not say enough, choose the pencil next to it (**Edit title**) and give the work a title of your own; it holds for all versions. Leave the field empty and LimeOnIt chooses again.
 
 - **Search:** type a word from the title, the tool's name or a course's name.
 - **Show:** choose what you want to see: all, lessons and assignments, tests and rubrics, assessments or conversations.
