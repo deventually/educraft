@@ -16,10 +16,9 @@ test("the write tab grills the whole dossier, by keyboard", async ({ page }) => 
   await page.goto("/portfolio");
   await page.getByRole("link", { name: E2E_GRILL_DOSSIER }).first().click();
   await page.waitForURL(/\/portfolio\/[^/?]+$/);
-  await page
-    .getByRole("navigation", { name: "Onderdelen van je dossier" })
-    .getByRole("link", { name: "Schrijven" })
-    .click();
+  // Grill me over the whole dossier sits under More (BDB/BKE step 3).
+  await page.getByText("Meer: alles wat je zelden nodig hebt").click();
+  await page.getByRole("link", { name: "Grill me over het hele dossier" }).click();
   await page.waitForURL(/\?tab=write$/);
 
   const grill = page.getByRole("region", { name: "Grill me over het hele dossier" });

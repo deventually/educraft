@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  DOSSIER_NAV_TABS,
   DOSSIER_TABS,
   OUTCOME_TABS,
   dossierHref,
@@ -10,7 +11,9 @@ import {
 
 describe("dossier and outcome tabs", () => {
   it("names the tabs in order", () => {
-    expect(DOSSIER_TABS).toEqual(["overview", "write", "finish"]);
+    expect(DOSSIER_TABS).toEqual(["overview", "finish", "write"]);
+    // Grill me over the whole dossier keeps its address, but sits under More, not in the tabs.
+    expect(DOSSIER_NAV_TABS).toEqual(["overview", "finish"]);
     expect(OUTCOME_TABS).toEqual(["overview", "evidence"]);
   });
 

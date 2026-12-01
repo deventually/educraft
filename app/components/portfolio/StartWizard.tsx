@@ -6,7 +6,7 @@ import { fmtDate } from "~/lib/portfolio/format";
 import { LIMITS } from "~/lib/portfolio/schema";
 import { DEFAULT_HOURS_PER_DAY } from "~/lib/portfolio/plan";
 import { START_STEPS, type StartStep, startHref } from "~/lib/portfolio/start";
-import { TRACKS, type Track } from "~/lib/portfolio/types";
+import { type DossierData, type Framework, TRACKS, type Track } from "~/lib/portfolio/types";
 import { cn } from "~/lib/utils";
 import { Button, Card, HelpText, Input, Label } from "~/components/ui";
 
@@ -115,36 +115,136 @@ export function TrackStep({ tracks, institution }: { tracks: Track[]; institutio
   );
 }
 
-/** Step 2, after the framework is in: what was found, and where to check and confirm it. */
+/**
+ * Step 2, after the framework is in: what was found, only the criteria that are not word for word
+ * in the form (each with a link to check it), the rest one fold away, and the confirm button.
+ */
 export function FrameworkSummary({
   dossierId,
-  outcomes,
-  criteria,
+  framework,
   confirmed,
 }: {
   dossierId: string;
-  outcomes: number;
-  criteria: number;
+  framework: Pick<Framework, "outcomes" | "provisional">;
   confirmed: boolean;
 }) {
   const t = useT();
   const ts = t.portfolioStart.framework;
+  const base = `/portfolio/${encodeURIComponent(dossierId)}/framework`;
+  const all = framework.outcomes.flatMap((o) =>
+    o.criteria.map((c, i) => ({
+      ...c,
+      label: fmt(ts.criterion, { outcome: o.code || o.title, n: i + 1 }),
+    })),
+  );
+  const doubt = all.filter((c) => c.unverified);
+  const rest = all.filter((c) => !c.unverified);
+  const literal = rest.length === 1 ? ts.checkOne : ts.check;
   return (
     <Card className="mt-6 p-5">
       <h2 className="text-lg font-medium text-slate-900">{ts.title}</h2>
-      <p className="mt-1 text-sm text-slate-700">{fmt(ts.found, { outcomes, criteria })}</p>
       <p className="mt-1 text-sm text-slate-700">
+        {fmt(ts.found, { outcomes: framework.outcomes.length, criteria: all.length })}
+      </p>
+      {!framework.provisional && (
+        <p className="mt-1 text-sm text-slate-700">
+          {doubt.length === 0 ? ts.allVerbatim : fmt(literal, { n: rest.length, m: doubt.length })}
+        </p>
+      )}
+      {doubt.length > 0 && (
+        <ul aria-label={ts.checkLabel} className="mt-2 space-y-2">
+          {doubt.map((c) => (
+            <li
+              key={c.id}
+              className="flex flex-wrap items-start justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-3 py-2 text-sm"
+            >
+              <span className="min-w-0 text-slate-800">
+                <span className="font-medium">{c.label}:</span> {c.text}
+              </span>
+              <Link
+                to={`${base}#c-${c.id}-text`}
+                aria-label={`${ts.checkLink}: ${c.label}`}
+                className={linkClass}
+              >
+                {ts.checkLink}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      )}
+      {rest.length > 0 && (
+        <details className="mt-3">
+          <summary className="cursor-pointer text-sm font-medium text-slate-800">
+            {fmt(ts.others, { n: rest.length })}
+          </summary>
+          <ul className="mt-2 space-y-1 text-sm text-slate-700">
+            {rest.map((c) => (
+              <li key={c.id}>
+                <span className="font-medium">{c.label}:</span> {c.text}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+      <p className="mt-3 text-sm text-slate-700">
         {confirmed ? ts.confirmed : t.portfolio.frameworkNotConfirmed}{" "}
-        <Link to={`/portfolio/${encodeURIComponent(dossierId)}/framework`} className={linkClass}>
+        <Link to={base} className={linkClass}>
           {ts.review}
         </Link>
       </p>
-      {!confirmed && criteria > 0 && (
+      {!confirmed && all.length > 0 && (
         <Form method="post" className="mt-3">
           <input type="hidden" name="intent" value="confirm" />
           <Button type="submit">{t.portfolio.framework.confirm}</Button>
         </Form>
       )}
+    </Card>
+  );
+}
+
+/** Step 3: write yourself with the coach reading along, or let it make a first draft. */
+export function ModeStep({ coachMode }: { coachMode: DossierData["coachMode"] }) {
+  const ts = useT().portfolioStart.mode;
+  const options = [
+    ["coach", ts.coach, ts.coachHint],
+    ["draft", ts.draft, ts.draftHint],
+  ] as const;
+  return (
+    <Card className="mt-6 p-5">
+      <Form method="post" className="grid gap-4">
+        <input type="hidden" name="intent" value="coachMode" />
+        <fieldset aria-describedby="start-mode-intro">
+          <legend className="text-lg font-medium text-slate-900">{ts.title}</legend>
+          <p id="start-mode-intro" className="mt-1 text-sm text-slate-600">
+            {ts.intro}
+          </p>
+          <div className="mt-3 grid gap-2">
+            {options.map(([value, label, hint]) => (
+              <label
+                key={value}
+                className="flex items-start gap-3 rounded-xl border border-slate-200 p-3 text-sm has-[:checked]:border-violet-600 has-[:checked]:bg-violet-50"
+              >
+                <input
+                  type="radio"
+                  name="mode"
+                  value={value}
+                  defaultChecked={coachMode === value}
+                  className="mt-1"
+                />
+                <span>
+                  <span className="block font-medium text-slate-900">{label}</span>
+                  <span className="block text-slate-600">{hint}</span>
+                </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+        <div>
+          <Button type="submit" variant="secondary">
+            {ts.save}
+          </Button>
+        </div>
+      </Form>
     </Card>
   );
 }

@@ -15,6 +15,9 @@ const KIND_HINTS: Record<EvidenceKind, RegExp> = {
   other: /$^/,
 };
 
+/** The line asks for feedback from someone else (a mentor, students, a colleague). */
+export const asksFeedback = (line: string) => KIND_HINTS.feedback.test(line);
+
 type ItemRef = Pick<EvidenceItem, "id" | "title">;
 
 export interface RequirementState {

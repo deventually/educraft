@@ -20,7 +20,7 @@ export const portfolioBatch = {
   folderLabel: "Or choose a folder",
   frameworkLink: "To your framework",
   intro:
-    "Choose all your evidence at once, for example a folder with a subfolder per learning outcome. LimeOnIt proposes for each file the learning outcome, the kind, the criteria and the line of the required evidence. You confirm everything in one list.",
+    "Put down everything you have, in one go, even a whole folder with a subfolder per learning outcome. LimeOnIt proposes for each file the learning outcome, the kind, the criteria and the line of the required evidence. You say in one list whether it is right.",
   kind: "Kind",
   line: "Required evidence",
   listHelp:
@@ -33,10 +33,28 @@ export const portfolioBatch = {
     "Confirm your framework first; then LimeOnIt can propose where your evidence belongs.",
   noLine: "No line",
   noOutcome: "No learning outcome yet",
-  open: "Add evidence in one go",
+  open: "Put them on the pile",
   openHint: "Do you have many files?",
   outcome: "Learning outcome",
   pending: "LimeOnIt is looking at your files…",
+  pile: {
+    ask: "Ask for it",
+    askLabel: "Ask for it: {line}",
+    copied: "The request is on your clipboard.",
+    copy: "Copy",
+    intro:
+      "What your form asks for as evidence and is not on the pile yet. Is it among your files already? Then put it down above and confirm the proposal. If your form asks for feedback from someone else, a request is ready for you.",
+    letter:
+      "Hello,\n\nFor my dossier I am asking you for feedback on {outcome}. Could you write down briefly, for each point below, what you saw me do? Where did it work, and where not yet?\n\n{criteria}\n\nWhat would you advise me to do differently?\n\nThank you!",
+    letterLabel: "Request for feedback on {outcome}",
+    letterNote:
+      "The points are the criteria from your form. Change the request where you like, then copy it.",
+    none: "Everything your form asks for is on the pile.",
+    sorted: "Sorted ({n} items)",
+    sortedOne: "Sorted (1 item)",
+    title: "What your form still asks for",
+    unsorted: "Not with a criterion yet",
+  },
   proposal: "Proposal",
   propose: "Propose where they belong",
   proposed: "The proposals are ready. Tick what is right.",
@@ -45,7 +63,7 @@ export const portfolioBatch = {
   roomOne: "1 more piece fits in your dossier.",
   skipped: "Skipped, not PDF, Word or text: {names}",
   tickSure: "Tick the proposals without doubt",
-  title: "Add evidence in one go",
+  title: "The pile",
   titleLabel: "Title",
   tooMany: "You chose more than {n} files; the first {n} are in the list.",
   unreadable: "No text was read; LimeOnIt goes by the name only.",

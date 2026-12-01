@@ -32,12 +32,14 @@ export const portfolioVoice = {
     title: "Still needed as evidence",
   },
   spots: {
-    fill: "Fill in",
-    filled: "Filled in in your text. Save your text to keep it.",
-    fillLabel: "Fill in: {q}",
+    fill: "Put in my text",
+    filled: "Filled in in your text.",
+    fillLabel: "Put in my text: {q}",
+    generic: "what belongs here",
     intro:
-      "For each spot, fill in what really happened, in a few words. It goes in that place in your text.",
-    title: "Fill in open spots",
+      "Something here only you know. Click a yellow spot and fill in what really happened, in a few words.",
+    spot: "to add: {q}",
+    title: "Open spots in your text",
   },
   title: "Does this sound like you?",
 };

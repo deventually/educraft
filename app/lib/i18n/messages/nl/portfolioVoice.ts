@@ -32,12 +32,14 @@ export const portfolioVoice = {
     title: "Nog nodig als bewijs",
   },
   spots: {
-    fill: "Invullen",
-    filled: "Ingevuld in je tekst. Sla je tekst op om het te bewaren.",
-    fillLabel: "Invullen: {q}",
+    fill: "Zet in mijn tekst",
+    filled: "Ingevuld in je tekst.",
+    fillLabel: "Zet in mijn tekst: {q}",
+    generic: "wat hier hoort",
     intro:
-      "Vul per plek in wat er echt was, in een paar woorden. Het komt op die plek in je tekst.",
-    title: "Open plekken invullen",
+      "Hier staat nog iets wat alleen jij weet. Klik op een gele plek en vul in wat er echt was, in een paar woorden.",
+    spot: "aanvullen: {q}",
+    title: "Open plekken in je tekst",
   },
   title: "Klinkt dit als jij?",
 };

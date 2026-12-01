@@ -19,11 +19,11 @@ import { availableToolNames, loadSuggestions, modelDisplayName } from "~/server/
 import { OutcomeEvidence } from "~/components/portfolio/OutcomeEvidence";
 import { chapterHints, courseHint, criterionHints } from "~/lib/portfolio/toolHints";
 import { snapshotCourses } from "~/server/courseEvidence.server";
-import { anchorCourseFacts, anchorView } from "~/server/dossierAnchors.server";
+import { anchorCourseFacts, anchorCourses, anchorView } from "~/server/dossierAnchors.server";
 import { getLocale } from "~/lib/i18n/locale.server";
 import { CourseFacts } from "~/components/portfolio/CourseFacts";
-import { AnchorSummary } from "~/components/portfolio/AnchorForm";
-import { startHref } from "~/lib/portfolio/start";
+import { OutcomeAnchor } from "~/components/portfolio/AnchorForm";
+import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
 import { ProvisionalNotice } from "~/components/portfolio/ProvisionalNotice";
 import { criterionThreads } from "~/lib/portfolio/thread";
@@ -79,6 +79,9 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     snapshotCourses: await snapshotCourses(user.id, d),
     // What this outcome is about; tools for its criteria open on the anchor's course and item.
     anchor: await anchorView(user.id, d.anchors?.[outcome.id]),
+    // The question "what is this chapter about?" is asked here (BDB/BKE step 5).
+    anchorSaved: d.anchors?.[outcome.id] ?? null,
+    anchorCourses: await anchorCourses(user.id),
     // What that course already says: shown beside the chapter, sent along with guided writing.
     courseFacts: await anchorCourseFacts(user.id, d.anchors?.[outcome.id], getLocale(request)),
     suggestions: Object.fromEntries(
@@ -137,6 +140,11 @@ export default function PortfolioOutcome({ loaderData }: Route.ComponentProps) {
       if (!r.ok) return { variant: "error", message: r.error };
       if (r.intent.startsWith("guide"))
         return { variant: "success", message: guidedDone(r, t.portfolioGuided) };
+      if (r.intent === "anchors") {
+        const ta = t.portfolioStart.anchors;
+        const message = r.added ? fmt(ta.savedWithEvidence, { n: r.added }) : ta.saved;
+        return { variant: "success", message };
+      }
       const tr = t.portfolio.proofread;
       const done: Record<string, string> = {
         refreshCourseEvidence: t.portfolio.outcome.refreshed,
@@ -205,7 +213,15 @@ export default function PortfolioOutcome({ loaderData }: Route.ComponentProps) {
         />
       </div>
 
-      {tab === "overview" && <AnchorSummary view={anchor} changeHref={startHref(id, "anchors")} />}
+      {tab === "overview" && (
+        <OutcomeAnchor
+          view={anchor}
+          outcome={outcome}
+          anchor={loaderData.anchorSaved ?? undefined}
+          courses={loaderData.anchorCourses ?? []}
+          begun={chapter.trim().length > 0}
+        />
+      )}
       {tab === "overview" && (
         // The worksheet: the chapter, and beside it every criterion as the assessor reads it.
         <div className="mt-6 grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,26rem)] lg:items-start">
@@ -243,7 +259,11 @@ export default function PortfolioOutcome({ loaderData }: Route.ComponentProps) {
                 maxWords={maxWords}
                 focusAfter={actionData?.ok ? actionData.intent : undefined}
               >
-                <GuidedWriting sections={guided} draftMode={coachMode === "draft"} />
+                <GuidedWriting
+                  sections={guided}
+                  draftMode={coachMode === "draft"}
+                  course={courseFacts?.course}
+                />
               </ChapterEditor>
             </div>
             {proofread && <ProofreadPanel outcomeId={outcome.id} view={proofread} />}

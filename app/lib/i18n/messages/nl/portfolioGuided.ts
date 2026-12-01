@@ -1,12 +1,13 @@
 export const portfolioGuided = {
   answerHint: "Kort mag. Schrijf in je eigen woorden; je kunt ook inspreken en uittypen.",
-  ask: "Stel me vragen",
+  answers: "Je antwoorden",
   askAgain: "Andere vragen",
   askAgainLabel: "Andere vragen over {title}",
   askAll: "Stel alle vragen",
   askAllHint:
     "De coach bedenkt de vragen voor alle onderdelen in één keer. Je beantwoordt ze hier, op één scherm.",
-  askLabel: "Stel me vragen over {title}",
+  begin: "Begin met de vragen van de coach",
+  beginLabel: "Begin met de vragen van de coach: {title}",
   chapter: "Stel het hoofdstuk op",
   chapterDone: "{n} onderdelen staan in je hoofdstuk. Pas de tekst aan waar nodig.",
   chapterDoneOne: "1 onderdeel staat in je hoofdstuk. Pas de tekst aan waar nodig.",
@@ -15,12 +16,12 @@ export const portfolioGuided = {
   coachModeNote:
     "Schrijf je hoofdstuk zelf, met je antwoorden ernaast. Wil je er een alinea van laten maken, zet dat dan aan bij het dossier.",
   criterion: "Criterium {n}",
-  done: "De tekst staat onder de kop in je hoofdstuk. Pas hem aan waar nodig.",
-  draft: "Maak er een alinea van",
+  done: "De eerste versie staat onder de kop in je hoofdstuk. Pas hem aan waar nodig.",
+  draft: "Maak hier een eerste versie van",
   drafted: "Staat in je hoofdstuk.",
   draftHint:
-    "LimeOnIt schrijft alleen met jouw antwoorden en je gekoppelde bewijs. Wat ontbreekt, staat er als [aanvullen: …].",
-  draftLabel: "Maak er een alinea van: {title}",
+    "Een eerste versie gebruikt alleen jouw antwoorden en je bewijs. Wat ontbreekt, blijft een gele open plek.",
+  draftLabel: "Maak hier een eerste versie van: {title}",
   errors: {
     "all-drafted":
       "Alle onderdelen met antwoorden staan al in je hoofdstuk. Wil je er één opnieuw, gebruik dan de knop bij dat onderdeel.",
@@ -43,7 +44,11 @@ export const portfolioGuided = {
     "De coach loopt alle onderdelen langs: stelt de vragen die nog openstaan en vraagt door waar je antwoord vaag is. Druk na het antwoorden opnieuw, tot de coach niets meer vraagt.",
   grillNone: "Je antwoorden zijn concreet genoeg. Stel het hoofdstuk op.",
   intro:
-    "Per onderdeel stelt de coach twee tot vier vragen over je eigen praktijk. Vraag ze allemaal in één keer of per onderdeel, en beantwoord ze kort; je antwoorden worden bewaard met je hoofdstuk.",
+    "De coach vraagt, jij vertelt. Kort mag, in je eigen woorden; inspreken kan ook. Je antwoorden worden bewaard met je hoofdstuk.",
+  known: "Dit weet LimeOnIt al uit je bewijs en vraagt het dus niet: {list}.",
+  knownCourse:
+    "Dit weet LimeOnIt al uit je bewijs en uit je cursus {course}, en vraagt het dus niet: {list}.",
+  more: "Alle onderdelen tegelijk",
   partlyFailed: "Bij {n} van de onderdelen lukte het niet; gebruik daar de knop bij het onderdeel.",
   pendingChapter: "Het hoofdstuk wordt geschreven, onderdeel voor onderdeel…",
   pendingDraft: "De tekst wordt geschreven…",
@@ -53,5 +58,10 @@ export const portfolioGuided = {
   pendingQuestionsAll: "De vragen voor alle onderdelen worden bedacht…",
   questions: "De vragen staan bij het onderdeel. Beantwoord ze in je eigen woorden.",
   questionsAll: "De vragen staan bij elk onderdeel. Beantwoord ze in je eigen woorden.",
-  title: "Schrijf per onderdeel",
+  self: "Ik schrijf het zelf",
+  selfLabel: "Ik schrijf het zelf: {title}",
+  selfNote: "Je schrijft dit onderdeel zelf.",
+  title: "Vertel per onderdeel",
+  undoSelf: "Toch de vragen",
+  undoSelfLabel: "Toch de vragen: {title}",
 };

@@ -20,7 +20,7 @@ export const portfolioBatch = {
   folderLabel: "Of kies een map",
   frameworkLink: "Naar je kader",
   intro:
-    "Kies al je bewijs in één keer, bijvoorbeeld een map met een submap per leeruitkomst. LimeOnIt stelt per bestand de leeruitkomst, de soort, de criteria en de regel uit het verplicht bewijs voor. Jij bevestigt alles in één lijst.",
+    "Leg alles neer wat je hebt, in één keer, ook een hele map met een submap per leeruitkomst. LimeOnIt stelt per bestand de leeruitkomst, de soort, de criteria en de regel uit het verplicht bewijs voor. Jij zegt in één lijst of het klopt.",
   kind: "Soort",
   line: "Verplicht bewijs",
   listHelp:
@@ -32,10 +32,28 @@ export const portfolioBatch = {
   needsConfirm: "Bevestig eerst je kader; dan kan LimeOnIt voorstellen waar je bewijs hoort.",
   noLine: "Geen regel",
   noOutcome: "Nog geen leeruitkomst",
-  open: "Bewijs in één keer toevoegen",
+  open: "Leg ze op de stapel",
   openHint: "Heb je veel bestanden?",
   outcome: "Leeruitkomst",
   pending: "LimeOnIt bekijkt je bestanden…",
+  pile: {
+    ask: "Vraag erom",
+    askLabel: "Vraag erom: {line}",
+    copied: "Het verzoek staat op je klembord.",
+    copy: "Kopieer",
+    intro:
+      "Wat je formulier als bewijs vraagt en nog niet op de stapel ligt. Ligt het al tussen je bestanden? Leg het dan hierboven neer en bevestig het voorstel. Vraagt je formulier om feedback van een ander, dan staat er een verzoek klaar.",
+    letter:
+      "Hallo,\n\nVoor mijn dossier vraag ik je om feedback bij {outcome}. Wil je bij elk punt hieronder kort opschrijven wat je bij mij zag? Waar lukte het, en waar nog niet?\n\n{criteria}\n\nWat zou je mij aanraden om anders te doen?\n\nDank je wel!",
+    letterLabel: "Verzoek om feedback bij {outcome}",
+    letterNote:
+      "De punten zijn de criteria uit je formulier. Pas het verzoek aan waar je wilt, en kopieer het dan.",
+    none: "Alles wat je formulier vraagt, ligt op de stapel.",
+    sorted: "Ingedeeld ({n} stukken)",
+    sortedOne: "Ingedeeld (1 stuk)",
+    title: "Dit vraagt je formulier nog",
+    unsorted: "Nog bij geen criterium",
+  },
   proposal: "Voorstel",
   propose: "Stel voor waar ze horen",
   proposed: "De voorstellen staan klaar. Vink aan wat klopt.",
@@ -44,7 +62,7 @@ export const portfolioBatch = {
   roomOne: "Er past nog 1 stuk in je dossier.",
   skipped: "Overgeslagen, geen PDF, Word of tekst: {names}",
   tickSure: "Vink de voorstellen zonder twijfel aan",
-  title: "Bewijs in één keer toevoegen",
+  title: "De stapel",
   titleLabel: "Titel",
   tooMany: "Je koos meer dan {n} bestanden; de eerste {n} staan in de lijst.",
   unreadable: "Geen tekst gelezen; LimeOnIt gaat alleen uit van de naam.",

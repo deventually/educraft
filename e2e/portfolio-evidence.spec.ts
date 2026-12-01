@@ -22,8 +22,11 @@ test("adds several files as evidence in one list, by keyboard", async ({ page })
   await page.goto("/portfolio");
   await page.getByRole("link", { name: E2E_DOSSIER, exact: true }).first().click();
   await page.waitForURL(/\/portfolio\/[^/?]+$/);
-  await page.getByRole("link", { name: "Bewijs in één keer toevoegen" }).click();
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Bewijs in één keer toevoegen");
+  await page
+    .getByRole("region", { name: "De stapel", exact: true })
+    .getByRole("link", { name: "Naar de stapel" })
+    .click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("De stapel");
 
   await page.getByLabel("Namen van studenten om te vervangen (één per regel)").fill("Noor Jansen");
   await page

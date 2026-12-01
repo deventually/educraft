@@ -6,9 +6,10 @@ import { storageStateOf } from "./users";
 test.use({ storageState: storageStateOf("admin") });
 
 /**
- * Guided writing (BDB/BKE plan, step 6) on the worksheet: every part with its questions,
- * answer fields reachable by keyboard and labelled by their question, axe finds nothing, and
- * nothing scrolls sideways at 320px. The chapter saves itself, with the answer typed beside it.
+ * Telling per part on the worksheet (BDB/BKE step 2): every part with its questions, answer
+ * fields reachable by keyboard and labelled by their question, an empty part that begins with the
+ * coach's questions, the all-at-once buttons under one fold, axe finds nothing, and nothing
+ * scrolls sideways at 320px. The chapter saves itself, with the answer typed beside it.
  */
 test("the worksheet guides writing part by part, by keyboard", async ({ page }) => {
   const csp = watchCsp(page);
@@ -24,15 +25,19 @@ test("the worksheet guides writing part by part, by keyboard", async ({ page }) 
     facts.getByRole("link", { name: "Klopt iets niet meer? Pas het aan in Rekenen (e2e)" }),
   ).toBeVisible();
 
-  const guided = page.getByRole("region", { name: "Schrijf per onderdeel" });
+  const guided = page.getByRole("region", { name: "Vertel per onderdeel" });
   await expect(guided.getByRole("heading", { name: "Beginsituatie" })).toBeVisible();
   await expect(
-    guided.getByRole("button", { name: "Stel me vragen over Opbouw van de les" }),
+    guided.getByRole("button", {
+      name: "Begin met de vragen van de coach: Opbouw van de les",
+    }),
   ).toBeVisible();
   await expect(
-    guided.getByRole("button", { name: "Maak er een alinea van: Beginsituatie" }),
+    guided.getByRole("button", { name: "Maak hier een eerste versie van: Beginsituatie" }),
   ).toBeVisible();
-  // The whole chapter on one screen: every question at once, the whole chapter in one go.
+  // The whole chapter at once is one fold away: every question, Grill me, the whole chapter.
+  await expect(guided.getByRole("button", { name: "Stel alle vragen" })).toBeHidden();
+  await guided.getByText("Alle onderdelen tegelijk").click();
   await expect(guided.getByRole("button", { name: "Stel alle vragen" })).toBeVisible();
   await expect(guided.getByRole("button", { name: "Stel het hoofdstuk op" })).toBeVisible();
 

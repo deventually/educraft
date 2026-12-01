@@ -58,6 +58,41 @@ export function fillMarker(text: string, index: number, answer: string): string 
     .join("");
 }
 
+/** How much of the sentence around an open spot `spotContext` shows on each side. */
+const CONTEXT = 120;
+
+/**
+ * The `index`-th open spot (from 0) in the sentence around it, so the teacher sees where an
+ * answer goes: the text before it back to the start of its sentence or line, and after it to the
+ * end of its sentence or line, each clipped with "…". `null` when there is no such spot.
+ */
+export function spotContext(
+  text: string,
+  index: number,
+): { before: string; marker: string; after: string } | null {
+  const parts = splitOnMarkers(text);
+  let n = -1;
+  let at = 0;
+  for (const p of parts) {
+    if (p.marker && ++n === index) {
+      const head = text.slice(0, at);
+      const start = Math.max(head.search(/[^.!?\n]*$/u), 0);
+      const sentenceStart = head.slice(start).replace(/^\s+/u, "");
+      const tail = text.slice(at + p.text.length);
+      const end = /[.!?\n]/u.exec(tail);
+      const sentenceEnd = end ? tail.slice(0, end[0] === "\n" ? end.index : end.index + 1) : tail;
+      return {
+        before:
+          sentenceStart.length > CONTEXT ? `…${sentenceStart.slice(-CONTEXT)}` : sentenceStart,
+        marker: p.text,
+        after: sentenceEnd.length > CONTEXT ? `${sentenceEnd.slice(0, CONTEXT)}…` : sentenceEnd,
+      };
+    }
+    at += p.text.length;
+  }
+  return null;
+}
+
 export type OpenSpot =
   | { kind: "marker" | "empty"; where: "chapter"; outcomeId: string; text: string }
   | { kind: "marker" | "empty"; where: "evidence"; evidenceId: string; text: string }

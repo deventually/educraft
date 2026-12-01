@@ -1,39 +1,48 @@
 export const portfolioRoute = {
-  allDone: "Alles is klaar. Oefen je eindgesprek met een proefassessment, of lever je dossier in.",
-  goTo: "Naar {place}",
-  guide: "Uitleg bij deze stap in de handleiding",
+  finishCard: {
+    cta: "Bekijk wat nog moet",
+    intro: "Eén lijst met wat nog moet, je eindgesprek oefenen en je dossier downloaden.",
+    none: "Niets staat meer open.",
+    open: "{n} punten staan nog open.",
+    openOne: "1 punt staat nog open.",
+    title: "Inleveren",
+  },
   guideAnchors: {
     collect: "stap-2-verzamel-wat-je-al-hebt",
     finish: "stap-5-rond-af",
     framework: "stap-1-dossier-en-kader",
     write: "stap-4-schrijf-je-hoofdstukken",
   },
-  intro:
-    "Eerst het kader, dan elke leeruitkomst apart, dan afronden. Volg de volgende stap, of kies zelf een leeruitkomst om de diepte in te gaan.",
-  milestones: {
-    chapter: {
-      how: "Schrijf het hoofdstuk bij deze leeruitkomst. Begin bij wat je bewijs laat zien; de woordenteller loopt mee.",
-      status: "Hoofdstuk nog schrijven",
-      title: "Hoofdstuk",
-    },
-    evidence: {
-      how: "Voeg bewijs toe of koppel eerder werk, tot elk criterium minstens één bewijsstuk heeft. Mist er iets, dan noemt LimeOnIt bij het criterium een tool die helpt.",
-      status: "{done} van {total} bewijspunten klaar",
-      title: "Bewijs",
-    },
-    review: {
-      how: "Laat de coach je hoofdstuk beoordelen en werk het bij tot elk criterium aangetoond is. Zonder coach kan ook: dan beoordeel je zelf.",
-      status: "Coach: {done} van {total} aangetoond",
-      title: "Laten beoordelen",
-    },
-    shown: {
-      how: "Zet elk criterium op Aangetoond als je tekst en je bewijs het laten zien. Alleen jij beslist dat, de coach nooit.",
-      status: "{done} van {total} aangetoond",
-      title: "Aangetoond",
-    },
+  more: {
+    framework: "Kader van je hogeschool",
+    grill: "Grill me over het hele dossier",
+    guide: "Handleiding: alle stappen uitgelegd",
+    parts: "Eén leeruitkomst apart exporteren",
+    partsIntro: "Als je per leeruitkomst inlevert.",
+    planning: "Planning",
+    summary: "Meer: alles wat je zelden nodig hebt",
+    write: "Alle hoofdstukken tegelijk",
+    writeIntro: "Grill me over het hele dossier, en citaten uit feedback per criterium.",
   },
-  next: "Volgende stap: {step}",
-  practise: "Oefen je eindgesprek met een proefassessment",
+  outcomes: {
+    blocks: {
+      coach: "coach ziet het",
+      empty: "leeg",
+      mine: "jij vindt het aangetoond",
+      started: "bewijs of tekst",
+    },
+    legend: "Eén blokje per criterium:",
+    status: "{shown} van {total} aangetoond · {words} woorden",
+    title: "Je leeruitkomsten",
+  },
+  pile: {
+    count: "{n} stukken bewijs.",
+    countOne: "1 stuk bewijs.",
+    cta: "Naar de stapel",
+    intro:
+      "Alles wat je hebt op één plek. Je legt het neer, LimeOnIt stelt voor waar het bij hoort.",
+    title: "De stapel",
+  },
   required: {
     add: "Nieuw bewijs toevoegen",
     choose: "Kies een bewijsstuk",
@@ -48,31 +57,63 @@ export const portfolioRoute = {
     unlink: "Ontkoppel",
     unlinkLabel: "Ontkoppel {title}",
   },
-  stepDone: "Klaar",
-  steps: {
-    finish: {
-      how: "Laat het hele dossier beoordelen, los de punten van Klaar om in te leveren? op en download je dossier.",
-      status: "{n} punten blokkeren nog",
-      title: "Afronden",
-    },
-    framework: {
-      how: "Haal het kader uit het formulier van je hogeschool, controleer elk criterium en bevestig het.",
-      status: "Nog niet bevestigd",
-      title: "Kader",
-    },
-  },
-  stepsLabel: "Stappen van je dossier",
-  stepTodo: "Nog te doen",
-  summary: "{done} van {total} stappen klaar",
   tabs: {
     dossierLabel: "Onderdelen van je dossier",
     evidence: "Bewijs",
-    finish: "Afronden",
+    finish: "Inleveren",
     outcomeLabel: "Onderdelen van deze leeruitkomst",
-    overview: "Overzicht",
+    overview: "Je dossier",
     perCriterionTitle: "Bewijs per criterium",
     worksheet: "Werkblad",
-    write: "Schrijven",
+    write: "Grill me",
   },
-  title: "Voortgang",
+  today: {
+    eyebrow: "Vandaag · ongeveer {n} minuten",
+    items: {
+      begin: {
+        cta: "Begin",
+        title: "Begin aan {outcome}",
+        why: "Leg je bewijs op de stapel, of vertel de coach eerst wat je deed.",
+      },
+      finish: {
+        cta: "Naar Inleveren",
+        title: "Kijk wat er nog moet voor inleveren",
+        why: "Je vindt elk criterium aangetoond. Bij Inleveren zie je alleen wat nog open staat.",
+      },
+      framework: {
+        cta: "Naar je kader",
+        title: "Bevestig je kader",
+        why: "Het formulier van je hogeschool is de maat voor alles wat de coach zegt. Loop de criteria na en bevestig ze.",
+      },
+      read: {
+        cta: "Naar {outcome}",
+        title: "Laat de coach meelezen",
+        why: "De coach las je tekst van {outcome} nog niet.",
+      },
+      required: {
+        cta: "Naar de stapel",
+        title: "Leg op de stapel: {detail}",
+        why: "Je formulier vraagt erom bij {outcome} en het ligt er nog niet.",
+      },
+      spots: {
+        cta: "Naar je tekst",
+        title: "Vul {n} open plekken in",
+        titleOne: "Vul 1 open plek in",
+        why: "In je tekst van {outcome} staat nog iets wat alleen jij weet. Klik op de gele plek en vul het in.",
+      },
+      tick: {
+        cta: "Naar {outcome}",
+        title: "Geef je eigen oordeel bij {n} criteria",
+        titleOne: "Geef je eigen oordeel bij 1 criterium",
+        why: "De coach vindt ze aangetoond in {outcome}. Alleen jij zet het vinkje.",
+      },
+      write: {
+        cta: "Ga verder",
+        title: "Schrijf verder aan {outcome}",
+        why: "De coach heeft vragen bij de onderdelen die nog leeg zijn. Kort antwoorden mag.",
+      },
+    },
+    minutes: "{n} min",
+    others: "Liever iets anders doen?",
+  },
 };

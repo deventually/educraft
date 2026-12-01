@@ -1,4 +1,5 @@
-import { Form, Link } from "react-router";
+import { useEffect, useRef } from "react";
+import { Form, Link, useActionData } from "react-router";
 import { useT } from "~/lib/i18n/useT";
 import { fmt } from "~/lib/i18n/format";
 import {
@@ -11,7 +12,7 @@ import {
 import { outcomeLabel } from "~/lib/portfolio/format";
 import { LIMITS } from "~/lib/portfolio/schema";
 import type { Anchor, Outcome } from "~/lib/portfolio/types";
-import { Button, Card, HelpText, Label, Select, Textarea } from "~/components/ui";
+import { Button, HelpText, Label, Select, Textarea } from "~/components/ui";
 
 export interface AnchorCourse {
   id: string;
@@ -19,17 +20,14 @@ export interface AnchorCourse {
   options: AnchorOption[];
 }
 
-/**
- * Step 3 of the start wizard: per learning outcome, the module, lesson or test it is about
- * (from the teacher's courses), a short description, or both. One form for all outcomes.
- */
-export function AnchorForm({
-  outcomes,
-  anchors,
+/** The course choice and the description for one outcome, as one fieldset. */
+function AnchorFields({
+  outcome: o,
+  anchor,
   courses,
 }: {
-  outcomes: Outcome[];
-  anchors: Record<string, Anchor>;
+  outcome: Outcome;
+  anchor?: Anchor;
   courses: AnchorCourse[];
 }) {
   const ta = useT().portfolioStart.anchors;
@@ -38,114 +36,140 @@ export function AnchorForm({
     lesson: ta.kindLesson,
     test: ta.kindTest,
   };
-  const optionLabel = (o: AnchorOption) =>
-    o.kind === "module" ? kindLabel.module : `${kindLabel[o.kind]}: ${o.title}`;
-
+  const optionLabel = (opt: AnchorOption) =>
+    opt.kind === "module" ? kindLabel.module : `${kindLabel[opt.kind]}: ${opt.title}`;
+  const p = `anchor-${o.id}`;
   return (
-    <Card className="mt-6 p-5">
-      <h2 className="text-lg font-medium text-slate-900">{ta.title}</h2>
-      <p className="mt-1 text-sm text-slate-600">{ta.intro}</p>
-      {outcomes.length === 0 ? (
-        <p className="mt-3 text-sm text-slate-700">{ta.noOutcomes}</p>
+    <fieldset className="grid gap-3">
+      <legend className="sr-only">{outcomeLabel(o)}</legend>
+      <p className="text-sm text-slate-700">{ta.hint[anchorQuestion(o)]}</p>
+      {courses.length > 0 ? (
+        <div>
+          <Label htmlFor={p}>{ta.choose}</Label>
+          <Select id={p} name={p} defaultValue={anchor?.course ? anchorValue(anchor.course) : ""}>
+            <option value="">{ta.none}</option>
+            {courses.map((c) => (
+              <optgroup key={c.id} label={c.name}>
+                {c.options.map((opt) => (
+                  <option key={opt.value} value={opt.value}>
+                    {optionLabel(opt)}
+                  </option>
+                ))}
+              </optgroup>
+            ))}
+          </Select>
+        </div>
       ) : (
-        <Form method="post" className="mt-4 grid gap-6">
-          <input type="hidden" name="intent" value="anchors" />
-          {courses.length === 0 && (
-            <p className="text-sm text-slate-700">
-              {ta.noCourses}{" "}
-              <Link
-                to="/courses"
-                className="font-medium text-violet-700 underline underline-offset-2"
-              >
-                {ta.noCoursesLink}
-              </Link>
-            </p>
-          )}
-          {outcomes.map((o) => {
-            const anchor = anchors[o.id];
-            const p = `anchor-${o.id}`;
-            return (
-              <fieldset key={o.id} className="grid gap-3 rounded-xl border border-slate-200 p-4">
-                <legend className="px-1 font-medium text-slate-900">{outcomeLabel(o)}</legend>
-                <p className="text-sm text-slate-700">{ta.hint[anchorQuestion(o)]}</p>
-                {courses.length > 0 && (
-                  <div>
-                    <Label htmlFor={p}>{ta.choose}</Label>
-                    <Select
-                      id={p}
-                      name={p}
-                      defaultValue={anchor?.course ? anchorValue(anchor.course) : ""}
-                    >
-                      <option value="">{ta.none}</option>
-                      {courses.map((c) => (
-                        <optgroup key={c.id} label={c.name}>
-                          {c.options.map((opt) => (
-                            <option key={opt.value} value={opt.value}>
-                              {optionLabel(opt)}
-                            </option>
-                          ))}
-                        </optgroup>
-                      ))}
-                    </Select>
-                  </div>
-                )}
-                <div>
-                  <Label htmlFor={`description-${o.id}`}>{ta.describe}</Label>
-                  <Textarea
-                    id={`description-${o.id}`}
-                    name={`description-${o.id}`}
-                    rows={2}
-                    maxLength={LIMITS.anchorDescription}
-                    defaultValue={anchor?.description ?? ""}
-                    aria-describedby={`description-${o.id}-help`}
-                  />
-                  <HelpText id={`description-${o.id}-help`}>{ta.describeHelp}</HelpText>
-                </div>
-              </fieldset>
-            );
-          })}
-          <div>
-            <Button type="submit">{ta.save}</Button>
-          </div>
-        </Form>
+        <p className="text-sm text-slate-700">
+          {ta.noCourses}{" "}
+          <Link to="/courses" className="font-medium text-violet-700 underline underline-offset-2">
+            {ta.noCoursesLink}
+          </Link>
+        </p>
       )}
-    </Card>
+      <div>
+        <Label htmlFor={`description-${o.id}`}>{ta.describe}</Label>
+        <Textarea
+          id={`description-${o.id}`}
+          name={`description-${o.id}`}
+          rows={2}
+          maxLength={LIMITS.anchorDescription}
+          defaultValue={anchor?.description ?? ""}
+          aria-describedby={`description-${o.id}-help`}
+        />
+        <HelpText id={`description-${o.id}-help`}>{ta.describeHelp}</HelpText>
+      </div>
+    </fieldset>
   );
 }
 
-/** "Waar gaat dit over?" on an outcome's overview: its anchor, and where to change it. */
-export function AnchorSummary({
+/** The form that sets this one outcome's anchor; the others stay as they are. */
+function AnchorQuestionForm(props: { outcome: Outcome; anchor?: Anchor; courses: AnchorCourse[] }) {
+  const ta = useT().portfolioStart.anchors;
+  return (
+    <Form method="post" className="mt-3 grid gap-3">
+      <input type="hidden" name="intent" value="anchors" />
+      <AnchorFields {...props} />
+      <div>
+        <Button type="submit" variant="secondary" size="sm">
+          {ta.save}
+        </Button>
+      </div>
+    </Form>
+  );
+}
+
+/**
+ * "Waar gaat dit hoofdstuk over?" on an outcome's worksheet (BDB/BKE step 5): asked when you
+ * begin the outcome, not in the start. Once set, what it is about, with the same question one
+ * fold away to change it. Before you begin it is open; after, it is folded away.
+ */
+export function OutcomeAnchor({
   view,
-  changeHref,
+  outcome,
+  anchor,
+  courses,
+  begun,
 }: {
   view: AnchorView | null;
-  changeHref: string;
+  outcome: Outcome;
+  anchor?: Anchor;
+  courses: AnchorCourse[];
+  /** The chapter has text: the question no longer needs to be in view. */
+  begun: boolean;
 }) {
-  const to = useT().portfolioStart.outcome;
-  if (!view) return null;
-  const what = view.gone
-    ? to.gone
-    : view.kind && view.course
-      ? fmt(to[view.kind], { course: view.course, item: view.item ?? "" })
-      : null;
+  const t = useT().portfolioStart;
+  const to = t.outcome;
+  // After saving, the form folds away under "Wijzig": focus the heading, not a hidden button.
+  const result = useActionData() as { ok?: boolean; intent?: string } | undefined;
+  const heading = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (result?.ok && result.intent === "anchors") heading.current?.focus();
+  }, [result]);
+  const form = <AnchorQuestionForm outcome={outcome} anchor={anchor} courses={courses} />;
+  const what = !view
+    ? null
+    : view.gone
+      ? to.gone
+      : view.kind && view.course
+        ? fmt(to[view.kind], { course: view.course, item: view.item ?? "" })
+        : null;
+  const summary = "cursor-pointer text-sm font-medium text-violet-700 underline underline-offset-2";
   return (
     <section
       className="mt-6 rounded-2xl border border-slate-200 bg-white p-4 text-sm shadow-sm"
       aria-labelledby="anchor-title"
     >
-      <h2 id="anchor-title" className="font-medium text-slate-900">
-        {to.label}
-      </h2>
-      {what && <p className="mt-1 text-slate-800">{what}</p>}
-      {view.description && (
-        <p className="mt-1 whitespace-pre-line text-slate-700">{view.description}</p>
-      )}
-      <Link
-        to={changeHref}
-        className="mt-2 inline-block font-medium text-violet-700 underline underline-offset-2"
+      <h2
+        id="anchor-title"
+        ref={heading}
+        tabIndex={-1}
+        className="font-medium text-slate-900 focus:outline-none"
       >
-        {to.change}
-      </Link>
+        {view ? to.label : t.anchors.title}
+      </h2>
+      {view ? (
+        <>
+          {what && <p className="mt-1 text-slate-800">{what}</p>}
+          {view.description && (
+            <p className="mt-1 whitespace-pre-line text-slate-700">{view.description}</p>
+          )}
+          <details className="mt-2">
+            <summary className={summary}>{to.change}</summary>
+            {form}
+          </details>
+        </>
+      ) : begun ? (
+        <details className="mt-1">
+          <summary className={summary}>{t.anchors.later}</summary>
+          {form}
+        </details>
+      ) : (
+        <>
+          <p className="mt-1 text-slate-600">{t.anchors.intro}</p>
+          {form}
+        </>
+      )}
     </section>
   );
 }

@@ -1,12 +1,13 @@
 export const portfolioGuided = {
   answerHint: "Short is fine. Write in your own words; you can also dictate and type it out.",
-  ask: "Ask me questions",
+  answers: "Your answers",
   askAgain: "Other questions",
   askAgainLabel: "Other questions about {title}",
   askAll: "Ask all questions",
   askAllHint:
     "The coach thinks of the questions for every part at once. You answer them here, on one screen.",
-  askLabel: "Ask me questions about {title}",
+  begin: "Start with the coach's questions",
+  beginLabel: "Start with the coach's questions: {title}",
   chapter: "Draft the chapter",
   chapterDone: "{n} parts are in your chapter. Adjust the text where needed.",
   chapterDoneOne: "1 part is in your chapter. Adjust the text where needed.",
@@ -15,12 +16,12 @@ export const portfolioGuided = {
   coachModeNote:
     "Write your chapter yourself, with your answers beside it. If you want a paragraph made from them, switch that on at the dossier.",
   criterion: "Criterion {n}",
-  done: "The text is under its heading in your chapter. Adjust it where needed.",
-  draft: "Make a paragraph of it",
+  done: "The first version is under the heading in your chapter. Adjust it where needed.",
+  draft: "Make a first version of this",
   drafted: "In your chapter.",
   draftHint:
-    "LimeOnIt writes only with your answers and your linked evidence. What is missing shows as [to add: …].",
-  draftLabel: "Make a paragraph of it: {title}",
+    "A first version only uses your answers and your evidence. What is missing stays a yellow open spot.",
+  draftLabel: "Make a first version of this: {title}",
   errors: {
     "all-drafted":
       "Every part with answers is already in your chapter. To redo one, use the button at that part.",
@@ -43,7 +44,11 @@ export const portfolioGuided = {
     "The coach goes through every part: asks the questions still open and follows up where your answer is vague. Press it again after answering, until the coach asks nothing more.",
   grillNone: "Your answers are concrete enough. Draft the chapter.",
   intro:
-    "For each part the coach asks two to four questions about your own practice. Ask them all at once or part by part, and answer them briefly; your answers are saved with your chapter.",
+    "The coach asks, you tell. Short is fine, in your own words; you can also dictate. Your answers are saved with your chapter.",
+  known: "LimeOnIt already knows this from your evidence, so the coach does not ask it: {list}.",
+  knownCourse:
+    "LimeOnIt already knows this from your evidence and from your course {course}, so the coach does not ask it: {list}.",
+  more: "All parts at once",
   partlyFailed: "For {n} of the parts it did not work; use the button at that part.",
   pendingChapter: "Writing the chapter, part by part…",
   pendingDraft: "Writing the text…",
@@ -53,5 +58,10 @@ export const portfolioGuided = {
   pendingQuestionsAll: "Thinking of questions for every part…",
   questions: "The questions are at the part. Answer them in your own words.",
   questionsAll: "The questions are at every part. Answer them in your own words.",
-  title: "Write part by part",
+  self: "I'll write it myself",
+  selfLabel: "I'll write it myself: {title}",
+  selfNote: "You write this part yourself.",
+  title: "Tell it part by part",
+  undoSelf: "Questions after all",
+  undoSelfLabel: "Questions after all: {title}",
 };

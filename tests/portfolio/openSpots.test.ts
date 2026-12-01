@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 import * as edit from "~/lib/portfolio/edit";
-import { fillMarker, markerQuestion, markersIn, openSpots } from "~/lib/portfolio/openSpots";
+import {
+  fillMarker,
+  markerQuestion,
+  markersIn,
+  openSpots,
+  spotContext,
+} from "~/lib/portfolio/openSpots";
 import { EV, LU, sampleDossier } from "./fixtures";
 
 const LU2 = "00000000-0000-4000-8000-000000000002";
@@ -101,5 +107,39 @@ describe("markerQuestion", () => {
     expect(markerQuestion("[to add: the group size]")).toBe("the group size");
     expect(markerQuestion("[invullen]")).toBe("[invullen]");
     expect(markerQuestion("TODO")).toBe("TODO");
+  });
+});
+
+describe("spotContext", () => {
+  it("gives the sentence around an open spot, so the teacher sees where it goes", () => {
+    const text =
+      "Les 4 ging over normaliseren. Ik had [aanvullen: hoeveel] studenten. Daarna wat anders.";
+    expect(spotContext(text, 0)).toEqual({
+      before: "Ik had ",
+      marker: "[aanvullen: hoeveel]",
+      after: " studenten.",
+    });
+  });
+
+  it("finds the n-th spot, also when the same marker comes twice", () => {
+    const text = "Eerst [invullen]. Toen [invullen] en klaar.";
+    expect(spotContext(text, 1)).toEqual({
+      before: "Toen ",
+      marker: "[invullen]",
+      after: " en klaar.",
+    });
+  });
+
+  it("stops at a line break and clips a long sentence", () => {
+    const long = "woord ".repeat(60);
+    const ctx = spotContext(`Kop\n${long}[aanvullen: x] ${long}`, 0)!;
+    expect(ctx.before.startsWith("…")).toBe(true);
+    expect(ctx.before.length).toBeLessThanOrEqual(121);
+    expect(ctx.after.endsWith("…")).toBe(true);
+    expect(spotContext("Kop\n[invullen] staat hier", 0)?.before).toBe("");
+  });
+
+  it("returns null for a spot that is not there", () => {
+    expect(spotContext("Geen open plek.", 0)).toBeNull();
   });
 });

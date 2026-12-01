@@ -22,7 +22,7 @@ function useHourText() {
 }
 
 /** Minutes as rounded hours in words: "1,5 uur". */
-export function useHours() {
+function useHours() {
   const text = useHourText();
   return (minutes: number) => text(hoursOf(minutes));
 }
