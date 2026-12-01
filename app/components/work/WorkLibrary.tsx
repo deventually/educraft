@@ -20,8 +20,9 @@ import {
   filterWork,
   groupByPeriod,
 } from "~/lib/work/library";
-import type { WorkItem, WorkTargets } from "./types";
+import type { WorkItem, WorkTargets, WorkVersion } from "./types";
 import { WorkPreview } from "./WorkPreview";
+import { WorkRow } from "./WorkRow";
 import { shortWhen } from "./when";
 
 const KIND_ICON: Record<WorkKind, LucideIcon> = {
@@ -34,6 +35,11 @@ const KIND_ICON: Record<WorkKind, LucideIcon> = {
 const PREVIEW_ID = "work-preview";
 /** From this width the preview stands beside the list (the `lg` breakpoint). */
 const SIDE_BY_SIDE = "(min-width: 64rem)";
+
+/** The piece of work an item stands for: all its versions share it. */
+const entryOf = (item: WorkItem) => item.entryId ?? item.id;
+/** Every version of a piece of work, the newest (the item itself) first. */
+const versionsOf = (item: WorkItem): WorkVersion[] => [item, ...(item.earlier ?? [])];
 
 interface Props extends WorkTargets {
   items: WorkItem[];
@@ -51,7 +57,9 @@ export function WorkLibrary({ items, today, timeZone, courses, dossiers }: Props
   const locale = useLocale();
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<WorkFilter>("all");
-  const [selected, setSelected] = useState<string | null>(null);
+  // The piece of work in the preview (by entry) and the version of it chosen, if not the newest.
+  const [selected, setSelected] = useState<{ entry: string; version?: string } | null>(null);
+  const [unfolded, setUnfolded] = useState<ReadonlySet<string>>(new Set());
   const [focusPreview, setFocusPreview] = useState(false);
   const previewHeading = useRef<HTMLHeadingElement>(null);
 
@@ -71,7 +79,15 @@ export function WorkLibrary({ items, today, timeZone, courses, dossiers }: Props
     [items, locale],
   );
   const shown = filterWork(searchable, { query, kind });
-  const picked = shown.find((s) => s.item.id === selected) ?? shown[0];
+  const picked = shown.find((s) => entryOf(s.item) === selected?.entry) ?? shown[0];
+  const pickedKey = picked && entryOf(picked.item);
+  const pickedVersions = picked ? versionsOf(picked.item) : [];
+  // A deleted version falls back to the newest one left.
+  const shownIndex = Math.max(
+    0,
+    pickedVersions.findIndex((v) => v.id === selected?.version),
+  );
+  const shownVersion = pickedVersions[shownIndex];
 
   // On a narrow screen the preview sits below the list: take the reader there.
   useEffect(() => {
@@ -80,10 +96,18 @@ export function WorkLibrary({ items, today, timeZone, courses, dossiers }: Props
     previewHeading.current?.focus();
   }, [focusPreview]);
 
-  function pick(id: string) {
-    setSelected(id);
+  function pick(entry: string, version?: string) {
+    setSelected({ entry, version });
     if (typeof window.matchMedia === "function" && !window.matchMedia(SIDE_BY_SIDE).matches)
       setFocusPreview(true);
+  }
+
+  function toggle(entry: string) {
+    setUnfolded((prev) => {
+      const next = new Set(prev);
+      if (!next.delete(entry)) next.add(entry);
+      return next;
+    });
   }
 
   function showAll() {
@@ -147,54 +171,29 @@ export function WorkLibrary({ items, today, timeZone, courses, dossiers }: Props
                 {m.periods[group.period]}
               </h2>
               {group.items.map((s) => {
-                const on = s.item.id === picked?.item.id;
-                const Icon = KIND_ICON[s.kind as WorkKind] ?? FileText;
+                const key = entryOf(s.item);
+                const versions = versionsOf(s.item);
                 return (
-                  <button
-                    key={s.item.id}
-                    type="button"
-                    aria-current={on ? "true" : undefined}
-                    aria-controls={PREVIEW_ID}
-                    onClick={() => pick(s.item.id)}
-                    className={cn(
-                      "flex w-full items-center gap-3.5 border-t border-slate-200 px-3.5 py-3 text-left focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-violet-600 sm:px-5",
-                      on
-                        ? "bg-lime-soft shadow-[inset_3px_0_0_var(--color-lime-deep)]"
-                        : "hover:bg-slate-50",
+                  <WorkRow
+                    key={key}
+                    icon={KIND_ICON[s.kind as WorkKind] ?? FileText}
+                    title={s.title}
+                    meta={[s.tool, ...s.courses].join(" · ")}
+                    when={shortWhen(
+                      s.item.createdAt,
+                      { period: group.period, sameYear: s.day.slice(0, 4) === today.slice(0, 4) },
+                      locale,
+                      timeZone,
                     )}
-                  >
-                    <span
-                      aria-hidden
-                      className={cn(
-                        "grid size-[42px] shrink-0 place-items-center rounded-[13px]",
-                        on ? "bg-lime text-lime-ink" : "bg-slate-100 text-slate-900",
-                      )}
-                    >
-                      <Icon className="size-5" />
-                    </span>
-                    <span className="min-w-0 flex-1">
-                      <span className="block font-semibold break-words text-slate-900">
-                        {s.title}
-                      </span>
-                      <span className="block text-[13px] text-slate-500">
-                        {[
-                          s.tool,
-                          ...s.courses,
-                          ...(s.item.earlier?.length
-                            ? [fmt(m.versions, { n: s.item.earlier.length + 1 })]
-                            : []),
-                        ].join(" · ")}
-                      </span>
-                    </span>
-                    <span className="shrink-0 text-[13px] whitespace-nowrap text-slate-500">
-                      {shortWhen(
-                        s.item.createdAt,
-                        { period: group.period, sameYear: s.day.slice(0, 4) === today.slice(0, 4) },
-                        locale,
-                        timeZone,
-                      )}
-                    </span>
-                  </button>
+                    versions={versions}
+                    on={key === pickedKey}
+                    current={shownVersion?.id}
+                    open={unfolded.has(key)}
+                    previewId={PREVIEW_ID}
+                    timeZone={timeZone}
+                    onPick={(version) => pick(key, version)}
+                    onToggle={() => toggle(key)}
+                  />
                 );
               })}
             </div>
@@ -210,11 +209,14 @@ export function WorkLibrary({ items, today, timeZone, courses, dossiers }: Props
           )}
         </section>
 
-        {picked && (
+        {picked && shownVersion && (
           <WorkPreview
             id={PREVIEW_ID}
             headingRef={previewHeading}
             item={picked.item}
+            version={shownVersion}
+            n={pickedVersions.length - shownIndex}
+            total={pickedVersions.length}
             title={picked.title}
             tool={picked.tool}
             timeZone={timeZone}

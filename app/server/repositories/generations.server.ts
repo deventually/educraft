@@ -59,6 +59,8 @@ export interface UpsertChatGenerationInput {
   outputLanguage: string;
   /** Full chat transcript as Markdown (replaces the prior turn's transcript). */
   transcript: string;
+  /** Going on from "Mijn werk": the chat this continues, as in `saveGeneration`. */
+  continues?: string;
 }
 
 /**
@@ -82,7 +84,11 @@ export async function upsertChatGeneration(
     outputLanguage: input.outputLanguage,
     outputMarkdown: input.transcript,
     createdAt: existing?.createdAt ?? new Date(),
-    entryId: existing?.entryId ?? null,
+    entryId: existing
+      ? existing.entryId
+      : input.continues
+        ? await entryOf(input.userId, input.toolSlug, input.continues)
+        : null,
   };
   if (existing) {
     getDb()

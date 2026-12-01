@@ -314,6 +314,21 @@ describe("api.stream — persistence", () => {
     expect(saveGenerationSpy).not.toHaveBeenCalled();
   });
 
+  it("a chat after going on from Mijn werk names the chat it continues", async () => {
+    const res = await invoke(
+      {
+        slug: "socratic-partner",
+        values: { chapter: "Evolutie" },
+        messages: [{ role: "user", content: "hoi" }],
+        sessionId: "session-version-2",
+        entryId: "chat-version-1",
+      },
+      { userId: "persist-chat-version" },
+    );
+    await res.text();
+    expect(upsertChatSpy.mock.calls[0]![0].continues).toBe("chat-version-1");
+  });
+
   it("a save failure is caught and never kills the stream", async () => {
     saveGenerationSpy.mockRejectedValueOnce(new Error("db down"));
     const res = await invoke(

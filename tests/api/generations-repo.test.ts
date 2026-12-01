@@ -81,6 +81,57 @@ describe("upsertChatGeneration", () => {
   });
 });
 
+describe("upsertChatGeneration — going on from Mijn werk", () => {
+  const base = {
+    userId: USER_A,
+    toolSlug: "mentorai",
+    model: "m",
+    input: {},
+    outputLanguage: "nl",
+  };
+
+  it("saves the conversation as the next version of the chat it continues", async () => {
+    const first = await repo.upsertChatGeneration({
+      ...base,
+      id: "55555555-5555-5555-5555-555555555555",
+      transcript: "a",
+    });
+    const next = await repo.upsertChatGeneration({
+      ...base,
+      id: "66666666-6666-6666-6666-666666666666",
+      transcript: "a\n\nb",
+      continues: first.id,
+    });
+    expect(next.entryId).toBe(first.id);
+    // A later turn of the same version keeps it in that entry.
+    const again = await repo.upsertChatGeneration({
+      ...base,
+      id: next.id,
+      transcript: "a\n\nb\n\nc",
+      continues: first.id,
+    });
+    expect(again.entryId).toBe(first.id);
+    const mine = await repo.listGenerations(USER_A, 50);
+    expect(mine.find((g) => g.id === first.id)?.outputMarkdown).toBe("a");
+  });
+
+  it("makes a new entry when the continued chat is not the caller's", async () => {
+    const theirs = await repo.upsertChatGeneration({
+      ...base,
+      userId: "gen-user-c",
+      id: "77777777-7777-7777-7777-777777777777",
+      transcript: "theirs",
+    });
+    const mine = await repo.upsertChatGeneration({
+      ...base,
+      id: "88888888-8888-8888-8888-888888888888",
+      transcript: "mine",
+      continues: theirs.id,
+    });
+    expect(mine.entryId).toBeNull();
+  });
+});
+
 describe("per-user scoping", () => {
   it("lists only the requesting user's generations", async () => {
     await repo.saveGeneration({

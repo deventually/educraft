@@ -4,6 +4,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import { createRoutesStub } from "react-router";
 import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
+import { ChatView } from "~/components/ChatView";
 import { GeneratorView } from "~/components/GeneratorView";
 import { StageStepper } from "~/components/StageStepper";
 import { EntrySeed } from "~/lib/hooks/useEntryMemory";
@@ -110,5 +111,41 @@ describe("going on from Mijn werk", () => {
     await user.click(screen.getAllByRole("button", { name: /generate/i })[0]!);
     await waitFor(() => expect(sent).toHaveLength(1));
     expect(sent[0]?.entryId).toBeUndefined();
+  });
+
+  it("opens a chat on its conversation, and goes on in a new version of it", async () => {
+    const user = userEvent.setup();
+    const sent = bodies();
+    const tool = getToolBySlugOrThrow("mentorai");
+    const memory = {
+      sandbox: sandbox({ discipline: "CS", studentContext: "Jaar 1", learningGoal: "Recursie" }),
+      submitted: true,
+      outputLanguage: "nl",
+      model: tool.defaultModel,
+      chat: {
+        sessionId: "fresh-session-2",
+        savedId: null,
+        turns: [
+          { role: "user", content: "Ik snap recursie niet.", id: "resumed-0" },
+          { role: "assistant", content: "Wat weet je al?", id: "resumed-1" },
+        ],
+      },
+    };
+    const { container } = inRouter(
+      <EntrySeed memoryKey="k:mentorai" data={memory} entryId="chat-1">
+        <ChatView tool={tool} onGenerationStart={() => {}} memoryKey="k:mentorai" />
+      </EntrySeed>,
+    );
+    expect(await screen.findByText("Wat weet je al?")).toBeInTheDocument();
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+
+    await user.type(
+      screen.getByPlaceholderText("Your message…"),
+      "Een functie die zichzelf aanroept.",
+    );
+    await user.keyboard("{Enter}");
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]?.entryId).toBe("chat-1");
+    expect(sent[0]?.sessionId).toBe("fresh-session-2");
   });
 });

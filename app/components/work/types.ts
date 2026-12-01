@@ -11,7 +11,7 @@ export interface WorkItem {
   /** The piece of work this is the newest version of (going on makes versions). */
   entryId?: string;
   /** Its earlier versions, newest first. */
-  earlier?: { id: string; createdAt: Date | string }[];
+  earlier?: WorkVersion[];
   toolName: LocalizedText;
   label?: string | null;
   kind: WorkKind | string | null;
@@ -24,6 +24,12 @@ export interface WorkItem {
   day: string;
   courseLinks?: GenerationCourseLink[];
 }
+
+/** One version of a piece of work: what the preview shows of it. */
+export type WorkVersion = Pick<
+  WorkItem,
+  "id" | "stageId" | "model" | "outputLanguage" | "outputMarkdown" | "createdAt" | "courseLinks"
+>;
 
 /** What every piece of work can be linked to or put in. */
 export interface WorkTargets {

@@ -334,10 +334,10 @@ export async function action({ request }: Route.ActionArgs) {
           let generationId: string;
           if (sessionId) {
             generationId = sessionId;
-            // Chat: collapse the whole conversation into one project row,
-            // rewritten on every turn rather than one row per message.
+            // Chat: the whole conversation is one row, rewritten every turn.
             await upsertChatGeneration({
               id: sessionId,
+              continues: body.entryId,
               userId: user.id,
               toolSlug: tool.slug,
               stageId: stage.id,

@@ -51,3 +51,22 @@ export async function setWorkTitle(
     .run();
   return true;
 }
+
+/** Forgets the caller's title of `entryId` once none of its versions is left. */
+export async function forgetTitleOfGoneWork(userId: string, entryId: string): Promise<void> {
+  const db = getDb();
+  const left = db
+    .select({ id: generations.id })
+    .from(generations)
+    .where(
+      and(
+        eq(generations.userId, userId),
+        or(eq(generations.id, entryId), eq(generations.entryId, entryId)),
+      ),
+    )
+    .get();
+  if (left) return;
+  db.delete(workTitles)
+    .where(and(eq(workTitles.userId, userId), eq(workTitles.entryId, entryId)))
+    .run();
+}

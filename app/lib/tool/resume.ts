@@ -97,7 +97,7 @@ const BUILDERS: Record<ToolKind, (tool: ResumeTool, rows: ResumeRow[]) => unknow
       model: row.model,
     };
   },
-  // The chat goes on under its own id, so new turns rewrite the same saved conversation.
+  // The chat goes on under a new id: the next turn saves a new version, the old one stays.
   chat: (tool, [row]) =>
     row && {
       sandbox: sandbox(tool, row),
@@ -105,8 +105,8 @@ const BUILDERS: Record<ToolKind, (tool: ResumeTool, rows: ResumeRow[]) => unknow
       outputLanguage: language(row.outputLanguage),
       model: row.model,
       chat: {
-        sessionId: row.id,
-        savedId: row.id,
+        sessionId: crypto.randomUUID(),
+        savedId: null,
         turns: parseChatTranscript(row.outputMarkdown, language(row.outputLanguage)).map(
           (turn, i) => ({ ...turn, id: `resumed-${i}` }),
         ),
