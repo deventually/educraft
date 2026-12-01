@@ -111,7 +111,7 @@ export function AddPersonForm({
         value={value}
         checked={how === value}
         onChange={() => setHow(value)}
-        className="size-4 border-slate-300 text-violet-600 focus-visible:ring-2 focus-visible:ring-violet-500"
+        className="size-4 border-slate-400 text-violet-600 focus-visible:ring-2 focus-visible:ring-violet-500"
       />
       <label htmlFor={`add-how-${value}`} className="text-sm font-medium text-slate-800">
         {label}
