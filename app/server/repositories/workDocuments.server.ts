@@ -5,7 +5,7 @@
  * entry, so every version of the work has them; gone with the work, its track and the account.
  */
 import { randomUUID } from "node:crypto";
-import { and, eq, isNotNull, isNull, or } from "drizzle-orm";
+import { and, eq, isNotNull, isNull, lte, or } from "drizzle-orm";
 import { getDb } from "../db.server";
 import { generations, supervisionTracks, workDocuments } from "../schema.server";
 import { openStudentWork, sealStudentWork } from "../studentWorkSeal.server";
@@ -210,4 +210,25 @@ export async function forgetDocumentsOfGoneWork(userId: string, entryId: string)
   db.delete(workDocuments)
     .where(and(eq(workDocuments.userId, userId), eq(workDocuments.entryId, entryId)))
     .run();
+}
+
+/** Kept student work in no track stays this long after it was kept (BESLUIT-2026-12-01-3). */
+const LOOSE_KEEP_MS = 365 * 24 * 60 * 60 * 1000;
+
+/**
+ * Wipes kept student work that belongs to no track once a year has passed since it was kept;
+ * work in a track goes with the track. The one call without an owner, for the daily retention
+ * task (`trackRetention.server.ts`). How many items went.
+ */
+export async function purgeOldWorkDocuments(now: Date): Promise<number> {
+  if (Number.isNaN(now.getTime())) throw new Error("Invalid date");
+  return getDb()
+    .delete(workDocuments)
+    .where(
+      and(
+        isNull(workDocuments.trackId),
+        lte(workDocuments.createdAt, new Date(now.getTime() - LOOSE_KEEP_MS)),
+      ),
+    )
+    .run().changes;
 }

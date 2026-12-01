@@ -25,7 +25,7 @@ When you assess student work, such as an internship report, LimeOnIt keeps the r
 - Only you see them; they are never shared.
 - They are stored encrypted on the server.
 - The AI still only gets the text with codes.
-- They go when you delete the work (all versions), when you delete the track, or when the retention period after closing the track has passed. Also when your account is deleted.
+- They go when you delete the work (all versions), when you delete the track, or when the retention period after closing the track has passed. If the work belongs to no track, they go by themselves after a year. Also when your account is deleted.
 
 ## Exporting to Word or PDF
 

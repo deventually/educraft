@@ -974,3 +974,6 @@ in `geschiedenis.md` en de genoemde brief of ADR.
   2026-12-01 ("Nou ik kan ze namelijk ook terugvinden in OnStage, dus zolang ik de begeleider ben,
   moet ik kunnen terugbladeren"; "Ja dat laatste. Ik wil dat de tool mij niet beperkt en dat ik er
   gewoon mee kan werken als docent").
+- **BESLUIT-2026-12-01-3:** **Bewaard studentwerk dat niet bij een traject hoort, blijft hoogstens
+  één jaar.** De dagelijkse opruimtaak wist het een jaar na het bewaren; werk in een traject gaat met
+  het traject. Bastiaan, 2026-12-01 ("De maximale bewaartermijn is 1 jaar").

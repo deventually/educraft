@@ -154,6 +154,22 @@ describe("kept student work", () => {
     expect((await docs.workDocumentsFor("docs-g", work.id))?.files).toEqual([]);
   });
 
+  it("goes a year after it was kept, when it belongs to no track (BESLUIT-2026-12-01-3)", async () => {
+    const retention = await import("~/server/trackRetention.server");
+    const loose = await save("docs-k");
+    await docs.keepWorkDocuments("docs-k", loose.id, { files: [report()] });
+    const track = (await tracks.createTrack("docs-k", { code: "S-5", kind: "internship" }))!;
+    const inTrack = await save("docs-k");
+    await docs.keepWorkDocuments("docs-k", inTrack.id, { files: [report()], trackId: track.id });
+    const day = 24 * 60 * 60 * 1000;
+    await retention.retainTracks(new Date(Date.now() + 360 * day));
+    expect((await docs.workDocumentsFor("docs-k", loose.id))?.files).toHaveLength(1);
+    await retention.retainTracks(new Date(Date.now() + 367 * day));
+    expect((await docs.workDocumentsFor("docs-k", loose.id))?.files).toEqual([]);
+    // Work in an open track stays as long as the track does.
+    expect((await docs.workDocumentsFor("docs-k", inTrack.id))?.files).toHaveLength(1);
+  });
+
   it("goes with the account", async () => {
     const work = await save("docs-h");
     await docs.keepWorkDocuments("docs-h", work.id, { files: [report()] });

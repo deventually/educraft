@@ -37,6 +37,8 @@ describe("help follows the menu", () => {
     expect(topic("saved-work", "en")).toContain("## Keeping student work");
     expect(topic("saved-work", "nl")).toContain("versleuteld");
     expect(topic("saved-work", "en")).toContain("encrypted");
+    expect(topic("saved-work", "nl")).toContain("na een jaar");
+    expect(topic("saved-work", "en")).toContain("after a year");
   });
 
   it("calls the saved work 'Mijn werk' everywhere in the help", () => {

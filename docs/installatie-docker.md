@@ -45,6 +45,22 @@ Minimaal nodig:
 
 Haal bij `SESSION_SECRET` en `APP_ORIGIN` het `#` aan het begin van de regel weg.
 
+### De sleutel voor bewaard studentwerk
+
+Beoordeelt een docent een stageverslag of ander studentwerk, dan bewaart LimeOnIt het verslag en de
+namen versleuteld bij zijn werk, zodat hij later verder kan (BESLUIT-2026-12-01-2). Daarvoor is één
+sleutel voor de hele server nodig, voor alle docenten samen:
+
+```sh
+openssl rand -base64 32        # maak de sleutel
+# zet hem in .env:  STUDENT_WORK_KEY=<de sleutel>
+docker compose up -d           # niet "restart": dat leest .env niet opnieuw
+```
+
+**Bewaar een kopie in een wachtwoordmanager.** De back-up van de database bevat de sleutel niet.
+Zonder de sleutel zijn de bewaarde verslagen niet meer te lezen, ook niet uit een back-up. Zonder
+sleutel werkt de app gewoon, maar bewaart hij geen verslagen.
+
 ### Het taalmodel koppelen
 
 - **Claude (Anthropic):** zet `ANTHROPIC_API_KEY`. Dit is de standaard.
@@ -193,6 +209,9 @@ er zeven van de laatste zeven dagen en één per week van de laatste vier weken;
   `docker compose exec app node build/ops/backup.js`
 - Een andere map: zet `BACKUP_DIR` in `.env` (een map binnen de container, bijvoorbeeld op een
   tweede volume). `BACKUP_DIR=off` zet de dagelijkse back-up uit.
+- **De back-up bevat de sleutels uit `.env` niet.** Bewaar `STUDENT_WORK_KEY` (en `SESSION_SECRET`)
+  apart in een wachtwoordmanager: zonder `STUDENT_WORK_KEY` zijn bewaarde verslagen in een
+  teruggezette back-up niet te lezen.
 - **Kopieer de back-ups ook van de server af** (bijvoorbeeld met een nachtelijke `rsync` of de
   back-up van je hostingpartij). Gaat de server of de schijf kapot, dan zijn back-ups op dezelfde
   schijf ook weg.

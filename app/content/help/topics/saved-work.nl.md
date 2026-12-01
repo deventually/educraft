@@ -25,7 +25,7 @@ Beoordeel je studentwerk, zoals een stageverslag, dan bewaart LimeOnIt het versl
 - Alleen jij ziet ze; ze worden nooit gedeeld.
 - Ze staan versleuteld op de server.
 - Naar de AI gaat nog steeds alleen de tekst met codes.
-- Ze gaan weg als je het werk verwijdert (alle versies), als je het traject verwijdert, of als de bewaartermijn na het afsluiten van het traject voorbij is. Ook als je account wordt verwijderd.
+- Ze gaan weg als je het werk verwijdert (alle versies), als je het traject verwijdert, of als de bewaartermijn na het afsluiten van het traject voorbij is. Hoort het werk niet bij een traject, dan gaan ze na een jaar vanzelf weg. Ook als je account wordt verwijderd.
 
 ## Exporteren naar Word of PDF
 

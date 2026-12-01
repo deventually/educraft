@@ -129,6 +129,13 @@ docker compose up -d           # niet "restart": dat leest .env niet opnieuw
 
 Iedereen moet opnieuw inloggen; verder gaat er niets verloren.
 
+**`STUDENT_WORK_KEY`**
+
+Vervang deze sleutel **niet** zomaar: de bewaarde studentverslagen zijn ermee versleuteld en zijn
+met een nieuwe sleutel niet meer te lezen. Lekt hij uit, zet dan een nieuwe sleutel in `.env`
+(`openssl rand -base64 32`, daarna `docker compose up -d`) en weet dat docenten hun bewaarde
+verslagen kwijt zijn; ze kunnen ze opnieuw uploaden. Kwijt? Haal hem uit de wachtwoordmanager.
+
 **Een API-sleutel** (bijvoorbeeld `ANTHROPIC_API_KEY`)
 
 1. Maak een nieuwe sleutel in de console van de aanbieder.

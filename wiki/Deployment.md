@@ -115,6 +115,7 @@ open beheerdersuitnodigingen. Doe daarom vooraf:
 | --- | --- | --- |
 | `ANTHROPIC_API_KEY` | for Claude | Omit only if using a local model exclusively. |
 | `SESSION_SECRET` | **yes (prod)** | 32+ chars. Boot refuses the dev default when `NODE_ENV=production`. |
+| `STUDENT_WORK_KEY` | recommended | 32 bytes, base64 (`openssl rand -base64 32`). Seals kept student work (BESLUIT-2026-12-01-2). Unset in production: no reports are kept. Not in the database backup: keep a copy in a password manager; without it kept reports cannot be read. |
 | `APP_ORIGIN` | recommended | Absolute origin, e.g. `https://limeonit.example.eu` (used for invite URLs). |
 | `DATABASE_URL` | yes | `file:/data/limeonit.db` with a mounted volume (see above). |
 | `NODE_ENV` | yes | `production`. |

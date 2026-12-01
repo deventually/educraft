@@ -39,6 +39,7 @@ start via `app/server/env.server.ts` en `config/models.json`.
 | Variabele | Waarvoor | Wat als hij uitlekt |
 | --- | --- | --- |
 | `SESSION_SECRET` | Ondertekent het inlogcookie, het 2FA-tussencookie en de meldingen. 32+ tekens; zonder start de app niet in productie. | Iemand kan een inlogcookie namaken. Vervangen = iedereen is uitgelogd. |
+| `STUDENT_WORK_KEY` | Versleutelt de bewaarde studentverslagen en namen (BESLUIT-2026-12-01-2). 32 bytes base64 (`openssl rand -base64 32`); zonder bewaart productie geen verslagen. Kopie in de wachtwoordmanager: de back-up bevat hem niet. | Wie ook de database heeft, kan de bewaarde verslagen lezen. Vervangen = de bewaarde verslagen zijn niet meer te lezen. |
 | `ANTHROPIC_API_KEY` | Claude, de standaard. | Iemand gebruikt het model op jouw rekening. |
 | `OPENAI_API_KEY` | ChatGPT, alleen als die aanbieder aan staat. | Idem. |
 | `GOOGLE_GENERATIVE_AI_API_KEY` | Gemini, idem. | Idem. |
