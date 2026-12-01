@@ -38,7 +38,9 @@ describe("the school's PowerPoint template", () => {
 
   it("is refused to a teacher, before the file is read", async () => {
     await signInAs({ id: "st-teacher" });
-    await expect(send(form("upload", { name: "Huisstijl.pptx", bytes: school }))).rejects.toMatchObject({
+    await expect(
+      send(form("upload", { name: "Huisstijl.pptx", bytes: school })),
+    ).rejects.toMatchObject({
       status: 403,
     });
     expect(await repo.listTemplatesForUser("st-teacher")).toEqual([]);

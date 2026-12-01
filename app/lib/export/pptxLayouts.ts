@@ -106,7 +106,10 @@ function contentScore(c: Candidate): number {
 }
 
 const best = <T>(items: T[], score: (t: T) => number) =>
-  items.reduce<T | undefined>((top, t) => (top === undefined || score(t) > score(top) ? t : top), undefined);
+  items.reduce<T | undefined>(
+    (top, t) => (top === undefined || score(t) > score(top) ? t : top),
+    undefined,
+  );
 
 /** The first `<a:lvl1pPr>` in a shape's list style or a master's body style. */
 const level1 = (xml: string) => xml.match(/<a:lvl1pPr\b[^>]*(?:\/>|>[\s\S]*?<\/a:lvl1pPr>)/)?.[0];
@@ -122,7 +125,10 @@ function spacing(block: string | undefined, tag: string, size: number): number |
 
 /** The content area of a layout, from the layout itself or else from its master. */
 async function roomOf(zip: JSZip, layout: Candidate, body: { shape: string; ph: string }) {
-  const rels = await read(zip, layout.file.replace("slideLayouts/", "slideLayouts/_rels/") + ".rels");
+  const rels = await read(
+    zip,
+    `${layout.file.replace("slideLayouts/", "slideLayouts/_rels/")}.rels`,
+  );
   const masterFile = rels.match(/Target="\.\.\/slideMasters\/(slideMaster\d+\.xml)"/)?.[1];
   const master = masterFile ? await read(zip, `ppt/slideMasters/${masterFile}`) : "";
   const idx = attr(body.ph, "idx");

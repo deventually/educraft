@@ -101,7 +101,9 @@ describe("SlideTemplateCard (P30.7b)", () => {
     expect(
       screen.getByText(/de titeldia en de indeling "Titel en inhoud" van het sjabloon/),
     ).toBeTruthy();
-    expect(screen.getByText(/Wat niet in het tekstvak past, gaat verder op een volgende dia/)).toBeTruthy();
+    expect(
+      screen.getByText(/Wat niet in het tekstvak past, gaat verder op een volgende dia/),
+    ).toBeTruthy();
   });
 
   it("tells an admin that the school's template is for every teacher", () => {
@@ -117,7 +119,9 @@ describe("SlideTemplateCard (P30.7b)", () => {
     ]);
     render(<Stub initialEntries={["/admin/organisation"]} />);
     expect(screen.getByRole("heading", { name: "PowerPoint-sjabloon van de school" })).toBeTruthy();
-    expect(screen.getByText(/Elke docent kan het kiezen bij het exporteren van dia's/)).toBeTruthy();
+    expect(
+      screen.getByText(/Elke docent kan het kiezen bij het exporteren van dia's/),
+    ).toBeTruthy();
   });
 
   it("has no axe violations", async () => {

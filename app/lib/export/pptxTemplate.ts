@@ -162,7 +162,12 @@ function placeSlides(slides: Slide[], content: ContentLayout, locale: Locale): S
   const parts: Slide[] = [];
   for (const slide of slides) {
     const last = parts.at(-1);
-    if (last && !last.cover && slide.title === continuedTitle(last.title, locale) && slide.notes === last.notes)
+    if (
+      last &&
+      !last.cover &&
+      slide.title === continuedTitle(last.title, locale) &&
+      slide.notes === last.notes
+    )
       last.points = [...last.points, ...slide.points];
     else parts.push({ ...slide });
   }

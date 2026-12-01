@@ -82,7 +82,8 @@ describe("a deck in the school's template", () => {
 
   it("names the content placeholder exactly as the layout does, so its style comes along", async () => {
     const typed = await changed({
-      "ppt/slideLayouts/slideLayout2.xml": (x) => x.replace('<p:ph idx="1"/>', '<p:ph type="body" idx="1"/>'),
+      "ppt/slideLayouts/slideLayout2.xml": (x) =>
+        x.replace('<p:ph idx="1"/>', '<p:ph type="body" idx="1"/>'),
     });
     const file = await open(await exportDocToPptx(lesson(short), typed));
     expect(file.slides[1]).toContain('<p:ph type="body" idx="1"/>');
@@ -94,7 +95,9 @@ describe("a deck in the school's template", () => {
     const custom = await changed({
       "ppt/slideLayouts/slideLayout1.xml": (x) => x.replace('type="subTitle" ', ""),
       "ppt/slideLayouts/slideLayout2.xml": (x) =>
-        x.replace('type="obj"', 'type="cust"').replace('name="Title and Content"', 'name="Titel en inhoud"'),
+        x
+          .replace('type="obj"', 'type="cust"')
+          .replace('name="Title and Content"', 'name="Titel en inhoud"'),
     });
     const file = await open(await exportDocToPptx(lesson(short), custom));
     expect(file.layouts.slice(1)).toEqual(["slideLayout2.xml", "slideLayout2.xml"]);
@@ -103,7 +106,15 @@ describe("a deck in the school's template", () => {
   it("moves points that do not fit the school's text area to a next slide, never shrinking them", async () => {
     const long = (n: number) =>
       `- Stap ${n}: de leerlingen lezen de tekst over bladgroenkorrels en schrijven bij elke alinea één vraag op die ze aan een klasgenoot stellen.`;
-    const markdown = ["## Lesverloop", "", "### Uitleg (15 min)", "", "Uitleg voor de docent.", "", ...[1, 2, 3, 4, 5].map(long)].join("\n");
+    const markdown = [
+      "## Lesverloop",
+      "",
+      "### Uitleg (15 min)",
+      "",
+      "Uitleg voor de docent.",
+      "",
+      ...[1, 2, 3, 4, 5].map(long),
+    ].join("\n");
     const file = await open(await exportDocToPptx(lesson(markdown), school));
     const titles = file.slides.map((s) => texts(s)[0]);
     expect(titles[1]).toBe("Uitleg (15 min)");
@@ -111,7 +122,13 @@ describe("a deck in the school's template", () => {
     expect(file.slides.length).toBeGreaterThan(2);
     // Every step is there once, in order, and no slide sets its own (smaller) font size.
     const steps = file.slides.flatMap(texts).filter((t) => t?.startsWith("Stap "));
-    expect(steps.map((s) => s?.slice(0, 6))).toEqual(["Stap 1", "Stap 2", "Stap 3", "Stap 4", "Stap 5"]);
+    expect(steps.map((s) => s?.slice(0, 6))).toEqual([
+      "Stap 1",
+      "Stap 2",
+      "Stap 3",
+      "Stap 4",
+      "Stap 5",
+    ]);
     expect(file.slides.join("")).not.toMatch(/ sz="|fontScale/);
   });
 
@@ -123,7 +140,13 @@ describe("a deck in the school's template", () => {
   it("says 'continued' in an English deck", async () => {
     const long = (n: number) =>
       `- Step ${n}: the students read the text about chloroplasts and write one question for a classmate next to each paragraph.`;
-    const markdown = ["## Lesverloop", "", "### Explanation (15 min)", "", ...[1, 2, 3, 4, 5].map(long)].join("\n");
+    const markdown = [
+      "## Lesverloop",
+      "",
+      "### Explanation (15 min)",
+      "",
+      ...[1, 2, 3, 4, 5].map(long),
+    ].join("\n");
     const file = await open(await exportDocToPptx(lesson(markdown, "en"), school));
     expect(texts(file.slides.at(-1) ?? "")[0]).toBe("Explanation (15 min) (continued)");
   });
@@ -133,7 +156,13 @@ describe("splitting by the school's text area", () => {
   it("fills a slide before it goes on, instead of splitting at a fixed number first", async () => {
     // Seven short steps: the standard splits them 6 + 1; the school's area takes six per slide
     // as well, and never leaves a third slide with one step.
-    const markdown = ["## Lesverloop", "", "### Uitleg (15 min)", "", ...[1, 2, 3, 4, 5, 6, 7].map((n) => `- Stap ${n}`)].join("\n");
+    const markdown = [
+      "## Lesverloop",
+      "",
+      "### Uitleg (15 min)",
+      "",
+      ...[1, 2, 3, 4, 5, 6, 7].map((n) => `- Stap ${n}`),
+    ].join("\n");
     const file = await open(await exportDocToPptx(lesson(markdown), school));
     expect(file.slides.slice(1).map((s) => texts(s).length - 1)).toEqual([6, 1]);
   });
@@ -141,7 +170,13 @@ describe("splitting by the school's text area", () => {
   it("puts a step of a slide that was split for length on the slide where room is left", async () => {
     // Four of these fit the school's area: seven go 4 + 3, not 4 + 2 + 1 (the standard's 6 + 1, each fitted).
     const step = (n: number) => `- Stap ${n}: lees de tekst en schrijf één vraag op het bord.`;
-    const markdown = ["## Lesverloop", "", "### Uitleg (15 min)", "", ...[1, 2, 3, 4, 5, 6, 7].map(step)].join("\n");
+    const markdown = [
+      "## Lesverloop",
+      "",
+      "### Uitleg (15 min)",
+      "",
+      ...[1, 2, 3, 4, 5, 6, 7].map(step),
+    ].join("\n");
     const file = await open(await exportDocToPptx(lesson(markdown), school));
     expect(file.slides.slice(1).map((s) => texts(s).length - 1)).toEqual([4, 3]);
   });
