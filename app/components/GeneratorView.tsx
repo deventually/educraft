@@ -6,6 +6,7 @@ import { DynamicForm, missingRequired } from "./DynamicForm";
 import { imagesOf, toTemplateValues } from "~/lib/forms/values";
 import { useSandbox, type SandboxCourse } from "~/lib/hooks/useSandbox";
 import { useStreamAborts } from "~/lib/hooks/useStreamAborts";
+import { useKeptDocuments } from "~/lib/hooks/useKeptDocuments";
 import { useContinuedEntry, useEntryMemory } from "~/lib/hooks/useEntryMemory";
 import { GeneratorMemorySchema } from "~/lib/tool/memory";
 import { ToolControls, type PickerModel } from "./ToolControls";
@@ -72,8 +73,7 @@ export function GeneratorView({
   const t = useT();
   const locale = useLocale();
   const stage = tool.stages[0];
-  // Shared sandbox: seeds field defaults + the default profile's prefill, and
-  // re-derives profile-backed fields on `selectProfile` (see useSandbox).
+  // Shared sandbox: field defaults, the profile's prefill, re-derived on `selectProfile`.
   const sandbox = useSandbox({
     inputs: tool.inputs,
     profiles,
@@ -103,13 +103,11 @@ export function GeneratorView({
   const beforeField = useAssessmentModelPicker(tool, assessmentModels, sandbox, streaming);
   const [error, setError] = useState<string | null>(null);
   const streams = useStreamAborts(streaming);
-  // Originals of `kind: "document"` fields, by field name. Browser memory only:
-  // they are shown in the DocumentViewer and never sent or stored.
-  const [originals, setOriginals] = useState<Record<string, File[]>>({});
-  const docField = tool.inputs.find((f) => f.kind === "document" && originals[f.name]?.length);
-  const docFiles = docField ? originals[docField.name] : undefined;
-  // The live preview (anonymiseerpoort PR 3): what goes, seen while typing. The code → name
-  // table for the names the teacher gave stays in this component's memory.
+  // Originals of `kind: "document"` fields: shown in the DocumentViewer, kept with student work.
+  const kept = useKeptDocuments(tool, resultContext?.forTrack?.trackId);
+  const docField = tool.inputs.find((f) => f.kind === "document" && kept.originals[f.name]?.length);
+  const docFiles = docField ? kept.originals[docField.name] : undefined;
+  // The live preview (anonymiseerpoort PR 3): what goes, seen while typing.
   const privacy = usePrivacy(privacyPage);
   const liveFields = privacyFields(tool.inputs, values, locale);
   const reviewing = Boolean(privacy.ask);
@@ -148,8 +146,7 @@ export function GeneratorView({
   const restored = codes ? restoreNames(output, codes) : output;
   const shown = guardOutput(stage.output.guard, restored, values);
   const quotes = docFiles && shown && !streaming ? extractQuotes(shown) : [];
-  // Quotes the viewer found in the original become buttons in the result (P24 follow-up);
-  // clicking one asks the viewer to show it.
+  // Quotes the viewer found in the original become buttons in the result (P24 follow-up).
   const [foundQuotes, setFoundQuotes] = useState<FoundQuote[]>([]);
   const [focus, setFocus] = useState<{ quote: string; id: number } | undefined>();
   // The quote the viewer shows now, marked in the result.
@@ -188,7 +185,9 @@ export function GeneratorView({
   async function send() {
     // What the preview showed: the teacher's names as codes, the rest approved for the gate.
     const prepared = privacy.prepare({ fields: liveFields });
-    setCodes(Object.keys(prepared.codes).length > 0 ? prepared.codes : null);
+    // Codes from work taken up again stay readable; new ones join them.
+    const sentCodes = { ...codes, ...prepared.codes };
+    setCodes(Object.keys(sentCodes).length > 0 ? sentCodes : null);
     setSentRedacted(
       Object.fromEntries(
         liveFields
@@ -229,11 +228,11 @@ export function GeneratorView({
         },
         onDone: (meta) => {
           setGenerationId(meta?.generationId ?? null);
+          kept.keep(meta?.generationId, sentCodes);
           setStreaming(false);
         },
         onError: (err) => {
-          // Server errors arrive already localized; a client-side failure carries
-          // only a machine code, mapped here to the localized generic message.
+          // Server errors arrive localized; a client-side code maps to the generic message.
           setError(err.message ?? t.error.unknown);
           setStreaming(false);
         },
@@ -266,7 +265,8 @@ export function GeneratorView({
             fields={tool.inputs}
             values={values}
             onChange={setValue}
-            onDocumentFiles={(name, files) => setOriginals((prev) => ({ ...prev, [name]: files }))}
+            onDocumentFiles={kept.onFiles}
+            documentFiles={kept.originals}
             beforeField={beforeField}
           />
           <PrivacyPreview

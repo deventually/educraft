@@ -41,6 +41,7 @@ Minimaal nodig:
 | `SESSION_SECRET` | Een lange willekeurige tekst (32+ tekens). Maak er een met `openssl rand -base64 48`. Zonder deze start de app niet. |
 | `APP_ORIGIN` | Het adres waarop docenten de app openen, bijvoorbeeld `https://limeonit.school.nl`. Komt in uitnodigingslinks. |
 | `ANTHROPIC_API_KEY` | De sleutel voor Claude (console.anthropic.com). |
+| `STUDENT_WORK_KEY` | Versleutelt de bewaarde studentverslagen, zodat een docent vanuit Mijn werk verder kan met het verslag erbij. Maak er een met `openssl rand -base64 32`. Zonder deze sleutel bewaart de app geen verslagen. Bewaar hem goed: zonder sleutel zijn bewaarde verslagen niet meer te lezen. |
 
 Haal bij `SESSION_SECRET` en `APP_ORIGIN` het `#` aan het begin van de regel weg.
 

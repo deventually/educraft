@@ -30,7 +30,7 @@ Once everything is in OnStage, choose **Close the track**. After that you cannot
 
 ## Privacy
 
-- **No name.** A track only has a code. A student's text first goes through the name check in your browser; only the anonymised text and the feedback are kept.
+- **No name.** A track only has a code. A student's text first goes through the name check in your browser; only the anonymised text goes to the AI. LimeOnIt keeps the report itself and the names encrypted with your work in My work, only for you, so you can go on with it later; they go with the track (see [My work](/help/saved-work)).
 - **Yours alone.** A track is never shared, not with your team and not with a fellow supervisor.
 - **Wiped.** A closed track is wiped after the retention period, with all its rounds.
 - **Can be switched off.** The feature is on by default. An admin can switch it off under **Admin → Tools and models → Features**, for example on the privacy officer's advice.

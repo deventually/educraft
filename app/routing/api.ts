@@ -20,6 +20,9 @@ export const api: RouteArea = {
     route("api/checkin", "routes/api.checkin.tsx"),
     // The teacher's never-list from the live privacy preview (anonymiseerpoort PR 3).
     route("api/privacy/keep", "routes/api.privacy.keep.tsx"),
+    // Originals of student work kept with the teacher's own work (BESLUIT-2026-12-01-2).
+    route("api/work-documents", "routes/api.work-documents.tsx"),
+    route("api/work-documents/:id", "routes/api.work-documents.$id.tsx"),
     // Public health probe for orchestrators (no auth, no chrome).
     route("healthz", "routes/healthz.tsx"),
     // Persists the chosen UI locale in a cookie.

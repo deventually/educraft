@@ -20,6 +20,38 @@ const row = (over: Partial<ResumeRow>): ResumeRow => ({
   ...over,
 });
 
+describe("resumeMemory — student work with its kept names", () => {
+  const tool = getToolBySlugOrThrow("stage-assessment");
+
+  it("brings the names back for the result, and keeps the form coded for the AI", () => {
+    const memory = GeneratorMemorySchema.parse(
+      resumeMemory(
+        tool,
+        [
+          row({
+            inputJson: JSON.stringify({
+              document: "Verslag van [STUDENT-1].",
+              documentType: "essay",
+            }),
+            outputMarkdown: "[STUDENT-1] schrijft helder.",
+          }),
+        ],
+        { "STUDENT-1": "Jan Jansen" },
+      ),
+    );
+    expect(memory.sandbox.values.document).toBe("Verslag van [STUDENT-1].");
+    expect(memory.codes).toEqual({ "STUDENT-1": "Jan Jansen" });
+  });
+
+  it("keeps the codes when no names were kept", () => {
+    const memory = GeneratorMemorySchema.parse(
+      resumeMemory(tool, [row({ inputJson: JSON.stringify({ document: "Van [STUDENT-1]." }) })]),
+    );
+    expect(memory.sandbox.values.document).toBe("Van [STUDENT-1].");
+    expect(memory.codes).toBeNull();
+  });
+});
+
 describe("resumeMemory — one generation", () => {
   const tool = getToolBySlugOrThrow("lesson-plan");
 

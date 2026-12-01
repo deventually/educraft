@@ -12,11 +12,20 @@ Het nieuwste staat bovenaan, in groepen: **Vandaag**, **Deze week**, **Vorige we
 
 ## Verder gaan in de tool
 
-Kies **Ga verder in de tool** bij een resultaat. De tool opent met je formulier en je resultaat zoals ze waren, en bij een gesprek met het hele gesprek, zodat je verder kunt waar je was. Namen die geanonimiseerd zijn, staan daar als code.
+Kies **Ga verder in de tool** bij een resultaat. De tool opent met je formulier en je resultaat zoals ze waren, en bij een gesprek met het hele gesprek, zodat je verder kunt waar je was. Namen die geanonimiseerd zijn, staan daar als code, behalve bij studentwerk dat bewaard is (zie hieronder).
 
 Maak je daarna een nieuw resultaat, of zet je een gesprek voort, dan wordt dat een nieuwe **versie** van hetzelfde werk; er komt geen apart werk bij, en de vorige versie blijft zoals hij was. Het werk springt dan bovenaan de lijst. Open je de tool zelf opnieuw, voor een ander onderwerp, dan krijg je wel nieuw werk.
 
 Heeft werk meer versies, dan staat onder de regel in de lijst bijvoorbeeld **3 versies**. Kies dat om de versies uit te klappen, en kies een versie om die in het voorbeeld te zien. Daar ga je verder vanaf die versie, of verwijder je alleen die versie met **Verwijder deze versie**. Dat kan ook bij de nieuwste: de oudere versies blijven staan.
+
+## Studentwerk bewaren
+
+Beoordeel je studentwerk, zoals een stageverslag, dan bewaart LimeOnIt het verslag en de namen achter de codes bij je werk. Kies je later **Ga verder in de tool**, dan staat het verslag weer naast je beoordeling en lees je de namen zoals je ze schreef. Zo kun je terugbladeren en iets aanpassen zolang je de begeleider bent.
+
+- Alleen jij ziet ze; ze worden nooit gedeeld.
+- Ze staan versleuteld op de server.
+- Naar de AI gaat nog steeds alleen de tekst met codes.
+- Ze gaan weg als je het werk verwijdert (alle versies), als je het traject verwijdert, of als de bewaartermijn na het afsluiten van het traject voorbij is. Ook als je account wordt verwijderd.
 
 ## Exporteren naar Word of PDF
 

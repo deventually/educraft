@@ -11,3 +11,4 @@ export * from "./schemaTracks.server";
 export * from "./schemaWorkTitles.server";
 export * from "./schemaOrganisation.server";
 export * from "./schemaPrivacy.server";
+export * from "./schemaWorkDocuments.server";

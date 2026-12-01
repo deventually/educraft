@@ -10,7 +10,15 @@ import {
 import type { z } from "zod";
 import { readEntry, writeEntry } from "~/lib/history/entryMemory";
 
-type Seed = { memoryKey: string; data: unknown; entryId?: string | null };
+/** A kept original of student work, to fetch back (`/api/work-documents/:id`). */
+export type SeedDocument = { id: string; field: string; name: string; type: string };
+
+type Seed = {
+  memoryKey: string;
+  data: unknown;
+  entryId?: string | null;
+  documents?: SeedDocument[];
+};
 const SeedContext = createContext<Seed | null>(null);
 
 /**
@@ -18,8 +26,23 @@ const SeedContext = createContext<Seed | null>(null);
  * from "Mijn werk". Only for the entry `memoryKey`; what the entry kept itself still wins.
  * `entryId` is the piece of work it continues: what the workspace makes next is its next version.
  */
-export function EntrySeed({ memoryKey, data, entryId, children }: Seed & { children: ReactNode }) {
-  return createElement(SeedContext.Provider, { value: { memoryKey, data, entryId } }, children);
+export function EntrySeed({
+  memoryKey,
+  data,
+  entryId,
+  documents,
+  children,
+}: Seed & { children: ReactNode }) {
+  return createElement(
+    SeedContext.Provider,
+    { value: { memoryKey, data, entryId, documents } },
+    children,
+  );
+}
+
+/** The kept originals of the work this workspace continues (student work), if any. */
+export function useSeededDocuments(): SeedDocument[] {
+  return useContext(SeedContext)?.documents ?? [];
 }
 
 /** The piece of work this workspace continues (for `/api/stream`), or undefined for new work. */

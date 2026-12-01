@@ -88,6 +88,15 @@ export function clientIpHeader(): string | undefined {
   return name ? name : undefined;
 }
 
+/**
+ * The key that seals originals of student work a teacher keeps (`studentWorkSeal.server`):
+ * 32 bytes, base64. Unset in production: nothing is kept. Read at call time.
+ */
+export function studentWorkKey(): string | undefined {
+  const value = process.env.STUDENT_WORK_KEY?.trim();
+  return value ? value : undefined;
+}
+
 export function providerSetting(name: string): string | undefined {
   if (!/^[A-Z][A-Z0-9_]*_(API_KEY|BASE_URL)$/.test(name)) return undefined;
   const value = process.env[name];

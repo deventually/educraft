@@ -156,6 +156,68 @@ describe("/projects — versions of one piece of work", () => {
     expect(await titles.listWorkTitles("ver-d")).toEqual({});
   });
 
+  it("forgets the kept student work once the last version of the work goes", async () => {
+    await signInAs({ id: "ver-e", name: "E" });
+    const docs = await import("~/server/repositories/workDocuments.server");
+    const work = await generations.saveGeneration({
+      userId: "ver-e",
+      toolSlug: "stage-assessment",
+      input: {},
+      outputMarkdown: "# Beoordeling",
+      model: "test",
+      outputLanguage: "nl",
+    });
+    const next = await generations.saveGeneration({
+      userId: "ver-e",
+      toolSlug: "stage-assessment",
+      input: {},
+      outputMarkdown: "# Beoordeling 2",
+      model: "test",
+      outputLanguage: "nl",
+      continues: work.id,
+    });
+    await docs.keepWorkDocuments("ver-e", work.id, { codes: { "STUDENT-1": "Jan" } });
+    await post({ intent: "delete", id: work.id });
+    expect((await docs.workDocumentsFor("ver-e", next.id))?.codes).toEqual({ "STUDENT-1": "Jan" });
+    // The last version goes without the form naming its entry: the kept work still goes.
+    await post({ intent: "delete", id: next.id });
+    expect(
+      (await import("~/server/db.server"))
+        .getDb()
+        .select()
+        .from((await import("~/server/schema.server")).workDocuments)
+        .all()
+        .filter((r) => r.userId === "ver-e"),
+    ).toEqual([]);
+  });
+
+  it("forgets the kept student work with the whole piece of work", async () => {
+    await signInAs({ id: "ver-f", name: "F" });
+    const docs = await import("~/server/repositories/workDocuments.server");
+    const work = await save(undefined, "ver-f");
+    await generations.saveGeneration({
+      userId: "ver-f",
+      toolSlug: "lesson-plan",
+      input: {},
+      outputMarkdown: "# Les 2",
+      model: "test",
+      outputLanguage: "nl",
+      continues: work.id,
+    });
+    await docs.keepWorkDocuments("ver-f", work.id, { codes: { "STUDENT-1": "Jan" } });
+    await post({ intent: "deleteEntry", id: work.id });
+    const db = await import("~/server/db.server");
+    const schema = await import("~/server/schema.server");
+    expect(
+      db
+        .getDb()
+        .select()
+        .from(schema.workDocuments)
+        .all()
+        .filter((r) => r.userId === "ver-f"),
+    ).toEqual([]);
+  });
+
   it("shows the title the teacher gave the work, for all its versions", async () => {
     await signInAs({ id: "ver-a", name: "A" });
     const first = await save();

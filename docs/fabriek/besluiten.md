@@ -964,3 +964,13 @@ in `geschiedenis.md` en de genoemde brief of ADR.
   knop in het hoofdmenu. Geen ongebruikte lettertypes of css-regels. Bastiaan, 2026-12-01 ("Ik ben
   het eens met lettertype Bricolage Grotesque. Kan je overbodige lettertypes dan ook verwijderen?";
   "Mijn werk vind ik goed en als vijfde knop").
+- **BESLUIT-2026-12-01-2:** **Een docent mag de originelen van studentwerk bij zijn werk bewaren,
+  zodat hij er later mee verder kan.** Dit is een uitzondering op "studentwerk blijft in de browser".
+  Na het beoordelen gaan het verslag (PDF of Word) en de tabel met codes en namen versleuteld naar
+  de server (AES-256-GCM, sleutel `STUDENT_WORK_KEY`; zonder sleutel bewaart productie niets).
+  Alleen de docent zelf ziet ze, nooit gedeeld. Ze horen bij het werk (alle versies) en gaan weg met
+  het werk, met het traject waar ze bij horen (verwijderen, of de bewaartermijn na afsluiten) en
+  met het account. Naar de AI gaat nog steeds alleen de geanonimiseerde tekst. Bastiaan,
+  2026-12-01 ("Nou ik kan ze namelijk ook terugvinden in OnStage, dus zolang ik de begeleider ben,
+  moet ik kunnen terugbladeren"; "Ja dat laatste. Ik wil dat de tool mij niet beperkt en dat ik er
+  gewoon mee kan werken als docent").

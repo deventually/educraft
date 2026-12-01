@@ -11,6 +11,7 @@ import { isFeatureOn } from "./availability.server";
 import { requireFeatureUser } from "./features.server";
 import { getAssessmentModel } from "./repositories/assessmentModels.server";
 import { getGeneration } from "./repositories/generations.server";
+import { linkWorkDocumentsToTrack } from "./repositories/workDocuments.server";
 import {
   addRound,
   getTrack,
@@ -80,6 +81,8 @@ export async function addGenerationToTrack(
     redactedText: "",
     feedback: { text: generation.outputMarkdown },
   }).catch(() => null);
+  // A kept report and its names go with the track from now on (BESLUIT-2026-12-01-2).
+  if (round) await linkWorkDocumentsToTrack(user.id, generation.id, input.trackId);
   return round !== null;
 }
 

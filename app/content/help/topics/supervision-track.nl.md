@@ -30,7 +30,7 @@ Staat alles in OnStage, kies dan **Traject afronden**. Daarna kun je niets meer 
 
 ## Privacy
 
-- **Geen naam.** Een traject heeft alleen een code. Tekst van een student gaat eerst door de namencontrole in je browser; alleen de geanonimiseerde tekst en de feedback worden bewaard.
+- **Geen naam.** Een traject heeft alleen een code. Tekst van een student gaat eerst door de namencontrole in je browser; naar de AI gaat alleen de geanonimiseerde tekst. Het verslag zelf en de namen bewaart LimeOnIt versleuteld bij je werk in Mijn werk, alleen voor jou, zodat je er later mee verder kunt; ze gaan weg met het traject (zie [Mijn werk](/help/saved-work)).
 - **Van jou alleen.** Een traject wordt nooit gedeeld, ook niet met je team of een collega-begeleider.
 - **Gewist.** Een afgerond traject wordt na de bewaartermijn gewist, met alle rondes.
 - **Uit te zetten.** Het onderdeel staat standaard aan. Een beheerder kan het uitzetten bij **Beheer → Tools en modellen → Onderdelen**, bijvoorbeeld op advies van de privacy-officer.

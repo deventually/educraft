@@ -32,6 +32,13 @@ describe("help follows the menu", () => {
     expect(topic("saved-work", "en")).toContain("**Edit title**");
   });
 
+  it("says that a kept report and the names come back, only for you, and when they go", () => {
+    expect(topic("saved-work", "nl")).toContain("## Studentwerk bewaren");
+    expect(topic("saved-work", "en")).toContain("## Keeping student work");
+    expect(topic("saved-work", "nl")).toContain("versleuteld");
+    expect(topic("saved-work", "en")).toContain("encrypted");
+  });
+
   it("calls the saved work 'Mijn werk' everywhere in the help", () => {
     for (const id of ["saved-work", "getting-started", "using-tools", "courses"]) {
       expect(topic(id, "nl")).not.toContain("Eerder gemaakt");

@@ -178,7 +178,10 @@ Details: [Authentication](wiki/Authentication.md), model availability in
 - Owner-only actions are checked in the action (`{ error: "ownerOnly" }`). Invites never make admins.
 - CLI and local models exist only outside production (`localModelsEnabled()`).
 - Student work stays in the browser where it can: document extraction, the document viewer and
-  anonymisation (`redact: true`) never upload the original.
+  anonymisation (`redact: true`) never send the original to the AI. The one exception
+  (BESLUIT-2026-12-01-2): after assessing, the original and the code → name table are kept
+  sealed with the teacher's own work (`work_documents`, `studentWorkSeal.server.ts`), so going on
+  from "Mijn werk" brings them back; gone with the work, its track and the account.
 
 ## Adding a tool (the TDD loop)
 
