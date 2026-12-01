@@ -1,4 +1,4 @@
-- **Help bij een tool (nieuw ontwerp, stuk 3):** op elke toolpagina staat één knop *Hoe werkt
+- **Help bij een tool (nieuw ontwerp, stuk 3, #422):** op elke toolpagina staat één knop *Hoe werkt
   dit?*. Die opent naast het formulier een paneel met drie delen: *Stappen*, *Wel en niet* en
   *Onderbouwing* (theorie, bron en de oorspronkelijke prompt). Klikt een docent op een stap, dan
   licht het bijbehorende veld op, met een streep links en een zachte kleur, en een gesloten
