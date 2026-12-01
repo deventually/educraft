@@ -2,17 +2,25 @@
 
 Use this tool when you need an **assessment rubric** for a learning outcome: for a new assignment, or to improve an existing rubric. You get a **draft**: criteria, levels with observable descriptions, points, a pass mark and pass rules, plus a short self-check. You decide on the rubric, possibly together with your examination board.
 
-## How it works
+## How does it work?
 
-1. **Fill in the learning outcome**, with an observable verb (analyses, designs, argues). If it says "understands" or "knows", the tool first proposes a sharper wording and doesn't build a rubric yet.
-2. **Describe the assignment**: what does the student make or do?
-3. **Choose the number of levels** (2, 3, 4 or 5) and optionally fill in your points, pass mark and knock-out criteria. If you leave that empty, the tool makes a proposal, and says so.
-4. **Already have a rubric?** Paste it in the last field. The tool first looks for overlapping or vague levels, criteria that don't belong to the outcome and points that don't add up, then makes an improved version.
+1. **Fill in the learning outcome**, with an observable verb (analyses, designs, argues). If it says "understands" or "knows", the tool first proposes a sharper wording and doesn't build a rubric yet. <!-- fields: learningOutcome -->
+2. **Describe the assignment**: what does the student make or do? <!-- fields: assignment -->
+3. **Choose the number of levels** (2, 3, 4 or 5) and optionally fill in your points, pass mark and knock-out criteria. If you leave that empty, the tool makes a proposal, and says so. <!-- fields: levelCount, scale -->
+4. **Already have a rubric?** Paste it in the last field. The tool first looks for overlapping or vague levels, criteria that don't belong to the outcome and points that don't add up, then makes an improved version. <!-- fields: existingRubric -->
+5. **Generate.** You get criteria, levels with observable descriptions, points, a pass mark and pass rules, plus a short self-check.
 
-## What the tool does and doesn't do
+## What the tool does and does not do
 
-- **Does:** link the criteria to your learning outcome, guard the cognitive level of the verb (Anderson & Krathwohl, 2001), and describe levels you can see in the work (Brookhart, 2013).
-- **Doesn't:** replace your learning outcome, invent standards or norms, or give a grade.
+### Does
+
+- Link the criteria to your learning outcome.
+- Guard the cognitive level of the verb (Anderson & Krathwohl, 2001), and describe levels you can see in the work (Brookhart, 2013).
+
+### Does not
+
+- Replace your learning outcome.
+- Invent standards or norms, or give a grade.
 
 ## Tips
 

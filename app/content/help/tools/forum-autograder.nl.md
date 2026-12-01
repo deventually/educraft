@@ -4,7 +4,24 @@ Forum Autograder helpt je **asynchrone forumdiscussies beoordelen** met een onde
 
 ## Hoe werkt het?
 
-Het is een **one-shot generator** gebaseerd op het Community of Inquiry-model. Plak de volledige thread, je leeruitkomsten en (optioneel) je criteria; je krijgt een diagnose op drie vormen van aanwezigheid — sociaal, cognitief en onderwijs — met sterktes, verbeterpunten en aanbevelingen.
+De tool werkt met het Community of Inquiry-model.
+
+1. **Plak de volledige thread**, met auteurs en tijden. <!-- fields: discussionThread -->
+2. **Geef de leeruitkomsten van deze discussie.** <!-- fields: learningObjectives -->
+3. **Voeg je beoordelingscriteria toe**, als je die hebt. <!-- fields: rubric -->
+4. **Genereer.** Je krijgt een diagnose op drie vormen van aanwezigheid — sociaal, cognitief en onderwijs — met sterktes, verbeterpunten en aanbevelingen.
+
+## Wat de tool wél en niet doet
+
+### Wel
+
+- Onderbouwt elke score met letterlijk bewijs uit de thread.
+- Schrijft "onvoldoende zichtbaar in de thread" waar bewijs ontbreekt.
+
+### Niet
+
+- Berichten, deelnemers of citaten verzinnen die niet in de thread staan.
+- Een definitief cijfer geven: het is een concept, jij beoordeelt.
 
 ## Tips
 

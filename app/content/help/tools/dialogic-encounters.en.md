@@ -2,9 +2,26 @@
 
 Dialogic Encounters lets you **learn a theory by interviewing the theorist themselves**. Use it when you don't just want to *know* what Piaget or Vygotsky thought, but to experience how their assumptions play out in teaching decisions.
 
-## How it works
+## How does it work?
 
-It's a **chat tool**. Pick a theorist; the AI plays that person and engages you in dialogue. Start with a suggestion or type your own question. You can stop the conversation or regenerate a reply.
+It's a **chat tool**: the AI plays the theorist and engages you in dialogue.
+
+1. **Pick a theorist.** In doubt? See "Which encounter fits your question?" below. <!-- fields: theorist -->
+2. **Start the interview.** Pick one of the suggested questions or type your own.
+3. **Ask follow-ups.** You can stop the conversation or regenerate a reply.
+
+## What the tool does and does not do
+
+### Does
+
+- Answers from the theorist's perspective, and says what came after their time.
+- Points out a wrong assumption in your question.
+
+### Does not
+
+- Write an assignment or reflection for you: that work is yours.
+- Give medical, legal or other professional advice.
+- Provide real quotations: it is a role-play.
 
 ## The theorists
 

@@ -4,15 +4,21 @@ Gebruik deze tool **na het nakijken van een stapel werk**, als je dezelfde foute
 
 ## Hoe werkt het?
 
-1. **Open de tool vanaf je rubric.** Op de rubricpagina staat onder *Hoe ging de groep* de knop *Groepsfeedback maken*. Die vult de tellingen van de gekozen ronde in. Je kunt ook de uitkomsten van de toetsanalyse plakken.
-2. **Geef eventueel voorbeeldfouten mee**, kort. **Geen namen:** namen worden in je browser vervangen voordat er iets wordt verstuurd.
-3. Je krijgt drie tot vijf punten, elk met hoeveel werken het betrof, wat er misging, een zelfgemaakt voorbeeld van goed werk en een oefening van tien minuten. Daaronder staat een korte tekst om met de groep te delen.
+1. **Open de tool vanaf je rubric.** Op de rubricpagina staat onder *Hoe ging de groep* de knop *Groepsfeedback maken*. Die vult de tellingen van de gekozen ronde in. Je kunt ook de uitkomsten van de toetsanalyse plakken. <!-- fields: groupSummary -->
+2. **Geef eventueel voorbeeldfouten mee**, kort. **Geen namen:** namen worden in je browser vervangen voordat er iets wordt verstuurd. <!-- fields: examples -->
+3. **Voeg de opdracht of toets toe**, als je wilt. <!-- fields: assignment -->
+4. **Genereer.** Je krijgt drie tot vijf punten, elk met hoeveel werken het betrof, wat er misging, een zelfgemaakt voorbeeld van goed werk en een oefening van tien minuten. Daaronder staat een korte tekst om met de groep te delen.
 
 ## Wat de tool wél en niet doet
 
-- **Wel:** de aantallen uit je rubric of toetsanalyse letterlijk overnemen. LimeOnIt telt, de AI niet. Een getal dat niet in je invoer staat, haalt LimeOnIt weg.
-- **Niet:** een stuk van een student als voorbeeld gebruiken. Het voorbeeld van goed werk is zelfgemaakt.
-- **Niet:** oordelen over personen. De nabespreking gaat over het werk van de groep.
+### Wel
+
+- De aantallen uit je rubric of toetsanalyse letterlijk overnemen. LimeOnIt telt, de AI niet. Een getal dat niet in je invoer staat, haalt LimeOnIt weg.
+
+### Niet
+
+- Een stuk van een student als voorbeeld gebruiken. Het voorbeeld van goed werk is zelfgemaakt.
+- Oordelen over personen. De nabespreking gaat over het werk van de groep.
 
 ## Tips
 

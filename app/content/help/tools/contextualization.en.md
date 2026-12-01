@@ -2,9 +2,24 @@
 
 Contextualization helps you **make the teaching philosophy behind your course explicit**. Use it when you want to check whether your learning outcomes, methods, and assessment truly line up — and whether students understand *why* you designed it that way.
 
-## How it works
+## How does it work?
 
-It's a **one-shot generator**. You paste your course outline, learning outcomes, and your own pedagogical approach; the tool names the implicit philosophy, runs an alignment check, describes the student perspective, and gives recommendations to close gaps.
+1. **Paste your course outline or syllabus.** Methods, assessment and planning: that is where the tool reads your philosophy from. <!-- fields: courseOutline -->
+2. **Give your intended learning outcomes**, one per line. <!-- fields: learningObjectives -->
+3. **Describe your pedagogical approach, if you like.** What you do *and* why. <!-- fields: pedagogicalApproach -->
+4. **Generate.** The tool names the implicit philosophy, runs an alignment check, describes the student perspective, and gives recommendations to close gaps.
+
+## What the tool does and does not do
+
+### Does
+
+- Makes visible which teaching philosophy shows in your outline.
+- Ties every observation and recommendation to a concrete part of your course.
+
+### Does not
+
+- Attribute a learning theory or intention that does not show in your outline; when in doubt, it names the assumption.
+- Give general teaching tips that fit any course.
 
 ## Tips
 

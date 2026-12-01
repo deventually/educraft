@@ -4,7 +4,24 @@ Dialogische Ontmoetingen laat je **een leertheorie leren door de theoreticus zel
 
 ## Hoe werkt het?
 
-Het is een **gesprekstool**. Kies een theoreticus; de AI speelt die persoon en gaat met je in dialoog. Begin met een suggestie of typ je eigen vraag. Je kunt het gesprek stoppen of een antwoord opnieuw laten genereren.
+Het is een **gesprekstool**: de AI speelt de theoreticus en gaat met je in dialoog.
+
+1. **Kies een theoreticus.** Twijfel je, kijk dan hieronder bij "Welke ontmoeting past bij jouw vraag?". <!-- fields: theorist -->
+2. **Begin het interview.** Kies een van de voorgestelde vragen of typ je eigen vraag.
+3. **Vraag door.** Je kunt het gesprek stoppen of een antwoord opnieuw laten genereren.
+
+## Wat de tool wél en niet doet
+
+### Wel
+
+- Antwoordt vanuit het perspectief van de theoreticus, en zegt wat na diens tijd kwam.
+- Wijst op een verkeerde aanname in je vraag.
+
+### Niet
+
+- Een opdracht of reflectie voor je schrijven: dat werk is van jou.
+- Medisch, juridisch of ander professioneel advies geven.
+- Echte citaten leveren: het is een rollenspel.
 
 ## De theoretici
 
