@@ -23,7 +23,7 @@ export const menu: Messages["menu"] = {
     organisation: "Faculties and programmes",
     organisationDescription: "How the institution is divided, and which programme sits where.",
     overview: "Overview and setup",
-    overviewDescription: "How far setup has come, and all of Admin in one place.",
+    overviewDescription: "How far setup has come, and how LimeOnIt is doing.",
     teams: "Teams of colleagues, their leads and their programmes.",
     tools: "Which tools and AI models are available.",
     users: "Accounts, roles and invitations.",

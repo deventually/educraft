@@ -12,11 +12,11 @@ export function GateCounts({ gate }: { gate: GateHealth }) {
   const g = useT().adminPrivacy.health;
   const spikes = gate.kinds.filter((k) => k.spike);
   return (
-    <div className="mt-3 border-t border-slate-100 pt-3 text-sm">
+    <div className="border-t border-slate-200 px-4 py-3 text-sm sm:px-[22px]">
       {spikes.map((k) => (
         <p
           key={k.kind}
-          className="mb-2 flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-amber-900"
+          className="mb-2 flex items-start gap-2 rounded-xl bg-amber-50 px-3 py-2 text-amber-800"
         >
           <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
           {fmt(g.spike, { kind: g.kinds[k.kind], recent: k.recent, previous: k.previous })}

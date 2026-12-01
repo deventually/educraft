@@ -123,6 +123,11 @@ describe("Admin audit log", () => {
     expect(rows[3]).toHaveTextContent("limiet weggehaald");
   });
 
+  it("leaves the title to the frame of Beheer, so it is not said twice", () => {
+    renderRoute({ entries: [], canClean: false });
+    expect(screen.queryByRole("heading", { name: "Logboek" })).toBeNull();
+  });
+
   it("says so when nothing has happened yet", () => {
     renderRoute({ entries: [], canClean: false });
     expect(screen.getByText(/nog geen beheeracties/i)).toBeInTheDocument();

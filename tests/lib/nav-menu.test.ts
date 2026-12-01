@@ -125,9 +125,11 @@ describe("Beheer", () => {
     expect(control(false)?.to).toBe("/admin/audit");
   });
 
-  it("is the Beheer submenu of the main menu", () => {
+  it("is one plain link in the main menu, to the overview; the sidebar is its menu", () => {
     const beheer = mainMenu(nl, admin)[0];
-    expect(beheer?.kind === "menu" && beheer.groups).toEqual(adminMenu(nl, { isOwner: false }));
+    expect(beheer).toMatchObject({ kind: "link", label: "Beheer", link: { to: "/admin" } });
+    // Active on every page below /admin too.
+    expect(beheer && isMenuActive(beheer, "/admin/tools")).toBe(true);
   });
 
   it("gives every admin page a line that says what it is for", () => {

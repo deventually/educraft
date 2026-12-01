@@ -378,9 +378,10 @@ Bigger features keep the same shape: a pure domain module, a thin route, one ser
   `privacy_shared_keep_words`. The gate (`policyFor`, every mode) and the live preview
   (`PrivacyPage.shared` → `LiveChoices.shared`, passed to the engine like the pack's keep list)
   never replace those words. Every gated call adds to `privacy_gate_counts` (per UTC day: per
-  kind, plus `call` and `stopped`; counts only, kept 60 days, `gateCounts.server.ts`); the admin
-  layout shows the last 7 days against the 7 before in `HealthPanel` (`GateCounts`), with a
-  warning when a kind jumps (`isSpike`, `app/lib/privacy/gateHealth.ts`).
+  kind, plus `call` and `stopped`; counts only, kept 60 days, `gateCounts.server.ts`); the Beheer
+  overview shows the last 7 days against the 7 before in `HealthPanel` (`GateCounts`), with a
+  warning when a kind jumps (`isSpike`, `app/lib/privacy/gateHealth.ts`); the status line under
+  the admin menu says so on every admin page (`healthAlerts`, `app/lib/health.ts`).
 - **The overview before sending (anonymiseerpoort step 4, BESLUIT-2026-11-17-9)**
   (`app/lib/privacy/overview.ts`, `app/lib/hooks/useSendRound.ts`,
   `app/components/privacy/SendRound.tsx`). Screens without a typing moment (Bewijs in één keer,

@@ -14,7 +14,12 @@ export const admin = {
     },
     saved: "Opgeslagen.",
     sectionNav: "Beheersecties",
-    subtitle: "Configureer wat op deze instantie beschikbaar is.",
+    status: {
+      backup: "Back-up vraagt aandacht",
+      gate: "Anonimiseerpoort vraagt aandacht",
+      ok: "Alles werkt",
+      version: "versie {version}",
+    },
     title: "Beheer",
   },
   context: {

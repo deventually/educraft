@@ -23,7 +23,7 @@ export const announcements = {
       teamRequired: "Kies een team.",
       userRequired: "Kies een persoon.",
     },
-    heading: "Mededelingen",
+    heading: "Nieuwe mededeling",
     intro:
       "Een mededeling staat als balk boven elke pagina, voor iedereen, één team of één persoon. Iedereen kan hem voor zichzelf wegklikken.",
     levelInfo: "Mededeling",

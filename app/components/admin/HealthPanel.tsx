@@ -18,9 +18,10 @@ export function formatBytes(bytes: number, locale: Locale): string {
 
 /**
  * The admin's health overview (P1): the age of the newest backup, the database size, the free
- * disk space and the running version, with a warning when the backup is older than 36 hours or missing. Rendered once per
- * page load, so the warning is plain text, not a live region. Below it the anonymiseerpoort's
- * counters (PR 5).
+ * disk space and the running version, with a warning when the backup is older than 36 hours or
+ * missing. Rendered once per page load, so the warning is plain text, not a live region. Below it
+ * the anonymiseerpoort's counters (PR 5). On the Beheer overview only (stuk 11); every other page
+ * has the status line under the menu.
  */
 export function HealthPanel({ health, gate }: { health: AdminHealth; gate?: GateHealth }) {
   const t = useT();
@@ -54,21 +55,27 @@ export function HealthPanel({ health, gate }: { health: AdminHealth; gate?: Gate
   return (
     <section
       aria-labelledby="admin-health-heading"
-      className="mb-6 rounded-xl border border-slate-200 bg-white p-4"
+      className="overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm"
     >
-      <h2 id="admin-health-heading" className="text-sm font-semibold text-slate-900">
+      <h2
+        id="admin-health-heading"
+        className="px-4 pb-3 pt-5 font-display text-lg font-semibold tracking-tight text-slate-900 sm:px-[22px]"
+      >
         {h.heading}
       </h2>
-      <dl className="mt-2 grid gap-x-6 gap-y-2 text-sm sm:grid-cols-4">
+      <dl className="text-sm">
         {items.map(({ label, value }) => (
-          <div key={label}>
-            <dt className="text-slate-600">{label}</dt>
-            <dd className="font-medium text-slate-900">{value}</dd>
+          <div
+            key={label}
+            className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1 border-t border-slate-200 px-4 py-3 sm:px-[22px]"
+          >
+            <dt className="font-medium text-slate-900">{label}</dt>
+            <dd className="tabular-nums text-slate-600">{value}</dd>
           </div>
         ))}
       </dl>
       {warn && (
-        <p className="mt-3 flex items-start gap-2 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">
+        <p className="mx-4 mb-3 flex items-start gap-2 rounded-xl bg-amber-50 px-3 py-2 text-sm text-amber-800 sm:mx-[22px]">
           <AlertTriangle className="mt-0.5 size-4 shrink-0" aria-hidden />
           {h.staleWarning}
         </p>

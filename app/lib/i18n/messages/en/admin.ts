@@ -16,7 +16,12 @@ export const admin: Messages["admin"] = {
     },
     saved: "Saved.",
     sectionNav: "Admin sections",
-    subtitle: "Configure what is available on this instance.",
+    status: {
+      backup: "Backup needs attention",
+      gate: "Anonymisation gate needs attention",
+      ok: "All is well",
+      version: "version {version}",
+    },
     title: "Admin",
   },
   context: {

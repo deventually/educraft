@@ -457,24 +457,12 @@ describe("AppShell admin surface & role switch", () => {
     ]);
   });
 
-  it("opens Beheer on the overview and its four groups", async () => {
-    const user = userEvent.setup();
+  it("makes Beheer one plain link to the overview, without a second menu of its pages", async () => {
     renderShellWithUser({ name: "Admin A", role: "admin", portfolio: true });
     await screen.findByText("Tools home");
-    const button = screen.getByRole("button", { name: "Beheer" });
-    await user.click(button);
-    const panel = document.getElementById(button.getAttribute("aria-controls") ?? "")!;
-    expect(within(panel).getByRole("link", { name: "Overzicht en inrichten" })).toHaveAttribute(
-      "href",
-      "/admin",
-    );
-    for (const group of ["Mensen", "Organisatie", "AI", "Controle"])
-      expect(within(panel).getByRole("list", { name: group })).toBeInTheDocument();
-    expect(
-      within(within(panel).getByRole("list", { name: "Organisatie" }))
-        .getAllByRole("link")
-        .map((l) => l.getAttribute("href")),
-    ).toEqual(["/admin/organisation", "/admin/context"]);
+    const primary = screen.getByRole("navigation", { name: "Hoofdnavigatie" });
+    expect(within(primary).getByRole("link", { name: "Beheer" })).toHaveAttribute("href", "/admin");
+    expect(screen.queryByRole("button", { name: "Beheer" })).toBeNull();
   });
 
   it("hides Beheer for a teacher", async () => {
@@ -482,14 +470,6 @@ describe("AppShell admin surface & role switch", () => {
     await screen.findByText("Tools home");
     expect(screen.queryByRole("button", { name: "Beheer" })).toBeNull();
     expect(screen.queryByRole("link", { name: "Beheer" })).toBeNull();
-  });
-
-  it("has no a11y violations with Beheer open", async () => {
-    const user = userEvent.setup();
-    const { container } = renderShellWithUser({ name: "Admin A", role: "admin" });
-    await screen.findByText("Tools home");
-    await user.click(screen.getByRole("button", { name: "Beheer" }));
-    expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
   it("offers an admin no view-as switch", async () => {

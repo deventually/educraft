@@ -67,11 +67,9 @@ export default function AdminAgents({ loaderData }: Route.ComponentProps) {
   const invalid = () => t.error.invalidRequest;
   return (
     <div className="space-y-10">
-      <section>
-        <h2 className="font-display text-lg font-medium tracking-tight text-slate-900">
-          {a.heading}
-        </h2>
-        <p className="mt-1 max-w-2xl text-sm text-slate-600">{a.intro}</p>
+      {/* The frame of Beheer titles the page; this part holds the main switch. */}
+      <div>
+        <p className="max-w-2xl text-sm text-slate-600">{a.intro}</p>
         <AutoSaveForm intent="main" errorMessage={invalid} className="mt-4">
           <label className="flex flex-wrap items-center gap-3 text-sm font-medium text-slate-800">
             <span>{a.mainLabel}</span>
@@ -84,7 +82,7 @@ export default function AdminAgents({ loaderData }: Route.ComponentProps) {
             {a.mainOff}
           </p>
         )}
-      </section>
+      </div>
 
       <section>
         <h2 className="font-display text-lg font-medium tracking-tight text-slate-900">

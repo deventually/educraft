@@ -20,7 +20,7 @@ export type MenuEntry =
 
 type Viewer = { role: string; courses: boolean; portfolio: boolean };
 
-/** The admin console, grouped. Also the Beheer submenu of the main menu. */
+/** The admin console, grouped: the sidebar of every Beheer page. */
 export function adminMenu(t: Messages, { isOwner }: { isOwner: boolean }): MenuGroup[] {
   const nav = t.admin.console.nav;
   const m = t.menu.admin;
@@ -76,12 +76,12 @@ export function mainMenu(t: Messages, v: Viewer): MenuEntry[] {
   const e = t.menu.education;
   const tools = t.menu.tools;
   const entries: (MenuEntry | false)[] = [
+    // One plain link: the sidebar of Beheer is its menu (stuk 11), so no second list here.
     v.role === "admin" && {
-      kind: "menu",
+      kind: "link",
       id: "admin",
       label: t.nav.admin,
-      // The header does not know who the owner is; "Recente fouten" stays in the sidebar.
-      groups: adminMenu(t, { isOwner: false }),
+      link: { to: "/admin", label: t.nav.admin },
     },
     {
       kind: "link",

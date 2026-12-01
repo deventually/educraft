@@ -25,7 +25,7 @@ export const announcements: Messages["announcements"] = {
       teamRequired: "Choose a team.",
       userRequired: "Choose a person.",
     },
-    heading: "Announcements",
+    heading: "New announcement",
     intro:
       "An announcement shows as a bar above every page, for everyone, one team or one person. Everyone can close it for themselves.",
     levelInfo: "Announcement",

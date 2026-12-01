@@ -10,7 +10,6 @@ export const agents: Messages["agents"] = {
     hatsHeading: "Reviewers",
     hatsIntro:
       "A reviewer that is off no longer reviews. Its earlier advice is kept and comes back when you switch it on again.",
-    heading: "Review team",
     intro:
       "The review team is made up of critical colleagues (AI) who advise teachers on their course. Switch the whole part on or off here, and each reviewer separately.",
     mainHint:

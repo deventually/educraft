@@ -20,3 +20,20 @@ export interface AdminHealth {
   /** The running version (`package.json`), e.g. `1.2.0`. */
   version: string;
 }
+
+/** What needs the admin's attention: a stale or missing backup, a sudden jump at the gate. */
+export type HealthAlert = "backup" | "gate";
+
+/**
+ * The alerts behind the status line under the Beheer menu (stuk 11). A backup that is switched
+ * off on purpose is no alert; the overview says so in words.
+ */
+export function healthAlerts(
+  health: AdminHealth,
+  gate?: { kinds: readonly { spike: boolean }[] },
+): HealthAlert[] {
+  const alerts: HealthAlert[] = [];
+  if (health.backup.state === "stale" || health.backup.state === "none") alerts.push("backup");
+  if (gate?.kinds.some((k) => k.spike)) alerts.push("gate");
+  return alerts;
+}

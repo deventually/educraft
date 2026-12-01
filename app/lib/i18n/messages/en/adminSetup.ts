@@ -1,21 +1,25 @@
 import type { Messages } from "../nl";
 
 export const adminSetup: Messages["adminSetup"] = {
-  all: "All of Admin",
+  allDone: {
+    body: "Every required step is done. Add new colleagues, teams and programmes on their own pages.",
+    title: "Setup is done",
+  },
   heading: "Set up in six steps",
   intro:
     "Set up the institution from top to bottom. A step is done once it has been done; skip the optional steps if your institution has no faculties.",
   list: "Setup",
   numbers: {
-    divisions: { one: "{n} faculty", other: "{n} faculties" },
+    divisions: { one: "faculty", other: "faculties" },
     heading: "At a glance",
-    programmes: { one: "{n} programme", other: "{n} programmes" },
-    teams: { one: "{n} team", other: "{n} teams" },
-    users: { one: "{n} user", other: "{n} users" },
+    programmes: { one: "programme", other: "programmes" },
+    teams: { one: "team", other: "teams" },
+    users: { one: "user", other: "users" },
   },
   progress: "{done} of {total} required steps done",
   status: {
     done: "Done",
+    next: "Up next",
     optional: "Optional",
     todo: "To do",
   },

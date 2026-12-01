@@ -31,14 +31,8 @@ export default function AdminErrors({ loaderData }: Route.ComponentProps) {
   const { errors, max, timeZone } = loaderData;
 
   return (
-    <section aria-labelledby="admin-errors-heading">
-      <h2
-        id="admin-errors-heading"
-        className="font-display text-lg font-medium tracking-tight text-slate-900"
-      >
-        {t.heading}
-      </h2>
-      <p className="mt-1 text-sm text-slate-600">{fmt(t.intro, { max })}</p>
+    <div>
+      <p className="text-sm text-slate-600">{fmt(t.intro, { max })}</p>
       <p className="mt-1 text-sm text-slate-600">{t.logHint}</p>
 
       {errors.length === 0 ? (
@@ -79,6 +73,6 @@ export default function AdminErrors({ loaderData }: Route.ComponentProps) {
           ))}
         </ol>
       )}
-    </section>
+    </div>
   );
 }
