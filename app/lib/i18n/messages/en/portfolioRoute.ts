@@ -35,6 +35,7 @@ export const portfolioRoute = {
     legend: "One block per criterion:",
     status: "{shown} of {total} shown · {words} words",
     title: "Your learning outcomes",
+    today: "Today",
   },
   pile: {
     count: "{n} pieces of evidence.",

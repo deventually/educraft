@@ -204,3 +204,85 @@ describe("Inleveren: only what is still open", () => {
     expect(screen.getByLabelText("Bron (APA)").closest("details")).toBeNull();
   });
 });
+
+/**
+ * The new design "Helder" (stuk 10): Vandaag as a dark block with a lime button, the outcome of
+ * today's step marked "Vandaag" in words as well as in lime, and the criterion blocks told apart
+ * by more than colour (an outline, a striped fill, a solid fill, ink).
+ */
+describe("Je dossier in the Helder design", () => {
+  const spots = () =>
+    edit.writeChapter(confirmed(), LU, "Mijn les had [aanvullen: hoeveel] studenten.");
+
+  it("draws Vandaag as a dark block with the next step as a lime button", async () => {
+    const { container } = renderRoute(PortfolioOverview, data(spots()));
+    const today = screen.getByRole("region", { name: "Vul 1 open plek in" });
+    expect(today.className).toContain("bg-slate-900");
+    expect(within(today).getByText("Vandaag · ongeveer 5 minuten").className).toContain(
+      "text-lime",
+    );
+    const go = within(today).getByRole("link", { name: "Naar je tekst" });
+    expect(go.className).toContain("bg-lime");
+    expect(go.className).toContain("text-lime-ink");
+    // A dark block needs a focus ring that shows on ink.
+    expect(go.className).toContain("focus-visible:outline-lime");
+    const summary = within(today).getByText("Liever iets anders doen?");
+    expect(summary.className).toContain("focus-visible:outline-lime");
+    for (const link of within(today).getAllByRole("link")) {
+      expect(link.className).toContain("focus-visible:outline-lime");
+    }
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
+  it("marks the outcome of today's step with Vandaag, in words and not only in lime", async () => {
+    const { container } = renderRoute(PortfolioOverview, data(spots()));
+    const list = screen.getByRole("region", { name: "Je leeruitkomsten" });
+    const row = within(list).getByRole("link", { name: /LU1 Doceren/ });
+    expect(row).toHaveAccessibleName(/^LU1 Doceren Vandaag/);
+    expect(within(row).getByText("Vandaag").className).toContain("bg-lime");
+    expect(within(row).getByText("LU1").className).toContain("bg-lime");
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
+  it("marks no outcome when today's step belongs to none", () => {
+    renderRoute(PortfolioOverview, data());
+    const list = screen.getByRole("region", { name: "Je leeruitkomsten" });
+    expect(within(list).queryByText("Vandaag")).toBeNull();
+    expect(within(list).getByText("LU1").className).toContain("bg-slate-900");
+  });
+
+  it("tells the four kinds of block apart by shape and fill, each edge at 3:1", () => {
+    renderRoute(PortfolioOverview, data(confirmed()));
+    const legend = screen.getByText("Eén blokje per criterium:").parentElement!;
+    const swatch = (label: string) =>
+      within(legend).getByText(label).querySelector("span")!.className;
+    const kinds = ["leeg", "bewijs of tekst", "coach ziet het", "jij vindt het aangetoond"];
+    expect(new Set(kinds.map(swatch)).size).toBe(4);
+    // Empty is only an edge, started is striped: both edges in slate-400 (3:1 on white).
+    expect(swatch("leeg")).toContain("border-slate-400");
+    expect(swatch("bewijs of tekst")).toContain("border-slate-400");
+    expect(swatch("bewijs of tekst")).toContain("repeating-linear-gradient");
+    expect(swatch("coach ziet het")).toContain("bg-lime-deep");
+    expect(swatch("jij vindt het aangetoond")).toContain("bg-violet-600");
+  });
+
+  it("shows the pile and handing in as cards with a button-shaped link and a warning chip", () => {
+    renderRoute(PortfolioOverview, data(confirmed()));
+    const finish = screen.getByRole("region", { name: "Inleveren" });
+    expect(within(finish).getByText(/nog open/).className).toContain("bg-amber-50");
+    expect(within(finish).getByRole("link", { name: "Bekijk wat nog moet" }).className).toContain(
+      "rounded-full",
+    );
+  });
+
+  it("folds More away in a card whose whole bar opens it, with a chevron that turns", () => {
+    renderRoute(PortfolioOverview, data(confirmed()));
+    const summary = screen.getByText("Meer: alles wat je zelden nodig hebt").closest("summary")!;
+    expect(summary.closest("details")!.className).toContain("rounded-[22px]");
+    expect(summary.className).toContain("min-h-14");
+    const chevron = summary.querySelector("svg")!;
+    expect(chevron).toHaveAttribute("aria-hidden", "true");
+    // The turn is motion: only when the reader allows it.
+    expect(chevron.getAttribute("class")).toContain("motion-safe:transition-transform");
+  });
+});

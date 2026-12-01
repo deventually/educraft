@@ -114,3 +114,20 @@ describe("PileSorted", () => {
     expect(container.querySelector("details")).toBeNull();
   });
 });
+
+describe("PileNeeds in the Helder design", () => {
+  it("draws the letter as a field with an edge at 3:1 (slate-400, WCAG 1.4.11)", async () => {
+    render(
+      <PileNeeds
+        outcomes={outcomes}
+        needs={[{ outcomeId: "lu1", line: "Feedback van studenten", feedback: true }]}
+      />,
+    );
+    await userEvent.click(
+      screen.getByRole("button", { name: "Vraag erom: Feedback van studenten" }),
+    );
+    const letter = screen.getByRole("textbox", { name: "Verzoek om feedback bij LU1 Doceren" });
+    expect(letter.className).toContain("border-slate-400");
+    expect(letter.className).not.toContain("border-slate-300");
+  });
+});
