@@ -330,6 +330,16 @@ export const courses = {
       "Week 1 begint in deze week. De vakantieweken van je school worden overgeslagen. Leeg = alleen weeknummers.",
     title: "Cursusgegevens",
   },
+  size: {
+    create: "Wat maak je?",
+    options: {
+      course: "Een cursus",
+      lesson: "Een losse les",
+      test: "Een losse toets",
+      workshop: "Een workshop",
+    },
+    settings: "Wat is het?",
+  },
   summary: "{outcomes} leeruitkomsten · {findings} aandachtspunten",
   tabs: {
     check: "Controle",

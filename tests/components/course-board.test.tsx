@@ -418,3 +418,37 @@ describe("DesignBalance: the learning strategies in the design (step 4)", () => 
     expect(screen.getByText(/Nog geen les met werkvormen/)).toBeVisible();
   });
 });
+
+describe("ActivitiesSection by size (design routes, step 6)", () => {
+  it("shows a single test without weeks, and only adds tests", async () => {
+    const { container } = renderWeek({ ...alignedCourse(), size: "test" });
+    expect(await screen.findByRole("heading", { level: 2, name: "Je toets" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { level: 3, name: /^Week/ })).toBeNull();
+    expect(
+      screen.queryByRole("heading", { level: 3, name: "Les of opdracht toevoegen" }),
+    ).toBeNull();
+    expect(screen.getByRole("heading", { level: 3, name: "Toets toevoegen" })).toBeTruthy();
+    expect((await axe(container)).violations).toEqual([]);
+  });
+
+  it("shows a single lesson without weeks or a week to move to, and only adds lessons", async () => {
+    renderWeek({ ...alignedCourse(), size: "lesson" });
+    expect(await screen.findByRole("heading", { level: 2, name: "Je les" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { level: 3, name: /^Week/ })).toBeNull();
+    expect(screen.queryByLabelText("Verplaats naar week")).toBeNull();
+    expect(screen.queryByRole("heading", { level: 3, name: "Toets toevoegen" })).toBeNull();
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Les of opdracht toevoegen" }),
+    ).toBeTruthy();
+  });
+
+  it("shows a workshop as one list with lessons and tests", async () => {
+    renderWeek({ ...alignedCourse(), size: "workshop" });
+    expect(await screen.findByRole("heading", { level: 2, name: "Je workshop" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { level: 3, name: /^Week/ })).toBeNull();
+    expect(screen.getByRole("heading", { level: 3, name: "Toets toevoegen" })).toBeTruthy();
+    expect(
+      screen.getByRole("heading", { level: 3, name: "Les of opdracht toevoegen" }),
+    ).toBeTruthy();
+  });
+});

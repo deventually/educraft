@@ -7,6 +7,7 @@ import { useId, useState } from "react";
 import { Form } from "react-router";
 import { ACTIVITY_KINDS, type CourseData } from "~/lib/courses/types";
 import { COURSE_LIMITS } from "~/lib/courses/schema";
+import { sizeShape } from "~/lib/courses/size";
 import { forDiscipline, weekPlan } from "~/lib/courses/weekPlan";
 import { type CourseTools, NO_COURSE_TOOLS } from "~/lib/registry/courseActions";
 import { Button, Card, Input, Label, Select } from "~/components/ui";
@@ -45,7 +46,9 @@ function ActivityForm({ data }: { data: CourseData }) {
             ))}
           </Select>
         </div>
-        <NumberField id={`${id}-week`} name="week" label={t.courses.week} />
+        {sizeShape(data.size).weeks && (
+          <NumberField id={`${id}-week`} name="week" label={t.courses.week} />
+        )}
         <NumberField id={`${id}-hours`} name="hours" label={t.courses.hours} />
       </div>
       <div>
@@ -115,17 +118,25 @@ export function ActivitiesSection({
   const disciplines = data.disciplines ?? [];
   const [disciplineId, setDisciplineId] = useState("");
   const plan = forDiscipline(weekPlan(data), disciplineId || null);
-  const groups = [
-    ...plan.weeks.map((w) => ({
-      key: `w${w.week}`,
-      title: <WeekLabel week={w.week} weekDates={weekDates} />,
-      items: w.items,
-      current: w.week === currentWeek,
-    })),
-    ...(plan.unscheduled.length > 0
-      ? [{ key: "none", title: <>{m.unscheduled}</>, items: plan.unscheduled, current: false }]
-      : []),
-  ];
+  // A workshop, single lesson or single test has no weeks: one list (design routes, step 6).
+  const shape = sizeShape(data.size);
+  const all = [...plan.weeks.flatMap((w) => w.items), ...plan.unscheduled];
+  const groups = shape.weeks
+    ? [
+        ...plan.weeks.map((w) => ({
+          key: `w${w.week}`,
+          title: <WeekLabel week={w.week} weekDates={weekDates} />,
+          items: w.items,
+          current: w.week === currentWeek,
+        })),
+        ...(plan.unscheduled.length > 0
+          ? [{ key: "none", title: <>{m.unscheduled}</>, items: plan.unscheduled, current: false }]
+          : []),
+      ]
+    : all.length > 0
+      ? [{ key: "all", title: <>{m.parts}</>, items: all, current: false }]
+      : [];
+  const title = data.size && data.size !== "course" ? m.sizeTitle[data.size] : m.title;
   const card = (item: (typeof groups)[number]["items"][number]) => {
     if (item.kind === "assessment") {
       const test = data.assessments.find((a) => a.id === item.id);
@@ -157,7 +168,7 @@ export function ActivitiesSection({
   return (
     <section id="course-board" aria-labelledby={id} className="scroll-mt-20">
       <h2 id={id} className="text-lg font-medium text-slate-900">
-        {m.title}
+        {title}
       </h2>
       <p className="mt-1 text-sm text-slate-600">{m.intro}</p>
       {disciplines.length > 0 && (
@@ -207,14 +218,18 @@ export function ActivitiesSection({
         </ol>
       )}
       <div className="mt-6 grid gap-3">
-        <Card className="p-4">
-          <h3 className="mb-3 font-medium text-slate-900">{m.add.lesson}</h3>
-          <ActivityForm data={data} />
-        </Card>
-        <Card className="p-4">
-          <h3 className="mb-3 font-medium text-slate-900">{m.add.test}</h3>
-          <AssessmentForm data={data} />
-        </Card>
+        {shape.lessons && (
+          <Card className="p-4">
+            <h3 className="mb-3 font-medium text-slate-900">{m.add.lesson}</h3>
+            <ActivityForm data={data} />
+          </Card>
+        )}
+        {shape.tests && (
+          <Card className="p-4">
+            <h3 className="mb-3 font-medium text-slate-900">{m.add.test}</h3>
+            <AssessmentForm data={data} />
+          </Card>
+        )}
       </div>
     </section>
   );

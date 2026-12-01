@@ -48,6 +48,7 @@ export const courseTools: Messages["courseTools"] = {
     test: "1 test",
     tests: "{n} tests",
   },
+  parts: "Parts",
   picker: {
     add: "Add",
     byGoal: "What do you want to achieve?",
@@ -58,6 +59,7 @@ export const courseTools: Messages["courseTools"] = {
     spacedHint:
       "Spaced practice is a matter of planning: use one of these methods on the material of earlier weeks.",
   },
+  sizeTitle: { lesson: "Your lesson", test: "Your test", workshop: "Your workshop" },
   solveWith: "Solve with {tool}",
   thisWeek: "This week",
   title: "Lessons and tests by week",

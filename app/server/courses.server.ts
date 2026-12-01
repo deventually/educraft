@@ -52,6 +52,7 @@ import {
 import { addAssessment, setAssessmentItems } from "~/lib/courses/edit";
 import type { CourseData } from "~/lib/courses/types";
 import { type DesignStep, nextDesignStep } from "~/lib/courses/wizard";
+import { sizeFromForm } from "~/lib/courses/size";
 
 export type CourseActionResult =
   | { ok: true; intent?: undefined }
@@ -256,6 +257,13 @@ async function runCourseIntent(
       const r = applyCourseIntent(data, one);
       if (!r.ok) return { ok: false, error: m.errorInvalid };
       data = r.data;
+    }
+    // The size of the design (design routes, step 6); a form without the field leaves it.
+    if (fd.has("size")) {
+      const size = sizeFromForm(fd.get("size"));
+      if (size === null) return { ok: false, error: m.errorInvalid };
+      const { size: _old, ...rest } = data;
+      data = size ? { ...rest, size } : rest;
     }
     const saved = await updateCourse(user.id, course.id, {
       name,

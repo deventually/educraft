@@ -5,6 +5,7 @@ import { STRATEGY_IDS } from "~/lib/methods/strategies";
 import { BLOOM_LEVELS } from "./bloom";
 import {
   ACTIVITY_KINDS,
+  COURSE_SIZES,
   LESSON_PLACES,
   ASSESSMENT_KINDS,
   DELIVERY_MODES,
@@ -193,6 +194,7 @@ const ImprovementSchema = z.object({
 
 export const CourseDataSchema = z
   .object({
+    size: z.enum(COURSE_SIZES).optional(),
     code: z.string().min(1).max(COURSE_LIMITS.code).optional(),
     studyYear: z.string().min(1).max(COURSE_LIMITS.code).optional(),
     phase: z.string().min(1).max(COURSE_LIMITS.title).optional(),

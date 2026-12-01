@@ -44,4 +44,15 @@ describe("help topic course-design", () => {
     expect(nl).not.toContain("het tabblad Overzicht");
     expect(getTopic("courses", "en")).toContain("The course page has three tabs");
   });
+
+  it("explains the size of a design: a workshop, a single lesson or a single test", () => {
+    const nl = getTopic("course-design", "nl") ?? "";
+    expect(nl).toContain("## Een cursus, workshop, losse les of losse toets");
+    expect(nl).toContain("*Wat maak je?*");
+    expect(nl).toContain("*Wat is het?*");
+    const en = getTopic("course-design", "en") ?? "";
+    expect(en).toContain("## A course, workshop, single lesson or single test");
+    expect(en).toContain("*What are you making?*");
+    expect(en).toContain("*What is it?*");
+  });
 });

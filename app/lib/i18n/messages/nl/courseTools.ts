@@ -46,6 +46,7 @@ export const courseTools = {
     test: "1 toets",
     tests: "{n} toetsen",
   },
+  parts: "Onderdelen",
   picker: {
     add: "Voeg toe",
     byGoal: "Wat wil je bereiken?",
@@ -56,6 +57,7 @@ export const courseTools = {
     spacedHint:
       "Gespreid oefenen is een kwestie van plannen: zet een van deze werkvormen in over de stof van eerdere weken.",
   },
+  sizeTitle: { lesson: "Je les", test: "Je toets", workshop: "Je workshop" },
   solveWith: "Los op met {tool}",
   thisWeek: "Deze week",
   title: "Lessen en toetsen per week",

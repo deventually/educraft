@@ -36,6 +36,10 @@ Naast je leeruitkomsten zie je welke van de zes leerstrategieën je lessen gebru
 
 Staat er bij een leerstrategie *nog niet*, dan gebruikt geen enkele les hem. Eronder zie je hoeveel lessen fysiek en online zijn.
 
+## Een cursus, workshop, losse les of losse toets
+
+Niet alles is een cursus van weken. Bij **Nieuwe cursus** kies je onder *Wat maak je?* een cursus, een workshop, een losse les of een losse toets. Een cursus plan je per week. Een workshop, losse les of losse toets heeft geen weken: je ziet alles in één lijst. Bij een losse les voeg je alleen lessen toe, bij een losse toets alleen toetsen. Je verandert het later onder **Instellingen en delen**, bij *Wat is het?*.
+
 ## Oude links
 
 Een link of bladwijzer naar een van de vijf oude tabbladen (Overzicht, Leeruitkomsten, Lessen en toetsen, Documenten en delen) werkt nog: hij opent het tabblad waar het nu staat.

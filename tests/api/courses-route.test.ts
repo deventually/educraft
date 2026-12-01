@@ -59,6 +59,19 @@ describe("/courses", () => {
     expect(course).toMatchObject({ name: "SE — jaar 2", contextProfileId: p.id });
   });
 
+  it("creates a workshop, a single lesson or a single test as the size of the design", async () => {
+    const r = await list.action({
+      request: post("/courses", { intent: "create", name: "Klantgesprek", size: "workshop" }),
+    } as never);
+    const id = ((r as Response).headers.get("Location") ?? "").split("/").pop() ?? "";
+    expect((await repo.getCourse("teacher-a", id))?.data.size).toBe("workshop");
+    expect(
+      await list.action({
+        request: post("/courses", { intent: "create", name: "x", size: "semester" }),
+      } as never),
+    ).toMatchObject({ ok: false });
+  });
+
   it("refuses an empty name and someone else's profile, with a localized error", async () => {
     const theirs = await profiles.createProfile("teacher-b", { name: "B" });
     expect(
@@ -133,6 +146,23 @@ describe("/courses/:id", () => {
     // The settings form no longer carries them, so saving it leaves them alone.
     await act(c.id, { intent: "settings", name: "Module" });
     expect((await repo.getCourse("teacher-a", c.id))!.data.code).toBe("HELWO");
+  });
+
+  it("changes the size of the design with the settings", async () => {
+    const c = await repo.createCourse("teacher-a", { name: "Maat", data: alignedCourse() });
+    expect(await act(c.id, { intent: "settings", name: "Maat", size: "test" })).toEqual({
+      ok: true,
+    });
+    expect((await repo.getCourse("teacher-a", c.id))!.data.size).toBe("test");
+    expect(await act(c.id, { intent: "settings", name: "Maat", size: "semester" })).toMatchObject({
+      ok: false,
+    });
+    await act(c.id, { intent: "settings", name: "Maat", size: "course" });
+    expect((await repo.getCourse("teacher-a", c.id))!.data.size).toBeUndefined();
+    // A form without the field leaves the size alone.
+    await act(c.id, { intent: "settings", name: "Maat", size: "lesson" });
+    await act(c.id, { intent: "settings", name: "Maat" });
+    expect((await repo.getCourse("teacher-a", c.id))!.data.size).toBe("lesson");
   });
 
   it("saves the start date with the settings and gives the week dates (P22.1)", async () => {

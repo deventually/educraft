@@ -10,6 +10,7 @@ import { AutoSaveForm } from "~/components/admin/AutoSaveForm";
 import { Button, Input, Label, Select, Textarea } from "~/components/ui";
 import { ACTIVITY_KINDS, type Activity, type CourseData, LESSON_PLACES } from "~/lib/courses/types";
 import { COURSE_LIMITS } from "~/lib/courses/schema";
+import { sizeShape } from "~/lib/courses/size";
 import { weekChoices } from "~/lib/courses/weekPlan";
 import type { ToolRef } from "~/lib/registry/courseActions";
 import { fmt } from "~/lib/i18n/format";
@@ -134,22 +135,24 @@ function LessonDetails({ data, lesson }: { data: CourseData; lesson: Activity })
         </p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2">
-        <div>
-          <Label htmlFor={`${id}-week`}>{c.moveTo}</Label>
-          <Select
-            id={`${id}-week`}
-            name="week"
-            defaultValue={lesson.week === undefined ? "" : String(lesson.week)}
-            className="mt-1"
-          >
-            <option value="">{c.noWeek}</option>
-            {weekChoices(data).map((w) => (
-              <option key={w} value={w}>
-                {t.courses.week} {w}
-              </option>
-            ))}
-          </Select>
-        </div>
+        {sizeShape(data.size).weeks && (
+          <div>
+            <Label htmlFor={`${id}-week`}>{c.moveTo}</Label>
+            <Select
+              id={`${id}-week`}
+              name="week"
+              defaultValue={lesson.week === undefined ? "" : String(lesson.week)}
+              className="mt-1"
+            >
+              <option value="">{c.noWeek}</option>
+              {weekChoices(data).map((w) => (
+                <option key={w} value={w}>
+                  {t.courses.week} {w}
+                </option>
+              ))}
+            </Select>
+          </div>
+        )}
         <fieldset>
           <legend className="text-sm font-medium text-slate-800">{c.place}</legend>
           <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">

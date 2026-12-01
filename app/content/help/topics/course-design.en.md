@@ -36,6 +36,10 @@ Beside your learning outcomes you see which of the six learning strategies your 
 
 When a strategy says *not yet*, no lesson uses it. Below it you see how many lessons are on site and online.
 
+## A course, workshop, single lesson or single test
+
+Not everything is a course of several weeks. Under **New course** you choose a course, a workshop, a single lesson or a single test at *What are you making?*. You plan a course by week. A workshop, single lesson or single test has no weeks: you see everything in one list. In a single lesson you only add lessons, in a single test only tests. You change it later under **Settings and sharing**, at *What is it?*.
+
 ## Old links
 
 A link or bookmark to one of the five old tabs (Overview, Learning outcomes, Lessons and tests, Documents and sharing) still works: it opens the tab where that part is now.

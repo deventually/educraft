@@ -59,6 +59,15 @@ describe("Course list (/courses)", () => {
     expect(within(dialog).getByLabelText("Naam")).toHaveFocus();
     expect(within(dialog).getByLabelText("Onderwijscontext")).toHaveDisplayValue("Geen");
     expect(within(dialog).getByRole("button", { name: "Cursus aanmaken" })).toBeVisible();
+    // The size of the design (design routes, step 6), a course unless chosen otherwise.
+    const size = within(dialog).getByRole("group", { name: "Wat maak je?" });
+    expect(
+      within(size)
+        .getAllByRole("radio")
+        .map((r) => r.getAttribute("value")),
+    ).toEqual(["course", "workshop", "lesson", "test"]);
+    expect(within(size).getByRole("radio", { name: "Een cursus" })).toBeChecked();
+    expect(within(size).getByRole("radio", { name: "Een losse toets" })).toBeTruthy();
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
@@ -707,6 +716,14 @@ describe("Course page — blueprint and marking model", () => {
     renderRoute(CoursePage, pageData(data), "/?tab=settings");
     const settings = screen.getByRole("region", { name: "Cursusgegevens" });
     expect(within(settings).queryByLabelText("Modulecode")).toBeNull();
+  });
+
+  it("changes the size of the design under the course details (design routes, step 6)", () => {
+    renderRoute(CoursePage, pageData({ ...alignedCourse(), size: "workshop" }), "/?tab=settings");
+    const settings = screen.getByRole("region", { name: "Cursusgegevens" });
+    const size = within(settings).getByRole("group", { name: "Wat is het?" });
+    expect(within(size).getByRole("radio", { name: "Een workshop" })).toBeChecked();
+    expect(within(size).getByRole("radio", { name: "Een cursus" })).not.toBeChecked();
   });
 
   it("asks for success criteria per learning outcome, one per line with a code", () => {

@@ -7,3 +7,8 @@
   bereiken of een leerstrategie en krijgt hij werkvormen uit de vaste lijst, zonder AI. Een meter
   laat zien welke van de zes leerstrategieën in het ontwerp zitten. Oude links naar de vijf
   tabbladen werken nog.
+- **Workshop, losse les en losse toets als maat (stap 6 van de ontwerproutes):** bij *Nieuwe
+  cursus* kiest de docent onder *Wat maak je?* een cursus, een workshop, een losse les of een losse
+  toets (later te wijzigen onder *Instellingen en delen*). Alleen een cursus heeft weken; de rest
+  staat in één lijst, en een losse les of losse toets biedt alleen lessen of alleen toetsen aan.
+  Een cursus met een beschrijving, bijvoorbeeld verteld op Start, opent op het ontwerpformulier.

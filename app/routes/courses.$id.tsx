@@ -17,7 +17,7 @@ import { useFormToast } from "~/components/Toast";
 import { OutcomesSection } from "~/components/courses/OutcomesSection";
 import { ActivitiesSection } from "~/components/courses/ActivitiesSection";
 import { CoverageMatrix } from "~/components/courses/CoverageMatrix";
-import { FindingsList, plannedHours } from "~/components/courses/FindingsList";
+import { FindingsList } from "~/components/courses/FindingsList";
 import { LinkedWorkSection } from "~/components/courses/LinkedWorkSection";
 import { CourseEvidence } from "~/components/courses/CourseEvidence";
 import { CourseDesignAssessments } from "~/components/courses/CourseDesignAssessments";
@@ -377,9 +377,7 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
               courseId={course.id}
               name={course.name}
               contextProfileId={course.contextProfileId}
-              ec={data.ec}
-              startDate={data.startDate}
-              hours={plannedHours(data)}
+              data={data}
               profiles={profiles}
               isOwner={isOwner}
             />

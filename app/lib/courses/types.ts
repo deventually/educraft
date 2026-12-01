@@ -13,6 +13,13 @@ export const ACTIVITY_KINDS = ["lesson", "assignment"] as const;
 export type ActivityKind = (typeof ACTIVITY_KINDS)[number];
 
 /** Where a lesson takes place (design routes, step 4); absent means not said. */
+/**
+ * The size of a design (design routes, step 6): a course over weeks, or a workshop, a single
+ * lesson or a single test without weeks. Absent means a course.
+ */
+export const COURSE_SIZES = ["course", "workshop", "lesson", "test"] as const;
+export type CourseSize = (typeof COURSE_SIZES)[number];
+
 export const LESSON_PLACES = ["on-site", "online"] as const;
 export type LessonPlace = (typeof LESSON_PLACES)[number];
 
@@ -197,6 +204,8 @@ export interface Improvement {
 export const HOURS_PER_EC = 28;
 
 export interface CourseData {
+  /** A workshop, single lesson or single test; absent is a course over weeks. */
+  size?: CourseSize;
   /** The module code (modulecode), e.g. "HELWO". */
   code?: string;
   /** The study year, e.g. "2026-2027". */

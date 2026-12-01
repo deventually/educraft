@@ -327,6 +327,16 @@ export const courses: Messages["courses"] = {
       "Week 1 starts in this week. Your school's break weeks are skipped. Empty = week numbers only.",
     title: "Course details",
   },
+  size: {
+    create: "What are you making?",
+    options: {
+      course: "A course",
+      lesson: "A single lesson",
+      test: "A single test",
+      workshop: "A workshop",
+    },
+    settings: "What is it?",
+  },
   summary: "{outcomes} learning outcomes · {findings} points of attention",
   tabs: {
     check: "Check",
