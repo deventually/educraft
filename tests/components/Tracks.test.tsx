@@ -84,8 +84,8 @@ describe("the track list", () => {
   });
 });
 
-const pageData = (tab = "overview") => ({
-  tab,
+const pageData = (milestone = "visits", closedAt: Date | null = null) => ({
+  milestone,
   rubrics: [],
   rubricsOn: true,
   retentionDays: 90,
@@ -96,7 +96,7 @@ const pageData = (tab = "overview") => ({
     courseName: "Stage jaar 3",
     modelName: "Stageplan HBO-i",
     criteria: "C1 Probleemstelling\nC2 Aanpak",
-    closedAt: null,
+    closedAt,
     purgeAfter: null,
   },
   data: {
@@ -117,36 +117,115 @@ const pageData = (tab = "overview") => ({
   ],
 });
 
-describe("a track", () => {
-  it("the overview shows the milestones as steps with the next one, and passes axe", async () => {
+describe("a track: one route with milestones", () => {
+  it("the header names the track, what it is linked to, that it keeps only a code, and the help", async () => {
     const { container } = renderRoute(TrackPage, pageData());
-    expect(screen.getByRole("heading", { level: 1, name: /S-0423/ })).toBeTruthy();
-    expect(screen.getByRole("navigation", { name: "Onderdelen van het traject" })).toBeTruthy();
-    expect(screen.getByRole("progressbar")).toBeTruthy();
-    expect(screen.getByText("1 van 6 mijlpalen klaar")).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Volgende: Bezoeken" })).toBeTruthy();
-    // The second assessor is optional (only some programmes use one).
-    expect(screen.getByText("Tweede beoordelaar (optioneel)")).toBeTruthy();
-    expect(screen.getByText(/zes vaste mijlpalen en de optionele tweede beoordelaar/)).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "Traject S-0423" })).toBeTruthy();
+    expect(screen.getByText("Stage")).toBeTruthy();
+    expect(screen.getByText("Cursus: Stage jaar 3")).toBeTruthy();
+    expect(screen.getByText("Beoordelingsmodel: Stageplan HBO-i")).toBeTruthy();
+    expect(screen.getByText("Alleen een code, nooit een naam")).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Hoe werkt een traject?" }).getAttribute("href")).toBe(
+      "/help/supervision-track",
+    );
+    expect(screen.getByRole("link", { name: /Alle trajecten/ }).getAttribute("href")).toBe(
+      "/tracks",
+    );
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
-  it("the start tab: status and date form, the way to the tool, the rounds, and axe", async () => {
+  it("the next step stands on top, with its hand-in date and the way to its first tool", () => {
+    renderRoute(TrackPage, pageData());
+    const next = screen.getByRole("region", {
+      name: /^Volgende · inleveren 10 jan 2027 Bezoeken$/,
+    });
+    expect(within(next).getByText("Volgende · inleveren 10 jan 2027")).toBeTruthy();
+    expect(
+      within(next)
+        .getByRole("link", { name: /Bezoek voorbereiden/ })
+        .getAttribute("href"),
+    ).toBe("/tools/visit-prep?track=t1&milestone=visits");
+  });
+
+  it("the route lists every milestone with its stand in words, not only in colour", () => {
+    renderRoute(TrackPage, pageData("final"));
+    const route = screen.getByRole("navigation", { name: "Mijlpalen van het traject" });
+    expect(within(route).getByText("1 van 6 mijlpalen klaar")).toBeTruthy();
+    const items = within(route).getAllByRole("link");
+    expect(items).toHaveLength(7);
+    expect(items[0]?.textContent).toMatch(/Start.*Klaar/);
+    expect(items[1]?.textContent).toMatch(/Bezoeken.*Nu · inleveren 10 jan 2027/);
+    expect(items[4]?.textContent).toMatch(/Tweede beoordelaar.*Optioneel/);
+    expect(items[1]?.getAttribute("href")).toBe("/tracks/t1?tab=visits");
+    // The milestone on screen is the current page; the next step is said as "Nu".
+    expect(items[3]?.getAttribute("aria-current")).toBe("page");
+    expect(items.filter((a) => a.getAttribute("aria-current"))).toHaveLength(1);
+  });
+
+  it("the open milestone: where it is in the route, what to do, its tools, stand and date; axe", async () => {
     const { container } = renderRoute(TrackPage, pageData("start"));
-    const tool = screen.getByRole("link", { name: /Plan van aanpak toetsen/ });
-    expect(tool.getAttribute("href")).toBe("/tools/stage-assessment?track=t1&milestone=start");
-    expect(screen.getByRole("group", { name: "Stand van deze mijlpaal" })).toBeTruthy();
-    expect(screen.getByLabelText("Inleverdatum (optioneel)")).toBeTruthy();
-    expect(screen.getByRole("heading", { name: "Ronde 1" })).toBeTruthy();
+    const panel = screen.getByRole("region", { name: "Start" });
+    expect(within(panel).getByText("Mijlpaal 1 van 7")).toBeTruthy();
+    expect(within(panel).getByText(/Toets het plan van aanpak/)).toBeTruthy();
+    expect(
+      within(panel)
+        .getByRole("link", { name: /Plan van aanpak toetsen/ })
+        .getAttribute("href"),
+    ).toBe("/tools/stage-assessment?track=t1&milestone=start");
+    const stand = within(panel).getByRole("group", { name: "Stand van deze mijlpaal" });
+    expect((within(stand).getByLabelText("Klaar") as HTMLInputElement).checked).toBe(true);
+    expect(within(panel).getByLabelText("Inleverdatum (optioneel)")).toBeTruthy();
+    expect(within(panel).getByRole("button", { name: "Bewaren" })).toBeTruthy();
+    expect(within(panel).getByRole("heading", { name: "Ronde 1" })).toBeTruthy();
     // Feedback is Markdown, rendered safely.
-    expect(screen.getByText("Sterk:").tagName).toBe("STRONG");
+    expect(within(panel).getByText("Sterk:").tagName).toBe("STRONG");
+    expect(within(panel).getByText(/OnStage blijft de officiële plek/)).toBeTruthy();
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
   it("a milestone without a tool has no tool button", () => {
     renderRoute(TrackPage, pageData("onstage"));
-    expect(screen.queryByRole("link", { name: /Plan van aanpak toetsen/ })).toBeNull();
-    expect(screen.getByText("Nog geen rondes bij deze mijlpaal.")).toBeTruthy();
+    const panel = screen.getByRole("region", { name: "Klaar voor OnStage" });
+    expect(within(panel).queryByRole("link", { name: /toetsen|beoordelen/ })).toBeNull();
+    expect(within(panel).getByText("Nog geen rondes bij deze mijlpaal.")).toBeTruthy();
+  });
+
+  it("the drafts: a full assessment through Studentwerk beoordelen; axe", async () => {
+    const { container } = renderRoute(TrackPage, pageData("drafts"));
+    const panel = screen.getByRole("region", { name: "Concepten" });
+    expect(
+      within(panel)
+        .getByRole("link", { name: /Concept beoordelen/ })
+        .getAttribute("href"),
+    ).toBe("/tools/stage-assessment?track=t1&milestone=drafts");
+    expect(screen.queryByRole("textbox", { name: /nieuwe versie/ })).toBeNull();
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
+  it("a closed track says so, has no next step and no tools; axe", async () => {
+    const { container } = renderRoute(
+      TrackPage,
+      pageData("onstage", new Date("2027-03-01T10:00:00Z")),
+    );
+    expect(screen.getByText("Afgerond")).toBeTruthy();
+    expect(screen.queryByText(/^Volgende/)).toBeNull();
+    expect(screen.queryByRole("button", { name: "Traject afronden" })).toBeNull();
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
+  it("when every milestone is resolved, the top says so and points to closing", () => {
+    const data = pageData("start");
+    data.data.status = Object.fromEntries(
+      ["start", "visits", "drafts", "final", "final-interview", "onstage"].map((id) => [
+        id,
+        "done",
+      ]),
+    ) as typeof data.data.status;
+    renderRoute(TrackPage, data);
+    expect(screen.getByText(/Alle mijlpalen zijn klaar/)).toBeTruthy();
+    expect(screen.getByRole("link", { name: "Naar Klaar voor OnStage" }).getAttribute("href")).toBe(
+      "/tracks/t1?tab=onstage",
+    );
   });
 });
 
@@ -199,18 +278,6 @@ describe("Mijn begeleiding on Start", () => {
     expect(screen.getByRole("link", { name: "Alle trajecten" }).getAttribute("href")).toBe(
       "/tracks",
     );
-    expect((await axe(container, axeOpts)).violations).toEqual([]);
-  });
-});
-
-describe("the drafts tab", () => {
-  it("assesses a draft like the final version, with the button to Studentwerk beoordelen; axe", async () => {
-    const { container } = renderRoute(TrackPage, pageData("drafts"));
-    const tool = screen.getByRole("link", { name: /Concept beoordelen/ });
-    expect(tool.getAttribute("href")).toBe("/tools/stage-assessment?track=t1&milestone=drafts");
-    // No separate paste panel any more: the full assessment tool does the work.
-    expect(screen.queryByRole("heading", { name: /Feedforward/ })).toBeNull();
-    expect(screen.queryByRole("textbox", { name: /nieuwe versie/ })).toBeNull();
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 });

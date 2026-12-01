@@ -10,7 +10,7 @@ Under **My supervision** you keep a track for each student you supervise during 
 
 ## The milestones
 
-A track has six fixed milestones and an optional one: the second assessor. For each milestone you set its state (open, done or skipped) and, if you like, a hand-in date. The overview says which fixed milestone is next.
+A track has six fixed milestones and an optional one: the second assessor. For each milestone you set its state (open, done or skipped) and, if you like, a hand-in date. The top of the track says which fixed milestone is next; in the list of milestones beside it, that one says *Now*.
 
 - **Start:** check the plan of approach with *Assess student work*. With *Keep the feedback in …* the feedback becomes a round in the track.
 - **Visits:** prepare a visit with *Prepare a visit* (questions from the criteria) and write a report with *Report from notes*. The report goes to Word or the clipboard and is not kept. The track only remembers the date of the visit.

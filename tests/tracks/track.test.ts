@@ -3,6 +3,7 @@ import {
   fitsKind,
   MILESTONES,
   nextStep,
+  openMilestone,
   progress,
   purgeDate,
   TRACK_RETENTION,
@@ -30,6 +31,30 @@ describe("the track's milestones (P38)", () => {
       expect(m.name.nl.trim()).not.toBe("");
       expect(m.name.en.trim()).not.toBe("");
     }
+  });
+
+  it("each says in one line, nl and en, what the teacher does there", () => {
+    for (const m of MILESTONES) {
+      expect(m.intro.nl.trim()).not.toBe("");
+      expect(m.intro.en.trim()).not.toBe("");
+    }
+  });
+});
+
+describe("openMilestone: which milestone the track page shows (pure)", () => {
+  it("the milestone asked for in the URL wins", () => {
+    expect(openMilestone(track(), "final")).toBe("final");
+  });
+
+  it("without one, or with nonsense, the next step", () => {
+    expect(openMilestone(track({ start: "done" }), null)).toBe("visits");
+    expect(openMilestone(track({ start: "done" }), "nope")).toBe("visits");
+  });
+
+  it("with nothing left to do, or a closed track, the milestone that closes it", () => {
+    const all = Object.fromEntries(MILESTONES.map((m) => [m.id, "done"]));
+    expect(openMilestone(track(all), null)).toBe("onstage");
+    expect(openMilestone(track({}, {}, new Date()), null)).toBe("onstage");
   });
 });
 

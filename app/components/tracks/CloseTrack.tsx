@@ -1,7 +1,6 @@
 import { useId } from "react";
 import { ConfirmDialog } from "~/components/ConfirmDialog";
 import { WordDownload } from "~/components/export/WordDownload";
-import { Card } from "~/components/ui";
 import { fmt } from "~/lib/i18n/format";
 import { useLocale, useT } from "~/lib/i18n/useT";
 import { fmtDate } from "~/lib/portfolio/format";
@@ -29,11 +28,11 @@ export function CloseTrack({
   const date = (d: Date) => fmtDate(d, locale);
   const purge = date(purgeDate(new Date(), retentionDays));
   return (
-    <section aria-labelledby={id}>
-      <h3 id={id} className="text-base font-medium text-slate-900">
+    <section aria-labelledby={id} className="border-t border-slate-200 pt-6">
+      <h3 id={id} className="font-display text-lg font-semibold text-slate-900">
         {m.heading}
       </h3>
-      <Card className="mt-2 space-y-3 p-4">
+      <div className="mt-3 space-y-3">
         <p className="max-w-[65ch] text-sm text-slate-700">
           {track.closedAt
             ? fmt(m.closedOn, {
@@ -61,7 +60,7 @@ export function CloseTrack({
             />
           )}
         </div>
-      </Card>
+      </div>
     </section>
   );
 }
