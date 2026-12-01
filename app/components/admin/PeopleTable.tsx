@@ -23,10 +23,10 @@ export type PersonRow = {
   link?: string;
 };
 
-const th = "px-4 py-2.5 font-semibold";
-const td = "px-4 py-2.5 text-slate-600";
+const th = "px-4 py-3 font-semibold";
+const td = "px-4 py-3 text-slate-600";
 const tick =
-  "size-4 rounded border-slate-300 text-violet-600 focus-visible:ring-2 focus-visible:ring-violet-500";
+  "size-4 rounded border-slate-400 text-violet-600 focus-visible:ring-2 focus-visible:ring-violet-500";
 
 /**
  * The people table. With `selection`, each account gets a tick box that joins the
@@ -54,10 +54,10 @@ export function PeopleTable({
   return (
     // `relative`: the box is the containing block of the absolutely positioned sr-only
     // labels, so they scroll with the table instead of widening the page.
-    <div className="relative overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-sm">
+    <div className="relative overflow-x-auto">
       <table className="w-full text-left text-sm">
         <caption className="sr-only">{p.heading}</caption>
-        <thead className="border-b border-slate-100 bg-slate-50/70 text-xs uppercase tracking-wide text-slate-500">
+        <thead className="border-b border-slate-200 text-xs uppercase tracking-[0.06em] text-slate-600">
           <tr>
             {selection && (
               <th scope="col" className="w-10 px-4 py-2.5">
@@ -94,7 +94,7 @@ export function PeopleTable({
           {people.map((person) => (
             <tr
               key={`${person.kind}-${person.id}`}
-              className="border-b border-slate-50 align-top last:border-0"
+              className="border-b border-slate-200 align-top last:border-0 hover:bg-slate-50"
             >
               {selection && (
                 <td className="px-4 py-2.5">

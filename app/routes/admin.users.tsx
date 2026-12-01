@@ -15,7 +15,7 @@ import type { PasteOutcome } from "~/lib/people/pasteList";
 import { useT } from "~/lib/i18n/useT";
 import { fmt } from "~/lib/i18n/format";
 import { useFormToast } from "~/components/Toast";
-import { Button } from "~/components/ui";
+import { Button, Card } from "~/components/ui";
 import { AddPersonForm } from "~/components/admin/AddPersonForm";
 import { BulkBar } from "~/components/admin/BulkBar";
 import { PeopleFilters } from "~/components/admin/PeopleFilters";
@@ -183,13 +183,9 @@ export default function AdminUsers({ loaderData }: Route.ComponentProps) {
   return (
     <div className="space-y-6">
       <section>
+        {/* The frame of Beheer titles the page; here its one main action, Add. */}
         <div className="flex flex-wrap items-start justify-between gap-3">
-          <div>
-            <h2 className="font-display text-lg font-medium tracking-tight text-slate-900">
-              {p.heading}
-            </h2>
-            <p className="mt-1 max-w-2xl text-sm text-slate-600">{p.intro}</p>
-          </div>
+          <p className="max-w-2xl text-sm text-slate-600">{p.intro}</p>
           <Button
             type="button"
             aria-expanded={adding}
@@ -212,36 +208,45 @@ export default function AdminUsers({ loaderData }: Route.ComponentProps) {
         )}
       </section>
 
-      <PeopleFilters filter={filter} teams={teams} />
-
-      {people.length === 0 ? (
-        <p className="text-sm text-slate-500">{p.none}</p>
-      ) : (
-        <div className="space-y-3">
-          {canBulk && (
-            <BulkBar
-              selectedIds={accountIds.filter((id) => selected.has(id))}
-              actions={bulkActions}
-              teams={teams}
-            />
-          )}
-          <PeopleTable
-            people={people}
-            selfId={selfId}
-            ownerId={ownerId}
-            selection={
-              canBulk
-                ? {
-                    selected,
-                    allTicked,
-                    toggle,
-                    toggleAll: () => setSelected(allTicked ? new Set() : new Set(accountIds)),
-                  }
-                : undefined
-            }
-          />
+      {/* One list pattern (stuk 11): search and filters on top of the table, in one card. */}
+      <Card className="overflow-hidden">
+        <div className="border-b border-slate-200 px-4 py-4 sm:px-[22px]">
+          <PeopleFilters filter={filter} teams={teams} />
         </div>
-      )}
+
+        {people.length === 0 ? (
+          <p className="px-4 py-8 text-center text-sm font-medium text-slate-700 sm:px-[22px]">
+            {p.none}
+          </p>
+        ) : (
+          <div>
+            {canBulk && (
+              <div className="border-b border-slate-200 px-4 py-3 sm:px-[22px]">
+                <BulkBar
+                  selectedIds={accountIds.filter((id) => selected.has(id))}
+                  actions={bulkActions}
+                  teams={teams}
+                />
+              </div>
+            )}
+            <PeopleTable
+              people={people}
+              selfId={selfId}
+              ownerId={ownerId}
+              selection={
+                canBulk
+                  ? {
+                      selected,
+                      allTicked,
+                      toggle,
+                      toggleAll: () => setSelected(allTicked ? new Set() : new Set(accountIds)),
+                    }
+                  : undefined
+              }
+            />
+          </div>
+        )}
+      </Card>
     </div>
   );
 }

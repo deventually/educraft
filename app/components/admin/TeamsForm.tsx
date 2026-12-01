@@ -30,7 +30,7 @@ export function TeamsForm({
 }) {
   const t = useT();
   const box =
-    "size-4 rounded border-slate-300 text-violet-600 focus-visible:ring-2 focus-visible:ring-violet-500";
+    "size-4 rounded border-slate-400 text-violet-600 focus-visible:ring-2 focus-visible:ring-violet-500";
   return (
     <AutoSaveForm intent="teams" errorMessage={errorMessage}>
       <ul className="space-y-2.5">
