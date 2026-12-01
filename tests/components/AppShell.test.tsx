@@ -370,9 +370,12 @@ describe("AppShell main menu (plan eenvoudiger beheer en navigatie)", () => {
     renderShellWithUser({ name: "Teacher T", role: "teacher", portfolio: true });
     await screen.findByText("Tools home");
     const primary = screen.getByRole("navigation", { name: "Hoofdnavigatie" });
-    expect(within(primary).queryByRole("link", { name: "Over" })).toBeNull();
+    expect(within(primary).queryByRole("link", { name: /^Over/ })).toBeNull();
     const footer = screen.getByRole("contentinfo");
-    expect(within(footer).getByRole("link", { name: "Over" })).toHaveAttribute("href", "/about");
+    expect(within(footer).getByRole("link", { name: "Over LimeOnIt" })).toHaveAttribute(
+      "href",
+      "/about",
+    );
   });
 
   it("renders the menu in English", async () => {
