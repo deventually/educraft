@@ -25,7 +25,7 @@ import type { ContextProfile } from "~/lib/context/types";
 import { parseContextForm } from "~/lib/context/parseForm";
 import { resolveLevel } from "~/lib/context/derive";
 import { getDomainsForTrack } from "~/lib/context/domains";
-import { Button, Card, Badge } from "~/components/ui";
+import { Badge, Button, Card, PageTitle } from "~/components/ui";
 import { EmptyState } from "~/components/EmptyState";
 import { ConfirmDialog } from "~/components/ConfirmDialog";
 import { useFormToast } from "~/components/Toast";
@@ -177,9 +177,7 @@ export default function Settings({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="w-full min-w-0">
-      <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-        {t.settings.heading}
-      </h1>
+      <PageTitle>{t.settings.heading}</PageTitle>
       <p className="mt-2 text-slate-600">{t.settings.intro}</p>
       <HelpLink topic="context-profiles" />
 

@@ -11,7 +11,7 @@ import {
 import { getToolBySlug } from "~/lib/registry";
 import { coverageMatrix } from "~/lib/courses/alignment";
 import { bloomLabel } from "~/lib/courses/bloom";
-import { Button, Card } from "~/components/ui";
+import { Button, Card, PageTitle } from "~/components/ui";
 import { CoverageMatrix } from "~/components/courses/CoverageMatrix";
 import { Markdown } from "~/components/Markdown";
 import { useFormToast } from "~/components/Toast";
@@ -79,9 +79,7 @@ export default function SharedCoursePage({ loaderData }: Route.ComponentProps) {
         <ArrowLeft className="size-4" aria-hidden />
         {c.back}
       </Link>
-      <h1 className="mt-2 font-display text-2xl font-medium tracking-tight text-slate-900">
-        {course.name}
-      </h1>
+      <PageTitle className="mt-2">{course.name}</PageTitle>
       <p className="mt-2 max-w-[65ch] text-slate-600">
         {fmt(s.readOnly, { owner: course.ownerName })}
       </p>
