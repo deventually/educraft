@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { render, screen, within } from "@testing-library/react";
+import { useState } from "react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 import { createRoutesStub } from "react-router";
@@ -77,6 +78,12 @@ describe("The design board: lessons and tests per week as cards (P27.4, steps 2 
   it("shows the course per week, each item with the tools for its kind", async () => {
     renderWeek();
     const region = await screen.findByRole("region", { name: REGION });
+    for (const [id, title] of [
+      [ACT1, "Les normaliseren"],
+      [TEST1, "Eindopdracht"],
+      [QUIZ, "Oefentoets"],
+    ] as const)
+      await openCard(id, title);
     const week2 = within(region).getByRole("heading", { level: 3, name: /Week 2/ });
     expect(week2).toBeInTheDocument();
     expect(
@@ -141,6 +148,7 @@ describe("The design board: lessons and tests per week as cards (P27.4, steps 2 
     expect(
       await screen.findByRole("region", { name: "Lessons and tests by week" }),
     ).toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: /^Edit\W+Les normaliseren$/ }));
     expect(
       screen.getByRole("link", { name: "Prepare a lesson: Les normaliseren" }),
     ).toBeInTheDocument();
@@ -181,7 +189,7 @@ describe("The design board — per discipline (step D)", () => {
         .map((o) => o.textContent),
     ).toEqual(["Alle disciplines", "Webtech", "Hardware"]);
     const lesson = document.getElementById(`item-${ACT1}`) as HTMLElement;
-    expect(within(lesson).getByText(/Webtech/)).toBeInTheDocument();
+    expect(within(lesson).getByText("Webtech", { selector: "span" })).toBeVisible();
   });
 
   it("shows only that discipline's lessons, with the tests, after choosing one", async () => {
@@ -237,11 +245,196 @@ describe("OutcomesSection — tool buttons per outcome (P27.4)", () => {
 
 /** The card of one lesson (step 3), found by its anchor. */
 const cardOf = (id: string) => document.getElementById(`item-${id}`) as HTMLElement;
+/** Opens a closed card with its own "Bewerken" button. */
+async function openCard(id: string, title: string) {
+  await userEvent.click(within(cardOf(id)).getByRole("button", { name: named("Bewerken", title) }));
+}
+/** A button or link named "<action>: <title>" (the title is visually hidden). */
+const named = (action: string, title: string) => new RegExp(`^${action}\\W+${title}$`);
+
+describe("A card is closed to read and opens to edit (new design, stuk 8)", () => {
+  it("shows a lesson closed: what it is, its goal and where, and a named Bewerken", async () => {
+    const d = alignedCourse();
+    d.activities[0] = { ...d.activities[0]!, goal: "Je legt 3NF uit.", place: "on-site" };
+    const { container } = renderWeek(d);
+    await screen.findByRole("region", { name: REGION });
+    const card = cardOf(ACT1);
+    expect(within(card).getByRole("heading", { level: 4, name: "Les normaliseren" })).toBeVisible();
+    expect(within(card).getByText("Je legt 3NF uit.", { selector: "p" })).toBeVisible();
+    expect(within(card).getByText("Fysiek", { selector: "span" })).toBeVisible();
+    expect(within(card).getByText("LU2", { selector: "span" })).toBeVisible();
+    const edit = within(card).getByRole("button", { name: named("Bewerken", "Les normaliseren") });
+    expect(edit).toHaveAttribute("aria-expanded", "false");
+    expect(within(card).queryByRole("form", { name: "Gegevens van Les normaliseren" })).toBeNull();
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
+  it("opens with Bewerken and closes again with Sluiten, as a disclosure", async () => {
+    const { container } = renderWeek();
+    await screen.findByRole("region", { name: REGION });
+    await openCard(ACT1, "Les normaliseren");
+    const card = cardOf(ACT1);
+    const close = within(card).getByRole("button", { name: named("Sluiten", "Les normaliseren") });
+    expect(close).toHaveAttribute("aria-expanded", "true");
+    const panel = document.getElementById(close.getAttribute("aria-controls") ?? "");
+    expect(panel).toBeVisible();
+    expect(
+      within(panel as HTMLElement).getByRole("form", { name: "Gegevens van Les normaliseren" }),
+    ).toBeVisible();
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+    await userEvent.click(close);
+    expect(
+      within(card).getByRole("button", { name: named("Bewerken", "Les normaliseren") }),
+    ).toHaveFocus();
+    expect(panel).not.toBeVisible();
+  });
+
+  it("draws the build-up of a lesson as a time bar, with what is still open", async () => {
+    const d = alignedCourse();
+    d.schedule = { sessionMinutes: 90 };
+    d.activities[0] = {
+      ...d.activities[0]!,
+      methods: [
+        { methodId: "retrieval-quiz", minutes: 20 },
+        { methodId: "guided-practice", minutes: 40 },
+        { methodId: "exit-ticket", minutes: 10 },
+      ],
+    };
+    const { container } = renderWeek(d);
+    await screen.findByRole("region", { name: REGION });
+    const bar = within(cardOf(ACT1)).getByRole("list", { name: "Opbouw van Les normaliseren" });
+    expect(
+      within(bar)
+        .getAllByRole("listitem")
+        .map((li) => li.textContent),
+    ).toEqual([
+      "Ophaalquiz20 min",
+      "Begeleid oefenen40 min",
+      "Exit ticket / éénminuutbriefje10 min",
+      "Nog open20 min",
+    ]);
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
+  it("says how far a lesson runs over its length", async () => {
+    const d = alignedCourse();
+    d.schedule = { sessionMinutes: 45 };
+    d.activities[0] = {
+      ...d.activities[0]!,
+      methods: [{ methodId: "guided-practice", minutes: 50 }],
+    };
+    renderWeek(d);
+    await screen.findByRole("region", { name: REGION });
+    expect(within(cardOf(ACT1)).getByText("5 min langer dan de les")).toBeVisible();
+  });
+
+  it("has no time bar while no method has minutes", async () => {
+    renderWeek();
+    await screen.findByRole("region", { name: REGION });
+    expect(within(cardOf(ACT1)).queryByRole("list", { name: /^Opbouw/ })).toBeNull();
+  });
+
+  it("offers Geef deze les on a closed lesson with methods", async () => {
+    const d = alignedCourse();
+    d.activities[0] = { ...d.activities[0]!, methods: [{ methodId: "retrieval-quiz" }] };
+    renderWeek(d);
+    await screen.findByRole("region", { name: REGION });
+    expect(
+      within(cardOf(ACT1)).getByRole("link", { name: named("Geef deze les", "Les normaliseren") }),
+    ).toHaveAttribute("href", `/courses/c1/lessons/${ACT1}/teach`);
+    expect(within(cardOf(ACT2)).queryByRole("link", { name: /Geef deze les/ })).toBeNull();
+  });
+
+  it("opens the card the address points at", async () => {
+    const Stub = createRoutesStub([
+      {
+        path: "/courses/c1",
+        Component: () => <ActivitiesSection courseId="c1" data={alignedCourse()} tools={tools} />,
+      },
+    ]);
+    render(<Stub initialEntries={[`/courses/c1#item-${TEST1}`]} />);
+    await screen.findByRole("region", { name: REGION });
+    await waitFor(() =>
+      expect(
+        within(cardOf(TEST1)).getByRole("button", { name: named("Sluiten", "Eindopdracht") }),
+      ).toHaveAttribute("aria-expanded", "true"),
+    );
+    expect(
+      within(cardOf(ACT1)).getByRole("button", { name: named("Bewerken", "Les normaliseren") }),
+    ).toHaveAttribute("aria-expanded", "false");
+  });
+
+  it("opens a lesson that was just added, and keeps a card open when it moves to another week", async () => {
+    function Board() {
+      const [data, setData] = useState(alignedCourse());
+      return (
+        <>
+          <button
+            type="button"
+            onClick={() =>
+              setData((d) => ({
+                ...d,
+                activities: [
+                  ...d.activities.map((a) => (a.id === ACT1 ? { ...a, week: 3 } : a)),
+                  { id: "act-new", title: "Nieuwe les", kind: "lesson", outcomeIds: [] },
+                ],
+              }))
+            }
+          >
+            simulate
+          </button>
+          <ActivitiesSection courseId="c1" data={data} tools={tools} />
+        </>
+      );
+    }
+    const Stub = createRoutesStub([{ path: "/courses/c1", Component: Board }]);
+    render(<Stub initialEntries={["/courses/c1"]} />);
+    await screen.findByRole("region", { name: REGION });
+    await openCard(ACT1, "Les normaliseren");
+    await userEvent.click(screen.getByRole("button", { name: "simulate" }));
+    expect(
+      within(cardOf("act-new")).getByRole("button", { name: named("Sluiten", "Nieuwe les") }),
+    ).toBeVisible();
+    expect(
+      within(cardOf(ACT1)).getByRole("button", { name: named("Sluiten", "Les normaliseren") }),
+    ).toBeVisible();
+  });
+
+  it("shows a test closed with its kind, weight and what it tests, and opens to its form", async () => {
+    const { container } = renderWeek();
+    await screen.findByRole("region", { name: REGION });
+    const card = cardOf(TEST1);
+    expect(within(card).getByText("Summatief", { selector: "span" })).toBeVisible();
+    expect(within(card).getByText("100%")).toBeVisible();
+    expect(within(card).getByText("LU1 · creëren")).toBeVisible();
+    expect(within(card).queryAllByRole("button", { name: "Opslaan" })).toHaveLength(0);
+    await openCard(TEST1, "Eindopdracht");
+    const save = within(card).getAllByRole("button", { name: "Opslaan" })[0]!;
+    expect(save).toBeVisible();
+    expect(save.closest("form")?.querySelector('input[name="intent"]')).toHaveValue(
+      "update-assessment",
+    );
+    expect(
+      within(card).getByRole("button", { name: /^Verwijderen\W+Eindopdracht$/ }),
+    ).toBeVisible();
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
+  it("counts what each week holds next to its heading", async () => {
+    renderWeek();
+    const region = await screen.findByRole("region", { name: REGION });
+    const week2 = within(region).getByRole("heading", { level: 3, name: "Week 2" });
+    expect(week2.parentElement).toHaveTextContent("1 opdracht · 1 toets");
+    const week1 = within(region).getByRole("heading", { level: 3, name: "Week 1" });
+    expect(week1.parentElement).toHaveTextContent("1 les");
+  });
+});
 
 describe("The lesson as a card (design routes, step 3)", () => {
   it("edits the goal, the week, the place and the outcomes in one form that saves itself", async () => {
     renderWeek();
     await screen.findByRole("region", { name: REGION });
+    await openCard(ACT1, "Les normaliseren");
     const form = within(cardOf(ACT1)).getByRole("form", {
       name: "Gegevens van Les normaliseren",
     });
@@ -274,6 +467,7 @@ describe("The lesson as a card (design routes, step 3)", () => {
   it("keeps the title, the kind and the hours under Meer, in the same form", async () => {
     renderWeek();
     await screen.findByRole("region", { name: REGION });
+    await openCard(ACT1, "Les normaliseren");
     const form = within(cardOf(ACT1)).getByRole("form", {
       name: "Gegevens van Les normaliseren",
     });
@@ -292,7 +486,12 @@ describe("The lesson as a card (design routes, step 3)", () => {
     };
     renderWeek(d);
     await screen.findByRole("region", { name: REGION });
-    expect(within(cardOf(ACT1)).getByText(/Week 1 · Online · Ophaalquiz · LU2/)).toBeVisible();
+    expect(within(cardOf(ACT1)).getByText("Online", { selector: "span" })).toBeVisible();
+    expect(within(cardOf(ACT1)).getByText("LU2", { selector: "span" })).toBeVisible();
+    expect(
+      within(within(cardOf(ACT1)).getByRole("list", { name: /^Opbouw/ })).getByText("Ophaalquiz"),
+    ).toBeVisible();
+    await openCard(ACT1, "Les normaliseren");
     expect(within(cardOf(ACT1)).getByRole("radio", { name: "Online" })).toBeChecked();
   });
 
@@ -315,9 +514,11 @@ describe("The lesson as a card (design routes, step 3)", () => {
     ]);
     const { container } = render(<Stub initialEntries={["/courses/c1"]} />);
     const card = cardOf(ACT1);
-    expect(within(card).getByText("Verdiep met:")).toBeVisible();
     expect(within(card).getByText("Materiaal")).toBeVisible();
     expect(within(card).getByText(/Les voorbereiden · /)).toBeVisible();
+    await openCard(ACT1, "Les normaliseren");
+    expect(within(card).getByText("Verdiep met:")).toBeVisible();
+    await openCard(TEST1, "Eindopdracht");
     expect(within(cardOf(TEST1)).getByText("Verdiep met:")).toBeVisible();
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
@@ -325,6 +526,7 @@ describe("The lesson as a card (design routes, step 3)", () => {
   it("removes a lesson with its own named button", async () => {
     renderWeek();
     await screen.findByRole("region", { name: REGION });
+    await openCard(ACT1, "Les normaliseren");
     const remove = within(cardOf(ACT1)).getByRole("button", {
       name: /^Verwijderen\W+Les normaliseren$/,
     });
@@ -348,6 +550,7 @@ describe("A method by goal or learning strategy (design routes, step 4)", () => 
     const user = userEvent.setup();
     const { container } = renderWeek();
     await screen.findByRole("region", { name: REGION });
+    await openCard(ACT1, "Les normaliseren");
     const card = cardOf(ACT1);
     await user.click(within(card).getByText("Kies een werkvorm bij een doel"));
     const choice = within(card).getByRole("combobox", { name: "Doel of leerstrategie" });
@@ -368,6 +571,7 @@ describe("A method by goal or learning strategy (design routes, step 4)", () => 
     const user = userEvent.setup();
     renderWeek();
     await screen.findByRole("region", { name: REGION });
+    await openCard(ACT1, "Les normaliseren");
     const card = cardOf(ACT1);
     await user.click(within(card).getByText("Kies een werkvorm bij een doel"));
     await user.selectOptions(
@@ -411,6 +615,20 @@ describe("DesignBalance: the learning strategies in the design (step 4)", () => 
     );
     expect(within(region).getByText(/0 online · 1 fysiek · 1 niet gezegd/)).toBeVisible();
     expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
+  it("draws each count as a bar out of the lessons with methods, for the eye only", async () => {
+    const d = alignedCourse();
+    d.activities[0] = {
+      ...d.activities[0]!,
+      methods: [{ methodId: "retrieval-quiz", strategies: ["retrieval"] }],
+    };
+    d.activities[1] = { ...d.activities[1]!, methods: [{ methodId: "case-discussion" }] };
+    await renderBalance(d);
+    const region = screen.getByRole("region", { name: "Leerstrategieën in je ontwerp" });
+    const count = within(region).getByText("Ophalen uit het geheugen").nextElementSibling;
+    const bar = count?.querySelector("[aria-hidden] > span") as HTMLElement;
+    expect(bar.style.width).toBe("50%");
   });
 
   it("says how to fill it while no lesson has methods", async () => {

@@ -1,11 +1,13 @@
 /**
- * One lesson or assignment as a card on the design (design routes, step 3): the goal, where and
- * when, what it contributes to, the methods, the material made for it and the tools to deepen it.
+ * One lesson or assignment as a card on the design (design routes, step 3; new design, stuk 8).
+ * Closed it reads: kind, where, what it contributes to, the goal, the time bar and the material
+ * made for it, with "Geef deze les". Open it edits: the fields, the methods and the tools.
  * The goal, the week, the place and the outcomes save themselves; title, kind, hours and the
  * discipline wait under "Meer" in the same form, so every save sends the whole lesson.
  */
 import { useId } from "react";
 import { Form, Link } from "react-router";
+import { Play } from "lucide-react";
 import { AutoSaveForm } from "~/components/admin/AutoSaveForm";
 import { Button, Input, Label, Select, Textarea } from "~/components/ui";
 import { ACTIVITY_KINDS, type Activity, type CourseData, LESSON_PLACES } from "~/lib/courses/types";
@@ -17,10 +19,11 @@ import { fmt } from "~/lib/i18n/format";
 import { type LocalizedText, loc } from "~/lib/i18n/localized";
 import { useLocale, useT } from "~/lib/i18n/useT";
 import { DeepenWith } from "./DeepenWith";
-import { MetaLine, NumberField, OutcomeChecks, useOutcomeName, WeekLabel } from "./fields";
+import { NumberField, OutcomeChecks, useOutcomeName } from "./fields";
+import { ItemCard, Tag } from "./ItemCard";
 import { LessonMethods } from "./LessonMethods";
+import { LessonTimeline } from "./LessonTimeline";
 import { MethodPicker } from "./MethodPicker";
-import { useMethodNames } from "./useMethodNames";
 
 /** Linked work as a card needs it: at which item, made with which tool, when. */
 export interface WeekWork {
@@ -34,75 +37,104 @@ export function LessonCard({
   courseId,
   data,
   lesson,
-  weekDates,
   work = [],
   tools = [],
   ai = false,
+  open,
+  onToggle,
 }: {
   /** Without it (a card outside a course page) the tool buttons stay away. */
   courseId?: string;
   data: CourseData;
   lesson: Activity;
-  weekDates?: string[] | null;
   /** The work made for this lesson. */
   work?: WeekWork[];
   tools?: ToolRef[];
   /** The AI can propose the methods of a lesson. */
   ai?: boolean;
+  /** The card is open to edit (the board keeps this). */
+  open: boolean;
+  onToggle: () => void;
 }) {
   const t = useT();
   const c = t.courseTools.card;
   const a = t.courses.activities;
-  const names = useMethodNames();
   const outcomeName = useOutcomeName();
-  const nameOf = (outcomeId: string) =>
-    outcomeName(data.outcomes.findIndex((o) => o.id === outcomeId));
   const isLesson = lesson.kind === "lesson";
-  const methods = lesson.methods ?? [];
+  const discipline = data.disciplines?.find((d) => d.id === lesson.disciplineId);
+  const lessonMinutes = data.schedule?.sessionMinutes;
   return (
-    <li
-      id={`item-${lesson.id}`}
-      className="scroll-mt-20 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm"
-    >
-      <p className="text-xs font-medium tracking-wide text-violet-700 uppercase">
-        {a.kinds[lesson.kind]}
-      </p>
-      <h4 className="font-medium text-slate-900">{lesson.title}</h4>
-      <p className="text-sm text-slate-600">
-        <MetaLine
-          parts={[
-            lesson.week !== undefined ? (
-              <WeekLabel key="week" week={lesson.week} weekDates={weekDates} />
+    <ItemCard
+      itemId={lesson.id}
+      title={lesson.title}
+      eyebrow={a.kinds[lesson.kind]}
+      tags={
+        <>
+          {lesson.place && <Tag>{c.places[lesson.place]}</Tag>}
+          {lesson.hours !== undefined && (
+            <Tag>{`${lesson.hours} ${t.courses.hours.toLowerCase()}`}</Tag>
+          )}
+          {discipline && <Tag>{discipline.name}</Tag>}
+          {data.outcomes.map((o, i) =>
+            lesson.outcomeIds.includes(o.id) ? (
+              <Tag key={o.id} line>
+                {outcomeName(i)}
+              </Tag>
             ) : null,
-            lesson.place ? c.places[lesson.place] : null,
-            lesson.hours !== undefined ? `${lesson.hours} ${t.courses.hours.toLowerCase()}` : null,
-            methods.map((m) => names.method(m.methodId)).join(", ") || null,
-            lesson.outcomeIds.map(nameOf).join(", ") || null,
-          ]}
-        />
-      </p>
+          )}
+        </>
+      }
+      lead={lesson.goal}
+      actions={isLesson && (lesson.methods?.length ?? 0) > 0 && <TeachLink lesson={lesson} />}
+      read={
+        <>
+          {isLesson && <LessonTimeline lesson={lesson} lessonMinutes={lessonMinutes} />}
+          <LessonWork work={work} />
+        </>
+      }
+      open={open}
+      onToggle={onToggle}
+    >
       <LessonDetails data={data} lesson={lesson} />
       {isLesson && (
-        <>
-          <LessonMethods lesson={lesson} ai={ai} lessonMinutes={data.schedule?.sessionMinutes} />
+        <div className="grid gap-3">
+          <LessonMethods lesson={lesson} ai={ai} lessonMinutes={lessonMinutes} />
           <MethodPicker lessonId={lesson.id} lessonTitle={lesson.title} />
-        </>
+        </div>
       )}
-      <LessonWork work={work} />
       {courseId && (
         <DeepenWith tools={tools} courseId={courseId} itemId={lesson.id} itemTitle={lesson.title} />
       )}
-      <Form method="post" className="mt-2">
+      <Form method="post" className="border-t border-slate-200 pt-3">
         <input type="hidden" name="intent" value="remove-activity" />
         <input type="hidden" name="id" value={lesson.id} />
-        <Button type="submit" size="sm" variant="ghost">
+        <Button type="submit" size="sm" variant="ghost" className="text-red-700 hover:text-red-700">
           {t.courses.remove}
           <span className="sr-only">: {lesson.title}</span>
         </Button>
       </Form>
-    </li>
+    </ItemCard>
   );
 }
+
+/** "Geef deze les": into lesson mode, on a lesson that has methods. Lime: it starts the "now". */
+function TeachLink({ lesson }: { lesson: Activity }) {
+  const t = useT();
+  return (
+    <Link
+      to={`lessons/${encodeURIComponent(lesson.id)}/teach`}
+      className="inline-flex h-9 items-center gap-1.5 rounded-full bg-lime px-3.5 text-sm font-semibold text-lime-ink hover:bg-lime-deep focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
+    >
+      <Play className="size-3.5 fill-current" aria-hidden />
+      {t.lessonMode.entry}
+      <span className="sr-only">: {lesson.title}</span>
+    </Link>
+  );
+}
+
+/** A choice as a pill around its own radio; chosen is the dot and a soft lime fill. */
+const PILL =
+  "flex min-h-9 cursor-pointer items-center gap-2 rounded-full border border-slate-400 bg-white px-3.5 text-sm font-medium text-slate-800 has-checked:border-violet-600 has-checked:bg-lime-soft has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-violet-600";
 
 /** The lesson's own fields, saved as they change (`update-activity` carries them all). */
 function LessonDetails({ data, lesson }: { data: CourseData; lesson: Activity }) {
@@ -155,17 +187,15 @@ function LessonDetails({ data, lesson }: { data: CourseData; lesson: Activity })
         )}
         <fieldset>
           <legend className="text-sm font-medium text-slate-800">{c.place}</legend>
-          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
+          <div className="mt-1 flex flex-wrap gap-2">
             {(["", ...LESSON_PLACES] as const).map((p) => (
-              <label
-                key={p || "unsaid"}
-                className="flex items-center gap-1.5 text-sm text-slate-700"
-              >
+              <label key={p || "unsaid"} className={PILL}>
                 <input
                   type="radio"
                   name="place"
                   value={p}
                   defaultChecked={(lesson.place ?? "") === p}
+                  className="accent-violet-600"
                 />
                 {c.places[p || "unsaid"]}
               </label>
@@ -180,7 +210,7 @@ function LessonDetails({ data, lesson }: { data: CourseData; lesson: Activity })
         checked={lesson.outcomeIds}
       />
       <details className="[&[open]>summary]:mb-3">
-        <summary className="cursor-pointer text-sm font-medium text-violet-700 focus-visible:outline-2 focus-visible:outline-violet-500">
+        <summary className="cursor-pointer text-sm font-semibold text-slate-700 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-violet-600">
           {c.more}
           <span className="sr-only">: {lesson.title}</span>
         </summary>

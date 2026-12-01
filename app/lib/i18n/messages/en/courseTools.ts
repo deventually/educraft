@@ -24,6 +24,7 @@ export const courseTools: Messages["courseTools"] = {
     title: "Learning strategies in your design",
   },
   card: {
+    close: "Close",
     deepen: "Deepen with",
     details: "Details of {title}",
     material: "Material",
@@ -31,9 +32,12 @@ export const courseTools: Messages["courseTools"] = {
     moveTo: "Move to week",
     noWeek: "No week",
     outcomes: "Contributes to",
+    over: "{n} min longer than the lesson",
     place: "Where",
     places: { "on-site": "On site", online: "Online", unsaid: "Not said" },
     saves: "What you change here saves itself.",
+    stillOpen: "Still open",
+    timeline: "Build-up of {title}",
   },
   discipline: "Show discipline",
   empty: "No lessons or tests yet. Add your first lesson or test below.",
@@ -64,4 +68,12 @@ export const courseTools: Messages["courseTools"] = {
   thisWeek: "This week",
   title: "Lessons and tests by week",
   unscheduled: "No week",
+  weekCount: {
+    assignment: "1 assignment",
+    assignments: "{n} assignments",
+    lesson: "1 lesson",
+    lessons: "{n} lessons",
+    test: "1 test",
+    tests: "{n} tests",
+  },
 };

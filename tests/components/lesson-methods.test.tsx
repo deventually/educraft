@@ -75,6 +75,9 @@ function renderSection(data: CourseData, opts: { ai?: boolean; answer?: Answer }
 }
 
 const lessonItem = () => document.getElementById("item-a1") as HTMLElement;
+/** The lesson card is closed to read; its methods are edited open (stuk 8). */
+const openLesson = () =>
+  fireEvent.click(within(lessonItem()).getByRole("button", { name: /^Bewerken\W+Normaliseren$/ }));
 
 // Seam: the rendered lesson list, posting to a stub of the course page's action.
 describe("Methods of a lesson", () => {
@@ -88,6 +91,7 @@ describe("Methods of a lesson", () => {
       ],
     };
     const { container } = renderSection(data, { ai: false });
+    openLesson();
     const list = within(lessonItem()).getByRole("list", { name: "Werkvormen" });
     const rows = within(list).getAllByRole("listitem");
     expect(rows).toHaveLength(2);
@@ -103,6 +107,7 @@ describe("Methods of a lesson", () => {
     const data = course();
     data.activities[0] = { ...data.activities[0]!, methods: [{ methodId: "retrieval-quiz" }] };
     const { container } = renderSection(data, { ai: false });
+    openLesson();
     const add = within(lessonItem()).getByRole("button", { name: "Werkvorm toevoegen" });
     const form = add.closest("form")!;
     expect(form.querySelector<HTMLInputElement>('input[name="intent"]')?.value).toBe("add-method");
@@ -127,6 +132,7 @@ describe("Methods of a lesson", () => {
 
   it("offers a proposal for a lesson, not for an assignment, and only with the wizard on", async () => {
     renderSection(course());
+    openLesson();
     const ask = within(lessonItem()).getByRole("button", { name: "Werkvormen voorstellen" });
     const form = ask.closest("form")!;
     expect(form.querySelector<HTMLInputElement>('input[name="intent"]')?.value).toBe(
@@ -148,9 +154,11 @@ describe("Methods of a lesson", () => {
 
   it("does not ask the lesson length again when the schedule has it, nor offer AI when off", () => {
     const { unmount } = renderSection(course({ schedule: { sessionMinutes: 90 } }));
+    openLesson();
     expect(within(lessonItem()).queryByLabelText("Hoe lang duurt de les? (minuten)")).toBeNull();
     unmount();
     renderSection(course(), { ai: false });
+    openLesson();
     expect(
       within(lessonItem()).queryByRole("button", { name: "Werkvormen voorstellen" }),
     ).toBeNull();
@@ -158,6 +166,7 @@ describe("Methods of a lesson", () => {
 
   it("shows the proposal to tick and edit, with the reason and where it rests on", async () => {
     const { container } = renderSection(course());
+    openLesson();
     fireEvent.click(within(lessonItem()).getByRole("button", { name: "Werkvormen voorstellen" }));
     const review = await screen.findByRole("form", {
       name: "Voorstel: werkvormen voor Normaliseren",
@@ -200,6 +209,7 @@ describe("Methods of a lesson", () => {
 
   it("leaves the proposal with Niet nu, and focus returns to where the teacher asked", async () => {
     renderSection(course());
+    openLesson();
     fireEvent.click(within(lessonItem()).getByRole("button", { name: "Werkvormen voorstellen" }));
     const review = await screen.findByRole("form", { name: /Voorstel: werkvormen/ });
     fireEvent.click(within(review).getByRole("button", { name: "Niet nu" }));
@@ -214,6 +224,7 @@ describe("Methods of a lesson", () => {
     renderSection(course(), {
       answer: { ok: false, intent: "propose-methods", error: "x", notes: "Wat is het lesdoel?" },
     });
+    openLesson();
     fireEvent.click(within(lessonItem()).getByRole("button", { name: "Werkvormen voorstellen" }));
     expect(await within(lessonItem()).findByText("Wat is het lesdoel?")).toBeVisible();
   });
