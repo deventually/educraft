@@ -102,18 +102,21 @@ export function OutcomeChecks({
       {outcomes.length === 0 ? (
         <p className="mt-1 text-sm text-slate-600">{t.courses.noOutcomesYet}</p>
       ) : (
-        <div className="mt-2 space-y-1">
+        <div className="mt-2 grid gap-2">
           {outcomes.map((o, i) => (
-            <label key={o.id} className="flex items-start gap-2 text-sm text-slate-700">
+            <label
+              key={o.id}
+              className="flex cursor-pointer items-start gap-2.5 rounded-2xl border border-slate-400 bg-white px-3 py-2 text-sm text-slate-800 has-checked:border-violet-600 has-checked:bg-lime-soft has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-violet-600"
+            >
               <input
                 type="checkbox"
                 name={name}
                 value={o.id}
                 defaultChecked={checked.includes(o.id)}
-                className="mt-1"
+                className="mt-0.5 size-4 shrink-0 accent-violet-600"
               />
               <span>
-                <strong className="font-medium">{outcomeName(i)}</strong> {o.text}
+                <strong className="font-semibold">{outcomeName(i)}</strong> {o.text}
               </span>
             </label>
           ))}

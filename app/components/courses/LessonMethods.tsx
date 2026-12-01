@@ -4,8 +4,7 @@
  * The lesson length is asked only while the schedule has none.
  */
 import { useEffect, useId, useRef, useState } from "react";
-import { Form, Link, useActionData, useNavigation } from "react-router";
-import { Presentation } from "lucide-react";
+import { Form, useActionData, useNavigation } from "react-router";
 import { AiCallField } from "~/components/AiLeaveGuard";
 import { Button, HelpText, Label, Textarea } from "~/components/ui";
 import { DESIGN_METHODS_LIMITS, type MethodsProposal } from "~/lib/courses/designMethods";
@@ -66,35 +65,41 @@ export function LessonMethods({
   const ask = useRef<HTMLElement>(null);
   const methods = lesson.methods ?? [];
   return (
-    <div className="mt-2 text-sm">
+    <div className="text-sm">
       {methods.length > 0 && (
         <>
-          <h3 id={`${id}-title`} className="font-medium text-slate-800">
+          <h5 id={`${id}-title`} className="font-semibold text-slate-800">
             {m.title}
-          </h3>
-          <ol aria-labelledby={`${id}-title`} className="mt-1 list-decimal space-y-0.5 pl-5">
-            {methods.map((x) => {
+          </h5>
+          <ol aria-labelledby={`${id}-title`} className="mt-2 grid list-none gap-1.5 p-0">
+            {methods.map((x, i) => {
               const strategies = names.strategies(x.strategies);
               const name = names.method(x.methodId);
               return (
-                <li key={x.methodId} className="text-slate-700">
-                  <span className="font-medium">{name}</span>
-                  {x.minutes !== undefined && ` · ${fmt(m.minutesShort, { n: x.minutes })}`}
-                  {x.note && ` · ${x.note}`}
-                  {strategies && <span className="block text-slate-600">{strategies}</span>}
+                <li
+                  key={x.methodId}
+                  className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-xl bg-slate-100 py-1 pr-1 pl-3 text-slate-800"
+                >
+                  <span aria-hidden className="w-4 text-slate-600 tabular-nums">
+                    {i + 1}
+                  </span>
+                  <span className="min-w-0 flex-1 py-1">
+                    <span className="font-semibold">{name}</span>
+                    {x.note && <span className="text-slate-600"> · {x.note}</span>}
+                    {strategies && (
+                      <span className="block text-xs text-slate-600">{strategies}</span>
+                    )}
+                  </span>
+                  {x.minutes !== undefined && (
+                    <span className="text-slate-600 tabular-nums">
+                      {fmt(m.minutesShort, { n: x.minutes })}
+                    </span>
+                  )}
                   <RemoveMethodButton lessonId={lesson.id} methodId={x.methodId} name={name} />
                 </li>
               );
             })}
           </ol>
-          <Link
-            to={`lessons/${encodeURIComponent(lesson.id)}/teach`}
-            className="mt-2 inline-flex items-center gap-1 font-medium text-violet-700 hover:text-violet-900 focus-visible:outline-2 focus-visible:outline-violet-500"
-          >
-            <Presentation className="size-4" aria-hidden />
-            {t.lessonMode.entry}
-            <span className="sr-only">: {lesson.title}</span>
-          </Link>
         </>
       )}
       {ai && (
