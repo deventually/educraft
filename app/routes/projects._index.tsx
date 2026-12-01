@@ -38,8 +38,9 @@ export async function action({ request }: Route.ActionArgs) {
   }
   if (fd.get("intent") === "deleteEntry") {
     // A piece of work with all its versions; only the caller's own (in the repository).
-    await deleteGenerationEntry(user.id, String(fd.get("id") ?? ""));
+    // The title first: it can only be changed while the work is still there.
     await setWorkTitle(user.id, String(fd.get("id") ?? ""), "");
+    await deleteGenerationEntry(user.id, String(fd.get("id") ?? ""));
     return { ok: true, intent: "delete" };
   }
   if (fd.get("intent") === "rename") {

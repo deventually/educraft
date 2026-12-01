@@ -77,6 +77,8 @@ describe("/projects — versions of one piece of work", () => {
     await signInAs({ id: "ver-a", name: "A" });
     const first = await save();
     const second = await save(first.id);
+    const titles = await import("~/server/repositories/workTitles.server");
+    await titles.setWorkTitle("ver-a", first.id, "Weg met het werk");
     const { generations: work } = await loaded();
     expect(work.map((w) => [w.id, w.entryId, w.earlier.map((v) => v.id)])).toEqual([
       [second.id, first.id, [first.id]],
@@ -89,6 +91,7 @@ describe("/projects — versions of one piece of work", () => {
     });
     expect(await projects.action({ request } as never)).toMatchObject({ ok: true });
     expect((await loaded()).generations).toEqual([]);
+    expect(await titles.listWorkTitles("ver-a")).toEqual({});
   });
 
   it("shows the title the teacher gave the work, for all its versions", async () => {
