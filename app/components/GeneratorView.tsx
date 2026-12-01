@@ -27,7 +27,7 @@ import { fmt } from "~/lib/i18n/format";
 import { loc } from "~/lib/i18n/localized";
 import { FormResultLayout } from "~/components/FormResultLayout";
 import { DocumentViewer } from "./documents/DocumentViewer";
-import { extractQuotes } from "~/lib/documents/locate";
+import { extractQuotes, type FoundQuote } from "~/lib/documents/locate";
 import { restoreNames, type CodeTable } from "~/lib/privacy/redact";
 import { privacyFields, usePrivacy } from "~/lib/hooks/usePrivacy";
 import type { PrivacyPage } from "~/lib/privacy/live";
@@ -148,12 +148,15 @@ export function GeneratorView({
   const quotes = docFiles && shown && !streaming ? extractQuotes(shown) : [];
   // Quotes the viewer found in the original become buttons in the result (P24 follow-up);
   // clicking one asks the viewer to show it.
-  const [foundQuotes, setFoundQuotes] = useState<string[]>([]);
+  const [foundQuotes, setFoundQuotes] = useState<FoundQuote[]>([]);
   const [focus, setFocus] = useState<{ quote: string; id: number } | undefined>();
+  // The quote the viewer shows now, marked in the result.
+  const [activeQuote, setActiveQuote] = useState<string | undefined>();
   const quoteButtonRef = useRef<HTMLElement | null>(null);
   const showQuote = useCallback((quote: string) => {
     // The clicked quote button, to come back to from the viewer.
     quoteButtonRef.current = document.activeElement as HTMLElement | null;
+    setActiveQuote(quote);
     setFocus((prev) => ({ quote, id: (prev?.id ?? 0) + 1 }));
   }, []);
   const backToQuote = useCallback(() => {
@@ -320,25 +323,8 @@ export function GeneratorView({
                   : "grid grid-cols-1 gap-3 lg:grid-rows-2 2xl:grid-cols-2 2xl:grid-rows-1"),
             )}
           >
-            {docFiles && docField && !reviewing && (
-              <div
-                data-viewer-box
-                className={cn(
-                  // A height of its own, so a long document scrolls inside the viewer.
-                  "h-[80dvh] min-h-0 min-w-0 lg:h-full",
-                  (output || streaming) && (folded ? "lg:order-2" : "2xl:order-2"),
-                )}
-              >
-                <DocumentViewer
-                  files={docFiles}
-                  text={aiText(docField.name)}
-                  quotes={quotes}
-                  onFoundQuotes={setFoundQuotes}
-                  focus={focus}
-                  onBack={backToQuote}
-                />
-              </div>
-            )}
+            {/* The feedback first and the document after it: the reading and tab order
+                match what you see (design Helder: feedback left, the document right). */}
             {privacy.ask ? (
               <div className="h-full min-h-0 overflow-y-auto">
                 <PrivacyAskCard
@@ -358,10 +344,28 @@ export function GeneratorView({
                 }
                 quotes={docFiles ? foundQuotes : undefined}
                 onQuote={docFiles ? showQuote : undefined}
+                activeQuote={docFiles ? activeQuote : undefined}
               />
             ) : docFiles ? null : (
               <div className="flex h-full min-h-64 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-slate-50/50 p-8 text-center text-sm text-slate-500">
                 {fmt(t.tool.emptyResult, { action: t.tool.generate })}
+              </div>
+            )}
+            {docFiles && docField && !reviewing && (
+              <div
+                data-viewer-box
+                // A height of its own, so a long document scrolls inside the viewer.
+                className="h-[80dvh] min-h-0 min-w-0 lg:h-full"
+              >
+                <DocumentViewer
+                  files={docFiles}
+                  text={aiText(docField.name)}
+                  quotes={quotes}
+                  onFoundQuotes={setFoundQuotes}
+                  onQuoteShown={setActiveQuote}
+                  focus={focus}
+                  onBack={backToQuote}
+                />
               </div>
             )}
           </div>

@@ -134,17 +134,17 @@ function PdfPage({
       ref={ref}
       id={id}
       data-located={located ? "true" : undefined}
-      className="scroll-mt-2 rounded-lg border border-slate-200 p-2 data-[located=true]:ring-2 data-[located=true]:ring-amber-400"
+      className="scroll-mt-2 rounded-md bg-white p-2 shadow-sm data-[located=true]:ring-2 data-[located=true]:ring-violet-600"
     >
-      <figcaption className="mb-1 text-xs text-slate-500">{caption}</figcaption>
+      <figcaption className="mb-1 text-xs text-slate-600">{caption}</figcaption>
       {failed ? (
         <>
-          <p className="text-xs text-slate-500">{fallbackLabel}</p>
+          <p className="text-xs text-slate-600">{fallbackLabel}</p>
           <p className="whitespace-pre-wrap text-sm text-slate-800">
             {hit ? (
               <>
                 {text.slice(0, hit.start)}
-                <mark data-highlight className="bg-amber-200">
+                <mark data-highlight className="rounded-sm bg-lime text-lime-ink">
                   {text.slice(hit.start, hit.end)}
                 </mark>
                 {text.slice(hit.end)}
@@ -171,7 +171,7 @@ function PdfPage({
               key={i}
               aria-hidden
               data-highlight
-              className="pointer-events-none absolute rounded-sm bg-amber-300/40 ring-2 ring-amber-500"
+              className="pointer-events-none absolute rounded-sm bg-lime/45 ring-2 ring-violet-600"
               style={{
                 left: pct(r.left),
                 top: pct(r.top),
