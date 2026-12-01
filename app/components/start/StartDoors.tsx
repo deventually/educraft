@@ -86,7 +86,7 @@ export function StartDoors({ canDesign, tools }: { canDesign: boolean; tools: Do
             <label
               key={d.id}
               className={cn(
-                "relative flex min-h-[132px] cursor-pointer flex-col gap-2.5 rounded-[22px] border p-4 transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-violet-600",
+                "relative flex cursor-pointer sm:min-h-[132px] flex-col gap-2.5 rounded-[22px] border p-4 transition has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-violet-600",
                 on
                   ? "border-lime bg-lime text-lime-ink shadow-md"
                   : "border-slate-200 bg-white hover:border-slate-300 hover:shadow-md motion-safe:hover:-translate-y-0.5",
@@ -152,7 +152,7 @@ export function StartDoors({ canDesign, tools }: { canDesign: boolean; tools: Do
           <li key={tool.slug}>
             <Link
               to={`/tools/${tool.slug}`}
-              className="inline-flex min-h-8 items-center rounded-full px-3.5 text-slate-900 ring-1 ring-slate-300 ring-inset hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
+              className="inline-flex min-h-8 items-center rounded-full px-3.5 text-slate-900 ring-1 ring-slate-400 ring-inset hover:bg-slate-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
             >
               {loc(tool.name, locale)}
             </Link>
