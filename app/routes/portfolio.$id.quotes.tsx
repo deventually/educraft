@@ -9,6 +9,7 @@ import { SendRound } from "~/components/privacy/SendRound";
 import { useFormToast } from "~/components/Toast";
 import { useSendRound } from "~/lib/hooks/useSendRound";
 import { useT } from "~/lib/i18n/useT";
+import { PageTitle } from "~/components/ui";
 
 export function meta() {
   return [{ title: "BDB/BKE — LimeOnIt" }];
@@ -73,9 +74,7 @@ export default function PortfolioQuotes({ loaderData }: Route.ComponentProps) {
         <ArrowLeft className="size-4" aria-hidden />
         {tq.back}
       </Link>
-      <h1 className="mt-2 font-display text-2xl font-medium tracking-tight text-slate-900">
-        {tq.title}
-      </h1>
+      <PageTitle className="mt-2">{tq.title}</PageTitle>
       <p className="mt-1 text-sm text-slate-600">{name}</p>
       <p className="mt-3 max-w-prose text-slate-700">{tq.intro}</p>
       <SendRound round={round} />

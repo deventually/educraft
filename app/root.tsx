@@ -32,6 +32,7 @@ import { sessionRefreshMiddleware } from "~/server/session.server";
 import { currentTenantOrNull, tenantRouting } from "~/server/tenants.server";
 import { DictationProvider } from "~/lib/speech/dictation";
 import type { FeatureId } from "~/lib/features";
+import { PageTitle } from "~/components/ui";
 
 /** The body font, preloaded so text renders in Inter without a late swap (self-hosted, P1). */
 export const links: Route.LinksFunction = () => [
@@ -164,7 +165,7 @@ export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
 
   return (
     <main className="pt-16 p-4 container mx-auto">
-      <h1>{message}</h1>
+      <PageTitle>{message}</PageTitle>
       <p>{details}</p>
       {reportable && <ErrorReportHint />}
       {stack && (

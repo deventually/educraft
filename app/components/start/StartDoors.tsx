@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { DictateButton } from "~/components/DictateButton";
 import { FileInput } from "~/components/FileInput";
-import { Button, HelpText, Label } from "~/components/ui";
+import { Button, HelpText, Label, PageTitle } from "~/components/ui";
 import { DOC_ACCEPT_ATTR, filesToDocumentText } from "~/lib/documents/extract";
 import { IMPORT_DOCUMENT_MAX } from "~/lib/courses/import";
 import { fmt } from "~/lib/i18n/format";
@@ -165,12 +165,7 @@ export function StartDoors({ canDesign, tools }: { canDesign: boolean; tools: Do
   return (
     <section aria-labelledby={`${id}-title`} className="flex flex-col gap-8">
       <div className="flex flex-col gap-4">
-        <h1
-          id={`${id}-title`}
-          className="font-display text-[clamp(1.7rem,4vw,2.05rem)] font-medium tracking-tight text-balance text-slate-900"
-        >
-          {b.title}
-        </h1>
+        <PageTitle id={`${id}-title`}>{b.title}</PageTitle>
         <p className="max-w-[58ch] text-lg text-pretty text-slate-700">{b.intro}</p>
       </div>
       {canDesign ? (

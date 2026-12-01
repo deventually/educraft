@@ -6,7 +6,7 @@ import { requirePortfolioUser } from "~/server/portfolio.server";
 import { emptyDossier, LIMITS } from "~/lib/portfolio/schema";
 import { outcomeProgress } from "~/lib/portfolio/progress";
 import { TRACKS, type Track } from "~/lib/portfolio/types";
-import { Button, Card, Input, Label } from "~/components/ui";
+import { Button, Card, Input, Label, PageTitle } from "~/components/ui";
 import { EmptyState } from "~/components/EmptyState";
 import { ConfirmDialog } from "~/components/ConfirmDialog";
 import { useFormToast } from "~/components/Toast";
@@ -83,9 +83,7 @@ export default function PortfolioList({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="w-full min-w-0">
-      <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-        {t.portfolio.heading}
-      </h1>
+      <PageTitle>{t.portfolio.heading}</PageTitle>
       <p className="mt-2 text-slate-600">{t.portfolio.intro}</p>
 
       <Card className="mt-6 p-5">
