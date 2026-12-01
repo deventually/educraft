@@ -154,7 +154,7 @@ describe("a track: one route with milestones", () => {
     const items = within(route).getAllByRole("link");
     expect(items).toHaveLength(7);
     expect(items[0]?.textContent).toMatch(/Start.*Klaar/);
-    expect(items[1]?.textContent).toMatch(/Bezoeken.*Nu · inleveren 10 jan 2027/);
+    expect(items[1]?.textContent).toMatch(/Bezoeken: Nu · inleveren 10 jan 2027/);
     expect(items[4]?.textContent).toMatch(/Tweede beoordelaar.*Optioneel/);
     expect(items[1]?.getAttribute("href")).toBe("/tracks/t1?tab=visits");
     // The milestone on screen is the current page; the next step is said as "Nu".

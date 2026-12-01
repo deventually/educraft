@@ -7,6 +7,7 @@ import { addRubricScores } from "~/server/repositories/rubricScores.server";
 import { RubricFill } from "~/components/utilities/RubricFill";
 import { useT } from "~/lib/i18n/useT";
 import { fmt } from "~/lib/i18n/format";
+import { PageTitle } from "~/components/ui";
 
 export async function loader({ request, params }: Route.LoaderArgs) {
   const user = await requireFeatureUser(request, "utilities");
@@ -54,9 +55,7 @@ export default function RubricFillPage({ loaderData, actionData }: Route.Compone
         <ArrowLeft className="size-4" aria-hidden />
         {f.back}
       </Link>
-      <h1 className="mb-6 mt-4 font-display text-[clamp(1.7rem,4vw,2.05rem)] font-medium tracking-tight text-balance text-slate-900">
-        {fmt(f.heading, { name: rubric.name })}
-      </h1>
+      <PageTitle className="mb-6 mt-4">{fmt(f.heading, { name: rubric.name })}</PageTitle>
       <RubricFill key={rubric.id} rubric={rubric} result={actionData} />
     </div>
   );

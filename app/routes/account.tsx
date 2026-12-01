@@ -21,7 +21,7 @@ import { fmt } from "~/lib/i18n/format";
 import { countCoursesWithoutSuccessor } from "~/server/repositories/courseTransfer.server";
 import { useT } from "~/lib/i18n/useT";
 import { useFormToast } from "~/components/Toast";
-import { Button, Card, Input, Label } from "~/components/ui";
+import { Button, Card, Input, Label, PageTitle } from "~/components/ui";
 import type { Role } from "~/lib/registry/access";
 import { HelpLink } from "~/components/HelpLink";
 import { SlideTemplateCard } from "~/components/export/SlideTemplateCard";
@@ -151,9 +151,7 @@ export default function Account({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="w-full min-w-0">
-      <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-        {t.account.heading}
-      </h1>
+      <PageTitle>{t.account.heading}</PageTitle>
       <p className="mt-2 text-slate-600">{t.account.intro}</p>
       <HelpLink topic="account" />
 

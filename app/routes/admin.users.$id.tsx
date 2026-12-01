@@ -38,6 +38,7 @@ import { PersonCourses } from "~/components/admin/PersonCourses";
 import { OwnerBadge } from "~/components/admin/people";
 import { PersonAccount } from "~/components/admin/PersonAccount";
 import { PersonFeatures, type FeatureRow } from "~/components/features/PersonFeatures";
+import { PageTitle } from "~/components/ui";
 
 /**
  * One person's page (P28.1): everything about one account in one place: Account
@@ -249,10 +250,10 @@ export default function AdminUser({ loaderData }: Route.ComponentProps) {
           <ArrowLeft className="size-4" aria-hidden />
           {p.back}
         </Link>
-        <h1 className="mt-3 font-display text-xl font-medium tracking-tight text-slate-900">
+        <PageTitle className="mt-3">
           {displayName}
           {person.ownerBadge && <OwnerBadge />}
-        </h1>
+        </PageTitle>
         {isSelf && (
           <p className="mt-2 text-sm text-slate-600">
             {p.selfNote}{" "}

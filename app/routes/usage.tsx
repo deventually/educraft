@@ -4,7 +4,7 @@ import { requireUser } from "~/server/auth.server";
 import { loadUsageDashboard } from "~/server/usageDashboard.server";
 import { setLimitFromForm } from "~/server/aiLimitsAdmin.server";
 import { HelpLink } from "~/components/HelpLink";
-import { Button, Label, Select } from "~/components/ui";
+import { Button, Label, PageTitle, Select } from "~/components/ui";
 import { InstanceUsage } from "~/components/usage/InstanceUsage";
 import { LimitNotice, useLimitScope } from "~/components/usage/LimitNotice";
 import { LimitsAdmin } from "~/components/usage/LimitsAdmin";
@@ -50,9 +50,7 @@ export default function Usage({ loaderData }: Route.ComponentProps) {
     <div className="w-full min-w-0 space-y-10">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-            {t.usage.heading}
-          </h1>
+          <PageTitle>{t.usage.heading}</PageTitle>
           <p className="mt-1 max-w-2xl text-sm text-slate-600">{t.usage.intro}</p>
           <HelpLink topic="usage" />
         </div>

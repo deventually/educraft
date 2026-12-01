@@ -91,6 +91,7 @@ export function MilestoneRoute({
                 </span>
                 <span className="flex min-w-0 flex-col">
                   <span className="font-medium text-slate-900">{loc(x.name, locale)}</span>
+                  <span className="sr-only">: </span>
                   <span className="text-sm text-slate-600">{sub(x.id, Boolean(x.optional))}</span>
                 </span>
               </Link>

@@ -15,7 +15,7 @@ import { MILESTONES, MilestoneIdSchema, nextStep, openMilestone, progress } from
 import { MilestonePanel } from "~/components/tracks/MilestonePanel";
 import { MilestoneRoute } from "~/components/tracks/MilestoneRoute";
 import { NextStep } from "~/components/tracks/NextStep";
-import { Badge } from "~/components/ui";
+import { Badge, PageTitle } from "~/components/ui";
 import { useFormToast } from "~/components/Toast";
 import { getMessages } from "~/lib/i18n";
 import { getLocale } from "~/lib/i18n/locale.server";
@@ -146,9 +146,7 @@ export default function TrackPage({ loaderData }: Route.ComponentProps) {
         </Link>
         <div className="flex flex-wrap items-end gap-x-6 gap-y-3">
           <div className="flex min-w-[min(100%,20rem)] flex-1 flex-col gap-3">
-            <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-              {fmt(m.title, { code: track.code })}
-            </h1>
+            <PageTitle>{fmt(m.title, { code: track.code })}</PageTitle>
             <ul className="flex flex-wrap gap-1.5">
               {track.closedAt && (
                 <li>
