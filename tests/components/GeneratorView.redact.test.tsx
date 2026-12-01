@@ -72,7 +72,7 @@ describe("GeneratorView: what goes to the AI", () => {
     expect(
       await screen.findByText(/Goed werk van Jan de Vries bij SportShop BV\./),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Earlier work keeps the version with codes/)).toBeInTheDocument();
+    expect(screen.getByText(/My work keeps the version with codes/)).toBeInTheDocument();
   });
 
   it("sends a known name as typed, with the teacher's approval for the gate", async () => {

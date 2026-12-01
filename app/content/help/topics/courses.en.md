@@ -129,7 +129,7 @@ The marking model has a table per part with what a fail and what a pass is, and 
 
 ## Linking work
 
-On a tool page with a learning-outcome field, pick your course under **Course**. LimeOnIt then fills in the course's learning outcomes, one per line; remove what doesn't fit. What you generate is linked to the course. You can also link or unlink work afterwards on **Earlier work**, to the whole course or to one activity or assessment. The course page lists it all under **Linked work**.
+On a tool page with a learning-outcome field, pick your course under **Course**. LimeOnIt then fills in the course's learning outcomes, one per line; remove what doesn't fit. What you generate is linked to the course. You can also link or unlink work afterwards on **My work**, to the whole course or to one activity or assessment. The course page lists it all under **Linked work**.
 
 ## Teaching a course again
 

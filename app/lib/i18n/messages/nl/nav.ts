@@ -9,7 +9,7 @@ export const nav = {
   menuLabel: "Mobiele navigatie",
   openMenu: "Menu openen",
   portfolio: "BDB/BKE",
-  projects: "Eerder gemaakt",
+  projects: "Mijn werk",
   settings: "Onderwijscontext",
   skipToContent: "Naar hoofdinhoud",
   start: "Start",
