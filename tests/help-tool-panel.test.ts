@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { ALL_TOOLS } from "~/lib/registry";
 import type { Tool } from "~/lib/registry/types";
-import { getToolHelpOverlay } from "~/lib/help/registry";
+import { rawToolHelpOverlay } from "~/lib/help/registry";
 import { parseToolHelp, toolHelpFor, toolHelpIssues } from "~/lib/help/toolHelp";
 
 // Stuk 3 of the new design: the help panel on a tool page (Stappen, Wel en niet, Onderbouwing).
@@ -44,7 +44,11 @@ describe("parseToolHelp", () => {
         detail: "PDF of Word, of plak de tekst.",
         fields: ["document"],
       },
-      { title: "Vertel wat het is", detail: "type en studiejaar.", fields: ["documentType", "studyYear"] },
+      {
+        title: "Vertel wat het is",
+        detail: "type en studiejaar.",
+        fields: ["documentType", "studyYear"],
+      },
       { title: "Genereer", detail: "Je krijgt een concept.", fields: [] },
     ]);
   });
@@ -102,21 +106,24 @@ describe("toolHelpIssues", () => {
 });
 
 describe("the new help for every tool", () => {
-  it.each(ALL_TOOLS.map((t) => [t.id]))("%s has steps, Wel en niet and tips in NL and EN, alike", (id) => {
-    const nl = parseToolHelp(getToolHelpOverlay(id, "nl") ?? "", "nl");
-    const en = parseToolHelp(getToolHelpOverlay(id, "en") ?? "", "en");
-    expect(nl.steps.length).toBeGreaterThanOrEqual(2);
-    expect(nl.does.length).toBeGreaterThan(0);
-    expect(nl.doesNot.length).toBeGreaterThan(0);
-    expect(nl.tips.length).toBeGreaterThan(0);
-    // The same steps point at the same fields in both languages.
-    expect(en.steps.map((s) => s.fields)).toEqual(nl.steps.map((s) => s.fields));
-    expect(en.does.length).toBe(nl.does.length);
-    expect(en.doesNot.length).toBe(nl.doesNot.length);
-    expect(en.tips.length).toBe(nl.tips.length);
-    // Every step but the last one points at something in the form.
-    expect(nl.steps.some((s) => s.fields.length > 0)).toBe(true);
-  });
+  it.each(ALL_TOOLS.map((t) => [t.id]))(
+    "%s has steps, Wel en niet and tips in NL and EN, alike",
+    (id) => {
+      const nl = parseToolHelp(rawToolHelpOverlay(id, "nl") ?? "", "nl");
+      const en = parseToolHelp(rawToolHelpOverlay(id, "en") ?? "", "en");
+      expect(nl.steps.length).toBeGreaterThanOrEqual(2);
+      expect(nl.does.length).toBeGreaterThan(0);
+      expect(nl.doesNot.length).toBeGreaterThan(0);
+      expect(nl.tips.length).toBeGreaterThan(0);
+      // The same steps point at the same fields in both languages.
+      expect(en.steps.map((s) => s.fields)).toEqual(nl.steps.map((s) => s.fields));
+      expect(en.does.length).toBe(nl.does.length);
+      expect(en.doesNot.length).toBe(nl.doesNot.length);
+      expect(en.tips.length).toBe(nl.tips.length);
+      // Every step but the last one points at something in the form.
+      expect(nl.steps.some((s) => s.fields.length > 0)).toBe(true);
+    },
+  );
 });
 
 describe("toolHelpFor", () => {
@@ -126,5 +133,20 @@ describe("toolHelpFor", () => {
     const first = help.steps[0]!;
     expect(first.fields[0]).toEqual({ name: "document", label: "Te beoordelen document" });
     expect(toolHelpFor(tool, "en").steps[0]!.fields[0]?.label).toBe("Document to assess");
+  });
+});
+
+describe("the help points at the new button", () => {
+  it("names 'Hoe werkt dit?' where it used to name the old panels", async () => {
+    const { getMessages } = await import("~/lib/i18n");
+    const { getTopic } = await import("~/lib/help/registry");
+    expect(getMessages("nl").help.intro).toContain("Hoe werkt dit?");
+    expect(getMessages("en").help.intro).toContain("How does this work?");
+    for (const slug of ["getting-started", "using-tools"]) {
+      expect(getTopic(slug, "nl")).toContain("Hoe werkt dit?");
+      expect(getTopic(slug, "en")).toContain("How does this work?");
+      expect(getTopic(slug, "nl")).not.toMatch(/Onderbouwing & bron|Hulp & voorbeelden/);
+      expect(getTopic(slug, "en")).not.toMatch(/Rationale & source|Help & examples/);
+    }
   });
 });

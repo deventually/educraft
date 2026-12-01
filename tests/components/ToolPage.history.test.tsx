@@ -5,6 +5,7 @@ import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 import { createRoutesStub, useNavigate } from "react-router";
 import ToolPage from "~/routes/tool";
+import { toolHelpFor } from "~/lib/help/toolHelp";
 import { getToolBySlug, type Tool } from "~/lib/registry";
 import { getMessages } from "~/lib/i18n";
 
@@ -47,7 +48,7 @@ function renderApp(tool: Tool, start = "/course") {
     verbatim: tool.stages.map((s) => ({ name: s.name, text: "" })),
     localModels: [],
     catalogModels: [],
-    helpOverlay: null,
+    help: toolHelpFor(tool, "nl"),
     courses: [],
     initialCourseId: "",
     initialItemId: "",

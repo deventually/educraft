@@ -1,6 +1,6 @@
 import type { Tool } from "~/lib/registry/types";
 import { loc } from "~/lib/i18n/localized";
-import { getToolHelpOverlay, toolOverlayLangs, type HelpLang } from "./registry";
+import { rawToolHelpOverlay, toolOverlayLangs, type HelpLang } from "./registry";
 
 /**
  * The help panel on a tool page (new design, stuk 3): Stappen, Wel en niet, Onderbouwing.
@@ -28,7 +28,10 @@ export interface ToolHelp {
 }
 
 /** The headings the help files use, per language. */
-const HEADINGS: Record<HelpLang, { steps: string; doesAndNot: string; does: string; doesNot: string; tips: string }> = {
+const HEADINGS: Record<
+  HelpLang,
+  { steps: string; doesAndNot: string; does: string; doesNot: string; tips: string }
+> = {
   nl: {
     steps: "Hoe werkt het?",
     doesAndNot: "Wat de tool wél en niet doet",
@@ -105,7 +108,7 @@ function fieldsOf(tool: Tool) {
 }
 
 export function toolHelpFor(tool: Tool, lang: HelpLang): ToolHelpView {
-  const help = parseToolHelp(getToolHelpOverlay(tool.id, lang) ?? "", lang);
+  const help = parseToolHelp(rawToolHelpOverlay(tool.id, lang) ?? "", lang);
   const inputs = fieldsOf(tool);
   return {
     ...help,
@@ -121,7 +124,7 @@ export function toolHelpFor(tool: Tool, lang: HelpLang): ToolHelpView {
 
 /** The help file in exactly this language (no fallback to the other one). */
 function ownOverlay(id: string, lang: HelpLang): string | null {
-  return toolOverlayLangs(id).includes(lang) ? getToolHelpOverlay(id, lang) : null;
+  return toolOverlayLangs(id).includes(lang) ? rawToolHelpOverlay(id, lang) : null;
 }
 
 /** Boot check: every tool has a help file per language, and its steps name existing fields. */
@@ -140,7 +143,8 @@ export function toolHelpIssues(
       }
       parseToolHelp(markdown, lang).steps.forEach((s, i) => {
         for (const f of s.fields)
-          if (!names.has(f)) issues.push(`${tool.id} (${lang}): step ${i + 1} names unknown field ${f}`);
+          if (!names.has(f))
+            issues.push(`${tool.id} (${lang}): step ${i + 1} names unknown field ${f}`);
       });
     }
   }

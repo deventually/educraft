@@ -39,10 +39,18 @@ export function getToolById(id: string): Tool | undefined {
   return ALL_TOOLS.find((t) => t.id === id);
 }
 
-/** Hand-authored "how to use" overlay for a tool, or null if none exists yet. */
-export function getToolHelpOverlay(id: string, lang: HelpLang): string | null {
+/**
+ * A tool's help file as written, with the `<!-- fields: … -->` comments that link its steps to
+ * the form (read by `lib/help/toolHelp`), or null if none exists yet.
+ */
+export function rawToolHelpOverlay(id: string, lang: HelpLang): string | null {
   const o = overlays.tools[id];
   return o?.[lang] ?? o?.nl ?? o?.en ?? null;
+}
+
+/** Hand-authored "how to use" overlay for a tool, ready to show (no comments), or null. */
+export function getToolHelpOverlay(id: string, lang: HelpLang): string | null {
+  return rawToolHelpOverlay(id, lang)?.replace(/[ \t]*<!--[\s\S]*?-->/g, "") ?? null;
 }
 
 /** Tool ids that ship a hand-authored overlay (for parity checks). */

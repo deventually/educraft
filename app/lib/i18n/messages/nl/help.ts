@@ -1,12 +1,10 @@
 export const help = {
   allHelp: "Alle help",
-  fullHelp: "Hulp & voorbeelden",
   heading: "Help",
   howItWorks: "Hoe werkt dit?",
-  howToUse: "Hoe te gebruiken",
   inputsTitle: "Wat je invult",
   intro:
-    "Zoek een woord, of kies hieronder een onderwerp. Nieuw hier? Begin bij Aan de slag. Uitleg bij een tool vind je ook op de tool zelf, onder Hulp & voorbeelden.",
+    "Zoek een woord, of kies hieronder een onderwerp. Nieuw hier? Begin bij Aan de slag. Uitleg bij een tool vind je ook op de tool zelf, onder Hoe werkt dit?",
   noOverlay:
     "Een uitgebreide handleiding voor deze tool volgt. Hierboven zie je wat de tool doet en welke invoer je geeft.",
   noResults: "Niets gevonden. Probeer een ander woord.",

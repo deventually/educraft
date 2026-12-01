@@ -16,7 +16,7 @@ export function SiteFooter({
   // A real website footer: brand + site map columns on a deep evergreen field
   // (one step darker than the brand button green). The book attribution lives in
   // the bottom bar to satisfy CC BY — the prominent link back to the book now
-  // sits in each tool's "Rationale & source" panel.
+  // sits in each tool's "How does this work?" panel.
   const columns = [
     {
       heading: t.footer.product,

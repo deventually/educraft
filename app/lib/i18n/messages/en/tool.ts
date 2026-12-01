@@ -57,7 +57,6 @@ export const tool: Messages["tool"] = {
   noProfileHint: "No teaching context yet. With one, the result fits your teaching better.",
   optionalStage: "Optional",
   outputLanguage: "Output language",
-  provenance: "Rationale & source",
   reasoning: "Reason before answering",
   reasoningHint: "Off is much faster. On is more thorough, but slower.",
   regenerate: "Regenerate",

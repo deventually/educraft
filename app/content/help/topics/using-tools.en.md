@@ -1,6 +1,6 @@
 # Working with a tool
 
-Each tool turns one method from the book into a form or a conversation. The top of the tool page says what the tool does. Under **Help & examples** you find the guide to that one tool.
+Each tool turns one method from the book into a form or a conversation. The top of the tool page says what the tool does. **How does this work?** opens the guide to that one tool beside the form: the steps (click a step and the field it is about lights up), what the tool does and does not do, and the rationale. By a field, the question mark opens the step about it.
 
 ## Filling in a form
 

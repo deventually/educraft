@@ -77,6 +77,7 @@ import { start } from "./start";
 import { teams } from "./teams";
 import { toast } from "./toast";
 import { tool } from "./tool";
+import { toolHelp } from "./toolHelp";
 import { tracks } from "./tracks";
 import { twoFactor } from "./twoFactor";
 import { usage } from "./usage";
@@ -169,6 +170,7 @@ export const en: Messages = {
   teams,
   toast,
   tool,
+  toolHelp,
   tracks,
   twoFactor,
   usage,
