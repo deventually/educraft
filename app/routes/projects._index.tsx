@@ -1,5 +1,5 @@
-import { Form, useActionData } from "react-router";
-import { FolderOpen, Trash2 } from "lucide-react";
+import { Link, useActionData } from "react-router";
+import { FolderOpen, Plus } from "lucide-react";
 import type { Route } from "./+types/projects._index";
 import { listGenerations, deleteGeneration } from "~/server/repositories/generations.server";
 import { getLocale } from "~/lib/i18n/locale.server";
@@ -8,18 +8,16 @@ import { listDossiers } from "~/server/repositories/portfolio.server";
 import { addGenerationToDossier } from "~/server/evidence.server";
 import { portfolioAccess } from "~/server/portfolioAccess.server";
 import { courseLinkIntent, loadCourseLinks } from "~/server/courses.server";
-import { CourseLinkBadges, CourseLinkForm } from "~/components/courses/CourseLinks";
 import { getToolBySlug } from "~/lib/registry";
 import { workLabel } from "~/lib/tool/workLabel";
-import { ResultPanel } from "~/components/ResultPanel";
-import { ExportMenu } from "~/components/export/ExportMenu";
-import { FeedbackWidget } from "~/components/FeedbackWidget";
-import { Badge, Button, Label, PageTitle, Select } from "~/components/ui";
+import { PageTitle } from "~/components/ui";
 import { EmptyState } from "~/components/EmptyState";
-import { ConfirmDialog } from "~/components/ConfirmDialog";
+import { WorkLibrary } from "~/components/work/WorkLibrary";
 import { useFormToast } from "~/components/Toast";
-import { useT, useLocale } from "~/lib/i18n/useT";
-import { loc } from "~/lib/i18n/localized";
+import { useT } from "~/lib/i18n/useT";
+import { todayIn } from "~/lib/calendar/weeks";
+import { workKindOf } from "~/lib/work/library";
+import { getTimeZone } from "~/server/repositories/settings.server";
 import { HelpLink } from "~/components/HelpLink";
 
 export async function action({ request }: Route.ActionArgs) {
@@ -46,7 +44,7 @@ export async function action({ request }: Route.ActionArgs) {
 
 export async function loader({ request }: Route.LoaderArgs) {
   const user = await requireUser(request);
-  const links = await loadCourseLinks(user.id);
+  const [links, timeZone] = await Promise.all([loadCourseLinks(user.id), getTimeZone()]);
   const generations = (await listGenerations(user.id, 50)).map((g) => {
     const tool = getToolBySlug(g.toolSlug);
     return {
@@ -54,11 +52,13 @@ export async function loader({ request }: Route.LoaderArgs) {
       toolSlug: g.toolSlug,
       toolName: tool?.name ?? g.toolSlug,
       label: workLabel(tool?.inputs ?? [], parseInput(g.inputJson), g.outputMarkdown),
+      kind: workKindOf(tool),
       stageId: g.stageId,
       model: g.model,
       outputLanguage: g.outputLanguage,
       outputMarkdown: g.outputMarkdown,
       createdAt: g.createdAt,
+      day: todayIn(timeZone, new Date(g.createdAt)),
       courseLinks: links.byGeneration[g.id] ?? [],
     };
   });
@@ -66,14 +66,19 @@ export async function loader({ request }: Route.LoaderArgs) {
   const dossiers = (await portfolioAccess(user))
     ? (await listDossiers(user.id)).map((d) => ({ id: d.id, name: d.name }))
     : [];
-  return { generations, dossiers, courses: links.targets };
+  return {
+    generations,
+    dossiers,
+    courses: links.targets,
+    today: todayIn(timeZone, new Date()),
+    timeZone,
+  };
 }
 
 export default function Projects({ loaderData }: Route.ComponentProps) {
   const t = useT();
-  const locale = useLocale();
   const actionData = useActionData<typeof action>();
-  const { generations, dossiers = [], courses = [] } = loaderData;
+  const { generations, dossiers = [], courses = [], today, timeZone } = loaderData;
   useFormToast(actionData, {
     result: (d) => {
       if (!d) return null;
@@ -93,9 +98,22 @@ export default function Projects({ loaderData }: Route.ComponentProps) {
   });
   return (
     <div className="w-full min-w-0">
-      <PageTitle>{t.nav.projects}</PageTitle>
-      <p className="mt-2 text-slate-600">{t.projects.subtitle}</p>
-      <HelpLink topic="saved-work" />
+      <div className="flex flex-wrap items-end gap-x-5 gap-y-3">
+        <div className="min-w-[min(100%,300px)] flex-1">
+          <PageTitle>{t.nav.projects}</PageTitle>
+          <p className="mt-2 text-slate-600">{t.projects.subtitle}</p>
+          <HelpLink topic="saved-work" />
+        </div>
+        {generations.length > 0 && (
+          <Link
+            to="/tools"
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-slate-300 bg-white px-5 text-[15px] font-semibold text-slate-900 hover:border-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2"
+          >
+            <Plus className="size-4" aria-hidden />
+            {t.projects.newWork}
+          </Link>
+        )}
+      </div>
 
       {generations.length === 0 ? (
         <EmptyState
@@ -105,85 +123,16 @@ export default function Projects({ loaderData }: Route.ComponentProps) {
           action={{ to: "/tools", label: t.projects.emptyAction }}
         />
       ) : (
-        <ul className="mt-6 space-y-3">
-          {generations.map((g) => (
-            <li
-              key={g.id}
-              className="relative rounded-2xl border border-slate-200 bg-white shadow-sm"
-            >
-              <details>
-                <summary className="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 pr-14">
-                  <div className="min-w-0">
-                    <div className="flex min-w-0 flex-wrap items-center gap-2">
-                      <span className="min-w-0 break-words font-medium text-slate-900">
-                        {g.label ?? loc(g.toolName, locale)}
-                      </span>
-                      {g.stageId && <Badge>{g.stageId}</Badge>}
-                      <CourseLinkBadges links={g.courseLinks ?? []} />
-                    </div>
-                    <p className="truncate text-xs text-slate-500">
-                      {g.label && `${loc(g.toolName, locale)} · `}
-                      {fmtDate(g.createdAt, locale)} · {g.model} · {g.outputLanguage.toUpperCase()}
-                    </p>
-                  </div>
-                </summary>
-                <div className="space-y-3 border-t border-slate-100 p-3">
-                  <ResultPanel markdown={g.outputMarkdown} title={loc(g.toolName, locale)} />
-                  {/* Feedback lives on the projects list: every generation — one-shot,
-                      multi-stage, and chat sessions (saved as one row) — is ratable
-                      here by its known id, without plumbing ids through the SSE stream. */}
-                  <ExportMenu generationId={g.id} />
-                  <FeedbackWidget generationId={g.id} />
-                  <CourseLinkForm
-                    generationId={g.id}
-                    targets={courses}
-                    links={g.courseLinks ?? []}
-                  />
-                  {dossiers.length > 0 && (
-                    <Form method="post" className="flex flex-wrap items-end gap-2">
-                      <input type="hidden" name="intent" value="addToDossier" />
-                      <input type="hidden" name="id" value={g.id} />
-                      <div>
-                        <Label htmlFor={`dossier-${g.id}`}>{t.portfolio.addToDossierLabel}</Label>
-                        <Select id={`dossier-${g.id}`} name="dossierId">
-                          {dossiers.map((d) => (
-                            <option key={d.id} value={d.id}>
-                              {d.name}
-                            </option>
-                          ))}
-                        </Select>
-                      </div>
-                      <Button type="submit" variant="secondary" size="sm">
-                        {t.portfolio.addToDossier}
-                      </Button>
-                    </Form>
-                  )}
-                </div>
-              </details>
-              <div className="absolute right-3 top-2.5">
-                <ConfirmDialog
-                  triggerLabel={t.projects.delete}
-                  triggerIcon={<Trash2 className="size-4" aria-hidden />}
-                  triggerIconOnly
-                  title={t.projects.deleteTitle}
-                  description={t.projects.deleteBody}
-                  confirmLabel={t.projects.delete}
-                  cancelLabel={t.confirm.cancel}
-                  fields={{ intent: "delete", id: g.id }}
-                />
-              </div>
-            </li>
-          ))}
-        </ul>
+        <WorkLibrary
+          items={generations}
+          today={today}
+          timeZone={timeZone}
+          courses={courses}
+          dossiers={dossiers}
+        />
       )}
     </div>
   );
-}
-
-function fmtDate(d: Date | string, locale: string): string {
-  const date = d instanceof Date ? d : new Date(d);
-  const intlLocale = locale === "en" ? "en-GB" : "nl-NL";
-  return date.toLocaleString(intlLocale, { dateStyle: "medium", timeStyle: "short" });
 }
 
 function parseInput(json: string): unknown {

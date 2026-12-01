@@ -1,16 +1,16 @@
-import { useCallback, useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import { Button, Select, Spinner } from "~/components/ui";
-import { cn } from "~/lib/utils";
 import { useT } from "~/lib/i18n/useT";
 import { fmt } from "~/lib/i18n/format";
 import { loadOriginal, type OriginalDoc } from "~/lib/documents/original";
-import { locateAll, locateQuote, type Hit } from "~/lib/documents/locate";
+import { type FoundQuote, locateAll, locateQuote, type Hit } from "~/lib/documents/locate";
 import { AiTextPanel } from "./AiTextPanel";
 import { highlightWords } from "./highlightWords";
 import { PdfPages } from "./PdfPages";
 import { BLOCK_SELECTOR, SafeNodes } from "./SafeNodes";
 import { ViewerControls, ViewerStatus, ZOOM_FIT, ZOOM_STEPS } from "./ViewerControls";
+import { type Tab, ViewTabs } from "./ViewTabs";
 import { VIEWER_ID } from "../quoteLinks";
 
 interface Props {
@@ -21,7 +21,9 @@ interface Props {
   /** Quotes from the AI result; the ones found in the original go to `onFoundQuotes`. */
   quotes?: string[];
   /** Called with the quotes that are really in the original (the result links only those). */
-  onFoundQuotes?: (found: string[]) => void;
+  onFoundQuotes?: (found: FoundQuote[]) => void;
+  /** Called when the viewer itself steps to another found quote (the result marks it). */
+  onQuoteShown?: (quote: string) => void;
   /** A quote to show, asked for from the result; a new `id` asks again. */
   focus?: { quote: string; id: number };
   /** Back to the quote in the result, offered after a jump when the two are stacked. */
@@ -33,19 +35,26 @@ type LoadState =
   | { status: "ready"; doc: OriginalDoc }
   | { status: "error"; frameUrl?: string };
 
-type Tab = "original" | "ai";
-
 /**
- * The original next to the text for the AI (brief P24, 24.0c).
+ * The original and the text for the AI (brief P24, 24.0c), in one card (design "Helder").
  *
  * A deep module: hand it the files, the text and the quotes; it loads the
  * original in the browser (PDF pages or a safe Word view), searches it, and
- * jumps from a quote to its place. Side by side when its container is wide,
- * two tabs when it is narrow. Never wider than its container: a wide table
+ * jumps from a quote to its place. Two tabs choose the view: the original on
+ * paper, or the text for the AI. A found bar names what is shown and steps
+ * through the found quotes. Never wider than its container: a wide table
  * scrolls inside the pane and a long link wraps. The original can be zoomed
  * (PDF pages grow, a Word view reflows). Nothing is uploaded or stored.
  */
-export function DocumentViewer({ files, text, quotes = [], onFoundQuotes, focus, onBack }: Props) {
+export function DocumentViewer({
+  files,
+  text,
+  quotes = [],
+  onFoundQuotes,
+  onQuoteShown,
+  focus,
+  onBack,
+}: Props) {
   const t = useT().documents;
   const uid = useId();
   const [fileIndex, setFileIndex] = useState(0);
@@ -53,6 +62,9 @@ export function DocumentViewer({ files, text, quotes = [], onFoundQuotes, focus,
   const [load, setLoad] = useState<LoadState>({ status: "loading" });
   const [tab, setTab] = useState<Tab>("original");
   const [located, setLocated] = useState<Hit | null>(null);
+  // The quotes found in the original, and which one is shown now (to step through them).
+  const [found, setFound] = useState<FoundQuote[]>([]);
+  const [current, setCurrent] = useState<string | null>(null);
   const [message, setMessage] = useState("");
   const [query, setQuery] = useState("");
   const [zoomStep, setZoomStep] = useState<number>(ZOOM_FIT);
@@ -64,7 +76,6 @@ export function DocumentViewer({ files, text, quotes = [], onFoundQuotes, focus,
   });
   const bodyRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
-  const tabRefs = useRef<Record<Tab, HTMLButtonElement | null>>({ original: null, ai: null });
 
   // Load the picked file; a newer pick cancels an older load.
   useEffect(() => {
@@ -143,6 +154,7 @@ export function DocumentViewer({ files, text, quotes = [], onFoundQuotes, focus,
 
   function locate(quote: string) {
     const result = locateQuote(segments(), quote);
+    setCurrent(result.status === "found" ? quote : null);
     if (result.status !== "found") {
       setLocated(null);
       setMessage(result.status === "tooShort" ? t.tooShort : t.notFound);
@@ -159,8 +171,23 @@ export function DocumentViewer({ files, text, quotes = [], onFoundQuotes, focus,
     if (!onFoundQuotes || load.status !== "ready") return;
     const segs = segments();
     const wanted = quoteList ? quoteList.split("\n") : [];
-    onFoundQuotes(wanted.filter((q) => locateQuote(segs, q).status === "found"));
+    const pdf = load.doc.kind === "pdf";
+    const list = wanted.flatMap((quote): FoundQuote[] => {
+      const r = locateQuote(segs, quote);
+      if (r.status !== "found") return [];
+      return [pdf ? { quote, page: r.segment + 1 } : { quote }];
+    });
+    setFound(list);
+    onFoundQuotes(list);
   }, [quoteList, load, segments, onFoundQuotes]);
+
+  const currentIndex = found.findIndex((f) => f.quote === current);
+  function step(by: 1 | -1) {
+    const next = found[(currentIndex + by + found.length) % found.length];
+    if (!next) return;
+    locate(next.quote);
+    onQuoteShown?.(next.quote);
+  }
 
   // A quote clicked in the result: show it, and bring the viewer into view when
   // it is stacked under or above the result (phone, laptop).
@@ -184,6 +211,7 @@ export function DocumentViewer({ files, text, quotes = [], onFoundQuotes, focus,
     const { hits } = searchRef.current;
     if (hits.length === 0) {
       setLocated(null);
+      setCurrent(null);
       setMessage(t.noMatches);
       return;
     }
@@ -191,177 +219,151 @@ export function DocumentViewer({ files, text, quotes = [], onFoundQuotes, focus,
     searchRef.current.index = index;
     const hit = hits[index];
     if (!hit) return;
+    setCurrent(null);
     const vars = { i: index + 1, n: hits.length, page: hit.segment + 1 };
     show(hit, fmt(isPdf ? t.matchPage : t.match, vars));
-  }
-
-  function onTabKey(e: KeyboardEvent<HTMLButtonElement>) {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    e.preventDefault();
-    const next: Tab = tab === "original" ? "ai" : "original";
-    setTab(next);
-    tabRefs.current[next]?.focus();
   }
 
   const snippet = located ? segments()[located.segment] : undefined;
   const tabId = (k: Tab) => `${uid}-tab-${k}`;
   const panelId = (k: Tab) => `${uid}-panel-${k}`;
-  const headingId = (k: Tab) => `${uid}-heading-${k}`;
   const tabs: Array<[Tab, string]> = [
     ["original", t.originalTab],
     ["ai", t.aiTab],
   ];
 
   return (
-    <div
+    <section
       ref={rootRef}
       id={VIEWER_ID}
-      className="@container relative flex h-full min-h-0 min-w-0 flex-col gap-2"
+      aria-labelledby={`${uid}-title`}
+      className="@container relative flex h-full min-h-0 min-w-0 flex-col overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-sm"
     >
-      <div role="tablist" aria-label={t.tabs} className="flex gap-1 @3xl:hidden">
-        {tabs.map(([key, label]) => (
-          <button
-            key={key}
-            ref={(el) => {
-              tabRefs.current[key] = el;
-            }}
-            type="button"
-            role="tab"
-            id={tabId(key)}
-            aria-selected={tab === key}
-            aria-controls={panelId(key)}
-            tabIndex={tab === key ? 0 : -1}
-            onClick={() => setTab(key)}
-            onKeyDown={onTabKey}
-            className={cn(
-              "rounded-lg px-3 py-1.5 text-sm font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500",
-              tab === key
-                ? "bg-violet-50 text-violet-700 ring-1 ring-violet-300"
-                : "text-slate-600 hover:bg-slate-50",
-            )}
-          >
-            {label}
-          </button>
-        ))}
-      </div>
-
-      <div className="grid min-h-0 flex-1 grid-cols-1 gap-3 @3xl:grid-cols-2">
-        {/* Original */}
-        <div
-          role="tabpanel"
-          id={panelId("original")}
-          aria-labelledby={tabId("original")}
-          className={cn("min-h-0 min-w-0", tab !== "original" && "hidden @3xl:block")}
-        >
-          <section
-            aria-labelledby={headingId("original")}
-            className="flex h-full min-h-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm"
-          >
-            <div className="space-y-2 border-b border-slate-100 bg-slate-50/70 px-4 py-2.5">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3
-                  id={headingId("original")}
-                  className="sr-only text-sm font-medium text-slate-700 @3xl:not-sr-only"
-                >
-                  {t.originalTab}
-                </h3>
-                {files.length > 1 && (
-                  <label className="flex items-center gap-2 text-xs text-slate-600">
-                    {t.file}
-                    <Select
-                      value={String(fileIndex)}
-                      onChange={(e) => setFileIndex(Number(e.target.value))}
-                      className="h-8 w-auto py-0 text-xs"
-                    >
-                      {files.map((f, i) => (
-                        // biome-ignore lint/suspicious/noArrayIndexKey: two picked files may share a name
-                        <option key={i} value={String(i)}>
-                          {f.name}
-                        </option>
-                      ))}
-                    </Select>
-                  </label>
-                )}
-              </div>
-              {load.status === "ready" && (
-                <ViewerControls
-                  query={query}
-                  onQuery={setQuery}
-                  onSearch={runSearch}
-                  zoomStep={zoomStep}
-                  onZoom={setZoomStep}
-                />
-              )}
-              {focus && onBack && (
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="ghost"
-                  onClick={onBack}
-                  className="2xl:hidden"
-                >
-                  <ArrowUp className="size-4" aria-hidden />
-                  {t.backToResult}
-                </Button>
-              )}
-              <ViewerStatus message={message} located={located} snippet={snippet} />
-            </div>
-
-            <div
-              ref={bodyRef}
-              // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be keyboard-reachable
-              tabIndex={0}
-              className="relative min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain px-4 py-3"
+      <h2 id={`${uid}-title`} className="sr-only">
+        {t.title}
+      </h2>
+      <div className="flex flex-wrap items-center gap-2 border-b border-slate-200 px-3.5 py-3">
+        <ViewTabs
+          label={t.tabs}
+          tabs={tabs}
+          current={tab}
+          onChoose={setTab}
+          tabId={tabId}
+          panelId={panelId}
+        />
+        {files.length > 1 && (
+          <label className="flex items-center gap-2 text-xs text-slate-600">
+            {t.file}
+            <Select
+              value={String(fileIndex)}
+              onChange={(e) => setFileIndex(Number(e.target.value))}
+              className="h-9 w-auto max-w-48 py-0 text-xs"
             >
-              {load.status === "loading" && (
-                <p className="flex items-center gap-2 text-sm text-slate-500">
-                  <Spinner /> {t.loading}
-                </p>
-              )}
-              {load.status === "error" &&
-                (load.frameUrl ? (
-                  <iframe
-                    src={load.frameUrl}
-                    title={fmt(t.frameTitle, { name: file?.name ?? "" })}
-                    className="h-[70vh] w-full rounded border border-slate-200"
-                  />
-                ) : (
-                  <p className="text-sm text-amber-800">{t.cannotShow}</p>
-                ))}
-              {load.status === "ready" && load.doc.kind === "pdf" && (
-                <PdfPages
-                  doc={load.doc}
-                  zoom={zoom}
-                  idPrefix={`${uid}-page-`}
-                  located={located}
-                  pageLabel={t.page}
-                  fallbackLabel={t.pageTextFallback}
-                />
-              )}
-              {load.status === "ready" && load.doc.kind === "docx" && (
-                <div className="space-y-2">
-                  <p className="text-xs text-slate-500">{t.wordNote}</p>
-                  <div data-zoom-target className="md [overflow-wrap:break-word]" style={{ zoom }}>
-                    <SafeNodes nodes={load.doc.nodes} imageAlt={t.imageAlt} headingOffset={3} />
-                  </div>
-                </div>
-              )}
-            </div>
-          </section>
-        </div>
+              {files.map((f, i) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: two picked files may share a name
+                <option key={i} value={String(i)}>
+                  {f.name}
+                </option>
+              ))}
+            </Select>
+          </label>
+        )}
+        {load.status === "ready" && (
+          <ViewerControls
+            query={query}
+            onQuery={setQuery}
+            onSearch={runSearch}
+            zoomStep={zoomStep}
+            onZoom={setZoomStep}
+          />
+        )}
+      </div>
 
-        {/* What the AI receives */}
+      <ViewerStatus
+        message={message}
+        located={located}
+        snippet={snippet}
+        quote={
+          currentIndex >= 0 ? { index: currentIndex, count: found.length, onStep: step } : undefined
+        }
+      />
+      {focus && onBack && (
+        <div className="border-b border-slate-200 px-3 py-1.5 2xl:hidden">
+          <Button type="button" size="sm" variant="ghost" onClick={onBack}>
+            <ArrowUp className="size-4" aria-hidden />
+            {t.backToResult}
+          </Button>
+        </div>
+      )}
+
+      {/* Original, on paper */}
+      <div
+        role="tabpanel"
+        id={panelId("original")}
+        aria-labelledby={tabId("original")}
+        hidden={tab !== "original"}
+        className="flex min-h-0 min-w-0 flex-1 flex-col"
+      >
         <div
-          role="tabpanel"
-          id={panelId("ai")}
-          aria-labelledby={tabId("ai")}
-          className={cn("min-h-0 min-w-0", tab !== "ai" && "hidden @3xl:block")}
+          ref={bodyRef}
+          // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be keyboard-reachable
+          tabIndex={0}
+          className="relative min-h-0 min-w-0 flex-1 overflow-auto overscroll-contain bg-slate-100 p-[clamp(12px,2cqi,22px)] focus:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-violet-600"
         >
-          <AiTextPanel text={text} headingId={headingId("ai")} />
+          {load.status === "loading" && (
+            <p className="flex items-center gap-2 text-sm text-slate-600">
+              <Spinner /> {t.loading}
+            </p>
+          )}
+          {load.status === "error" &&
+            (load.frameUrl ? (
+              <iframe
+                src={load.frameUrl}
+                title={fmt(t.frameTitle, { name: file?.name ?? "" })}
+                className="h-[70vh] w-full rounded-md border border-slate-200 bg-white"
+              />
+            ) : (
+              <p className="text-sm text-amber-800">{t.cannotShow}</p>
+            ))}
+          {load.status === "ready" && load.doc.kind === "pdf" && (
+            <PdfPages
+              doc={load.doc}
+              zoom={zoom}
+              idPrefix={`${uid}-page-`}
+              located={located}
+              pageLabel={t.page}
+              fallbackLabel={t.pageTextFallback}
+            />
+          )}
+          {load.status === "ready" && load.doc.kind === "docx" && (
+            <div className="space-y-2">
+              <p className="text-xs text-slate-600">{t.wordNote}</p>
+              <div className="rounded-md bg-white px-[clamp(20px,6cqi,64px)] py-[clamp(24px,6cqi,60px)] text-slate-900 shadow-sm">
+                <div
+                  data-zoom-target
+                  className="md font-serif [overflow-wrap:break-word]"
+                  style={{ zoom }}
+                >
+                  <SafeNodes nodes={load.doc.nodes} imageAlt={t.imageAlt} headingOffset={2} />
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
-      <p className="text-xs text-slate-500">{t.notStored}</p>
-    </div>
+      {/* What the AI receives */}
+      <div
+        role="tabpanel"
+        id={panelId("ai")}
+        aria-labelledby={tabId("ai")}
+        hidden={tab !== "ai"}
+        className="flex min-h-0 min-w-0 flex-1 flex-col"
+      >
+        <AiTextPanel text={text} />
+      </div>
+
+      <p className="border-t border-slate-200 px-4 py-3 text-xs text-slate-600">{t.notStored}</p>
+    </section>
   );
 }

@@ -164,8 +164,8 @@ describe("/tracks/:id", () => {
     const data = (await detail.loader({
       request: get(`/tracks/${t.id}?tab=start`),
       params: { id: t.id },
-    } as never)) as { tab: string; rounds: { feedback: { text: string } }[] };
-    expect(data.tab).toBe("start");
+    } as never)) as { milestone: string; rounds: { feedback: { text: string } }[] };
+    expect(data.milestone).toBe("start");
     expect(data.rounds[0]?.feedback.text).toBe("Sterk plan.");
     const theirs = await track(B);
     expect(
@@ -175,13 +175,13 @@ describe("/tracks/:id", () => {
     ).toBe(404);
   });
 
-  it("an unknown tab falls back to the overview", async () => {
+  it("without a known milestone in the URL, it opens the next step", async () => {
     const t = await track();
     const data = (await detail.loader({
       request: get(`/tracks/${t.id}?tab=nope`),
       params: { id: t.id },
-    } as never)) as { tab: string };
-    expect(data.tab).toBe("overview");
+    } as never)) as { milestone: string };
+    expect(data.milestone).toBe("start");
   });
 
   it("sets a milestone's status and hand-in date, and refuses nonsense", async () => {

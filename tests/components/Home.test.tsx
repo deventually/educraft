@@ -96,12 +96,9 @@ describe("Home / tools page", () => {
     expect(screen.queryByText("Gesprek")).toBeNull();
   });
 
-  it("links to earlier work ('Eerder gemaakt', P27.3)", () => {
+  it("links to your work ('Mijn werk', P27.3)", () => {
     renderHome();
-    expect(screen.getByRole("link", { name: "Eerder gemaakt" })).toHaveAttribute(
-      "href",
-      "/projects",
-    );
+    expect(screen.getByRole("link", { name: "Mijn werk" })).toHaveAttribute("href", "/projects");
   });
 
   it("shows full tool titles without clamping or truncating them", () => {

@@ -18,5 +18,6 @@ export const chat = {
   stop: "Stop",
   streaming: "Aan het denken…",
   threadLabel: "Gesprek",
+  you: "Jij",
   yourSettings: "Jouw instellingen",
 };

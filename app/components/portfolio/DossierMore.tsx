@@ -1,4 +1,5 @@
 import { Form, Link } from "react-router";
+import { ChevronDown } from "lucide-react";
 import { Button } from "~/components/ui";
 import { fmt } from "~/lib/i18n/format";
 import { useLocale, useT } from "~/lib/i18n/useT";
@@ -40,11 +41,17 @@ export function DossierMore({
   const tm = t.portfolioRoute.more;
   const locale = useLocale();
   const base = `/portfolio/${encodeURIComponent(dossierId)}`;
-  const item = "rounded-xl border border-slate-200 bg-white p-3";
+  const item = "rounded-[14px] bg-slate-50 p-4";
   return (
-    <details className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-4">
-      <summary className="cursor-pointer font-medium text-slate-900">{tm.summary}</summary>
-      <ul className="mt-3 space-y-3 text-sm">
+    <details className="group mt-10 rounded-[22px] border border-slate-200 bg-white shadow-sm">
+      <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 rounded-[22px] px-[22px] py-4 font-semibold text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600 [&::-webkit-details-marker]:hidden">
+        <span className="flex-1">{tm.summary}</span>
+        <ChevronDown
+          className="size-5 shrink-0 text-slate-500 group-open:rotate-180 motion-safe:transition-transform"
+          aria-hidden
+        />
+      </summary>
+      <ul className="space-y-3 px-[22px] pb-[22px] text-sm">
         <li className={item}>
           <h3 className="font-medium text-slate-900">{tm.framework}</h3>
           <p className="text-slate-700">

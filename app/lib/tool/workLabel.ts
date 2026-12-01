@@ -1,6 +1,6 @@
 /**
  * A short label that tells one saved result apart from another of the same tool, for
- * "Eerder gemaakt": the teacher's own words in the first filled text fields, else the
+ * "Mijn werk": the teacher's own words in the first filled text fields, else the
  * result's first heading. Generic over the registry: no per-tool code. Student work
  * (`redact`) never becomes a label.
  */

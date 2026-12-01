@@ -4,7 +4,8 @@
  * One reading for the class, never an answer of a student.
  */
 import { useId, useRef, useState } from "react";
-import { Button, HelpText, Input, Label } from "~/components/ui";
+import { Monitor } from "lucide-react";
+import { Button, Card, HelpText, Input, Label } from "~/components/ui";
 import { useToast } from "~/components/Toast";
 import { adviceOf, PROMPT_MAX, type Prompt, READINGS, type Reading } from "~/lib/lessonMode/live";
 import type { LessonRun, RunAction } from "~/lib/lessonMode/run";
@@ -18,20 +19,31 @@ const READING_DOT: Record<Reading, string> = {
   red: "bg-red-600",
 };
 
-export function ColourLegend({ dark = false }: { dark?: boolean }) {
+export function ColourLegend({ big = false }: { big?: boolean }) {
   const m = useT().lessonMode.live;
   return (
-    <ul className={cn("flex flex-wrap gap-x-5 gap-y-2", dark ? "text-xl sm:text-2xl" : "text-sm")}>
+    <ul
+      className={cn(
+        "flex flex-wrap",
+        big ? "gap-x-5 gap-y-2 text-xl sm:text-2xl" : "gap-x-4 gap-y-2 text-[13px] text-slate-600",
+      )}
+    >
       {READINGS.map((r) => (
         <li key={r} className="flex items-center gap-2">
-          <span
-            aria-hidden
-            className={cn("shrink-0 rounded", READING_DOT[r], dark ? "size-8" : "size-3.5")}
-          />
+          <Swatch reading={r} className={big ? "size-8" : undefined} />
           {m.legend[r]}
         </li>
       ))}
     </ul>
+  );
+}
+
+function Swatch({ reading, className }: { reading: Reading; className?: string }) {
+  return (
+    <span
+      aria-hidden
+      className={cn("size-[18px] shrink-0 rounded-md", READING_DOT[reading], className)}
+    />
   );
 }
 
@@ -53,11 +65,10 @@ export function LivePrompts({
   const [draft, setDraft] = useState("");
   const field = useRef<HTMLInputElement>(null);
   const prompts = run.live.prompts.filter((p) => p.phase === phase);
-  return (
-    <div className="grid gap-3">
-      {live && <ColourLegend />}
+  const body = (
+    <>
       {prompts.length > 0 && (
-        <ol className="grid gap-2">
+        <ol className="grid gap-3">
           {prompts.map((p, i) => (
             <PromptItem
               key={p.id}
@@ -73,7 +84,7 @@ export function LivePrompts({
         </ol>
       )}
       <form
-        className="flex flex-wrap items-end gap-2"
+        className="grid gap-1.5"
         onSubmit={(e) => {
           e.preventDefault();
           if (!draft.trim()) return;
@@ -82,8 +93,8 @@ export function LivePrompts({
           showToast({ variant: "success", message: m.added });
         }}
       >
-        <div className="min-w-0 flex-1 basis-48">
-          <Label htmlFor={`${id}-prompt`}>{m.field}</Label>
+        <Label htmlFor={`${id}-prompt`}>{m.field}</Label>
+        <div className="flex flex-wrap gap-2">
           <Input
             ref={field}
             id={`${id}-prompt`}
@@ -91,15 +102,32 @@ export function LivePrompts({
             maxLength={PROMPT_MAX}
             onChange={(e) => setDraft(e.target.value)}
             aria-describedby={`${id}-hint`}
-            className="mt-1"
+            className="min-w-0 flex-[999_1_240px] w-auto"
           />
+          <Button type="submit" variant="secondary">
+            {m.add}
+          </Button>
         </div>
-        <Button type="submit" size="sm" variant="secondary">
-          {m.add}
-        </Button>
+        <HelpText id={`${id}-hint`}>{m.hint}</HelpText>
       </form>
-      <HelpText id={`${id}-hint`}>{m.hint}</HelpText>
-    </div>
+    </>
+  );
+  if (!live) return <div className="grid gap-3">{body}</div>;
+  return (
+    <Card role="region" aria-labelledby={`${id}-h`} className="flex flex-col gap-5 p-6 sm:p-7">
+      <div className="flex flex-wrap items-center gap-x-3.5 gap-y-2">
+        <h2
+          id={`${id}-h`}
+          className="font-display text-lg font-semibold tracking-tight text-slate-900"
+        >
+          {m.heading}
+        </h2>
+        <div className="sm:ml-auto">
+          <ColourLegend />
+        </div>
+      </div>
+      {body}
+    </Card>
   );
 }
 
@@ -123,38 +151,51 @@ function PromptItem({
   const advice = adviceOf(p);
   const secondRound = p.first === "mixed" || p.first === "red";
   return (
-    <li className="grid gap-2 rounded-lg bg-slate-50 px-3 py-2 text-sm">
-      <p className="font-medium text-slate-900">
-        {n}. {p.text}
-      </p>
-      <div className="flex flex-wrap gap-2">
-        {live && (
+    <li className="flex flex-col gap-3.5 rounded-[18px] bg-slate-100 px-5 py-4">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2.5">
+        <p
+          className={cn(
+            "min-w-[min(100%,240px)] grow font-display font-semibold tracking-tight text-slate-900",
+            live ? "text-[1.3rem] leading-snug" : "text-base",
+          )}
+        >
+          {n}. {p.text}
+        </p>
+        {live && shown && (
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-lime px-3 py-1 text-[13px] font-semibold text-lime-ink">
+            <Monitor className="size-3.5" aria-hidden />
+            {m.onScreen}
+          </span>
+        )}
+        <div className="flex flex-wrap gap-2">
+          {live && (
+            <Button
+              type="button"
+              size="sm"
+              variant="secondary"
+              aria-pressed={shown}
+              onClick={() => {
+                dispatch({ type: "show", id: shown ? null : p.id });
+                if (!shown) showToast({ variant: "info", message: m.shown });
+              }}
+            >
+              {shown ? m.hide : m.show}
+              <span className="sr-only">: {p.text}</span>
+            </Button>
+          )}
           <Button
             type="button"
             size="sm"
-            variant="secondary"
-            aria-pressed={shown}
+            variant="ghost"
             onClick={() => {
-              dispatch({ type: "show", id: shown ? null : p.id });
-              if (!shown) showToast({ variant: "info", message: m.shown });
+              dispatch({ type: "drop", id: p.id });
+              onDropped();
             }}
           >
-            {shown ? m.hide : m.show}
+            {m.drop}
             <span className="sr-only">: {p.text}</span>
           </Button>
-        )}
-        <Button
-          type="button"
-          size="sm"
-          variant="ghost"
-          onClick={() => {
-            dispatch({ type: "drop", id: p.id });
-            onDropped();
-          }}
-        >
-          {m.drop}
-          <span className="sr-only">: {p.text}</span>
-        </Button>
+        </div>
       </div>
       {live && (
         <>
@@ -162,9 +203,10 @@ function PromptItem({
           {secondRound && (
             <ReadingChoice prompt={p} round={2} legend={m.again} dispatch={dispatch} />
           )}
-          {advice && (
-            <p className="border-l-2 border-slate-300 pl-2 text-slate-700">{m.advice[advice]}</p>
-          )}
+          {/* Always there, so a screen reader hears the advice when it appears. */}
+          <div aria-live="polite">
+            {advice && <p className="text-[1.02rem] text-slate-800">{m.advice[advice]}</p>}
+          </div>
         </>
       )}
     </li>
@@ -187,12 +229,12 @@ function ReadingChoice({
   const value = round === 1 ? p.first : p.again;
   return (
     <fieldset>
-      <legend className="text-slate-700">{legend}</legend>
-      <div className="mt-1 flex flex-wrap gap-1.5">
+      <legend className="text-sm font-medium text-slate-800">{legend}</legend>
+      <div className="mt-2 grid grid-cols-[repeat(auto-fit,minmax(min(150px,100%),1fr))] gap-2">
         {READINGS.map((r) => (
           <label
             key={r}
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1 has-[:checked]:border-violet-500 has-[:checked]:bg-violet-50 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-violet-500"
+            className="flex min-h-[54px] cursor-pointer items-center gap-2.5 rounded-[14px] border border-slate-300 px-4 text-[15px] font-semibold text-slate-900 hover:bg-slate-200 has-[:checked]:border-slate-900 has-[:checked]:bg-slate-200 has-[:checked]:shadow-[inset_0_0_0_1px_var(--color-slate-900)] has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-violet-600"
           >
             <input
               type="radio"
@@ -202,7 +244,7 @@ function ReadingChoice({
               onChange={() => dispatch({ type: "read", id: p.id, round, value: r })}
               className="sr-only"
             />
-            <span aria-hidden className={cn("size-3 rounded-sm", READING_DOT[r])} />
+            <Swatch reading={r} />
             {m.readings[r]}
           </label>
         ))}

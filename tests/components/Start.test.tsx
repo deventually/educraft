@@ -141,9 +141,9 @@ describe("Start (P27.3)", () => {
     expect(within(list).getByText("2 aandachtspunten")).toBeInTheDocument();
   });
 
-  it("offers 'Eerder gemaakt' and all tools from Start", async () => {
+  it("offers 'Mijn werk' and all tools from Start", async () => {
     renderStart(full);
-    expect(await screen.findByRole("link", { name: "Eerder gemaakt" })).toHaveAttribute(
+    expect(await screen.findByRole("link", { name: "Mijn werk" })).toHaveAttribute(
       "href",
       "/projects",
     );

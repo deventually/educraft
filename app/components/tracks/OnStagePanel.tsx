@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { Form } from "react-router";
 import { CheckCircle2, Copy } from "lucide-react";
-import { Button, Card, Label, Textarea } from "~/components/ui";
+import { Button, Label, Textarea } from "~/components/ui";
 import { useToast } from "~/components/Toast";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
@@ -38,11 +38,11 @@ export function OnStagePanel({
     showToast({ variant: "success", message: fmt(m.copied, { criterion: list[i] ?? "" }) });
   }
   return (
-    <section aria-labelledby={id}>
-      <h3 id={id} className="text-base font-medium text-slate-900">
+    <section aria-labelledby={id} className="border-t border-slate-200 pt-6">
+      <h3 id={id} className="font-display text-lg font-semibold text-slate-900">
         {m.heading}
       </h3>
-      <Card className="mt-2 p-4">
+      <div className="mt-3">
         {list.length === 0 ? (
           <p className="max-w-[65ch] text-sm text-slate-700">{m.noCriteria}</p>
         ) : (
@@ -60,7 +60,7 @@ export function OnStagePanel({
                     <Label htmlFor={field}>{c}</Label>
                     <div className="flex items-center gap-2">
                       {isConfirmed && (
-                        <span className="inline-flex items-center gap-1 text-xs text-emerald-700">
+                        <span className="inline-flex items-center gap-1 text-xs text-violet-700">
                           <CheckCircle2 className="size-4" aria-hidden />
                           {m.confirmed}
                         </span>
@@ -95,7 +95,7 @@ export function OnStagePanel({
             </Button>
           </Form>
         )}
-      </Card>
+      </div>
     </section>
   );
 }

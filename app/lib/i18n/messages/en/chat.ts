@@ -19,5 +19,6 @@ export const chat: Messages["chat"] = {
   stop: "Stop",
   streaming: "Thinking…",
   threadLabel: "Chat thread",
+  you: "You",
   yourSettings: "Your settings",
 };

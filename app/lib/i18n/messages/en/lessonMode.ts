@@ -56,6 +56,7 @@ export const lessonMode = {
       mixed: "Orange: not sure",
       red: "Red: disagree, I don't get it",
     },
+    onScreen: "On the screen",
     prepareCount: "Prepare statements ({n})",
     readAgain: "{first}, then {again}",
     readings: { green: "Mostly green", mixed: "Mixed", red: "Mostly red" },

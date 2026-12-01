@@ -459,13 +459,13 @@ describe("Course editor — question-level matrix (P26.1)", () => {
 });
 
 describe("Course page — linked work (20.4)", () => {
-  it("guides an empty section to the tools and Eerder gemaakt", () => {
+  it("guides an empty section to the tools and Mijn werk", () => {
     renderRoute(CoursePage, pageData(), "/?tab=settings");
     const section = screen.getByRole("region", { name: "Gekoppeld werk" });
     expect(within(section).getByText(/Nog niets gekoppeld/)).toBeVisible();
   });
 
-  it("lists linked work with its tool, item and a way back to Eerder gemaakt", async () => {
+  it("lists linked work with its tool, item and a way back to Mijn werk", async () => {
     const data = {
       ...pageData(),
       linkedWork: [
@@ -481,7 +481,7 @@ describe("Course page — linked work (20.4)", () => {
     const section = screen.getByRole("region", { name: "Gekoppeld werk" });
     expect(within(section).getByText("Authentieke toets ontwerpen")).toBeVisible();
     expect(within(section).getByText(/Eindopdracht/)).toBeVisible();
-    expect(within(section).getByRole("link", { name: "Bekijk in Eerder gemaakt" })).toHaveAttribute(
+    expect(within(section).getByRole("link", { name: "Bekijk in Mijn werk" })).toHaveAttribute(
       "href",
       "/projects",
     );

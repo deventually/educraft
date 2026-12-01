@@ -1,19 +1,25 @@
 import { describe, it, expect } from "vitest";
 import type { ComponentProps } from "react";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 import { createRoutesStub } from "react-router";
 import Projects from "~/routes/projects._index";
+
+// "Mijn werk" (new design "Helder", piece 2; formerly "Eerder gemaakt", P27.3): search,
+// a filter per kind, groups per period, and a preview beside the list with every action.
 
 const gen = {
   id: "abcdef12-3456-7890-abcd-ef1234567890",
   toolSlug: "guided-reflection-backward-design",
   toolName: { nl: "Begeleide Reflectie", en: "Guided Reflection" },
+  kind: "lessons" as string | null,
   stageId: null,
   model: "claude-sonnet-4-6",
   outputLanguage: "nl",
   outputMarkdown: "# Hallo\n\nInhoud.",
-  createdAt: new Date("2026-05-01T10:00:00Z"),
+  createdAt: new Date("2026-12-01T09:51:00Z"),
+  day: "2026-12-01",
 };
 
 type Gen = typeof gen & {
@@ -30,56 +36,152 @@ function renderProjects(
   // createRoutesStub renders route components without injecting the loaderData
   // prop (that's framework-mode behaviour), so we pass it via a wrapper while
   // still rendering inside the stub's data router (needed for Form/useNavigation).
-  const props = { loaderData: { generations, dossiers, courses } } as unknown as ComponentProps<
-    typeof Projects
-  >;
+  const props = {
+    loaderData: {
+      generations,
+      dossiers,
+      courses,
+      today: "2026-12-01",
+      timeZone: "Europe/Amsterdam",
+    },
+  } as unknown as ComponentProps<typeof Projects>;
   const Stub = createRoutesStub([{ path: "/", Component: () => <Projects {...props} /> }]);
   return render(<Stub initialEntries={["/"]} />);
 }
 
-describe("Projects page", () => {
-  it("is titled 'Eerder gemaakt' (P27.3)", () => {
+const axeOpts = { rules: { "color-contrast": { enabled: false } } };
+const list = () => screen.getByRole("region", { name: "Je werk" });
+const preview = () => screen.getByRole("region", { name: (name) => name !== "Je werk" });
+const rows = () => within(list()).getAllByRole("button");
+
+const library: Gen[] = [
+  { ...gen, id: "a", label: "Lesplan SQL-joins" },
+  {
+    ...gen,
+    id: "b",
+    label: "Toetsvragen week 4",
+    kind: "tests",
+    toolName: { nl: "Toetsvragen maken", en: "Write test items" },
+    createdAt: new Date("2026-11-30T08:00:00Z"),
+    day: "2026-11-30",
+    courseLinks: [{ courseId: "c1", courseName: "Databases 1", itemTitle: null }],
+  },
+  {
+    ...gen,
+    id: "c",
+    label: "Gesprek over een beoordeling",
+    kind: "chats",
+    toolName: { nl: "Lastig gesprek oefenen", en: "Practise a hard conversation" },
+    outputMarkdown: "Het gesprek.",
+    createdAt: new Date("2026-11-02T10:00:00Z"),
+    day: "2026-11-02",
+  },
+];
+
+describe("Mijn werk", () => {
+  it("is titled 'Mijn werk' and offers to make something new", () => {
     renderProjects([gen]);
-    expect(screen.getByRole("heading", { level: 1, name: "Eerder gemaakt" })).toBeInTheDocument();
-    expect(screen.getByText("Alles wat je met de tools hebt gemaakt.")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Mijn werk" })).toBeInTheDocument();
+    expect(
+      screen.getByText("Alles wat je met een tool maakt, staat hier vanzelf."),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Iets nieuws maken" })).toHaveAttribute(
+      "href",
+      "/tools",
+    );
   });
 
-  it("tells results of the same tool apart by their label and date", () => {
-    renderProjects([
-      { ...gen, id: "g1", label: "Biologie · Fotosynthese" },
-      { ...gen, id: "g2", label: "Biologie · Mitose" },
-    ]);
-    const items = screen.getAllByRole("listitem");
-    expect(items[0]).toHaveTextContent("Biologie · Fotosynthese");
-    expect(items[1]).toHaveTextContent("Biologie · Mitose");
-    // The tool name stays visible beside the label, with the date.
-    expect(items[0]).toHaveTextContent("Begeleide Reflectie");
-    expect(items[0]).toHaveTextContent("2026");
+  it("links to the help on saved work", () => {
+    renderProjects([gen]);
+    expect(screen.getByRole("link", { name: "Hoe werkt dit?" })).toHaveAttribute(
+      "href",
+      "/help/saved-work",
+    );
+  });
+
+  it("groups the work per period, newest first, with the time or the date on each row", () => {
+    renderProjects(library);
+    expect(
+      within(list())
+        .getAllByRole("heading", { level: 2 })
+        .map((h) => h.textContent),
+    ).toEqual(["Vandaag", "Deze week", "Eerder"]);
+    const [a, b, c] = rows();
+    expect(a).toHaveTextContent("Lesplan SQL-joins");
+    expect(a).toHaveTextContent("Begeleide Reflectie");
+    expect(a).toHaveTextContent("10:51");
+    expect(b).toHaveTextContent("Toetsvragen maken · Databases 1");
+    expect(b).toHaveTextContent(/ma 30 nov/);
+    expect(c).toHaveTextContent(/2 nov/);
   });
 
   it("shows the tool name as the title when a result has no label", () => {
-    const { container } = renderProjects([gen]);
-    expect(container.querySelector("summary")).toHaveTextContent("Begeleide Reflectie");
-  });
-
-  it("offers the export menu for each generation (P30.2)", () => {
     renderProjects([gen]);
-    expect(screen.getByText("Exporteer")).toBeInTheDocument();
+    expect(rows()[0]).toHaveTextContent("Begeleide Reflectie");
   });
 
-  it("renders a delete control for each generation", () => {
+  it("previews the newest work beside the list, and the work you pick", async () => {
+    const user = userEvent.setup();
+    renderProjects(library);
+    expect(rows()[0]).toHaveAttribute("aria-current", "true");
+    expect(within(preview()).getByRole("heading", { level: 2 })).toHaveTextContent(
+      "Lesplan SQL-joins",
+    );
+    await user.click(rows()[2]!);
+    expect(rows()[2]).toHaveAttribute("aria-current", "true");
+    expect(rows()[0]).not.toHaveAttribute("aria-current");
+    expect(within(preview()).getByRole("heading", { level: 2 })).toHaveTextContent(
+      "Gesprek over een beoordeling",
+    );
+    expect(within(preview()).getByText("Het gesprek.")).toBeInTheDocument();
+  });
+
+  it("searches on title, tool and course, and says how many are shown", async () => {
+    const user = userEvent.setup();
+    renderProjects(library);
+    const search = screen.getByRole("searchbox", { name: "Zoek in je werk" });
+    await user.type(search, "databases");
+    expect(rows()).toHaveLength(1);
+    expect(rows()[0]).toHaveTextContent("Toetsvragen week 4");
+    expect(within(list()).getByRole("status")).toHaveTextContent("1 van 3 getoond");
+    // The preview follows what is shown.
+    expect(within(preview()).getByRole("heading", { level: 2 })).toHaveTextContent(
+      "Toetsvragen week 4",
+    );
+  });
+
+  it("filters on a kind of work with radio pills in a fieldset", async () => {
+    const user = userEvent.setup();
+    renderProjects(library);
+    const filters = screen.getByRole("group", { name: "Toon" });
+    expect(within(filters).getByRole("radio", { name: "Alles" })).toBeChecked();
+    expect(
+      within(filters)
+        .getAllByRole("radio")
+        .map((r) => r.getAttribute("value")),
+    ).toEqual(["all", "lessons", "tests", "reviews", "chats"]);
+    await user.click(within(filters).getByRole("radio", { name: "Gesprekken" }));
+    expect(rows()).toHaveLength(1);
+    expect(rows()[0]).toHaveTextContent("Gesprek over een beoordeling");
+  });
+
+  it("says when nothing is found and shows everything again", async () => {
+    const user = userEvent.setup();
+    renderProjects(library);
+    await user.type(screen.getByRole("searchbox", { name: "Zoek in je werk" }), "xyz");
+    expect(screen.getByText("Niets gevonden")).toBeInTheDocument();
+    expect(screen.getAllByRole("region")).toHaveLength(1);
+    expect(within(list()).getByRole("status")).toHaveTextContent("0 van 3 getoond");
+    await user.click(screen.getByRole("button", { name: "Toon alles" }));
+    expect(rows()).toHaveLength(3);
+    expect(screen.getByRole("searchbox", { name: "Zoek in je werk" })).toHaveValue("");
+  });
+
+  it("offers the export menu, the model and a delete control in the preview (P30.2)", () => {
     renderProjects([gen]);
-    expect(screen.getByRole("button", { name: /verwijder|delete/i })).toBeInTheDocument();
-  });
-
-  it("has no a11y violations", async () => {
-    const { container } = renderProjects([gen]);
-    // color-contrast is disabled: happy-dom loads no stylesheet, so axe can't
-    // compute real contrast and falsely flags the <summary> (fg == bg).
-    const results = await axe(container, {
-      rules: { "color-contrast": { enabled: false } },
-    });
-    expect(results.violations).toEqual([]);
+    expect(within(preview()).getByText("Exporteer")).toBeInTheDocument();
+    expect(within(preview()).getByText(/claude-sonnet-4-6/)).toBeInTheDocument();
+    expect(within(preview()).getByRole("button", { name: /verwijder/i })).toBeInTheDocument();
   });
 
   it("offers 'Toevoegen aan dossier' only when the teacher has a dossier (P25)", async () => {
@@ -88,33 +190,42 @@ describe("Projects page", () => {
     const { container } = renderProjects([gen], [{ id: "d1", name: "Mijn BDB" }]);
     expect(screen.getByRole("button", { name: "Toevoegen aan dossier" })).toBeInTheDocument();
     expect(screen.getByRole("option", { name: "Mijn BDB" })).toHaveValue("d1");
-    const results = await axe(container, { rules: { "color-contrast": { enabled: false } } });
-    expect(results.violations).toEqual([]);
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
-  it("shows no delete control when there are no generations", () => {
-    renderProjects([]);
-    expect(screen.queryByRole("button", { name: /verwijder|delete/i })).toBeNull();
+  it("has no a11y violations", async () => {
+    // color-contrast is disabled: happy-dom loads no stylesheet, so axe can't compute it.
+    const { container } = renderProjects(library);
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
-  it("guides an empty page to the tools", () => {
+  it("has no a11y violations when nothing is found", async () => {
+    const user = userEvent.setup();
+    const { container } = renderProjects(library);
+    await user.type(screen.getByRole("searchbox", { name: "Zoek in je werk" }), "xyz");
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+});
+
+describe("Mijn werk — empty", () => {
+  it("guides an empty page to the tools, without search or delete", () => {
     renderProjects([]);
     expect(screen.getByRole("heading", { level: 2, name: "Nog geen werk bewaard" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Kies een tool" })).toHaveAttribute("href", "/tools");
+    expect(screen.queryByRole("searchbox")).toBeNull();
+    expect(screen.queryByRole("button", { name: /verwijder/i })).toBeNull();
   });
 
   it("has no a11y violations on the empty page", async () => {
     const { container } = renderProjects([]);
-    const results = await axe(container, { rules: { "color-contrast": { enabled: false } } });
-    expect(results.violations).toEqual([]);
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 });
 
-describe("Projects page — course links (P20, 20.4)", () => {
+describe("Mijn werk — course links (P20, 20.4)", () => {
   const courses: Target[] = [
     { courseId: "c1", courseName: "SE jaar 2", items: [{ id: "t1", title: "Eindopdracht" }] },
   ];
-  const axeOpts = { rules: { "color-contrast": { enabled: false } } };
 
   it("offers the link form only when the teacher has a course", () => {
     renderProjects([gen]);
@@ -131,24 +242,14 @@ describe("Projects page — course links (P20, 20.4)", () => {
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
-  it("shows a badge per linked course and an unlink button", async () => {
+  it("shows a badge per linked course in the preview, and an unlink button", async () => {
     const linked = {
       ...gen,
       courseLinks: [{ courseId: "c1", courseName: "SE jaar 2", itemTitle: "Eindopdracht" }],
     };
     const { container } = renderProjects([linked], [], courses);
-    expect(screen.getByText("SE jaar 2 · Eindopdracht")).toBeInTheDocument();
+    expect(within(preview()).getByText("SE jaar 2 · Eindopdracht")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Ontkoppel van SE jaar 2" })).toBeInTheDocument();
     expect((await axe(container, axeOpts)).violations).toEqual([]);
-  });
-});
-
-describe("Projects page help", () => {
-  it("links to the help on saved work", () => {
-    renderProjects([gen]);
-    expect(screen.getByRole("link", { name: "Hoe werkt dit?" })).toHaveAttribute(
-      "href",
-      "/help/saved-work",
-    );
   });
 });

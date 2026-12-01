@@ -181,8 +181,12 @@ export function ChatView({
     void chat.send(message);
   };
 
+  // Set when the teacher leaves the setup card: its button disappears, so focus goes to the
+  // message box instead of falling back to the page (and the box scrolls into view).
+  const [focusComposer, setFocusComposer] = useState(false);
   const handleSandboxSubmit = () => {
     setSandboxSubmitted(true);
+    setFocusComposer(true);
   };
 
   const handleStarterClick = (starter: string) => {
@@ -240,49 +244,52 @@ export function ChatView({
     (texts ?? []).map((text) => loc(text, outputLanguage));
 
   return (
-    // Two-pane chat. On a wide screen it's a fixed-height layout: the side column
-    // sits on the right, and the chat column's thread scrolls internally so the
-    // composer stays pinned. On mobile it collapses to a single column (chat first,
-    // side column below) that scrolls with the page — pinning there would trap the
-    // tall side column and its model/language controls off-screen.
-    <div className="flex flex-col gap-4 md:min-h-0 md:flex-1 md:flex-row md:gap-6">
-      {/* Chat column — on wide screens the thread fills the height and the
-          composer pins; on mobile it flows in the page scroll. */}
-      <div className="flex flex-col md:min-h-0 md:flex-1">
-        <ChatThread
-          tool={tool}
-          turns={chat.turns.map((turn) =>
-            turn.role === "assistant"
-              ? { ...turn, content: restoreNames(turn.content, codes) }
-              : turn,
-          )}
-          isStreaming={chat.isStreaming}
-          greeting={greetingText}
-          starters={inOutputLanguage(tool.chat?.starters)}
-          onStarter={handleStarterClick}
-          outputLanguage={outputLanguage}
-          model={selectedModel}
-          renderAssistant={renderAssistant}
-        />
-        {privacy.ask && (
-          <PrivacyAskCard
-            items={privacy.ask.items}
-            onAnswer={privacy.answer}
-            onCancel={privacy.cancelAsk}
+    // Two-pane chat. The conversation is one card: the turns scroll inside it and the
+    // composer stays at its bottom, always in view while you are in the conversation. On a
+    // wide screen the card fills the page height and the side column sits on the right; on a
+    // phone the card is about one screen tall and the side column follows it in the page
+    // scroll, so its settings are never trapped off-screen.
+    <div className="flex flex-col gap-5 md:min-h-0 md:flex-1 md:flex-row">
+      <div className="flex flex-col gap-4 md:min-h-0 md:flex-1">
+        <div className="flex h-[calc(100dvh-5.5rem)] min-h-80 flex-col overflow-hidden rounded-[22px] border border-slate-200 bg-white md:h-auto md:min-h-0 md:flex-1">
+          <ChatThread
+            tool={tool}
+            turns={chat.turns.map((turn) =>
+              turn.role === "assistant"
+                ? { ...turn, content: restoreNames(turn.content, codes) }
+                : turn,
+            )}
+            isStreaming={chat.isStreaming}
+            greeting={greetingText}
+            starters={inOutputLanguage(tool.chat?.starters)}
+            onStarter={handleStarterClick}
+            outputLanguage={outputLanguage}
+            model={selectedModel}
+            renderAssistant={renderAssistant}
           />
-        )}
-        <ChatComposer
-          tool={tool}
-          value={messageInput}
-          onChange={setMessageInput}
-          onSend={sendMessage}
-          onStop={chat.stop}
-          onRegenerate={handleRegenerate}
-          isStreaming={chat.isStreaming}
-          hasTurns={chat.turns.length > 0}
-          quickReplies={inOutputLanguage(tool.chat?.quickReplies)}
-          outputLanguage={outputLanguage}
-        />
+          {privacy.ask && (
+            <div className="flex-none px-3 pb-3 sm:px-5">
+              <PrivacyAskCard
+                items={privacy.ask.items}
+                onAnswer={privacy.answer}
+                onCancel={privacy.cancelAsk}
+              />
+            </div>
+          )}
+          <ChatComposer
+            tool={tool}
+            value={messageInput}
+            onChange={setMessageInput}
+            onSend={sendMessage}
+            onStop={chat.stop}
+            onRegenerate={handleRegenerate}
+            isStreaming={chat.isStreaming}
+            hasTurns={chat.turns.length > 0}
+            quickReplies={inOutputLanguage(tool.chat?.quickReplies)}
+            outputLanguage={outputLanguage}
+            focusOnMount={focusComposer}
+          />
+        </div>
         <PrivacyPreview
           privacy={privacy}
           fields={[{ name: "message", label: t.privacy.message, text: messageInput }]}
@@ -295,7 +302,7 @@ export function ChatView({
           it, so the next steps neither push the turns up nor stand between them and the
           composer. On a wide screen it is the right-hand column with its own scroll; on a
           phone it follows the conversation, so the chat comes first. */}
-      <div className="flex flex-none flex-col gap-4 md:w-72 md:overflow-y-auto">
+      <div className="flex flex-none flex-col gap-4 md:w-80 md:overflow-y-auto">
         <ChatSettingsAside
           tool={tool}
           summary={settingsSummary ?? summarizeSandbox(tool.inputs, sandboxValues, locale)}

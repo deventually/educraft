@@ -42,5 +42,10 @@ describe("help topic supervision-track", () => {
     expect(en).toContain("*Setup of the final interview*");
     expect(nl).toContain("zes vaste mijlpalen");
     expect(en).toContain("six fixed milestones");
+    // The track page is one route: no overview tab any more, the next step stands on top.
+    expect(nl).not.toContain("Het overzicht zegt");
+    expect(en).not.toContain("The overview says");
+    expect(nl).toContain("Bovenaan het traject staat welke vaste mijlpaal nu aan de beurt is");
+    expect(en).toContain("The top of the track says which fixed milestone is next");
   });
 });

@@ -77,11 +77,7 @@ describe("help sections — the order of /help", () => {
 describe("help topics — up to date with the app", () => {
   const NEW_TOPICS: [string, string, string][] = [
     ["using-tools", "Met een tool werken", "Working with a tool"],
-    [
-      "saved-work",
-      "Eerder gemaakt: terugvinden en exporteren",
-      "Earlier work: find it and export it",
-    ],
+    ["saved-work", "Mijn werk: terugvinden en exporteren", "My work: find it and export it"],
     ["utilities", "Hulpmiddelen zonder AI", "Utilities without AI"],
     ["teams", "Teams en delen", "Teams and sharing"],
     ["admin", "Voor beheerders", "For administrators"],

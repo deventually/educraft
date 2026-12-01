@@ -29,6 +29,8 @@ interface MilestoneTool {
 interface Milestone {
   id: MilestoneId;
   name: { nl: string; en: string };
+  /** One line on what the teacher does at this milestone, on top of its panel. */
+  intro: { nl: string; en: string };
   /** The tools that do this milestone's work; a result can be kept as a round. */
   tools?: readonly MilestoneTool[];
   /**
@@ -46,6 +48,10 @@ export const MILESTONES: readonly Milestone[] = [
   {
     id: "start",
     name: { nl: "Start", en: "Start" },
+    intro: {
+      nl: "Toets het plan van aanpak aan de criteria, voordat de student begint.",
+      en: "Check the plan of approach against the criteria before the student starts.",
+    },
     tools: [
       {
         slug: "stage-assessment",
@@ -56,6 +62,10 @@ export const MILESTONES: readonly Milestone[] = [
   {
     id: "visits",
     name: { nl: "Bezoeken", en: "Visits" },
+    intro: {
+      nl: "Bereid een bezoek voor met vragen uit de criteria, en maak na afloop een verslag uit je steekwoorden.",
+      en: "Prepare a visit with questions from the criteria, and afterwards turn your notes into a report.",
+    },
     // P38.6: questions from the criteria; a report from notes that is never kept.
     tools: [
       { slug: "visit-prep", label: { nl: "Bezoek voorbereiden", en: "Prepare a visit" } },
@@ -66,6 +76,10 @@ export const MILESTONES: readonly Milestone[] = [
   {
     id: "drafts",
     name: { nl: "Concepten", en: "Drafts" },
+    intro: {
+      nl: "Een concept wordt helemaal beoordeeld, met je eerdere feedback uit dit traject erbij.",
+      en: "A draft is assessed in full, with your earlier feedback from this track alongside.",
+    },
     // A draft is assessed in full, with the track's earlier feedback along (like the final).
     tools: [
       {
@@ -77,6 +91,10 @@ export const MILESTONES: readonly Milestone[] = [
   {
     id: "final",
     name: { nl: "Eindversie", en: "Final version" },
+    intro: {
+      nl: "De eindbeoordeling krijgt alle eerdere rondes mee, zodat je ziet wat er met je feedback is gedaan.",
+      en: "The final assessment gets all earlier rounds along, so you see what was done with your feedback.",
+    },
     // P38.4: opened from the track, the assessment gets the earlier feedback along.
     tools: [
       {
@@ -88,6 +106,10 @@ export const MILESTONES: readonly Milestone[] = [
   {
     id: "second-assessor",
     name: { nl: "Tweede beoordelaar", en: "Second assessor" },
+    intro: {
+      nl: "Alleen als je opleiding met een tweede beoordelaar werkt. Deze mijlpaal telt niet mee in de voortgang.",
+      en: "Only if your programme works with a second assessor. This milestone does not count towards the progress.",
+    },
     // Mostly for a graduation internship; a teacher who has one uses the tab, else it waits.
     optional: true,
     panel: "second-assessor",
@@ -95,6 +117,10 @@ export const MILESTONES: readonly Milestone[] = [
   {
     id: "final-interview",
     name: { nl: "Eindgesprek", en: "Final interview" },
+    intro: {
+      nl: "Vragen per criterium vooraf, en na afloop een verslag uit je steekwoorden. Dat verslag wordt niet bewaard.",
+      en: "Questions per criterion beforehand, and afterwards a report from your notes. That report is not kept.",
+    },
     // An assessment on location right after the student's presentation: questions per
     // criterion beforehand, a report from the teacher's notes afterwards (never kept).
     tools: [
@@ -111,6 +137,10 @@ export const MILESTONES: readonly Milestone[] = [
   {
     id: "onstage",
     name: { nl: "Klaar voor OnStage", en: "Ready for OnStage" },
+    intro: {
+      nl: "Per criterium de tekst die je in OnStage plakt, controleert en daar ondertekent. Daarna rond je het traject af.",
+      en: "Per criterion the text you paste into OnStage, check and sign there. Then you close the track.",
+    },
     // P38.7: per criterion the confirmed text to paste into OnStage; then close the track.
     panel: "onstage",
     closes: true,

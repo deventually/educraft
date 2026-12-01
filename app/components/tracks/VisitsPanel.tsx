@@ -1,6 +1,6 @@
 import { useId } from "react";
 import { Form } from "react-router";
-import { Button, Card, Input, Label } from "~/components/ui";
+import { Button, Input, Label } from "~/components/ui";
 import { fmt } from "~/lib/i18n/format";
 import { useLocale, useT } from "~/lib/i18n/useT";
 import { fmtDate } from "~/lib/portfolio/format";
@@ -14,11 +14,11 @@ export function VisitsPanel({ visits }: { visits: readonly string[] }) {
   const locale = useLocale();
   const id = useId();
   return (
-    <section aria-labelledby={id}>
-      <h3 id={id} className="text-base font-medium text-slate-900">
+    <section aria-labelledby={id} className="border-t border-slate-200 pt-6">
+      <h3 id={id} className="font-display text-lg font-semibold text-slate-900">
         {m.heading}
       </h3>
-      <Card className="mt-2 p-4">
+      <div className="mt-3">
         <p className="max-w-[65ch] text-sm text-slate-600">{m.intro}</p>
         {visits.length === 0 ? (
           <p className="mt-3 text-sm text-slate-700">{m.none}</p>
@@ -39,7 +39,7 @@ export function VisitsPanel({ visits }: { visits: readonly string[] }) {
             {m.add}
           </Button>
         </Form>
-      </Card>
+      </div>
     </section>
   );
 }
