@@ -138,7 +138,8 @@ describe("ExportPanel: a lesson plan as slides (P30.4)", () => {
       ),
     );
     const slides = screen.getByRole("region", { name: "Voorbeeld van de dia's" });
-    expect(within(slides).getByRole("heading", { name: "Afsluiting (5 min)" })).toBeTruthy();
+    expect(within(slides).getByRole("heading", { name: "Les voorbereiden" })).toBeTruthy();
+    expect(within(slides).getByText("Dia 1 van 2")).toBeTruthy();
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 

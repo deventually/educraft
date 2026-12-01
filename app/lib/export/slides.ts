@@ -25,6 +25,8 @@ export interface Slide {
   points: string[];
   /** Speaker notes: the teacher's text of this part, as plain text. */
   notes: string;
+  /** The title slide that opens the deck (`withCover`). */
+  cover?: true;
 }
 
 export interface SlideDeck {
@@ -102,12 +104,18 @@ const notesOf = (blocks: Block[]) =>
     .filter((t) => t)
     .join("\n\n");
 
+/** The title of a slide that goes on where `title` stopped; never "(continued) (continued)". */
+export function continuedTitle(title: string, locale: Locale): string {
+  const label = loc(CONTINUED, locale);
+  return title.endsWith(` ${label}`) ? title : `${title} ${label}`;
+}
+
 /** One slide, or more when it has more than `MAX_POINTS` points; each part keeps the notes. */
 function slides(title: string, points: string[], notes: string, locale: Locale): Slide[] {
   const out: Slide[] = [{ title, points: points.slice(0, MAX_POINTS), notes }];
   for (let i = MAX_POINTS; i < points.length; i += MAX_POINTS)
     out.push({
-      title: `${title} ${loc(CONTINUED, locale)}`,
+      title: continuedTitle(title, locale),
       points: points.slice(i, i + MAX_POINTS),
       notes,
     });
@@ -152,4 +160,13 @@ export function toSlideDeck(doc: ExportDoc): SlideDeck {
       s.kind === "slides" && s.slides ? deckOf(s.blocks, s.slides, doc.locale) : [],
     ),
   };
+}
+
+/**
+ * The slides as they are shown and written: a title slide with the result's title, then the
+ * deck. A deck without slides stays empty.
+ */
+export function withCover(deck: SlideDeck): Slide[] {
+  if (deck.slides.length === 0) return [];
+  return [{ title: deck.title, points: [], notes: "", cover: true }, ...deck.slides];
 }
