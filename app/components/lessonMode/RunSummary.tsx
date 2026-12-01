@@ -11,6 +11,7 @@ import { lookOf } from "~/lib/lessonMode/look";
 import { clock, type LessonRun } from "~/lib/lessonMode/run";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
+import { LIME_BUTTON } from "./buttons";
 
 const mins = (seconds: number) => Math.round(seconds / 60);
 
@@ -42,8 +43,12 @@ export function RunSummary({
     } else showToast({ variant: "error", message: d.saveFailed });
   }, [fetcher.state, fetcher.data, clear, showToast, d.saved, d.saveFailed]);
   return (
-    <Card className="mt-4 p-4">
-      <h2 tabIndex={-1} data-focus-target className="font-medium text-slate-900">
+    <Card className="mt-6 p-6 sm:p-7">
+      <h2
+        tabIndex={-1}
+        data-focus-target
+        className="font-display text-lg font-semibold tracking-tight text-slate-900"
+      >
         {d.heading}
       </h2>
       <div className="mt-2 overflow-x-auto">
@@ -122,6 +127,7 @@ export function RunSummary({
         <Button
           type="button"
           size="sm"
+          className={LIME_BUTTON}
           disabled={busy}
           onClick={() =>
             fetcher.submit(

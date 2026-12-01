@@ -14,13 +14,13 @@ export const courses: RouteArea = {
         ":id/assessments/:assessmentId/note",
         "routes/courses.$id.assessments.$assessmentId.note.tsx",
       ),
-      // Lesson mode: give one lesson phase by phase.
-      route(":id/lessons/:lessonId/teach", "routes/courses.$id.lessons.$lessonId.teach.tsx"),
     ]),
   ],
   standalone: [
     // The calendar file (P22.4): a download, outside the app shell.
     route("courses/:id/calendar.ics", "routes/courses.$id.calendar.tsx"),
+    // Lesson mode: give one lesson phase by phase, a dark room without the main menu.
+    route("courses/:id/lessons/:lessonId/teach", "routes/courses.$id.lessons.$lessonId.teach.tsx"),
     // The presenter screen of lesson mode: a window for the projector.
     route(
       "courses/:id/lessons/:lessonId/screen",

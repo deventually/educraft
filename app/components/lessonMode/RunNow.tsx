@@ -1,8 +1,11 @@
 /**
- * The phase that runs now: its clock, what happens, and the controls. The clock is a timer for
- * screen readers without a live region, so it does not speak every second; a phase change is
- * announced by a toast.
+ * The lesson while it runs: the phases across the page, then the phase that runs now (its clock,
+ * what happens and the controls), its statements in a section of their own, and the notes beside
+ * them. The clock is a timer for screen readers without a live region, so it does not speak every
+ * second; a phase change is announced by a toast.
  */
+import type { ReactNode } from "react";
+import { ArrowRight } from "lucide-react";
 import { Button, Card } from "~/components/ui";
 import { useToast } from "~/components/Toast";
 import { useMethodNames } from "~/components/courses/useMethodNames";
@@ -12,16 +15,21 @@ import { fmt } from "~/lib/i18n/format";
 import { useLocale, useT } from "~/lib/i18n/useT";
 import { cn } from "~/lib/utils";
 import { LivePrompts } from "./LivePrompts";
+import { PhaseBar } from "./PhaseBar";
+import { LIME_BUTTON } from "./buttons";
 
 export function RunNow({
   run,
   dispatch,
   onLast,
+  aside,
 }: {
   run: LessonRun;
   dispatch: (a: RunAction) => void;
   /** The last phase has no "next" button: focus moves to its heading. */
   onLast: () => void;
+  /** Beside the phase: the notes. */
+  aside: ReactNode;
 }) {
   const m = useT().lessonMode;
   const locale = useLocale();
@@ -43,87 +51,78 @@ export function RunNow({
     });
   };
   return (
-    <div className="grid min-w-0 gap-4">
-      <nav aria-label={m.phases}>
-        <ol className="flex gap-1.5 overflow-x-auto pb-1">
-          {run.phases.map((p, i) => (
-            <li key={p.methodId} className="min-w-28 flex-1">
-              <button
-                type="button"
-                onClick={() => go(i)}
-                aria-current={i === run.current ? "step" : undefined}
-                className={cn(
-                  "w-full rounded-lg border px-2.5 py-1.5 text-left text-xs focus-visible:outline-2 focus-visible:outline-violet-500",
-                  i === run.current
-                    ? "border-violet-400 bg-violet-50 text-violet-900"
-                    : "border-slate-200 bg-white text-slate-700 hover:bg-slate-50",
-                )}
+    <>
+      <div className="mt-7">
+        <PhaseBar run={run} go={go} />
+      </div>
+      <div className="mt-6 flex flex-wrap items-start gap-6">
+        <div className="flex min-w-0 grow-[999] basis-[560px] flex-col gap-5">
+          <Card className="flex flex-col gap-5 rounded-[28px] p-[clamp(22px,3.2vw,40px)]">
+            <div className="flex flex-col gap-1.5">
+              <p className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+                {fmt(m.now, { n: run.current + 1, total: run.phases.length })}
+              </p>
+              <h2
+                tabIndex={-1}
+                data-focus-target
+                className="font-display text-[1.6rem] font-semibold leading-tight tracking-tight text-slate-900 focus-visible:outline-2 focus-visible:outline-violet-600"
               >
-                <span className="block truncate font-medium">{names.method(p.methodId)}</span>
-                <span className="text-slate-600">{fmt(m.minutes, { n: p.plan })}</span>
-              </button>
-            </li>
-          ))}
-        </ol>
-      </nav>
-      <Card className="p-4">
-        <p className="text-xs font-semibold uppercase tracking-wide text-slate-600">
-          {fmt(m.now, { n: run.current + 1, total: run.phases.length })}
-        </p>
-        <h2
-          tabIndex={-1}
-          data-focus-target
-          className="mt-1 font-display text-xl text-slate-900 focus-visible:outline-2 focus-visible:outline-violet-500"
-        >
-          {name}
-        </h2>
-        {phase.note && <p className="text-sm text-slate-700">{phase.note}</p>}
-        <p
-          role="timer"
-          aria-label={left < 0 ? m.clockOver : m.clockLabel}
-          className={cn(
-            "mt-2 font-display text-6xl tabular-nums sm:text-7xl",
-            left < 0 ? "text-amber-700" : "text-slate-900",
-          )}
-        >
-          {clock(left)}
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Button
-            type="button"
-            size="sm"
-            variant="secondary"
-            onClick={() => dispatch({ type: "pause" })}
-          >
-            {run.running ? m.pause : m.resume}
-          </Button>
-          <Button
-            type="button"
-            size="sm"
-            variant="secondary"
-            onClick={() => {
-              dispatch({ type: "addMinutes", minutes: 2 });
-              showToast({ variant: "info", message: fmt(m.plusToast, { name }) });
-            }}
-          >
-            {m.plus}
-          </Button>
-          {next && (
-            <Button
-              type="button"
-              size="sm"
-              className="h-auto min-h-8 py-1 text-left"
-              onClick={() => go(run.current + 1)}
+                {name}
+              </h2>
+              {phase.note && <p className="text-slate-700">{phase.note}</p>}
+            </div>
+            <p
+              role="timer"
+              aria-label={left < 0 ? m.clockOver : m.clockLabel}
+              className={cn(
+                "text-[clamp(2.75rem,5.5vw,4rem)] font-semibold leading-none tracking-tight tabular-nums",
+                left < 0 ? "text-amber-800" : "text-slate-900",
+              )}
             >
-              {fmt(m.next, { name: names.method(next.methodId) })}
-            </Button>
-          )}
+              {clock(left)}
+            </p>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <Button type="button" variant="secondary" onClick={() => dispatch({ type: "pause" })}>
+                {run.running ? m.pause : m.resume}
+              </Button>
+              <Button
+                type="button"
+                variant="secondary"
+                onClick={() => {
+                  dispatch({ type: "addMinutes", minutes: 2 });
+                  showToast({ variant: "info", message: fmt(m.plusToast, { name }) });
+                }}
+              >
+                {m.plus}
+              </Button>
+              {next && (
+                <Button
+                  type="button"
+                  className={cn(
+                    LIME_BUTTON,
+                    "ml-auto h-auto min-h-14 px-6 py-2 text-left text-[17px]",
+                  )}
+                  onClick={() => go(run.current + 1)}
+                >
+                  {fmt(m.next, { name: names.method(next.methodId) })}
+                  <ArrowRight className="size-5 shrink-0" aria-hidden />
+                </Button>
+              )}
+            </div>
+            <hr className="border-slate-200" />
+            <div className="flex flex-col gap-1">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-600">
+                {m.whatHappens}
+              </h3>
+              <p className="max-w-[62ch] text-[1.05rem] text-slate-800">
+                {getMethod(phase.methodId)?.description[locale]}
+              </p>
+            </div>
+          </Card>
+          <LivePrompts run={run} dispatch={dispatch} phase={run.current} />
         </div>
-        <h3 className="mt-4 text-sm font-medium text-slate-800">{m.whatHappens}</h3>
-        <p className="text-sm text-slate-700">{getMethod(phase.methodId)?.description[locale]}</p>
-        <h3 className="mt-4 mb-2 text-sm font-medium text-slate-800">{m.live.heading}</h3>
-        <LivePrompts run={run} dispatch={dispatch} phase={run.current} />
-      </Card>
-    </div>
+        <aside className="flex min-w-0 max-w-full grow basis-80 flex-col gap-5">{aside}</aside>
+      </div>
+    </>
   );
 }
