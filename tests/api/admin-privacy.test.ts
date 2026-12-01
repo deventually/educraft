@@ -57,6 +57,16 @@ describe("admin.privacy", () => {
     expect(await shared.listSharedKeepWords()).toEqual([]);
   });
 
+  it("adds a word the admin types, for everyone, and refuses a name there too", async () => {
+    expect(await post({ intent: "add", word: "  Freinet " })).toEqual({
+      ok: true,
+      intent: "add",
+      word: "Freinet",
+    });
+    expect(await post({ intent: "add", word: "Tom Bakker" })).toMatchObject({ ok: false });
+    await post({ intent: "unshare", word: "Freinet" });
+  });
+
   it("refuses a user's name, what is not a word and an unknown intent", async () => {
     expect(await post({ intent: "share", word: "Tom Bakker" })).toEqual({
       ok: false,

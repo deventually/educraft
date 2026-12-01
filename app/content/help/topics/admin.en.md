@@ -44,7 +44,7 @@ Switch the review team on or off, and each member separately. The review team ad
 
 ## Anonymising
 
-Before anything goes to an AI, the anonymiser gate replaces names and personal data with codes. Teachers put words that are not a name on their **never-list**, for example a researcher who happens to share a colleague's name. On this page you see which words those are and how many teachers chose each, never who. With **Keep for everyone** the gate replaces that word for nobody any more; **Remove** undoes it. A user's full name cannot go on the list.
+Before anything goes to an AI, the anonymiser gate replaces names and personal data with codes. Teachers put words that are not a name on their **never-list**, for example a researcher who happens to share a colleague's name. On this page you see which words those are and how many teachers chose each, never who. With **Keep for everyone** the gate replaces that word for nobody any more; **Remove** undoes it. You can also type a word yourself and choose **Add**. A user's full name cannot go on the list.
 
 ## Institution teaching context
 

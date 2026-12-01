@@ -1,6 +1,10 @@
 import type { Messages } from "../nl";
 
 export const adminPrivacy: Messages["adminPrivacy"] = {
+  add: "Add",
+  addHint:
+    "One word or a short name, such as a researcher or a method. A user's full name is not allowed.",
+  addLabel: "Word that stays for everyone",
   colAction: "Action",
   colTeachers: "Teachers",
   colWord: "Word",

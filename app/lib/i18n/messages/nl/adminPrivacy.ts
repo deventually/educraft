@@ -1,4 +1,8 @@
 export const adminPrivacy = {
+  add: "Toevoegen",
+  addHint:
+    "Eén woord of een korte naam, zoals een onderzoeker of een methode. De volledige naam van een gebruiker kan niet.",
+  addLabel: "Woord dat voor iedereen blijft staan",
   colAction: "Actie",
   colTeachers: "Docenten",
   colWord: "Woord",

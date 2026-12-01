@@ -44,7 +44,7 @@ Zet het reviewteam aan of uit, en elk lid apart. Het reviewteam geeft docenten a
 
 ## Anonimiseren
 
-Voordat er iets naar een AI gaat, vervangt de anonimiseerpoort namen en gegevens door codes. Docenten zetten woorden die geen naam zijn op hun **nooit-lijst**, bijvoorbeeld een onderzoeker die toevallig zo heet als een collega. Op deze pagina zie je welke woorden dat zijn en hoeveel docenten elk woord kozen, nooit wie. Met **Voor iedereen laten staan** vervangt de poort dat woord bij niemand meer; met **Weghalen** zet je het terug. Een volledige naam van een gebruiker kan niet op de lijst.
+Voordat er iets naar een AI gaat, vervangt de anonimiseerpoort namen en gegevens door codes. Docenten zetten woorden die geen naam zijn op hun **nooit-lijst**, bijvoorbeeld een onderzoeker die toevallig zo heet als een collega. Op deze pagina zie je welke woorden dat zijn en hoeveel docenten elk woord kozen, nooit wie. Met **Voor iedereen laten staan** vervangt de poort dat woord bij niemand meer; met **Weghalen** zet je het terug. Je kunt ook zelf een woord typen en kiezen voor **Toevoegen**. Een volledige naam van een gebruiker kan niet op de lijst.
 
 ## Onderwijscontext instelling
 

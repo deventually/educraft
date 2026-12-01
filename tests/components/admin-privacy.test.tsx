@@ -101,6 +101,30 @@ describe("Admin never-words", () => {
     ).toEqual(["Woord", "Docenten", "Actie"]);
   });
 
+  it("lets the admin type a word for everyone, even with no suggestions yet", async () => {
+    let sent: FormData | undefined;
+    renderRoute({ suggestions: [], shared: [] }, async ({ request }) => {
+      sent = await request.formData();
+      return { ok: true, intent: "add", word: "Freinet" };
+    });
+    const field = screen.getByRole("textbox", { name: "Woord dat voor iedereen blijft staan" });
+    await userEvent.type(field, "Freinet");
+    await userEvent.click(screen.getByRole("button", { name: "Toevoegen" }));
+    await waitFor(() => expect(sent?.get("intent")).toBe("add"));
+    expect(sent?.get("word")).toBe("Freinet");
+    expect(await screen.findByText("Freinet blijft voor iedereen staan.")).toBeInTheDocument();
+    // Ready for the next word: the field is empty and keeps the focus.
+    await waitFor(() => expect(field).toHaveValue(""));
+    expect(field).toHaveFocus();
+  });
+
+  it("asks for a word before it posts", () => {
+    renderRoute({ suggestions: [], shared: [] });
+    expect(
+      screen.getByRole("textbox", { name: "Woord dat voor iedereen blijft staan" }),
+    ).toBeRequired();
+  });
+
   it("says so plainly when there is nothing yet", () => {
     renderRoute({ suggestions: [], shared: [] });
     expect(screen.getByText("Nog geen woorden van docenten.")).toBeVisible();
