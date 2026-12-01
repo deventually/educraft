@@ -42,7 +42,6 @@ export const menu: Messages["menu"] = {
   tools: {
     all: "All tools",
     assessmentModels: "Assessment models",
-    projects: "Earlier work",
     utilities: "Utilities",
   },
 };

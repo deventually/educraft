@@ -230,6 +230,8 @@ describe("Course editor (/courses/:id)", () => {
     const data = alignedCourse();
     data.assessments[1] = { ...data.assessments[1]!, supervised: false };
     const { container } = renderRoute(CoursePage, pageData(data), "/");
+    openItem("Oefentoets");
+    openItem("Eindopdracht");
     const boxes = screen.getAllByRole("combobox", { name: "Onder toezicht" });
     // One per existing assessment, plus the form for a new one.
     expect(boxes).toHaveLength(3);
@@ -329,6 +331,11 @@ describe("Course editor (/courses/:id)", () => {
 });
 
 /** Opens the matrix disclosure of a test, as a user would. */
+/** Opens the card of a lesson or test on the design with its own "Bewerken" button (stuk 8). */
+function openItem(title: string) {
+  fireEvent.click(screen.getByRole("button", { name: new RegExp(`^Bewerken\\W+${title}$`) }));
+}
+
 function openMatrix(name: string) {
   const summary = screen.getByText(name, { selector: "summary" });
   (summary.closest("details") as HTMLDetailsElement).open = true;
@@ -359,11 +366,14 @@ describe("Course editor — real dates (P22.1)", () => {
 
   it("shows the dates of each week next to the week number", () => {
     const { container } = renderRoute(CoursePage, { ...pageData(dated()), weekDates }, "/");
-    const lesson = itemIn(BOARD, "Opdracht datamodel");
-    expect(lesson).toHaveTextContent(/Week 2 · 16.22 nov/);
+    const board = screen.getByRole("region", { name: BOARD });
+    expect(
+      within(board).getByRole("heading", { level: 3, name: /^Week 2 · 16.22 nov/ }),
+    ).toBeVisible();
     expect(container.querySelector('time[datetime="2026-11-16"]')).not.toBeNull();
-    const exam = itemIn(BOARD, "Eindopdracht");
-    expect(exam).toHaveTextContent(/Week 4 · 7.13 dec/);
+    expect(
+      within(board).getByRole("heading", { level: 3, name: /^Week 4 · 7.13 dec/ }),
+    ).toBeVisible();
   });
 
   it("gives each activity and assessment an anchor for the week on Start (P22.3)", () => {
@@ -390,8 +400,8 @@ describe("Course editor — real dates (P22.1)", () => {
     expect(screen.getByLabelText("Startdatum")).toHaveValue("");
     overview.unmount();
     const { container } = renderRoute(CoursePage, { ...pageData(), weekDates: null }, "/");
-    const lesson = itemIn(BOARD, "Opdracht datamodel");
-    expect(lesson).toHaveTextContent("Week 2");
+    const board = screen.getByRole("region", { name: BOARD });
+    expect(within(board).getByRole("heading", { level: 3, name: "Week 2" })).toBeVisible();
     expect(container.querySelector("time")).toBeNull();
   });
 });
@@ -399,6 +409,7 @@ describe("Course editor — real dates (P22.1)", () => {
 describe("Course editor — question-level matrix (P26.1)", () => {
   it("shows each test's matrix as a real table with a caption and a total row", async () => {
     const { container } = renderRoute(CoursePage, pageData(itemizedCourse()), "/");
+    openItem("Eindopdracht");
     expect(screen.getByText("Vragen (4)", { exact: false })).toBeVisible();
     openMatrix("Vragen (4)");
     const table = screen.getByRole("table", { name: "Vragen: Eindopdracht" });
@@ -421,6 +432,7 @@ describe("Course editor — question-level matrix (P26.1)", () => {
 
   it("offers a question form that works without JavaScript", () => {
     renderRoute(CoursePage, pageData(itemizedCourse()), "/");
+    openItem("Eindopdracht");
     openMatrix("Vragen (4)");
     const add = screen.getByRole("button", { name: /Vraag toevoegen\W+Eindopdracht/ });
     const form = add.closest("form") as HTMLFormElement;
@@ -459,13 +471,13 @@ describe("Course editor — question-level matrix (P26.1)", () => {
 });
 
 describe("Course page — linked work (20.4)", () => {
-  it("guides an empty section to the tools and Eerder gemaakt", () => {
+  it("guides an empty section to the tools and Mijn werk", () => {
     renderRoute(CoursePage, pageData(), "/?tab=settings");
     const section = screen.getByRole("region", { name: "Gekoppeld werk" });
     expect(within(section).getByText(/Nog niets gekoppeld/)).toBeVisible();
   });
 
-  it("lists linked work with its tool, item and a way back to Eerder gemaakt", async () => {
+  it("lists linked work with its tool, item and a way back to Mijn werk", async () => {
     const data = {
       ...pageData(),
       linkedWork: [
@@ -481,7 +493,7 @@ describe("Course page — linked work (20.4)", () => {
     const section = screen.getByRole("region", { name: "Gekoppeld werk" });
     expect(within(section).getByText("Authentieke toets ontwerpen")).toBeVisible();
     expect(within(section).getByText(/Eindopdracht/)).toBeVisible();
-    expect(within(section).getByRole("link", { name: "Bekijk in Eerder gemaakt" })).toHaveAttribute(
+    expect(within(section).getByRole("link", { name: "Bekijk in Mijn werk" })).toHaveAttribute(
       "href",
       "/projects",
     );
@@ -757,6 +769,7 @@ describe("Course page — blueprint and marking model", () => {
 
   it("lists the parts of a test, each editable, and a form to add one", async () => {
     const { container } = renderRoute(CoursePage, pageData(documentedCourse()), "/");
+    openItem("Eindopdracht");
     const summary = screen.getByText("Onderdelen (2)", { selector: "summary" });
     const details = summary.closest("details") as HTMLElement;
     expect(within(details).getByText("Datamodel")).toBeInTheDocument();
@@ -794,6 +807,7 @@ describe("Course page — blueprint and marking model", () => {
 
   it("links to the teacher's own note on the analysis next to the test dossier (P35.2)", () => {
     renderRoute(CoursePage, pageData(documentedCourse()), "/");
+    openItem("Eindopdracht");
     expect(
       screen
         .getAllByRole("link", { name: /^Toelichting schrijven/ })

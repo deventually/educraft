@@ -21,7 +21,7 @@ Onder elke deur staan ook de tools die erbij passen, als je liever met één too
 1. **Vertel waar je lesgeeft.** Stel één keer je [onderwijscontext](/help/context-profiles) in: onderwijstype, opleiding of vak, niveau. Elke tool houdt daar rekening mee.
 2. **Kies een tool.** Onder **Tools** staan ze per moment, zoals *Een les maken* of *Nakijken en terugkoppelen*. In je cursusontwerp staan ze ook op elke kaart, onder *Verdiep met*. Op **Start** typ je gewoon wat je wilt doen, bijvoorbeeld *toetsvragen maken*.
 3. **Vul in en genereer.** Sommige tools maken in één keer een resultaat, andere voeren een gesprek met je. Zie [Met een tool werken](/help/using-tools).
-4. **Bewaar en ga verder.** Alles wat je maakt, staat in [Eerder gemaakt](/help/saved-work). Daar exporteer je het naar Word of PDF.
+4. **Bewaar en ga verder.** Alles wat je maakt, staat in [Mijn werk](/help/saved-work). Daar exporteer je het naar Word of PDF.
 
 ## Wat er nog meer is
 

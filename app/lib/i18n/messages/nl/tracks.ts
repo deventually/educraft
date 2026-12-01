@@ -23,8 +23,10 @@ export const tracks = {
   code: "Code van de student",
   codeHint:
     "Een code die jij aan de student koppelt, bijvoorbeeld uit OnStage. Gebruik geen naam: LimeOnIt bewaart nooit wie het is.",
+  codeOnly: "Alleen een code, nooit een naam",
   codePlaceholder: "bijv. S-0423",
   course: "Cursus (optioneel)",
+  courseChip: "Cursus: {course}",
   create: "Traject openen",
   createTitle: "Nieuw traject",
   delete: "Nu wissen",
@@ -47,14 +49,18 @@ export const tracks = {
   kind: "Soort traject",
   kindInternship: "Stage",
   kindThesis: "Afstuderen",
-  linkedTo: "Cursus: {course} · Beoordelingsmodel: {model}",
   listTitle: "Je trajecten",
   milestone: {
     allDone: "Alle mijlpalen zijn klaar. Rond het traject af als je het in OnStage hebt ingevuld.",
     cta: "Naar {milestone}",
-    how: "Zet de stand en de inleverdatum, en bewaar de feedback uit de tool als ronde.",
+    keepNote:
+      "De tool opent met dit traject erboven; zet onder het resultaat de feedback in het traject. Het verslag zelf bewaart LimeOnIt niet, alleen jouw feedback en geanonimiseerde tekst. OnStage blijft de officiële plek.",
     next: "Volgende: {milestone}",
+    nextLabel: "Volgende",
     noRounds: "Nog geen rondes bij deze mijlpaal.",
+    now: "Nu",
+    optional: "Optioneel",
+    position: "Mijlpaal {n} van {total}",
     round: "Ronde {round}",
     rounds: "Rondes",
     save: "Bewaren",
@@ -62,12 +68,10 @@ export const tracks = {
     statusDone: "Klaar",
     statusOpen: "Open",
     statusSkipped: "Niet van toepassing",
-    toolHint:
-      "De tool opent met dit traject erboven. Zet onder het resultaat de feedback in het traject; het verslag zelf bewaart LimeOnIt niet.",
   },
   model: "Beoordelingsmodel (optioneel)",
+  modelChip: "Beoordelingsmodel: {model}",
   none: "Geen",
-  notLinked: "geen",
   onstage: {
     confirm: "Bevestig de teksten",
     confirmed: "Bevestigd",
@@ -83,12 +87,9 @@ export const tracks = {
     noCriteria:
       "Koppel een beoordelingsmodel aan dit traject. Dan zie je hier per criterium de tekst voor OnStage.",
   },
-  optional: "{milestone} (optioneel)",
-  overview: "Overzicht",
-  overviewIntro:
-    "De zes vaste mijlpalen en de optionele tweede beoordelaar. Geldt een mijlpaal niet, kies daar dan Niet van toepassing.",
   progress: "{resolved} van {total} mijlpalen klaar",
   progressShort: "{resolved} van {total} mijlpalen",
+  route: "Mijlpalen van het traject",
   secondAssessor: {
     done: "De vergelijking staat als ronde hieronder.",
     errors: {
@@ -119,8 +120,6 @@ export const tracks = {
     submit: "Vergelijk en bewaar",
     theirs: "Niveau van de tweede beoordelaar",
   },
-  steps: "Mijlpalen",
-  tabs: "Onderdelen van het traject",
   title: "Traject {code}",
   toastDeleted: "Traject gewist.",
   toastKept: "Feedback bewaard in het traject.",
@@ -131,7 +130,7 @@ export const tracks = {
     done: "Bezoek vastgelegd.",
     errorClosed: "Dit traject is afgerond.",
     errorDate: "Kies een geldige datum.",
-    heading: "Bezoeken",
+    heading: "Vastgelegde bezoeken",
     intro:
       "Het traject bewaart alleen dat er een bezoek was en wanneer. Je voorbereiding en het verslag gaan naar Word of het klembord, niet in LimeOnIt.",
     none: "Nog geen bezoek vastgelegd.",

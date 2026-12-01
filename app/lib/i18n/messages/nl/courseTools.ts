@@ -22,6 +22,7 @@ export const courseTools = {
     title: "Leerstrategieën in je ontwerp",
   },
   card: {
+    close: "Sluiten",
     deepen: "Verdiep met",
     details: "Gegevens van {title}",
     material: "Materiaal",
@@ -29,9 +30,12 @@ export const courseTools = {
     moveTo: "Verplaats naar week",
     noWeek: "Zonder week",
     outcomes: "Draagt bij aan",
+    over: "{n} min langer dan de les",
     place: "Waar",
     places: { "on-site": "Fysiek", online: "Online", unsaid: "Niet gezegd" },
     saves: "Wat je hier verandert, slaat vanzelf op.",
+    stillOpen: "Nog open",
+    timeline: "Opbouw van {title}",
   },
   discipline: "Toon discipline",
   empty: "Nog geen lessen of toetsen. Voeg hieronder je eerste les of toets toe.",
@@ -62,4 +66,12 @@ export const courseTools = {
   thisWeek: "Deze week",
   title: "Lessen en toetsen per week",
   unscheduled: "Zonder week",
+  weekCount: {
+    assignment: "1 opdracht",
+    assignments: "{n} opdrachten",
+    lesson: "1 les",
+    lessons: "{n} lessen",
+    test: "1 toets",
+    tests: "{n} toetsen",
+  },
 };

@@ -78,17 +78,25 @@ describe("DocumentViewer", () => {
     vi.unstubAllGlobals();
   });
 
-  it("shows the original and the text for the AI as two named regions, with tabs", async () => {
+  it("shows one view at a time in one card, chosen with two tabs", async () => {
+    const user = userEvent.setup();
     const { container } = render(<DocumentViewer files={[pdf]} text="TEXT FOR THE AI" />);
 
     expect(await screen.findByText("Page 1 of 2")).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Original" })).toBeInTheDocument();
-    const ai = screen.getByRole("region", { name: "What the AI receives" });
-    expect(within(ai).getByText("TEXT FOR THE AI")).toBeInTheDocument();
-
-    const tabs = screen.getAllByRole("tab");
+    // One card, named for what it holds.
+    const card = screen.getByRole("region", { name: "Document" });
+    const tabs = within(card).getAllByRole("tab");
     expect(tabs.map((t) => t.textContent)).toEqual(["Original", "What the AI receives"]);
     expect(tabs[0]).toHaveAttribute("aria-selected", "true");
+
+    // The original shows; the text for the AI waits behind its tab (one view, like a page).
+    expect(screen.getByRole("tabpanel", { name: "Original" })).toBeVisible();
+    expect(screen.queryByRole("tabpanel", { name: "What the AI receives" })).toBeNull();
+
+    await user.click(tabs[1]!);
+    const ai = screen.getByRole("tabpanel", { name: "What the AI receives" });
+    expect(within(ai).getByText("TEXT FOR THE AI")).toBeInTheDocument();
+    expect(screen.queryByRole("tabpanel", { name: "Original" })).toBeNull();
 
     // Says honestly that the original is not stored.
     expect(screen.getByText(/not stored/i)).toBeInTheDocument();
@@ -126,10 +134,15 @@ describe("DocumentViewer", () => {
     render(<DocumentViewer files={[pdf]} text="x" />);
     await screen.findByText("Page 1 of 2");
 
-    await user.type(
-      screen.getByRole("searchbox", { name: /search the original/i }),
-      "klant{Enter}",
-    );
+    // The search waits behind a button in the bar; opening it puts you in the field.
+    const open = screen.getByRole("button", { name: "Search the original" });
+    expect(open).toHaveAttribute("aria-expanded", "false");
+    expect(screen.queryByRole("searchbox")).toBeNull();
+    await user.click(open);
+    expect(open).toHaveAttribute("aria-expanded", "true");
+    const box = screen.getByRole("searchbox", { name: "Search term" });
+    expect(box).toHaveFocus();
+    await user.type(box, "klant{Enter}");
     expect(await screen.findByText(/Match 1 of 1.*page 2/i)).toBeInTheDocument();
     // Marked in the status line and in the page itself.
     expect(screen.getAllByText("klant", { selector: "mark" })).toHaveLength(2);
@@ -144,7 +157,9 @@ describe("DocumentViewer", () => {
     const { rerender } = render(<DocumentViewer {...props} />);
     await screen.findByText("Page 1 of 2");
     // Only a quote that is really in the original may become a button in the result.
-    await waitFor(() => expect(onFoundQuotes).toHaveBeenLastCalledWith([found]));
+    await waitFor(() =>
+      expect(onFoundQuotes).toHaveBeenLastCalledWith([{ quote: found, page: 2 }]),
+    );
     // The result holds the buttons now; the viewer no longer repeats them in a list.
     expect(screen.queryByRole("button", { name: /show in document/i })).toBeNull();
 
@@ -166,6 +181,42 @@ describe("DocumentViewer", () => {
     expect(await screen.findByText(/not found exactly/i)).toBeInTheDocument();
     rerender(<DocumentViewer {...props} focus={{ quote: found, id: 3 }} />);
     expect(await screen.findByText(/Found on page 2/i)).toBeInTheDocument();
+  });
+
+  it("steps through the found quotes from the bar, and says which one is shown", async () => {
+    const user = userEvent.setup();
+    const first = "De stage vond plaats bij een webshop";
+    const second = "ik heb de klant elke week gesproken";
+    const onQuoteShown = vi.fn();
+    const props = {
+      files: [pdf],
+      text: "x",
+      quotes: [first, second],
+      onFoundQuotes: vi.fn(),
+      onQuoteShown,
+    };
+    const { container, rerender } = render(<DocumentViewer {...props} />);
+    await screen.findByText("Page 1 of 2");
+    // No quote shown yet: nothing to step through.
+    expect(screen.queryByRole("button", { name: "Next quote" })).toBeNull();
+
+    rerender(<DocumentViewer {...props} focus={{ quote: first, id: 1 }} />);
+    expect(await screen.findByText(/Found on page 1/i)).toBeInTheDocument();
+    // "Now" is said in words, not only with colour.
+    expect(screen.getByText("Quote 1 of 2")).toBeInTheDocument();
+
+    await user.click(screen.getByRole("button", { name: "Next quote" }));
+    expect(await screen.findByText(/Found on page 2/i)).toBeInTheDocument();
+    expect(screen.getByText("Quote 2 of 2")).toBeInTheDocument();
+    expect(onQuoteShown).toHaveBeenLastCalledWith(second);
+
+    // Round the end, back to the first.
+    await user.click(screen.getByRole("button", { name: "Next quote" }));
+    expect(await screen.findByText("Quote 1 of 2")).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Previous quote" }));
+    expect(await screen.findByText("Quote 2 of 2")).toBeInTheDocument();
+    expect(onQuoteShown).toHaveBeenLastCalledWith(second);
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
   it("renders a Word file as a Word view and marks the paragraph of a hit", async () => {
@@ -221,7 +272,7 @@ describe("DocumentViewer", () => {
   it("keeps a wide Word table and a long link inside the page", async () => {
     const { container } = render(<DocumentViewer files={[docx]} text="x" />);
     await screen.findByRole("heading", { name: "Bijlage A" });
-    const original = screen.getByRole("region", { name: "Original" });
+    const original = screen.getByRole("tabpanel", { name: "Original" });
     // The columns never grow to the document's width…
     expect(gridBlowoutRisks(original, container)).toEqual([]);
     // …a table wider than the pane scrolls inside the pane, and a long word or link wraps.

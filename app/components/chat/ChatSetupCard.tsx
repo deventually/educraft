@@ -32,9 +32,11 @@ export function ChatSetupCard({
   const t = useT();
   return (
     <div className="mx-auto w-full max-w-2xl">
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="rounded-[22px] border border-slate-200 bg-white p-5 sm:p-6">
         <div className="mb-4">
-          <h2 className="font-semibold text-slate-900">{t.chat.setupHeading}</h2>
+          <h2 className="font-display text-lg font-semibold text-slate-900">
+            {t.chat.setupHeading}
+          </h2>
           <p className="mt-1 text-sm text-slate-600">{t.chat.sandboxHint}</p>
         </div>
         <div className="space-y-4">

@@ -74,6 +74,7 @@ vi.mock("~/lib/i18n/useT", async () => {
         yourSettings: "Your settings",
         edit: "Edit",
         endSession: "End session",
+        you: "You",
       },
       error: {
         unknown: "Something went wrong",
@@ -640,7 +641,7 @@ describe("ChatView", () => {
     });
     expect(abortSignal?.aborted).toBe(true);
     // Streaming ended (Send is back) and the empty assistant turn is marked interrupted.
-    expect(screen.getByRole("button", { name: "Generate" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Send" })).toBeInTheDocument();
     expect(screen.getByText("Interrupted")).toBeInTheDocument();
   });
 

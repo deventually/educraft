@@ -76,7 +76,7 @@ describe("AppShell top navigation", () => {
 
   it("leaves 'Cursussen' out of menu and footer when courses are off for the user (P28.3)", async () => {
     renderShellWithUser({ name: "T", role: "teacher", features: { courses: false } });
-    await screen.findAllByRole("link", { name: "Eerder gemaakt" });
+    await screen.findAllByRole("link", { name: "Mijn werk" });
     expect(screen.queryByRole("link", { name: "Cursussen" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Onderwijs" })).toBeNull();
   });
@@ -216,7 +216,7 @@ describe("AppShell main menu (plan eenvoudiger beheer en navigatie)", () => {
     renderShellWithUser({ name: "Teacher T", role: "teacher", portfolio: true });
     await screen.findByText("Tools home");
     const primary = screen.getByRole("navigation", { name: "Hoofdnavigatie" });
-    expect(topItems(primary)).toEqual(["Start", "Onderwijs", "BDB/BKE", "Tools"]);
+    expect(topItems(primary)).toEqual(["Start", "Onderwijs", "BDB/BKE", "Tools", "Mijn werk"]);
     expect(within(primary).getByRole("link", { name: "Start" })).toHaveAttribute("href", "/start");
     expect(within(primary).getByRole("link", { name: "BDB/BKE" })).toHaveAttribute(
       "href",
@@ -228,7 +228,7 @@ describe("AppShell main menu (plan eenvoudiger beheer en navigatie)", () => {
     renderShellWithUser({ name: "Teacher T", role: "teacher", portfolio: false });
     await screen.findByText("Tools home");
     const primary = screen.getByRole("navigation", { name: "Hoofdnavigatie" });
-    expect(topItems(primary)).toEqual(["Start", "Onderwijs", "Tools"]);
+    expect(topItems(primary)).toEqual(["Start", "Onderwijs", "Tools", "Mijn werk"]);
   });
 
   it("opens Onderwijs on a click, with courses, programmes, learning lines and teams", async () => {
@@ -255,7 +255,7 @@ describe("AppShell main menu (plan eenvoudiger beheer en navigatie)", () => {
     );
   });
 
-  it("opens Tools on all tools, utilities, assessment models and earlier work", async () => {
+  it("opens Tools on all tools, utilities and assessment models, with Mijn werk as its own item", async () => {
     const user = userEvent.setup();
     renderShellWithUser({ name: "Teacher T", role: "teacher", portfolio: true });
     await screen.findByText("Tools home");
@@ -348,11 +348,11 @@ describe("AppShell main menu (plan eenvoudiger beheer en navigatie)", () => {
     expect(within(footer).getByRole("link", { name: "Help" })).toHaveAttribute("href", "/help");
   });
 
-  it("keeps 'Eerder gemaakt' and Onderwijscontext in the footer; no route disappears", async () => {
+  it("keeps 'Mijn werk' and Onderwijscontext in the footer; no route disappears", async () => {
     renderShellWithUser({ name: "Teacher T", role: "teacher", portfolio: true });
     await screen.findByText("Tools home");
     const footer = screen.getByRole("contentinfo");
-    expect(within(footer).getByRole("link", { name: "Eerder gemaakt" })).toHaveAttribute(
+    expect(within(footer).getByRole("link", { name: "Mijn werk" })).toHaveAttribute(
       "href",
       "/projects",
     );
@@ -382,7 +382,7 @@ describe("AppShell main menu (plan eenvoudiger beheer en navigatie)", () => {
     renderShellWithUser({ name: "Teacher T", role: "teacher", portfolio: true }, "en");
     await screen.findByText("Tools home");
     const primary = screen.getByRole("navigation", { name: "Main navigation" });
-    expect(topItems(primary)).toEqual(["Start", "Education", "BDB/BKE", "Tools"]);
+    expect(topItems(primary)).toEqual(["Start", "Education", "BDB/BKE", "Tools", "My work"]);
   });
 
   it("has no a11y violations with a submenu open", async () => {
@@ -447,7 +447,14 @@ describe("AppShell admin surface & role switch", () => {
     renderShellWithUser({ name: "Admin A", role: "admin", portfolio: true });
     await screen.findByText("Tools home");
     const primary = screen.getByRole("navigation", { name: "Hoofdnavigatie" });
-    expect(topItems(primary)).toEqual(["Beheer", "Start", "Onderwijs", "BDB/BKE", "Tools"]);
+    expect(topItems(primary)).toEqual([
+      "Beheer",
+      "Start",
+      "Onderwijs",
+      "BDB/BKE",
+      "Tools",
+      "Mijn werk",
+    ]);
   });
 
   it("opens Beheer on the overview and its four groups", async () => {

@@ -11,7 +11,7 @@ export const nav: Messages["nav"] = {
   menuLabel: "Mobile navigation",
   openMenu: "Open menu",
   portfolio: "BDB/BKE",
-  projects: "Earlier work",
+  projects: "My work",
   settings: "Teaching context",
   skipToContent: "Skip to main content",
   start: "Start",

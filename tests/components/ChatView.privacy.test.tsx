@@ -1,5 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { axe } from "vitest-axe";
@@ -93,8 +93,9 @@ describe("ChatView — what goes to the AI", () => {
     });
     await start(user);
     await user.type(screen.getByPlaceholderText("Your message…"), "Hoe verder?{Enter}");
-    expect(await screen.findByRole("heading", { name: "Look first" })).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Send" }));
+    const ask = await screen.findByRole("heading", { name: "Look first" });
+    // The question's own Send, not the composer's.
+    await user.click(within(ask.closest("section")!).getByRole("button", { name: "Send" }));
     await waitFor(() => expect(bodies).toHaveLength(2));
     expect(bodies[1]?.privacy?.approved).toContain("Piet Klaassen");
     expect(bodies[1]?.messages).toEqual([{ role: "user", content: "Hoe verder?" }]);

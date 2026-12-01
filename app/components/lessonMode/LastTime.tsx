@@ -21,8 +21,11 @@ export function LastTime({ look, at }: { look: LessonLook; at: string }) {
     month: "long",
   });
   return (
-    <Card className="mt-4 p-4" role="region" aria-labelledby="last-time">
-      <h2 id="last-time" className="font-medium text-slate-900">
+    <Card className="mt-6 p-6 sm:p-7" role="region" aria-labelledby="last-time">
+      <h2
+        id="last-time"
+        className="font-display text-lg font-semibold tracking-tight text-slate-900"
+      >
         {fmt(m.heading, { date })}
       </h2>
       <p className="mt-1 text-sm text-slate-700">

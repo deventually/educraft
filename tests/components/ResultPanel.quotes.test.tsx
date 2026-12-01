@@ -24,11 +24,12 @@ const MD = [
   "`“code met een citaat dat er lang genoeg uitziet”`",
 ].join("\n");
 
+// What the viewer found, with the page it is on (a Word file has no pages).
 const FOUND = [
-  "ik heb de klant elke week gesproken",
-  "de planning liep twee weken uit",
-  "Ik heb geleerd om eerder om hulp te vragen bij mijn begeleider.",
-  "code met een citaat dat er lang genoeg uitziet",
+  { quote: "ik heb de klant elke week gesproken" },
+  { quote: "de planning liep twee weken uit", page: 1 },
+  { quote: "Ik heb geleerd om eerder om hulp te vragen bij mijn begeleider.", page: 2 },
+  { quote: "code met een citaat dat er lang genoeg uitziet" },
 ];
 
 /**
@@ -49,10 +50,13 @@ describe("ResultPanel with quotes that can be shown in the document", () => {
     expect(onQuote).toHaveBeenCalledWith("ik heb de klant elke week gesproken");
 
     // Inside emphasis too, and a blockquote gets its own button.
-    await user.click(screen.getByRole("link", { name: /de planning liep twee weken uit/i }));
+    await user.click(
+      screen.getByRole("link", { name: /de planning liep twee weken uit.*show on page 1/i }),
+    );
     expect(onQuote).toHaveBeenLastCalledWith("de planning liep twee weken uit");
     const block = container.querySelector("blockquote") as HTMLElement;
-    await user.click(within(block).getByRole("link", { name: /show in document/i }));
+    // A quote on a known page says which page it will show.
+    await user.click(within(block).getByRole("link", { name: "Show on page 2" }));
     expect(onQuote).toHaveBeenLastCalledWith(
       "Ik heb geleerd om eerder om hulp te vragen bij mijn begeleider.",
     );
@@ -64,6 +68,28 @@ describe("ResultPanel with quotes that can be shown in the document", () => {
 
     // The hidden "(Show in document)" text stays inside the panel, so the page does not grow.
     expect(escapingSrOnly(container.firstElementChild as Element)).toEqual([]);
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
+  it("marks the quote the viewer shows now, in words and not only with colour", async () => {
+    const { container, rerender } = render(
+      <ResultPanel markdown={MD} quotes={FOUND} onQuote={vi.fn()} />,
+    );
+    const link = () => screen.getByRole("link", { name: /ik heb de klant elke week gesproken/i });
+    expect(link()).not.toHaveAttribute("aria-current");
+
+    rerender(
+      <ResultPanel
+        markdown={MD}
+        quotes={FOUND}
+        onQuote={vi.fn()}
+        activeQuote="ik heb de klant elke week gesproken"
+      />,
+    );
+    expect(link()).toHaveAttribute("aria-current", "true");
+    expect(screen.getAllByRole("link").filter((a) => a.hasAttribute("aria-current"))).toHaveLength(
+      1,
+    );
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 

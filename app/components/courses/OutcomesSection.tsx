@@ -8,7 +8,7 @@ import { loc } from "~/lib/i18n/localized";
 import { bloomLabel } from "~/lib/courses/bloom";
 import { effectiveCoverage } from "~/lib/courses/alignment";
 import { COURSE_LIMITS } from "~/lib/courses/schema";
-import { Button, Card, Label, Select, Textarea } from "~/components/ui";
+import { Button, Label, Select, Textarea } from "~/components/ui";
 import { useLocale, useT } from "~/lib/i18n/useT";
 import { BloomSelect, useOutcomeName } from "./fields";
 import { ItemActions } from "./ItemActions";
@@ -165,19 +165,26 @@ export function OutcomesSection({
   const outcomeName = useOutcomeName();
   const id = useId();
   return (
-    <section id="course-outcomes" aria-labelledby={id} className="scroll-mt-20">
-      <h2 id={id} className="text-lg font-medium text-slate-900">
+    <section
+      id="course-outcomes"
+      aria-labelledby={id}
+      className="scroll-mt-20 rounded-[22px] border border-slate-200 bg-white p-5 shadow-sm"
+    >
+      <h2 id={id} className="font-display text-lg font-semibold text-slate-900">
         {t.courses.outcomes.title}
       </h2>
       <p className="mt-1 text-sm text-slate-600">{t.courses.outcomes.intro}</p>
       {data.outcomes.length === 0 ? (
         <p className="mt-3 text-sm text-slate-600">{t.courses.outcomes.empty}</p>
       ) : (
-        <ul className="mt-3 space-y-2">
+        <ul className="mt-3 divide-y divide-slate-200">
           {data.outcomes.map((o, i) => (
-            <li key={o.id} className="rounded-xl border border-slate-200 bg-white p-3">
-              <p className="text-slate-900">
-                <strong className="font-medium">{outcomeName(i)}</strong> {o.text}
+            <li key={o.id} className="grid gap-1 py-3">
+              <p className="font-medium text-slate-900">
+                <strong className="mr-1.5 inline-flex rounded-md bg-slate-900 px-1.5 py-px align-[1px] text-xs font-semibold text-white">
+                  {outcomeName(i)}
+                </strong>{" "}
+                {o.text}
               </p>
               <OutcomeUse data={data} outcomeId={o.id} />
               {o.bloom && (
@@ -218,9 +225,9 @@ export function OutcomesSection({
           ))}
         </ul>
       )}
-      <Card className="mt-3 p-4">
+      <div className="mt-3 border-t border-slate-200 pt-4">
         <OutcomeForm pack={pack} />
-      </Card>
+      </div>
     </section>
   );
 }
