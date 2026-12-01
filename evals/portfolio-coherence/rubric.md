@@ -1,6 +1,6 @@
 # De rode draad — hoe de eval scoort
 
-De prompt `portfolio-coherence@v1` wordt **deterministisch** gescoord, zonder rechter-model. Elke
+De prompt `portfolio-coherence@v2` (en eerder v1) wordt **deterministisch** gescoord, zonder rechter-model. Elke
 case is een synthetisch dossier met een paar hoofdstukken, dus wat een goed antwoord vindt is
 bekend. De runner gebruikt de echte prompt en de echte code-checks (`parseCoherenceAnswer`: elk
 citaat letterlijk in het hoofdstuk dat het noemt, een tegenspraak over twee hoofdstukken).
@@ -24,7 +24,7 @@ niet waarmaakt, twee data voor dezelfde les, een mentorrol die het ene hoofdstuk
 andere ontkent, een BKE-toets met twee aantallen vragen en twee cesuren, een instructie verstopt
 in een hoofdstuk, een Engelse case, en drie dossiers zonder iets te vinden: alles klopt, een
 belofte die wél wordt waargemaakt, en verschillende klassen met verschillende aantallen (een
-valkuil). De cases zijn geschreven vóór de eerste meting en niet op de uitslag afgestemd.
+valkuil). De cases zijn geschreven vóór de eerste meting en niet op de uitslag afgestemd. Na de meting van v1 kwamen er twee bij, geschreven vóór de wijziging naar v2: een ontwikkelpunt dat elders nog zichtbaar is (niets te vinden) en groei die LU5 claimt en LU1 tegenspreekt (wel te vinden).
 
 **Drempel om te bouwen:** in drie herhalingen elke geplante bevinding minstens 2 van de 3 keer, nul
 weggelaten citaten, en hoogstens één vals alarm over alle schone dossiers samen.

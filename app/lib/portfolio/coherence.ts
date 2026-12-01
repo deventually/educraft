@@ -14,7 +14,7 @@ import { outcomeLabel } from "./format";
 import { verbatimSpan } from "./quotes";
 import type { DossierData } from "./types";
 
-export const COHERENCE_PROMPT_ID = "portfolio-coherence@v1";
+export const COHERENCE_PROMPT_ID = "portfolio-coherence@v2";
 
 const COHERENCE_LIMITS = {
   /** Characters of one chapter that go along. */

@@ -43,9 +43,18 @@ const answer = (findings: unknown[]) => JSON.stringify({ findings });
 /** BDB/BKE step 7: the red thread, the pure half. The code keeps only what stands in the text. */
 describe("coherence", () => {
   it("has a versioned prompt, in Dutch and English, that asks for quotes word for word", () => {
-    expect(COHERENCE_PROMPT_ID).toBe("portfolio-coherence@v1");
+    expect(COHERENCE_PROMPT_ID).toBe("portfolio-coherence@v2");
     expect(getRuntimePrompt(COHERENCE_PROMPT_ID, "nl")).toContain("letterlijk");
     expect(getRuntimePrompt(COHERENCE_PROMPT_ID, "en")).toContain("word for word");
+  });
+
+  it("tells the coach that a development point still visible elsewhere is no broken promise", () => {
+    expect(getRuntimePrompt(COHERENCE_PROMPT_ID, "nl")).toContain(
+      "Een ontwikkelpunt dat nog loopt",
+    );
+    expect(getRuntimePrompt(COHERENCE_PROMPT_ID, "en")).toContain(
+      "A development point still in progress",
+    );
   });
 
   it("needs at least two chapters with text", () => {

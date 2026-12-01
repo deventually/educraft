@@ -90,7 +90,7 @@ describe("the red-thread eval (deterministic scoring)", () => {
         { caseId: "b", parse: true, findings: 1, dropped: 0, found: 1, extra: 1, pass: false },
       ],
     });
-    expect(md).toContain("portfolio-coherence@v1");
+    expect(md).toContain("portfolio-coherence@v2");
     expect(md).toContain("**1 van 2 geslaagd.**");
   });
 });
