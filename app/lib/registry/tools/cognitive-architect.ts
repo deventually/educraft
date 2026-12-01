@@ -62,6 +62,7 @@ export const cognitiveArchitect: Tool = {
   defaultModel: DEFAULT_MODEL,
   defaultMaxTokens: 12288, // nulmeting 2026-11-04: 6144 truncated the stage 3–4 artefacts.
   defaultTemperature: 0.4,
+  courseActions: ["activity"],
   enabled: true,
   phase: 1,
   inputs: [

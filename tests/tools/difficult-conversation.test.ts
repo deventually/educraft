@@ -91,8 +91,8 @@ describe("tool: difficult-conversation", () => {
     expect(getPrompt("difficult-conversation@v1").verbatim).toMatch(/LimeOnIt/);
   });
 
-  it("is findable under coaching, by 'gesprek', 'slecht nieuws' and 'spikes'", () => {
-    expect(TOOL_GOALS["difficult-conversation"]).toBe("coach");
+  it("is findable at its moment, by 'gesprek', 'slecht nieuws' and 'spikes'", () => {
+    expect(TOOL_GOALS["difficult-conversation"]).toBe("self");
     expect(TOOL_KEYWORDS["difficult-conversation"]).toEqual(
       expect.arrayContaining([
         "gesprek",

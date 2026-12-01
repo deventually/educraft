@@ -19,7 +19,7 @@ Under each door you also see the tools that fit, if you would rather start with 
 ## In four steps
 
 1. **Say where you teach.** Set up your [teaching context](/help/context-profiles) once: type of education, programme or subject, level. Every tool takes it into account.
-2. **Pick a tool.** Under **Tools** they are grouped by goal, such as *Plan & design* or *Assess & give feedback*. On **Start** you can simply type what you want to do, for example *write test questions*.
+2. **Pick a tool.** Under **Tools** they are grouped by moment, such as *Making a lesson* or *Marking and feedback*. In your course design they are also on every card, under *Deepen with*. On **Start** you can simply type what you want to do, for example *write test questions*.
 3. **Fill in and generate.** Some tools make a result in one go, others hold a conversation with you. See [Working with a tool](/help/using-tools).
 4. **Keep it and carry on.** Everything you make is in [Earlier work](/help/saved-work). From there you export it to Word or PDF.
 

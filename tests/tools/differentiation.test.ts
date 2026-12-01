@@ -61,8 +61,8 @@ describe("tool: differentiation", () => {
     expect(t.theory.keyCitations).toEqual(["Tomlinson (2017)"]);
   });
 
-  it("is findable under planning, by 'differentiëren', 'niveaus' and 'tomlinson'", () => {
-    expect(TOOL_GOALS.differentiation).toBe("design");
+  it("is findable at its moment, by 'differentiëren', 'niveaus' and 'tomlinson'", () => {
+    expect(TOOL_GOALS.differentiation).toBe("lesson");
     expect(TOOL_KEYWORDS.differentiation).toEqual(
       expect.arrayContaining([
         "differentiëren",

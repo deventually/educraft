@@ -68,8 +68,8 @@ describe("tool: lesson-plan", () => {
     expect(t.theory.keyCitations).toEqual(["Rosenshine (2012)"]);
   });
 
-  it("is findable under planning, by 'les', 'lesplan' and 'rosenshine'", () => {
-    expect(TOOL_GOALS["lesson-plan"]).toBe("design");
+  it("is findable at its moment, by 'les', 'lesplan' and 'rosenshine'", () => {
+    expect(TOOL_GOALS["lesson-plan"]).toBe("lesson");
     expect(TOOL_KEYWORDS["lesson-plan"]).toEqual(
       expect.arrayContaining(["les", "lesplan", "lesson plan", "tijdsplan", "rosenshine"]),
     );

@@ -5,3 +5,8 @@
   ontwerp stelt daarna de leeruitkomsten voor met de bestaande prompt. Achter *Ik heb al
   materiaal* leest de browser een Word- of PDF-bestand, en die tekst staat klaar bij het importeren
   op de nieuwe cursus. Elke deur noemt ook de tools die erbij passen. Het zoekvak staat eronder.
+- **Tools op hun plek (stap 6 van de ontwerproutes):** de toolpagina heet nu *Elke tool op het
+  moment dat je hem gebruikt* en zet de tools in zes groepen: *Ontwerpen*, *Een les maken*, *Een
+  toets maken*, *Nakijken en terugkoppelen*, *Werkvorm met AI* en *Begeleiden en voor jezelf*. Bij
+  een les staat nu ook *AI-leeractiviteit ontwerpen* onder *Verdiep met*, en bij een toets ook
+  *Groepsfeedback maken* en *Een mondelinge verdediging nakijken*.

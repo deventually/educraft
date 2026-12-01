@@ -196,8 +196,8 @@ describe("tool: defend-your-work", () => {
     expect(v).toContain("6. **One question at a time.**");
   });
 
-  it("is findable under discussing, by 'verdediging', 'mondeling' and 'oral defense'", () => {
-    expect(TOOL_GOALS["defend-your-work"]).toBe("discuss");
+  it("is findable at its moment, by 'verdediging', 'mondeling' and 'oral defense'", () => {
+    expect(TOOL_GOALS["defend-your-work"]).toBe("students");
     expect(TOOL_KEYWORDS["defend-your-work"]).toEqual(
       expect.arrayContaining(["verdediging", "mondeling", "oral defense", "verslag", "stage"]),
     );

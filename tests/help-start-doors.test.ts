@@ -26,4 +26,13 @@ describe("help: the five doors on Start (design routes, step 5)", () => {
       expect(en).toContain(`*${door}*`);
     expect(en).toContain("*Make a proposal*");
   });
+
+  it("explains the tool page by moment (design routes, step 6)", () => {
+    const nl = getTopic("getting-started", "nl");
+    expect(nl).toContain("per moment, zoals *Een les maken* of *Nakijken en terugkoppelen*");
+    expect(nl).not.toContain("Plannen & ontwerpen");
+    const en = getTopic("getting-started", "en");
+    expect(en).toContain("by moment, such as *Making a lesson* or *Marking and feedback*");
+    expect(en).not.toContain("Plan & design");
+  });
 });

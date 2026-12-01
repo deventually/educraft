@@ -3,15 +3,15 @@ export const home = {
     chatbot: "gesprek",
     clearSearch: "Zoekopdracht wissen",
     generator: "formulier",
-    goalRegion: "Tools per onderwijsdoel",
+    goalRegion: "Tools per moment",
     resultsRegion: "Zoekresultaten",
     search: "Zoek tools",
   },
   backToGoals: "Terug naar doel-weergave",
   clear: "Wissen",
-  heading: "Kies een tool",
+  heading: "Elke tool op het moment dat je hem gebruikt",
   intro:
-    "Elke tool zet een evidence-based onderwijsmethode uit The Pedagogical Promptbook om in een werkende tool. Ontworpen voor het hbo.",
+    "Je hoeft geen tool te kiezen: in je cursusontwerp komen ze langs waar ze iets opleveren, onder Verdiep met. Hier staan ze allemaal, per moment. Los gebruiken kan altijd. Elke tool zet een onderbouwde methode uit The Pedagogical Promptbook om in een werkende tool.",
   mode: {
     chatbot: "Gesprek",
     generator: "Formulier",
