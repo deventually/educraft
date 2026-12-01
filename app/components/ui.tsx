@@ -84,7 +84,7 @@ export function Label({
 }
 
 const fieldBase =
-  "w-full rounded-[14px] border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-500 focus:border-violet-600 focus:outline-none focus:ring-2 focus:ring-violet-600/30";
+  "w-full rounded-[14px] border border-slate-400 bg-white px-3.5 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-500 focus:border-violet-600 focus:outline-none focus:ring-2 focus:ring-violet-600/30";
 
 export const Input = React.forwardRef<
   HTMLInputElement,

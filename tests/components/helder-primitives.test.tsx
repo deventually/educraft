@@ -33,6 +33,8 @@ describe("Helder building blocks", () => {
     );
     expect((container.firstChild as HTMLElement).className).toContain("rounded-[22px]");
     expect(screen.getByLabelText("Naam").className).toContain("rounded-[14px]");
+    // The edge is the only thing that marks a field: it needs 3:1 (WCAG 1.4.11).
+    expect(screen.getByLabelText("Naam").className).toContain("border-slate-400");
   });
 
   it("draws a badge as a quiet pill without a border", () => {

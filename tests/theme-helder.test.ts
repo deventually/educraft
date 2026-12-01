@@ -63,6 +63,13 @@ describe("Helder contrast (WCAG 2.2 AA)", () => {
     expect(contrast(token("lime-ink"), token("lime"))).toBeGreaterThanOrEqual(4.5);
     expect(contrast(token("slate-900"), token("lime-soft"))).toBeGreaterThanOrEqual(4.5);
   });
+
+  it("a field's edge stands out from its surface (1.4.11, 3:1)", () => {
+    // Inputs draw their edge in slate-400; it is the only thing that marks the field.
+    for (const bg of ["#ffffff", token("slate-50")]) {
+      expect(contrast(token("slate-400"), bg)).toBeGreaterThanOrEqual(3);
+    }
+  });
 });
 
 describe("Helder type", () => {
