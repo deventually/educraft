@@ -20,6 +20,7 @@ import { loc } from "~/lib/i18n/localized";
 import { useT } from "~/lib/i18n/useT";
 import { getMessages } from "~/lib/i18n";
 import { getLocale } from "~/lib/i18n/locale.server";
+import { PageTitle } from "~/components/ui";
 
 export function meta() {
   return [{ title: "Opleidingen — LimeOnIt" }];
@@ -111,9 +112,7 @@ export default function ProgrammeList({ loaderData }: Route.ComponentProps) {
 
   return (
     <div className="w-full min-w-0">
-      <h1 className="font-display text-2xl font-medium tracking-tight text-slate-900">
-        {p.heading}
-      </h1>
+      <PageTitle>{p.heading}</PageTitle>
       <p className="mt-2 max-w-[65ch] text-slate-600">{p.intro}</p>
       <p className="mt-2 text-sm">
         <Link

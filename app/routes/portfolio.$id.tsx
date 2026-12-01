@@ -22,6 +22,7 @@ import { fmt } from "~/lib/i18n/format";
 import { daysUntil } from "~/lib/portfolio/anchors";
 import { DeadlineNote } from "~/components/portfolio/StartWizard";
 import { dayPlan, isoDay } from "~/lib/portfolio/plan";
+import { PageTitle } from "~/components/ui";
 
 export function meta({ loaderData: data }: Route.MetaArgs) {
   return [{ title: `${data?.name ?? "BDB/BKE"} — LimeOnIt` }];
@@ -127,9 +128,7 @@ export default function PortfolioOverview({ loaderData }: Route.ComponentProps) 
         <ArrowLeft className="size-4" aria-hidden />
         {t.portfolio.backToList}
       </Link>
-      <h1 className="mt-2 font-display text-2xl font-medium tracking-tight text-slate-900">
-        {d.name}
-      </h1>
+      <PageTitle className="mt-2">{d.name}</PageTitle>
       {d.deadline && d.daysLeft !== undefined && (
         <DeadlineNote deadline={d.deadline} daysLeft={d.daysLeft} className="mt-1" />
       )}
