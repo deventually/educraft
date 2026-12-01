@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 import { ArrowUp } from "lucide-react";
 import type { Messages } from "~/lib/i18n/messages/nl";
-import { LICENSE_URL } from "~/lib/prompts/attribution";
 import { SITE } from "~/lib/site";
 
 export function SiteFooter({
@@ -13,10 +12,9 @@ export function SiteFooter({
   portfolio: boolean;
   courses: boolean;
 }) {
-  // A real website footer: brand + site map columns on a deep evergreen field
-  // (one step darker than the brand button green). The book attribution lives in
-  // the bottom bar to satisfy CC BY — the prominent link back to the book now
-  // sits in each tool's "Rationale & source" panel.
+  // A real website footer: brand + site map columns. The CC BY credit for The
+  // Pedagogical Promptbook lives on the About page (linked below) and in each
+  // book-based tool's "Rationale & source" panel.
   const columns = [
     {
       heading: t.footer.product,
@@ -34,7 +32,7 @@ export function SiteFooter({
       heading: t.footer.resources,
       links: [
         { to: "/help", label: t.nav.help },
-        { to: "/about", label: t.nav.about },
+        { to: "/about", label: t.footer.about },
       ],
     },
     {
@@ -93,19 +91,6 @@ export function SiteFooter({
             © {SITE.year} {t.appName}. {t.footer.rights}
           </p>
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-6">
-            <p>
-              {t.footer.prompts} <span className="text-slate-900">The Pedagogical Promptbook</span>{" "}
-              ({t.footer.by}), {t.footer.licensed}{" "}
-              <a
-                href={LICENSE_URL}
-                className="text-slate-900 underline underline-offset-2 hover:no-underline"
-                target="_blank"
-                rel="noreferrer"
-              >
-                CC BY 4.0
-              </a>
-              .
-            </p>
             <a
               href="#top"
               className="inline-flex shrink-0 items-center gap-1 text-slate-700 transition-colors hover:text-slate-900 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2"
