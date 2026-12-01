@@ -5,7 +5,7 @@ import { createRoutesStub } from "react-router";
 import { TeachLesson, type TeachLessonProps } from "~/components/lessonMode/TeachLesson";
 import { PresenterScreen } from "~/components/lessonMode/PresenterScreen";
 import { runKey } from "~/components/lessonMode/useLessonRun";
-import { LessonMethods } from "~/components/courses/LessonMethods";
+import { ActivitiesSection } from "~/components/courses/ActivitiesSection";
 import { runFromLesson, runReducer } from "~/lib/lessonMode/run";
 
 const axeOpts = { rules: { "color-contrast": { enabled: false } } };
@@ -384,16 +384,16 @@ describe("the way in", () => {
       {
         path: "/courses/:id",
         Component: () => (
-          <>
-            <LessonMethods
-              lesson={{ ...props.lesson, kind: "lesson", outcomeIds: [] }}
-              ai={false}
-            />
-            <LessonMethods
-              lesson={{ id: "l2", title: "Leeg", kind: "lesson", outcomeIds: [] }}
-              ai={false}
-            />
-          </>
+          <ActivitiesSection
+            data={{
+              outcomes: [],
+              activities: [
+                { ...props.lesson, kind: "lesson", outcomeIds: [] },
+                { id: "l2", title: "Leeg", kind: "lesson", outcomeIds: [] },
+              ],
+              assessments: [],
+            }}
+          />
         ),
       },
     ]);

@@ -7,9 +7,9 @@ import { COURSE_LIMITS } from "~/lib/courses/schema";
 import { Button, Input, Label, Select } from "~/components/ui";
 import type { ToolRef } from "~/lib/registry/courseActions";
 import { useLocale, useT } from "~/lib/i18n/useT";
-import { BloomSelect, MetaLine, NumberField, useOutcomeName, WeekLabel } from "./fields";
+import { BloomSelect, NumberField, useOutcomeName } from "./fields";
 import { DeepenWith } from "./DeepenWith";
-import { ItemActions } from "./ItemActions";
+import { ItemCard, Tag } from "./ItemCard";
 import { ItemsMatrix } from "./ItemsMatrix";
 import { TestDocuments } from "./TestDocuments";
 
@@ -154,22 +154,25 @@ export function AssessmentForm({
 }
 
 /**
- * One test as a card on the design (design routes, step 3): what it is, when, what it tests,
- * the tools to deepen it, its question matrix and its documents. Changes go through "Bewerken".
+ * One test as a card on the design (design routes, step 3; new design, stuk 8). Closed it reads:
+ * its kind, weight, supervision, hours and what it tests; a summative test stands out dark.
+ * Open it edits: its form, the tools to deepen it, its question matrix and its documents.
  */
 export function TestCard({
   courseId,
   data,
   assessment: as,
-  weekDates,
   tools = [],
+  open,
+  onToggle,
 }: {
   courseId: string;
   data: CourseData;
   assessment: Assessment;
-  /** The Monday of each course week, or null without a start date (P22.1). */
-  weekDates?: string[] | null;
   tools?: ToolRef[];
+  /** The card is open to edit (the board keeps this). */
+  open: boolean;
+  onToggle: () => void;
 }) {
   const t = useT();
   const locale = useLocale();
@@ -178,37 +181,40 @@ export function TestCard({
   const nameOf = (outcomeId: string) =>
     outcomeName(data.outcomes.findIndex((o) => o.id === outcomeId));
   return (
-    <li
-      id={`item-${as.id}`}
-      className="scroll-mt-20 rounded-2xl border border-amber-200 bg-white p-4 shadow-sm"
+    <ItemCard
+      itemId={as.id}
+      title={as.title}
+      eyebrow={a.kinds[as.kind]}
+      ink={as.kind === "summative"}
+      tags={
+        <>
+          {as.weight !== undefined && <Tag>{`${as.weight}%`}</Tag>}
+          {as.supervised !== undefined && (
+            <Tag>{a.supervisedMeta[as.supervised ? "true" : "false"]}</Tag>
+          )}
+          {as.hours !== undefined && <Tag>{`${as.hours} ${t.courses.hours.toLowerCase()}`}</Tag>}
+          {effectiveCoverage(as).map((c) => (
+            <Tag key={c.outcomeId} line>
+              {nameOf(c.outcomeId) + (c.bloom ? ` · ${bloomLabel(c.bloom, locale)}` : "")}
+            </Tag>
+          ))}
+        </>
+      }
+      open={open}
+      onToggle={onToggle}
     >
-      <p className="text-xs font-medium tracking-wide text-brass-600 uppercase">
-        {a.kinds[as.kind]}
-      </p>
-      <h4 className="font-medium text-slate-900">{as.title}</h4>
-      <p className="text-sm text-slate-600">
-        <MetaLine
-          parts={[
-            as.week !== undefined ? (
-              <WeekLabel key="week" week={as.week} weekDates={weekDates} />
-            ) : null,
-            as.weight !== undefined ? `${as.weight}%` : null,
-            as.supervised === undefined ? null : a.supervisedMeta[as.supervised ? "true" : "false"],
-            as.hours !== undefined ? `${as.hours} ${t.courses.hours.toLowerCase()}` : null,
-            effectiveCoverage(as)
-              .map(
-                (c) => nameOf(c.outcomeId) + (c.bloom ? ` (${bloomLabel(c.bloom, locale)})` : ""),
-              )
-              .join(", ") || null,
-          ]}
-        />
-      </p>
+      <AssessmentForm data={data} assessment={as} />
       <DeepenWith tools={tools} courseId={courseId} itemId={as.id} itemTitle={as.title} />
-      <ItemActions name={as.title} removeIntent="remove-assessment" id={as.id}>
-        <AssessmentForm data={data} assessment={as} />
-      </ItemActions>
       <ItemsMatrix data={data} assessment={as} />
       <TestDocuments courseId={courseId} data={data} assessment={as} />
-    </li>
+      <Form method="post" className="border-t border-slate-200 pt-3">
+        <input type="hidden" name="intent" value="remove-assessment" />
+        <input type="hidden" name="id" value={as.id} />
+        <Button type="submit" size="sm" variant="ghost" className="text-red-700 hover:text-red-700">
+          {t.courses.remove}
+          <span className="sr-only">: {as.title}</span>
+        </Button>
+      </Form>
+    </ItemCard>
   );
 }
