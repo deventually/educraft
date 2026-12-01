@@ -1,6 +1,6 @@
 /** Notes during the lesson: a tap on a tag or a line of your own, with the time and phase. */
 import { useId, useState } from "react";
-import { Button, Card, HelpText, Input, Label } from "~/components/ui";
+import { Button, Card, HelpText, Label, Textarea } from "~/components/ui";
 import { useToast } from "~/components/Toast";
 import { useMethodNames } from "~/components/courses/useMethodNames";
 import { clock, type LessonRun, NOTE_MAX, type RunAction } from "~/lib/lessonMode/run";
@@ -18,50 +18,58 @@ export function RunNotes({ run, dispatch }: { run: LessonRun; dispatch: (a: RunA
     showToast({ variant: "success", message: m.notes.saved });
   };
   return (
-    <Card className="p-4" aria-labelledby={`${id}-h`} role="region">
-      <h2 id={`${id}-h`} className="font-medium text-slate-900">
+    <Card className="flex flex-col gap-4 p-6 sm:p-7" aria-labelledby={`${id}-h`} role="region">
+      <h2
+        id={`${id}-h`}
+        className="font-display text-lg font-semibold tracking-tight text-slate-900"
+      >
         {m.notes.heading}
       </h2>
-      <div className="mt-2 flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-1.5">
         {m.notes.tags.map((tag) => (
-          <Button key={tag} type="button" size="sm" variant="secondary" onClick={() => save(tag)}>
+          <Button
+            key={tag}
+            type="button"
+            size="sm"
+            variant="ghost"
+            className="bg-slate-100 font-medium text-slate-800 hover:bg-slate-200"
+            onClick={() => save(tag)}
+          >
             {tag}
           </Button>
         ))}
       </div>
       <form
-        className="mt-3 flex flex-wrap items-end gap-2"
+        className="flex flex-col gap-1.5"
         onSubmit={(e) => {
           e.preventDefault();
           save(draft);
           setDraft("");
         }}
       >
-        <div className="min-w-0 flex-1 basis-40">
-          <Label htmlFor={`${id}-note`}>{m.notes.field}</Label>
-          <Input
-            id={`${id}-note`}
-            value={draft}
-            maxLength={NOTE_MAX}
-            onChange={(e) => setDraft(e.target.value)}
-            aria-describedby={`${id}-hint`}
-            className="mt-1"
-          />
-        </div>
-        <Button type="submit" size="sm" variant="secondary">
+        <Label htmlFor={`${id}-note`}>{m.notes.field}</Label>
+        <Textarea
+          id={`${id}-note`}
+          rows={3}
+          value={draft}
+          maxLength={NOTE_MAX}
+          onChange={(e) => setDraft(e.target.value)}
+          aria-describedby={`${id}-hint`}
+        />
+        <Button type="submit" size="sm" variant="secondary" className="mt-1 self-start">
           {m.notes.add}
         </Button>
+        <HelpText id={`${id}-hint`}>{m.notes.hint}</HelpText>
       </form>
-      <HelpText id={`${id}-hint`}>{m.notes.hint}</HelpText>
       {run.notes.length > 0 && (
-        <ul className="mt-3 grid gap-1.5 text-sm">
+        <ul className="flex flex-col gap-1.5">
           {run.notes.map((n) => (
-            <li key={n.id} className="rounded-lg bg-slate-50 px-3 py-1.5">
-              <span className="mr-2 text-slate-600 tabular-nums">{clock(n.at)}</span>
-              {n.text}
+            <li key={n.id} className="rounded-[14px] bg-slate-100 px-3.5 py-3 text-sm">
               <span className="block text-xs text-slate-600">
+                <span className="mr-2 tabular-nums">{clock(n.at)}</span>
                 {names.method(run.phases[n.phase]?.methodId ?? "")}
               </span>
+              {n.text}
             </li>
           ))}
         </ul>

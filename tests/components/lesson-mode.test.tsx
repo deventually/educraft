@@ -78,6 +78,23 @@ describe("TeachLesson", () => {
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
+  it("gives the lesson in a dark room of its own, without the main menu", () => {
+    teach();
+    const main = screen.getByRole("main");
+    expect(main.closest(".lesson-dark")).not.toBeNull();
+    expect(within(main).getByRole("heading", { level: 1, name: "Normaliseren" })).toBeTruthy();
+  });
+
+  it("keeps statements in a section of their own, next to the notes", async () => {
+    const { container } = teach();
+    click("Start de les");
+    const statements = screen.getByRole("region", { name: "Stellingen" });
+    expect(within(statements).getByLabelText("Stelling of vraag")).toBeInTheDocument();
+    const notes = screen.getByRole("region", { name: "Notities" });
+    expect(within(notes).getByLabelText("Notitie").tagName).toBe("TEXTAREA");
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
   it("runs the first phase with its clock, and moves on", async () => {
     const { container } = teach();
     click("Start de les");
@@ -255,12 +272,19 @@ describe("statements with colours", () => {
       name: /^Op het scherm.*Een sleutel is altijd uniek\./,
     });
     fireEvent.click(show);
+    // On the screen says so in words, not only in the button's state.
+    expect(
+      within(screen.getByRole("region", { name: "Stellingen" })).getByText("Staat op het scherm"),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: /^Van het scherm.*Een sleutel is altijd uniek\./ }),
     ).toHaveAttribute("aria-pressed", "true");
     const first = screen.getByRole("group", { name: "Wat zie je?" });
     fireEvent.click(within(first).getByLabelText("Gemengd"));
-    expect(screen.getByText(/laat ze twee minuten overleggen/)).toBeInTheDocument();
+    // The advice is read out when it appears.
+    expect(
+      screen.getByText(/laat ze twee minuten overleggen/).closest("[aria-live]"),
+    ).toHaveAttribute("aria-live", "polite");
     const again = screen.getByRole("group", { name: "Opnieuw: wat zie je nu?" });
     fireEvent.click(within(again).getByLabelText("Vooral groen"));
     expect(screen.getByText("Door naar de volgende stelling.")).toBeInTheDocument();

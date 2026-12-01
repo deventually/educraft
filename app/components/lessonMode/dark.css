@@ -1,0 +1,42 @@
+/* Lesson mode in the "Helder" design: a dark room for the front of the class (stuk 9).
+   The same token names as app/app.css, with dark values, scoped to `.lesson-dark`: every
+   utility class and every shared component in ui.tsx follows without a class of its own.
+   White is the card surface here, slate-900 the ink; the logo lime stays itself. Contrast is
+   checked in tests/lessonMode/design.test.ts. */
+.lesson-dark {
+  /* Surfaces and ink: 50 the page, white a card, 100 a sunken fill, 200/300 lines,
+     400 the edge of a field (3:1), 500+ text (4.5:1 on every surface). */
+  --color-white: #151a10;
+  --color-slate-50: #0c1009;
+  --color-slate-100: #1e2517;
+  --color-slate-200: #2a3320;
+  --color-slate-300: #414c33;
+  --color-slate-400: #7b8670;
+  --color-slate-500: #a0a891;
+  --color-slate-600: #a9b19a;
+  --color-slate-700: #c5ccb7;
+  --color-slate-800: #dde3d1;
+  --color-slate-900: #f3f6ea;
+
+  /* Brand: on dark the evergreen becomes the logo lime, for links, focus and eyebrows. */
+  --color-violet-50: #1f2b12;
+  --color-violet-100: #26340f;
+  --color-violet-200: #3a4d1a;
+  --color-violet-300: #6f8f2a;
+  --color-violet-500: #c4ee4f;
+  --color-violet-600: #c4ee4f;
+  --color-violet-700: #d6f77a;
+
+  /* Signals: running over, an error, and the three colours of a reading. */
+  --color-amber-50: #33270a;
+  --color-amber-400: #f0a41c;
+  --color-amber-800: #ffd27a;
+  --color-green-600: #3fbf78;
+  --color-red-50: #3a1610;
+  --color-red-200: #6b2a1f;
+  --color-red-600: #ee7a63;
+
+  background-color: var(--color-slate-50);
+  color: var(--color-slate-900);
+  color-scheme: dark;
+}

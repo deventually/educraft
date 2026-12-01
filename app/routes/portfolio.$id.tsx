@@ -7,7 +7,8 @@ import { DOSSIER_NAV_TABS, dossierHref, dossierTab } from "~/lib/portfolio/tabs"
 import { DossierGrill, grillDone, grillPending } from "~/components/portfolio/DossierGrill";
 import { DossierFinish } from "~/components/portfolio/DossierFinish";
 import { DossierMore } from "~/components/portfolio/DossierMore";
-import { DossierPlaces, OutcomeRows, TodayCard } from "~/components/portfolio/DossierToday";
+import { DossierPlaces, TodayCard } from "~/components/portfolio/DossierToday";
+import { OutcomeRows } from "~/components/portfolio/DossierOutcomes";
 import { dossierGrillView } from "~/lib/portfolio/dossierGrill";
 import { coherenceReady } from "~/lib/portfolio/coherence";
 import { readinessCheck, readinessSummary } from "~/lib/portfolio/readiness";
@@ -116,6 +117,8 @@ export default function PortfolioOverview({ loaderData }: Route.ComponentProps) 
   const { id, framework } = d;
   const [params] = useSearchParams();
   const tab = dossierTab(params.get("tab"));
+  const next = d.todayItems[0];
+  const todayOutcome = next && "outcomeId" in next ? next.outcomeId : undefined;
   return (
     <div className="w-full min-w-0">
       <Link
@@ -150,6 +153,7 @@ export default function PortfolioOverview({ loaderData }: Route.ComponentProps) 
             outcomes={framework.outcomes}
             blocks={d.blocks}
             words={d.words}
+            today={todayOutcome}
           />
           <DossierPlaces dossierId={id} evidence={d.evidenceCount} open={d.readinessOpen} />
           <DossierMore
