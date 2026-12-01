@@ -26,7 +26,7 @@ const gen = {
 type Gen = typeof gen & {
   label?: string;
   entryId?: string;
-  earlier?: { id: string; createdAt: Date }[];
+  earlier?: Record<string, unknown>[];
   courseLinks?: { courseId: string; courseName: string; itemTitle: string | null }[];
 };
 type Target = { courseId: string; courseName: string; items: { id: string; title: string }[] };
@@ -226,38 +226,75 @@ describe("Mijn werk — verder gaan", () => {
 });
 
 describe("Mijn werk — versies", () => {
+  const version = (id: string, n: number, day: string) => ({
+    id,
+    stageId: null,
+    model: gen.model,
+    outputLanguage: "nl",
+    outputMarkdown: `# Versie ${n} van het lesplan`,
+    createdAt: new Date(`${day}T08:00:00Z`),
+    courseLinks: [],
+  });
   const versioned = {
     ...gen,
+    label: "Lesplan SQL-joins",
+    outputMarkdown: "# Versie 3 van het lesplan",
     entryId: "v1",
-    earlier: [
-      { id: "v2", createdAt: new Date("2026-12-01T08:00:00Z") },
-      { id: "v1", createdAt: new Date("2026-11-30T08:00:00Z") },
-    ],
+    earlier: [version("v2", 2, "2026-12-01"), version("v1", 1, "2026-11-30")],
   };
+  const toggle = () => within(list()).getByRole("button", { name: /3 versies/ });
 
-  it("keeps the versions of one piece of work together, the newest in front", async () => {
+  it("keeps the versions under one row, folded away until the teacher opens them", async () => {
     const user = userEvent.setup();
-    const { container } = renderProjects([versioned]);
-    expect(rows()).toHaveLength(1);
-    expect(rows()[0]).toHaveTextContent("3 versies");
-    expect(within(preview()).getByText("Versie 3, de nieuwste")).toBeInTheDocument();
-    // The earlier versions are folded away under the work they belong to.
-    const earlier = within(preview()).getByText("Eerdere versies (2)");
-    expect(earlier.closest("details")).not.toHaveAttribute("open");
-    await user.click(earlier);
-    const v2 = within(preview()).getByRole("listitem", { name: /Versie 2/ });
-    expect(within(v2).getByRole("link", { name: "Ga verder vanaf versie 2" })).toHaveAttribute(
-      "href",
-      `/tools/${gen.toolSlug}?resume=v2`,
-    );
-    expect(within(v2).getByRole("button", { name: "Verwijder versie 2" })).toBeInTheDocument();
+    const { container } = renderProjects([
+      versioned,
+      { ...gen, id: "other", label: "Iets anders" },
+    ]);
+    expect(toggle()).toHaveAccessibleName("3 versies van Lesplan SQL-joins");
+    expect(toggle()).toHaveAttribute("aria-expanded", "false");
+    expect(within(list()).queryByRole("button", { name: /^Versie 2/ })).toBeNull();
+    await user.click(toggle());
+    expect(toggle()).toHaveAttribute("aria-expanded", "true");
+    const versions = within(list()).getByRole("list", { name: "Versies van Lesplan SQL-joins" });
+    expect(
+      within(versions)
+        .getAllByRole("button")
+        .map((b) => b.textContent),
+    ).toEqual([
+      expect.stringMatching(/^Versie 3, de nieuwste/),
+      expect.stringMatching(/^Versie 2/),
+      expect.stringMatching(/^Versie 1/),
+    ]);
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
-  it("deletes the whole piece of work with all its versions, after asking", async () => {
+  it("shows the newest version first, and the version the teacher picks", async () => {
     const user = userEvent.setup();
     renderProjects([versioned]);
-    await user.click(within(preview()).getByRole("button", { name: "Verwijderen" }));
+    expect(within(preview()).getByText("Versie 3 van 3")).toBeInTheDocument();
+    expect(within(preview()).getByText("Versie 3 van het lesplan")).toBeInTheDocument();
+    await user.click(toggle());
+    await user.click(within(list()).getByRole("button", { name: /^Versie 2/ }));
+    expect(within(list()).getByRole("button", { name: /^Versie 2/ })).toHaveAttribute(
+      "aria-current",
+      "true",
+    );
+    expect(within(preview()).getByText("Versie 2 van 3")).toBeInTheDocument();
+    expect(within(preview()).getByText("Versie 2 van het lesplan")).toBeInTheDocument();
+    expect(
+      within(preview()).getByRole("link", { name: "Ga verder vanaf versie 2" }),
+    ).toHaveAttribute("href", `/tools/${gen.toolSlug}?resume=v2`);
+  });
+
+  it("deletes one version, the newest too, or the whole piece of work, after asking", async () => {
+    const user = userEvent.setup();
+    renderProjects([versioned]);
+    await user.click(within(preview()).getByRole("button", { name: "Verwijder deze versie" }));
+    expect(
+      screen.getByText("Deze versie wordt definitief verwijderd. De andere versies blijven."),
+    ).toBeInTheDocument();
+    await user.click(screen.getByRole("button", { name: "Annuleren" }));
+    await user.click(within(preview()).getByRole("button", { name: "Verwijder alle versies" }));
     expect(
       screen.getByText("Dit werk en alle 3 versies worden definitief verwijderd."),
     ).toBeInTheDocument();
@@ -265,8 +302,9 @@ describe("Mijn werk — versies", () => {
 
   it("says nothing about versions for work with only one", () => {
     renderProjects([gen]);
-    expect(rows()[0]).not.toHaveTextContent(/versies/);
-    expect(within(preview()).queryByText(/Eerdere versies/)).toBeNull();
+    expect(list()).not.toHaveTextContent(/versies/);
+    expect(within(preview()).queryByText(/Versie/)).toBeNull();
+    expect(within(preview()).getByRole("button", { name: "Verwijderen" })).toBeInTheDocument();
   });
 });
 

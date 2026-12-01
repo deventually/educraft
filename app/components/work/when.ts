@@ -29,3 +29,14 @@ export function longWhen(createdAt: Date | string, locale: string, timeZone: str
     timeStyle: "short",
   });
 }
+
+/** For a version of a piece of work: the day and the time, short. */
+export function versionWhen(createdAt: Date | string, locale: string, timeZone: string): string {
+  return new Date(createdAt).toLocaleString(intl(locale), {
+    timeZone,
+    day: "numeric",
+    month: "short",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+}

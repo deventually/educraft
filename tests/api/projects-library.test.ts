@@ -58,9 +58,9 @@ describe("/projects loader — Mijn werk", () => {
 });
 
 describe("/projects — versions of one piece of work", () => {
-  const save = (continues?: string) =>
+  const save = (continues?: string, userId = "ver-a") =>
     generations.saveGeneration({
-      userId: "ver-a",
+      userId,
       toolSlug: "lesson-plan",
       input: {},
       outputMarkdown: "# Les",
@@ -92,6 +92,68 @@ describe("/projects — versions of one piece of work", () => {
     expect(await projects.action({ request } as never)).toMatchObject({ ok: true });
     expect((await loaded()).generations).toEqual([]);
     expect(await titles.listWorkTitles("ver-a")).toEqual({});
+  });
+
+  const post = (fields: Record<string, string>) =>
+    projects.action({
+      request: signedRequest("http://localhost/projects", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded", Cookie: "lang=nl" },
+        body: new URLSearchParams(fields).toString(),
+      }),
+    } as never);
+
+  it("hands each earlier version over whole, to show it in the preview", async () => {
+    await signInAs({ id: "ver-b", name: "B" });
+    const first = await generations.saveGeneration({
+      userId: "ver-b",
+      toolSlug: "lesson-plan",
+      input: {},
+      outputMarkdown: "# Eerste",
+      model: "test",
+      outputLanguage: "nl",
+    });
+    await generations.saveGeneration({
+      userId: "ver-b",
+      toolSlug: "lesson-plan",
+      input: {},
+      outputMarkdown: "# Tweede",
+      model: "test",
+      outputLanguage: "nl",
+      continues: first.id,
+    });
+    const [work] = (await loaded()).generations as unknown as {
+      earlier: { id: string; outputMarkdown: string; courseLinks: unknown[] }[];
+    }[];
+    expect(work?.earlier).toEqual([
+      expect.objectContaining({ id: first.id, outputMarkdown: "# Eerste", courseLinks: [] }),
+    ]);
+  });
+
+  it("puts the work last gone on with at the top", async () => {
+    await signInAs({ id: "ver-c", name: "C" });
+    const older = await save(undefined, "ver-c");
+    const newer = await save(undefined, "ver-c");
+    const again = await save(older.id, "ver-c");
+    expect((await loaded()).generations.map((w) => w.id)).toEqual([again.id, newer.id]);
+  });
+
+  it("deletes the newest version and keeps the older ones, with the title", async () => {
+    await signInAs({ id: "ver-d", name: "D" });
+    const first = await save(undefined, "ver-d");
+    const second = await save(first.id, "ver-d");
+    const titles = await import("~/server/repositories/workTitles.server");
+    await titles.setWorkTitle("ver-d", first.id, "Blijft");
+    expect(await post({ intent: "delete", id: second.id, entry: first.id })).toMatchObject({
+      ok: true,
+    });
+    expect((await loaded()).generations.map((w) => [w.id, w.earlier.length])).toEqual([
+      [first.id, 0],
+    ]);
+    expect(await titles.listWorkTitles("ver-d")).toEqual({ [first.id]: "Blijft" });
+    // The last version goes: so does its title.
+    await post({ intent: "delete", id: first.id, entry: first.id });
+    expect(await titles.listWorkTitles("ver-d")).toEqual({});
   });
 
   it("shows the title the teacher gave the work, for all its versions", async () => {

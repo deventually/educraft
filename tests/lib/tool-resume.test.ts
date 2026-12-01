@@ -90,7 +90,7 @@ describe("resumeMemory — steps", () => {
 describe("resumeMemory — conversation", () => {
   const tool = getToolBySlugOrThrow("difficult-conversation");
 
-  it("brings back the conversation, which goes on in the same saved chat", () => {
+  it("brings back the conversation, which goes on as a new version of it", () => {
     const transcript = buildChatTranscript(
       [
         { role: "user", content: "Ik moet slecht nieuws brengen." },
@@ -102,8 +102,10 @@ describe("resumeMemory — conversation", () => {
       resumeMemory(tool, [row({ id: "chat-session-1", outputMarkdown: transcript })]),
     );
     expect(memory.submitted).toBe(true);
-    expect(memory.chat.sessionId).toBe("chat-session-1");
-    expect(memory.chat.savedId).toBe("chat-session-1");
+    // A fresh session: the next turn saves a new version, the old one stays as it was.
+    expect(memory.chat.sessionId).not.toBe("chat-session-1");
+    expect(memory.chat.sessionId.length).toBeGreaterThanOrEqual(8);
+    expect(memory.chat.savedId).toBeNull();
     expect(memory.chat.turns.map((t) => [t.role, t.content])).toEqual([
       ["user", "Ik moet slecht nieuws brengen."],
       ["assistant", "Hoe begin je?"],

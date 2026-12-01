@@ -9,15 +9,18 @@ import { ResultPanel } from "~/components/ResultPanel";
 import { Badge, Button, Label, Select } from "~/components/ui";
 import { fmt } from "~/lib/i18n/format";
 import { useLocale, useT } from "~/lib/i18n/useT";
-import type { WorkItem, WorkTargets } from "./types";
+import type { WorkItem, WorkTargets, WorkVersion } from "./types";
 import { longWhen } from "./when";
 import { WorkTitle } from "./WorkTitle";
-import { WorkVersions } from "./WorkVersions";
 
 interface Props extends WorkTargets {
   id: string;
   headingRef: Ref<HTMLHeadingElement>;
   item: WorkItem;
+  /** The version shown: number `n` of `total`, the newest is `total`. */
+  version: WorkVersion;
+  n: number;
+  total: number;
   title: string;
   tool: string;
   timeZone: string;
@@ -28,6 +31,9 @@ export function WorkPreview({
   id,
   headingRef,
   item,
+  version: v,
+  n,
+  total,
   title,
   tool,
   timeZone,
@@ -38,8 +44,7 @@ export function WorkPreview({
   const m = t.projects;
   const locale = useLocale();
   const headingId = `${id}-title`;
-  const versions = (item.earlier?.length ?? 0) + 1;
-  const language = m.languages[item.outputLanguage as keyof typeof m.languages];
+  const language = m.languages[v.outputLanguage as keyof typeof m.languages];
   return (
     <section
       id={id}
@@ -50,38 +55,37 @@ export function WorkPreview({
         <p className="text-xs font-semibold tracking-[0.08em] text-slate-500 uppercase">{tool}</p>
         <WorkTitle id={headingId} headingRef={headingRef} title={title} entryId={item.entryId} />
         <div className="flex flex-wrap gap-1.5">
-          <Badge>{longWhen(item.createdAt, locale, timeZone)}</Badge>
-          {versions > 1 && (
-            <Badge className="bg-lime text-lime-ink">{fmt(m.versionLatest, { n: versions })}</Badge>
+          <Badge>{longWhen(v.createdAt, locale, timeZone)}</Badge>
+          {total > 1 && (
+            <Badge className="bg-lime text-lime-ink">{fmt(m.versionOf, { n, total })}</Badge>
           )}
-          {item.stageId && <Badge>{item.stageId}</Badge>}
-          <CourseLinkBadges links={item.courseLinks ?? []} />
+          {v.stageId && <Badge>{v.stageId}</Badge>}
+          <CourseLinkBadges links={v.courseLinks ?? []} />
         </div>
       </div>
 
       {item.resumable && (
         <Link
-          to={`/tools/${item.toolSlug}?resume=${item.id}`}
+          to={`/tools/${item.toolSlug}?resume=${v.id}`}
           className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-slate-900 px-5 text-[15px] font-semibold text-white hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2"
         >
-          {m.resume}
+          {n === total ? m.resume : fmt(m.resumeVersion, { n })}
           <ArrowRight className="size-4" aria-hidden />
         </Link>
       )}
 
-      <ResultPanel markdown={item.outputMarkdown} title={tool} />
-      <WorkVersions item={item} timeZone={timeZone} />
+      <ResultPanel markdown={v.outputMarkdown} title={tool} />
 
       <div className="flex flex-col gap-3">
-        <ExportMenu generationId={item.id} />
-        <CourseLinkForm generationId={item.id} targets={courses} links={item.courseLinks ?? []} />
+        <ExportMenu generationId={v.id} />
+        <CourseLinkForm generationId={v.id} targets={courses} links={v.courseLinks ?? []} />
         {dossiers.length > 0 && (
           <Form method="post" className="flex flex-wrap items-end gap-2">
             <input type="hidden" name="intent" value="addToDossier" />
-            <input type="hidden" name="id" value={item.id} />
+            <input type="hidden" name="id" value={v.id} />
             <div className="w-full min-w-0 sm:w-auto">
-              <Label htmlFor={`dossier-${item.id}`}>{t.portfolio.addToDossierLabel}</Label>
-              <Select id={`dossier-${item.id}`} name="dossierId">
+              <Label htmlFor={`dossier-${v.id}`}>{t.portfolio.addToDossierLabel}</Label>
+              <Select id={`dossier-${v.id}`} name="dossierId">
                 {dossiers.map((d) => (
                   <option key={d.id} value={d.id}>
                     {d.name}
@@ -95,29 +99,38 @@ export function WorkPreview({
           </Form>
         )}
         {/* Every saved result, a chat too, is ratable here by its known id. */}
-        <FeedbackWidget generationId={item.id} />
+        <FeedbackWidget generationId={v.id} />
       </div>
 
       <p className="text-[13px] text-slate-500">
-        {fmt(m.madeWith, { model: item.model, language: language ?? item.outputLanguage })}
+        {fmt(m.madeWith, { model: v.model, language: language ?? v.outputLanguage })}
       </p>
-      <div>
+      <div className="flex flex-wrap gap-x-2">
+        {/* One version (the newest too): the others stay. Without versions: the work. */}
         <ConfirmDialog
-          triggerLabel={m.delete}
+          triggerLabel={total > 1 ? m.deleteThisVersion : m.delete}
           triggerIcon={<Trash2 className="size-4" aria-hidden />}
           triggerVariant="ghost"
           triggerClassName="-ml-3 text-red-600 hover:bg-red-50 hover:text-red-700"
-          title={m.deleteTitle}
-          // With versions, the whole piece of work goes: every version of it.
-          description={versions > 1 ? fmt(m.deleteEntryBody, { n: versions }) : m.deleteBody}
+          title={total > 1 ? m.deleteVersionTitle : m.deleteTitle}
+          description={total > 1 ? m.deleteVersionBody : m.deleteBody}
           confirmLabel={m.delete}
           cancelLabel={t.confirm.cancel}
-          fields={
-            versions > 1 && item.entryId
-              ? { intent: "deleteEntry", id: item.entryId }
-              : { intent: "delete", id: item.id }
-          }
+          fields={{ intent: "delete", id: v.id, entry: item.entryId ?? item.id }}
         />
+        {total > 1 && (
+          <ConfirmDialog
+            triggerLabel={m.deleteAll}
+            triggerIcon={<Trash2 className="size-4" aria-hidden />}
+            triggerVariant="ghost"
+            triggerClassName="text-red-600 hover:bg-red-50 hover:text-red-700"
+            title={m.deleteTitle}
+            description={fmt(m.deleteEntryBody, { n: total })}
+            confirmLabel={m.delete}
+            cancelLabel={t.confirm.cancel}
+            fields={{ intent: "deleteEntry", id: item.entryId ?? item.id }}
+          />
+        )}
       </div>
     </section>
   );

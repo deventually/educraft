@@ -23,7 +23,11 @@ import { useT } from "~/lib/i18n/useT";
 import { todayIn } from "~/lib/calendar/weeks";
 import { groupVersions, workKindOf } from "~/lib/work/library";
 import { getTimeZone } from "~/server/repositories/settings.server";
-import { listWorkTitles, setWorkTitle } from "~/server/repositories/workTitles.server";
+import {
+  forgetTitleOfGoneWork,
+  listWorkTitles,
+  setWorkTitle,
+} from "~/server/repositories/workTitles.server";
 import { getMessages } from "~/lib/i18n";
 import { HelpLink } from "~/components/HelpLink";
 
@@ -33,14 +37,17 @@ export async function action({ request }: Route.ActionArgs) {
   const linked = await courseLinkIntent(request, user.id, fd);
   if (linked) return linked;
   if (fd.get("intent") === "delete") {
+    // One version (the newest too): the others stay; with the last one goes its title.
     await deleteGeneration(user.id, String(fd.get("id")));
+    const entry = fd.get("entry");
+    if (entry) await forgetTitleOfGoneWork(user.id, String(entry));
     return { ok: true, intent: "delete" };
   }
   if (fd.get("intent") === "deleteEntry") {
     // A piece of work with all its versions; only the caller's own (in the repository).
-    // The title first: it can only be changed while the work is still there.
-    await setWorkTitle(user.id, String(fd.get("id") ?? ""), "");
-    await deleteGenerationEntry(user.id, String(fd.get("id") ?? ""));
+    const entry = String(fd.get("id") ?? "");
+    await deleteGenerationEntry(user.id, entry);
+    await forgetTitleOfGoneWork(user.id, entry);
     return { ok: true, intent: "delete" };
   }
   if (fd.get("intent") === "rename") {
@@ -88,7 +95,15 @@ export async function loader({ request }: Route.LoaderArgs) {
       const tool = getToolBySlug(g.toolSlug);
       return {
         entryId,
-        earlier: earlier.map((v) => ({ id: v.id, createdAt: v.createdAt })),
+        earlier: earlier.map((v) => ({
+          id: v.id,
+          stageId: v.stageId,
+          model: v.model,
+          outputLanguage: v.outputLanguage,
+          outputMarkdown: v.outputMarkdown,
+          createdAt: v.createdAt,
+          courseLinks: links.byGeneration[v.id] ?? [],
+        })),
         id: g.id,
         toolSlug: g.toolSlug,
         toolName: tool?.name ?? g.toolSlug,

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useEntryMemory } from "~/lib/hooks/useEntryMemory";
+import { useContinuedEntry, useEntryMemory } from "~/lib/hooks/useEntryMemory";
 import { ChatMemorySchema } from "~/lib/tool/memory";
 import type { Tool } from "~/lib/registry/types";
 import { useSandbox, type SandboxCourse } from "~/lib/hooks/useSandbox";
@@ -120,6 +120,7 @@ export function ChatView({
   const setupFields = privacyFields(tool.inputs, sandboxValues, locale);
   const [codes, setCodes] = useState<CodeTable>({});
 
+  const continued = useContinuedEntry();
   const chatBody = {
     slug: tool.slug,
     stageId: tool.stages[0]?.id,
@@ -132,6 +133,8 @@ export function ChatView({
     thinking: selectedModelSupportsThinking ? thinking : undefined,
     courseId: courseId || undefined,
     itemId: (courseId && itemId) || undefined,
+    // Going on from "Mijn werk": this conversation is the next version of that chat.
+    entryId: continued,
     ...streamExtras,
   };
 

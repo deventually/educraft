@@ -14,9 +14,9 @@ Het nieuwste staat bovenaan, in groepen: **Vandaag**, **Deze week**, **Vorige we
 
 Kies **Ga verder in de tool** bij een resultaat. De tool opent met je formulier en je resultaat zoals ze waren, en bij een gesprek met het hele gesprek, zodat je verder kunt waar je was. Namen die geanonimiseerd zijn, staan daar als code.
 
-Maak je daarna een nieuw resultaat, dan wordt dat een nieuwe **versie** van hetzelfde werk; er komt geen apart werk bij. In de lijst zie je hoeveel versies er zijn, en bovenaan het voorbeeld staat de nieuwste. Een gesprek dat je voortzet, blijft één gesprek dat langer wordt. Open je de tool zelf opnieuw, voor een ander onderwerp, dan krijg je wel nieuw werk.
+Maak je daarna een nieuw resultaat, of zet je een gesprek voort, dan wordt dat een nieuwe **versie** van hetzelfde werk; er komt geen apart werk bij, en de vorige versie blijft zoals hij was. Het werk springt dan bovenaan de lijst. Open je de tool zelf opnieuw, voor een ander onderwerp, dan krijg je wel nieuw werk.
 
-Onder het resultaat staan dichtgeklapt de **Eerdere versies**. Bij elke versie kun je verder gaan vanaf die versie, of alleen die versie verwijderen.
+Heeft werk meer versies, dan staat onder de regel in de lijst bijvoorbeeld **3 versies**. Kies dat om de versies uit te klappen, en kies een versie om die in het voorbeeld te zien. Daar ga je verder vanaf die versie, of verwijder je alleen die versie met **Verwijder deze versie**. Dat kan ook bij de nieuwste: de oudere versies blijven staan.
 
 ## Exporteren naar Word of PDF
 
@@ -32,7 +32,7 @@ Je kunt werk koppelen aan een cursus: aan de hele cursus, of aan één les of to
 
 ## Verwijderen
 
-Met **Verwijderen** gooi je een resultaat definitief weg, met al zijn versies. De koppeling met een cursus verdwijnt dan ook. Wil je één versie kwijt, verwijder die dan bij **Eerdere versies**.
+Met **Verwijderen** gooi je een resultaat definitief weg. Heeft het versies, dan kies je tussen **Verwijder deze versie** en **Verwijder alle versies**. De koppeling met een cursus verdwijnt met de versie die je verwijdert.
 
 ## Wat niemand anders ziet
 
