@@ -36,7 +36,7 @@ Onder het formulier staat bij elke tool **Dit gaat naar de AI**: de tekst zoals 
 
 Een volledige naam gaat er altijd uit. Een los deel van een naam alleen als het met een hoofdletter staat, en als het ook een gewoon woord is (zoals Roos of Bas) alleen midden in een zin. Namen van onderzoekers en modellen, zoals Bloom, Vygotsky of Hattie, blijven staan.
 
-Studentnamen en wat je onder *Namen die eruit moeten* invult, blijven in je browser: de server ziet alleen codes, en in het resultaat staan de namen weer goed. In *Eerder gemaakt* staat dan de versie met codes. Bij studentwerk gaat er zelfs niets anders dan de versie met codes uit je browser. De namen van jou en je collega's worden op de server vervangen en daar ook weer teruggezet, dus die staan gewoon in *Eerder gemaakt*. Let op: figuren en foto's worden niet geanonimiseerd, en een spelfout in een naam kan erdoor glippen. Kijk de tekst dus na.
+Studentnamen en wat je onder *Namen die eruit moeten* invult, blijven in je browser: de server ziet alleen codes, en in het resultaat staan de namen weer goed. In *Mijn werk* staat dan de versie met codes. Bij studentwerk gaat er zelfs niets anders dan de versie met codes uit je browser. De namen van jou en je collega's worden op de server vervangen en daar ook weer teruggezet, dus die staan gewoon in *Mijn werk*. Let op: figuren en foto's worden niet geanonimiseerd, en een spelfout in een naam kan erdoor glippen. Kijk de tekst dus na.
 
 Waar je niet typt, zoals bij **Bewijs in één keer**, het reviewteam, het importeren uit documenten en het verwerken van een cursusevaluatie, zie je vóór het versturen **Kijk na wat er naar de AI gaat**: een lijst per woord, met hoe vaak het voorkomt en waar (bijvoorbeeld *Jan de Vries (12×)* → `[COLLEGA-1]`), ook in bestands- en mapnamen. Per woord kies je **Niet vervangen** of **Ook vervangen**, en onder *Nog een woord vervangen* voeg je een woord toe dat de lijst miste. Pas na **Versturen** gaat er iets weg. Namen in je cursus zelf vervangt de server; die komen in het resultaat weer goed terug.
 
@@ -51,4 +51,4 @@ Alles wat naar de AI gaat, komt ook langs een controle **op de server**. Vindt d
 
 - Onder **Verder met dit resultaat** staat een logische **volgende stap**, en kun je het resultaat bij een cursus bewaren.
 - Met **Was dit nuttig?** laat je weten wat je ervan vond. Dat helpt de beheerder om de tools te verbeteren.
-- Alles wat je maakt, staat daarna in [Eerder gemaakt](/help/saved-work).
+- Alles wat je maakt, staat daarna in [Mijn werk](/help/saved-work).

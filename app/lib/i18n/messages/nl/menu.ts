@@ -41,7 +41,6 @@ export const menu = {
   tools: {
     all: "Alle tools",
     assessmentModels: "Beoordelingsmodellen",
-    projects: "Eerder gemaakt",
     utilities: "Hulpmiddelen",
   },
 };

@@ -1,10 +1,14 @@
-# Eerder gemaakt: terugvinden en exporteren
+# Mijn werk: terugvinden en exporteren
 
-Alles wat je met de tools maakt, wordt vanzelf bewaard onder **Eerder gemaakt**. Je vindt het in het menu **Tools**, op **Start** en onderaan elke pagina.
+Alles wat je met de tools maakt, wordt vanzelf bewaard onder **Mijn werk**. Je vindt het in het hoofdmenu onder **Mijn werk**, op **Start** en onderaan elke pagina.
 
 ## Terugvinden
 
-Het nieuwste staat bovenaan. Elk resultaat heeft als titel een stukje van wat je zelf invulde, zoals je vak of leerdoel, met daaronder de naam van de tool en de datum. Zo hou je drie resultaten van dezelfde tool uit elkaar. Vulde je niets in, dan staat er de eerste kop van het resultaat, of de naam van de tool. Open een resultaat om het terug te lezen of te kopiëren.
+Het nieuwste staat bovenaan, in groepen: **Vandaag**, **Deze week**, **Vorige week** en **Eerder**. Elk resultaat heeft als titel een stukje van wat je zelf invulde, zoals je vak of leerdoel, met daaronder de naam van de tool en de cursus waaraan het gekoppeld is. Zo hou je drie resultaten van dezelfde tool uit elkaar. Vulde je niets in, dan staat er de eerste kop van het resultaat, of de naam van de tool.
+
+- **Zoeken:** typ een woord uit de titel, de naam van de tool of de naam van een cursus.
+- **Toon:** kies wat je wilt zien: alles, lessen en opdrachten, toetsen en rubrics, beoordelingen of gesprekken.
+- **Voorbeeld:** kies een resultaat in de lijst. Ernaast (op een telefoon eronder) lees je het terug, kopieer je het en staat alles wat je ermee kunt doen.
 
 ## Exporteren naar Word of PDF
 

@@ -71,7 +71,7 @@ export function adminMenu(t: Messages, { isOwner }: { isOwner: boolean }): MenuG
   ];
 }
 
-/** Start · Onderwijs · BDB/BKE · Tools, with Beheer first for an admin. */
+/** Start · Onderwijs · BDB/BKE · Tools · Mijn werk, with Beheer first for an admin. */
 export function mainMenu(t: Messages, v: Viewer): MenuEntry[] {
   const e = t.menu.education;
   const tools = t.menu.tools;
@@ -124,10 +124,15 @@ export function mainMenu(t: Messages, v: Viewer): MenuEntry[] {
             { to: "/tools", label: tools.all },
             { to: "/utilities", label: tools.utilities },
             { to: "/assessment-models", label: tools.assessmentModels },
-            { to: "/projects", label: tools.projects },
           ],
         },
       ],
+    },
+    {
+      kind: "link",
+      id: "work",
+      label: t.nav.projects,
+      link: { to: "/projects", label: t.nav.projects },
     },
   ];
   return entries.filter((entry): entry is MenuEntry => entry !== false);
