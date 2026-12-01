@@ -1,5 +1,7 @@
-- **BDB/BKE: de rode draad (stap 7), eerst meten:** een nieuwe prompt `portfolio-coherence@v1`
-  leest alle hoofdstukken achter elkaar en zoekt wat elkaar tegenspreekt en wat het ene hoofdstuk
-  belooft en het andere niet laat zien. Elk citaat wordt in code gecontroleerd. Nog geen knop voor
-  docenten: eerst de meting (`npm run eval:coherence`, tien vaste gevallen), dan pas de plek in
-  Inleveren.
+- **BDB/BKE: de rode draad (stap 7):** op het tabblad *Inleveren* staat nu *Zoek
+  tegenstrijdigheden*. LimeOnIt leest alle hoofdstukken naast elkaar en laat zien waar ze elkaar
+  tegenspreken, of waar het ene hoofdstuk iets belooft dat de rest niet waarmaakt. Elk punt staat
+  er met de letterlijke zinnen uit de hoofdstukken en een link naar elk hoofdstuk; een citaat dat
+  niet letterlijk in de tekst staat, laat de code weg. Alleen advies: er wordt niets bewaard of
+  veranderd. De prompt (`portfolio-coherence@v2`) haalde in de meting 36 van 36 runs, zonder vals
+  alarm. Werkt zodra minstens twee hoofdstukken tekst hebben.

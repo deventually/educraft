@@ -9,6 +9,7 @@ import { DossierFinish } from "~/components/portfolio/DossierFinish";
 import { DossierMore } from "~/components/portfolio/DossierMore";
 import { DossierPlaces, OutcomeRows, TodayCard } from "~/components/portfolio/DossierToday";
 import { dossierGrillView } from "~/lib/portfolio/dossierGrill";
+import { coherenceReady } from "~/lib/portfolio/coherence";
 import { readinessCheck, readinessSummary } from "~/lib/portfolio/readiness";
 import { openSpots } from "~/lib/portfolio/openSpots";
 import { dossierPart } from "~/lib/portfolio/dossierPart";
@@ -55,6 +56,8 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     dossierReview: dossierReviewOverview(d),
     canReviewAll:
       d.framework.confirmedAt !== undefined && d.chapters.some((ch) => ch.text.trim() !== ""),
+    // De rode draad (step 7) needs at least two chapters with text.
+    coherenceReady: coherenceReady(d),
     openSpots: openSpots(d).length,
     // Each outcome handed in on its own: its open spots decide final or draft.
     partOpenSpots: Object.fromEntries(
@@ -187,6 +190,7 @@ export default function PortfolioOverview({ loaderData }: Route.ComponentProps) 
           practise={d.practise}
           dossierReview={d.dossierReview}
           canReviewAll={d.canReviewAll}
+          coherenceReady={d.coherenceReady}
           chapters={d.chapters}
           references={d.references}
         />

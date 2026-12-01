@@ -25,5 +25,7 @@ export const portfolio: RouteArea = {
     route("portfolio/:id/export", "routes/portfolio.$id.export.tsx"),
     // PDF: the dossier as a print page, outside the app shell (like P30.2).
     route("portfolio/:id/print", "routes/portfolio.$id.print.tsx"),
+    // De rode draad: the chapters read side by side, called from Inleveren (BDB/BKE step 7).
+    route("portfolio/:id/coherence", "routes/portfolio.$id.coherence.tsx"),
   ],
 };
