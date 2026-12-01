@@ -4,6 +4,7 @@ import { fireEvent, render, screen, within } from "@testing-library/react";
 import { axe } from "vitest-axe";
 import { createRoutesStub } from "react-router";
 import ToolPage from "~/routes/tool";
+import { toolHelpFor } from "~/lib/help/toolHelp";
 import { getToolBySlug, type Tool } from "~/lib/registry";
 import { loc } from "~/lib/i18n/localized";
 
@@ -14,7 +15,7 @@ function renderTool(tool: Tool) {
     verbatim: tool.stages.map((s) => ({ name: s.name, text: "" })),
     localModels: [],
     catalogModels: [],
-    helpOverlay: null,
+    help: toolHelpFor(tool, "nl"),
   };
   const props = { loaderData } as unknown as ComponentProps<typeof ToolPage>;
   const Stub = createRoutesStub([{ path: "/", Component: () => <ToolPage {...props} /> }]);
@@ -42,7 +43,8 @@ describe("Tool page", () => {
   it("shows the tool's own adaptation text instead of the generic notice (mentorai)", () => {
     const tool = getToolBySlug("mentorai")!;
     renderTool(tool);
-    fireEvent.click(screen.getByRole("button", { name: /herkomst|bron|achtergrond|over/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Hoe werkt dit?" }));
+    fireEvent.click(screen.getByRole("button", { name: "Onderbouwing" }));
     expect(screen.getByText(/In het boek oefent de lerende één vaste taak/)).toBeInTheDocument();
     expect(screen.queryByText(/interview → één keer genereren/)).toBeNull();
   });
@@ -64,7 +66,8 @@ describe("Tool page", () => {
       },
     };
     const { container } = renderTool(tool);
-    fireEvent.click(screen.getByRole("button", { name: /herkomst|bron|achtergrond|over/i }));
+    fireEvent.click(screen.getByRole("button", { name: "Hoe werkt dit?" }));
+    fireEvent.click(screen.getByRole("button", { name: "Onderbouwing" }));
     expect(screen.getByText(/Aangescherpt na meting \(2026-11-05\)/)).toBeInTheDocument();
     expect(screen.getByText(/geeft onder druk het antwoord niet meer weg/)).toBeInTheDocument();
     const results = await axe(container, { rules: { "color-contrast": { enabled: false } } });

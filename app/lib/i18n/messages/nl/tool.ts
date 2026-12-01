@@ -55,7 +55,6 @@ export const tool = {
   noProfileHint: "Nog geen onderwijscontext. Daarmee past het resultaat beter bij je les.",
   optionalStage: "Optioneel",
   outputLanguage: "Taal van uitvoer",
-  provenance: "Onderbouwing & bron",
   reasoning: "Redeneren vóór antwoord",
   reasoningHint: "Uit = veel sneller. Aan = grondiger, maar trager.",
   regenerate: "Opnieuw",

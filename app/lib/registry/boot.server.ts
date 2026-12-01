@@ -18,6 +18,7 @@ import type { Tool } from "./types";
 import { log } from "~/server/log.server";
 import { FEATURES, validateFeatures } from "~/lib/features";
 import { FINDING_TOOLS, validateFindingTools } from "./courseActions";
+import { toolHelpIssues } from "~/lib/help/toolHelp";
 
 export interface RegistryValidationResult {
   /** Tools that passed validation (all of them in a healthy build). */
@@ -63,10 +64,12 @@ export function ensureRegistryValidated(): RegistryValidationResult {
     const throwOnInvalid = process.env.NODE_ENV !== "production";
     cached = validateRegistry([...ALL_TOOLS, ...WORKPLACE_TOOLS], { throwOnInvalid });
     // The feature register (P28.3) is data too: the same dev-fails-fast rule.
-    // So is "Los op met…" (P27.4): every finding points to a known tool.
+    // So is "Los op met…" (P27.4): every finding points to a known tool. And the help panel
+    // (stuk 3): every tool has its help, and a step names only fields the tool has.
     const featureIssues = [
       ...validateFeatures(FEATURES),
       ...validateFindingTools(FINDING_TOOLS, ALL_TOOLS),
+      ...toolHelpIssues(ALL_TOOLS),
     ];
     if (featureIssues.length > 0) {
       if (throwOnInvalid) throw new Error(`Invalid feature register:\n${featureIssues.join("\n")}`);

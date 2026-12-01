@@ -6,9 +6,25 @@ Cognitive Architect herontwerpt een bestaande opdracht tot een **AI-ondersteunde
 
 Dit is een **meertraps-tool**. Elke fase bouwt voort op de vorige: de uitvoer van fase 1 voedt fase 2, enzovoort. Je doorloopt de stappen één voor één.
 
-1. Werk fase 1 (de analyse) zorgvuldig af — alles daarna bouwt hierop voort.
-2. Genereer de volgende fase pas als de vorige klopt; je kunt een fase opnieuw genereren.
-3. Lees het eindresultaat als geheel terug: laat de studentprompt studenten echt ophalen en uitleggen, en controleert de beoordelingsprompt dat?
+1. **Beschrijf niveau, vak en leerdoel.** Waar gaat de activiteit over, en wat moeten studenten erna kunnen? <!-- fields: gradeSubject, learningObjective -->
+2. **Kies de instructiefase en geef je bronmateriaal.** Het bronmateriaal is de kennis waarop de studentprompt zich baseert. <!-- fields: instructionalPhase, sourceMaterials -->
+3. **Beschrijf je huidige activiteit, als je die hebt.** Een gewenste aanpak mag erbij; allebei optioneel. <!-- fields: legacyActivity, preferredApproach -->
+4. **Werk fase 1 (de analyse) zorgvuldig af.** Alles daarna bouwt hierop voort.
+5. **Genereer de volgende fase pas als de vorige klopt.** Je kunt een fase opnieuw genereren.
+6. **Lees het eindresultaat als geheel terug.** Laat de studentprompt studenten echt ophalen en uitleggen, en controleert de beoordelingsprompt dat?
+
+## Wat de tool wél en niet doet
+
+### Wel
+
+- Analyseert je activiteit langs zes leerprincipes en kiest de principes die het meest ontbreken.
+- Schrijft een studentprompt in het Nederlands die studenten direct kunnen gebruiken, met notities voor jou.
+- Controleert die prompt en maakt, als je wilt, een prompt die de gesprekken van studenten beoordeelt.
+
+### Niet
+
+- Leerdoelen, scores of bronnen verzinnen: het werkt met jouw invoer en je bronmateriaal.
+- Een bindend oordeel geven: de kwaliteitscheck is advies, jij beslist.
 
 ## Tips
 

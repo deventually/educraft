@@ -6,9 +6,22 @@ Bloom by Design helpt je **onderwijstechnologie kiezen op basis van leerresultat
 
 Het is een **gesprek**. Je begint met je leerresultaat; de tool stelt vervolgvragen en stemt activiteiten, toetsing en technologie op elkaar af.
 
-1. **Leerresultaat** — formuleer wat studenten moeten kunnen, het liefst meetbaar (bijv. "case studies analyseren").
-2. **Hoe meet je succes?** — benoem het cognitieve niveau (Bloom), bijv. Analyse (L4).
-3. **Onderwijscontext** — vakgebied, groepsgrootte, vorm (online/hybride).
+1. **Leerresultaat** — formuleer wat studenten moeten kunnen, het liefst meetbaar (bijv. "case studies analyseren"). <!-- fields: learningOutcome -->
+2. **Hoe meet je succes?** — benoem het cognitieve niveau (Bloom), bijv. Analyse (L4). <!-- fields: assessmentGoals -->
+3. **Onderwijscontext** — vakgebied, groepsgrootte, vorm (online/hybride). <!-- fields: context -->
+4. **Start het gesprek** — beantwoord de vervolgvragen en vraag door waar je wilt.
+
+## Wat de tool wél en niet doet
+
+### Wel
+
+- Redeneert van leerresultaat naar werkvorm, toetsing en technologie.
+- Legt uit waarom een aanbeveling past bij het Bloom-niveau.
+
+### Niet
+
+- Een tool aanprijzen omdat die nieuw of populair is: het adviseert, het verkoopt niet.
+- Iets aanraden buiten de tools die het kent.
 
 ## Tips
 

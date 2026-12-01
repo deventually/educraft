@@ -4,18 +4,25 @@ Use this tool when you want to prepare **one lesson**: you know what the student
 
 Want to build a whole lesson or course backward from learning outcomes and assessment? Use **Design a lesson or course** (Backward Design) instead.
 
-## How it works
+## How does it work?
 
-1. **Enter the learning goal**, with an observable verb (calculates, explains, writes). With "understands" or "knows", the tool proposes a sharper wording and builds the lesson on it.
-2. **Describe the content** and, if you know it, what the students already know.
-3. **Enter the lesson length, the group size and the delivery mode.** The activities adapt to them: in a lecture or an online lesson, all students answer at once.
-4. **Name fixed parts**, such as announcements or a break. They get their own place in the time plan.
+1. **Enter the learning goal**, with an observable verb (calculates, explains, writes). With "understands" or "knows", the tool proposes a sharper wording and builds the lesson on it. <!-- fields: learningGoal -->
+2. **Describe the content** and, if you know it, what the students already know. <!-- fields: content, priorKnowledge -->
+3. **Enter the lesson length, the group size and the delivery mode.** The activities adapt to them: in a lecture or an online lesson, all students answer at once. <!-- fields: duration, groupSize, deliveryMode -->
+4. **Name fixed parts**, such as announcements or a break. They get their own place in the time plan. <!-- fields: constraints -->
+5. **Generate.** You get the lesson plan with a time plan and the actual questions and problems per phase.
 
-## What the tool does and doesn't do
+## What the tool does and does not do
 
-- **Does:** a time plan that adds up to your lesson length, every phase linked to your learning goal, a decision point at the check for understanding (do about 80% get it right?), and questions to come back to the material next week and next month (Rosenshine, 2012).
-- **Does:** say honestly when the content does not fit the time, or when prior knowledge is missing.
-- **Doesn't:** replace your learning goal, invent sources or add material you did not name.
+### Does
+
+- A time plan that adds up to your lesson length, every phase linked to your learning goal, a decision point at the check for understanding (do about 80% get it right?), and questions to come back to the material next week and next month (Rosenshine, 2012).
+- Say honestly when the content does not fit the time, or when prior knowledge is missing.
+
+### Does not
+
+- Replace your learning goal.
+- Invent sources or add material you did not name.
 
 ## Tips
 

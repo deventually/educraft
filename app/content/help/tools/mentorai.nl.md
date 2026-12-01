@@ -4,7 +4,24 @@ MentorAI is je **persoonlijke leermeester**: in plaats van kant-en-klare antwoor
 
 ## Hoe werkt het?
 
-Het is een **gesprekstool** gebaseerd op cognitief leermeesterschap (modeling, coaching, scaffolding). Vul je vakgebied, niveau en leerdoel in; de mentor begeleidt je stap voor stap. Begin met een suggestie of typ zelf. Je kunt stoppen of een antwoord opnieuw genereren.
+Het is een **gesprekstool** gebaseerd op cognitief leermeesterschap (modeling, coaching, scaffolding).
+
+1. **Vul je vakgebied in.** <!-- fields: discipline -->
+2. **Vertel wat je achtergrond en niveau is.** <!-- fields: studentContext -->
+3. **Zeg wat je vandaag wilt leren**, zo concreet mogelijk. <!-- fields: learningGoal -->
+4. **Begin het gesprek.** Kies een suggestie of typ zelf. Je kunt stoppen of een antwoord opnieuw genereren.
+
+## Wat de tool wél en niet doet
+
+### Wel
+
+- Stelt vragen die je eigen denken op gang brengen, en doet iets voor als je vastloopt.
+- Bouwt voort op wat je zelf schrijft.
+
+### Niet
+
+- Je eigen opgave voor je oplossen.
+- Kant-en-klare antwoorden geven om over te nemen.
 
 ## Tips
 

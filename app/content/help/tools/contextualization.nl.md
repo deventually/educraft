@@ -4,7 +4,22 @@ Contextualization helpt je **de onderwijsfilosofie achter je cursus expliciet ma
 
 ## Hoe werkt het?
 
-Het is een **one-shot generator**. Je plakt je cursusopzet, leeruitkomsten en je eigen pedagogische benadering; de tool benoemt de impliciete filosofie, doet een alignment-check, beschrijft het studentenperspectief en geeft aanbevelingen om gaps te dichten.
+1. **Plak je cursusopzet of syllabus.** Werkvormen, toetsing en planning: daar leest de tool je filosofie uit. <!-- fields: courseOutline -->
+2. **Geef je beoogde leeruitkomsten**, één per regel. <!-- fields: learningObjectives -->
+3. **Beschrijf je pedagogische benadering, als je wilt.** Wat je doet én waarom. <!-- fields: pedagogicalApproach -->
+4. **Genereer.** De tool benoemt de impliciete filosofie, doet een alignment-check, beschrijft het studentenperspectief en geeft aanbevelingen om gaps te dichten.
+
+## Wat de tool wél en niet doet
+
+### Wel
+
+- Maakt zichtbaar welke onderwijsfilosofie uit je opzet blijkt.
+- Koppelt elke observatie en aanbeveling aan een concreet onderdeel van je cursus.
+
+### Niet
+
+- Een leertheorie of intentie toeschrijven die niet uit je opzet blijkt; twijfelt het, dan noemt het de aanname.
+- Algemene onderwijstips geven die op elke cursus passen.
 
 ## Tips
 

@@ -5,14 +5,21 @@ Use this tool **after a test**, when you want to know which questions worked wel
 ## How does it work?
 
 1. **Open the utility** "Analyse test results per question" and paste the scores: one row per candidate, one column per question. The utility removes names and student numbers; the score list stays in your browser.
-2. **Click "Explain this".** This tool opens with the numbers per question filled in.
-3. **Add, if you like,** what kind of test it was (for multiple choice: how many options), and paste the questions that stand out, with the key.
+2. **Click "Explain this".** This tool opens with the numbers per question filled in. <!-- fields: analysis -->
+3. **Add, if you like,** what kind of test it was (for multiple choice: how many options), and paste the questions that stand out, with the key. <!-- fields: testInfo, questions -->
 4. **Read the explanation:** which questions to look at first, why, and what you can do.
 
-## What the tool does and doesn't do
+## What the tool does and does not do
 
-- **Does:** explain what the numbers say together, with thresholds as rules of thumb. With a negative Rit or Rir it points to the answer key first, and with few candidates it warns that the numbers vary.
-- **Doesn't:** compute numbers, drop a question or change the results. You decide that, with the examination board where needed.
+### Does
+
+- Explain what the numbers say together, with thresholds as rules of thumb.
+- With a negative Rit or Rir point to the answer key first, and with few candidates warn that the numbers vary.
+
+### Does not
+
+- Compute numbers.
+- Drop a question or change the results. You decide that, with the examination board where needed.
 
 ## Tips
 

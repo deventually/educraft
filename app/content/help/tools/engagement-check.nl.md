@@ -4,16 +4,23 @@ Gebruik deze leercheck als je wilt weten **hoeveel actief denkwerk** een opdrach
 
 ## Hoe werkt het?
 
-Upload je opdracht of lesopzet als Word of PDF, of plak de tekst. Vul eventueel het leerdoel in. Je krijgt voor zes leerprincipes een niveau van *Afwezig* (0) tot *Hoog* (3), elk met een reden uit je tekst:
+1. **Upload je opdracht of lesopzet** als Word of PDF, of plak de tekst. <!-- fields: activity -->
+2. **Vul het leerdoel in**, als je wilt. <!-- fields: learningObjective -->
+3. **Genereer.** Je krijgt voor zes leerprincipes een niveau van *Afwezig* (0) tot *Hoog* (3), elk met een reden uit je tekst. De **score van 18** rekent LimeOnIt zelf uit, niet de AI. Daaronder staan twee à drie verbeteringen voor precies deze opdracht.
 
-1. ophalen uit het geheugen;
-2. gespreid oefenen;
-3. afwisselen;
-4. woord en beeld;
-5. concrete voorbeelden;
-6. uitleggen en verbinden.
+De zes principes: ophalen uit het geheugen, gespreid oefenen, afwisselen, woord en beeld, concrete voorbeelden, en uitleggen en verbinden.
 
-De **score van 18** rekent LimeOnIt zelf uit, niet de AI. Daaronder staan twee à drie verbeteringen voor precies deze opdracht.
+## Wat de tool wél en niet doet
+
+### Wel
+
+- Geeft elk niveau een reden die naar iets in je tekst verwijst: een stap, een vraag of een product.
+- Stelt verbeteringen voor die bij precies deze opdracht passen.
+
+### Niet
+
+- Meetellen wat niet in de tekst staat: een principe dat er niet in voorkomt, is *Afwezig*.
+- Iets zeggen over jou of je studenten: een lage score gaat over de opzet van de activiteit.
 
 ## Tips
 

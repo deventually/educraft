@@ -36,5 +36,5 @@ Niet alles staat voor iedereen aan. Zie je iets niet, dan heeft je beheerder het
 
 - **Een concrete context geeft een bruikbaarder resultaat.** Noem de beroepspraktijk en het kader van je vak.
 - **Het resultaat is een startpunt.** Lees het na en pas het aan voordat je het met studenten gebruikt.
-- **Kijk onder de motorkap.** Op elke toolpagina laat *Onderbouwing & bron* zien waar de methode vandaan komt, en *Bekijk originele prompt* de tekst uit het boek.
+- **Kijk onder de motorkap.** Op elke toolpagina laat *Hoe werkt dit?* onder *Onderbouwing* zien waar de methode vandaan komt, en *Bekijk de oorspronkelijke prompt* de tekst uit het boek.
 - **Hulp bij een scherm.** Staat er *Hoe werkt dit?* onder de titel, dan kom je daarmee op de uitleg van dat scherm.

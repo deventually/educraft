@@ -5,14 +5,21 @@ Gebruik deze tool **na een toets**, als je wilt weten welke vragen goed werkten 
 ## Hoe werkt het?
 
 1. **Open het hulpmiddel** "Toetsuitslag per vraag analyseren" en plak de scores: één rij per kandidaat, één kolom per vraag. Namen en studentnummers haalt het hulpmiddel eruit; de scorelijst blijft in je browser.
-2. **Klik op "Laat uitleggen".** Deze tool opent met de getallen per vraag ingevuld.
-3. **Vul eventueel aan** wat voor toets het was (bij meerkeuze: hoeveel opties), en plak de vragen die opvallen met de sleutel.
+2. **Klik op "Laat uitleggen".** Deze tool opent met de getallen per vraag ingevuld. <!-- fields: analysis -->
+3. **Vul eventueel aan** wat voor toets het was (bij meerkeuze: hoeveel opties), en plak de vragen die opvallen met de sleutel. <!-- fields: testInfo, questions -->
 4. **Lees de uitleg:** welke vragen je eerst bekijkt, waarom, en wat je kunt doen.
 
 ## Wat de tool wél en niet doet
 
-- **Wel:** uitleggen wat de getallen samen zeggen, met grenswaarden als vuistregel. Bij een negatieve Rit of Rir eerst wijzen op de antwoordsleutel, en bij weinig kandidaten waarschuwen dat de getallen schommelen.
-- **Niet:** getallen uitrekenen, een vraag schrappen of de uitslag aanpassen. Dat besluit jij, zo nodig met de examencommissie.
+### Wel
+
+- Uitleggen wat de getallen samen zeggen, met grenswaarden als vuistregel.
+- Bij een negatieve Rit of Rir eerst wijzen op de antwoordsleutel, en bij weinig kandidaten waarschuwen dat de getallen schommelen.
+
+### Niet
+
+- Getallen uitrekenen.
+- Een vraag schrappen of de uitslag aanpassen. Dat besluit jij, zo nodig met de examencommissie.
 
 ## Tips
 

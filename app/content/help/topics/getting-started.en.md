@@ -36,5 +36,5 @@ Not everything is on for everyone. If you don't see something, your administrato
 
 - **A concrete context gives a more useful result.** Mention the professional practice and the framework of your subject.
 - **The result is a starting point.** Read it and adapt it before you use it with students.
-- **Look under the hood.** On every tool page, *Rationale & source* shows where the method comes from, and *View original prompt* shows the book's text.
+- **Look under the hood.** On every tool page, *How does this work?* shows under *Rationale* where the method comes from, and *View the original prompt* shows the book's text.
 - **Help for a screen.** If a screen shows *How does this work?* under its title, it takes you to the help for that screen.

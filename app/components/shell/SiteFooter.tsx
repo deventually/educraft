@@ -14,7 +14,7 @@ export function SiteFooter({
 }) {
   // A real website footer: brand + site map columns. The CC BY credit for The
   // Pedagogical Promptbook lives on the About page (linked below) and in each
-  // book-based tool's "Rationale & source" panel.
+  // book-based tool's "How does this work?" panel (Rationale tab).
   const columns = [
     {
       heading: t.footer.product,

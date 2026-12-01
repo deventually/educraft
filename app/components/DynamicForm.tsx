@@ -13,6 +13,7 @@ import { DocumentInputControl } from "./form/DocumentInputControl";
 import { ImageInputControl, asImages } from "./form/ImageInputControl";
 import { KnownFields, MoreFields } from "./form/FormSections";
 import { arrangeFields, holdsAnswer } from "~/lib/forms/arrange";
+import { LIT_FIELD, useHelpField } from "./tool/ToolHelp";
 
 // Form value shape and defaults live in a framework-free module so they can be
 // imported in node tests without pulling in React. Re-exported here for the
@@ -121,27 +122,40 @@ function FieldControl({
 }) {
   const locale = useLocale();
   const id = `f-${field.name}`;
+  const label = loc(field.label, locale);
+  // The help panel (stuk 3): a step lights this field up; "?" opens the step about it.
+  const { lit, ask } = useHelpField(field.name, label);
+  const labelled = field.kind !== "boolean" && field.kind !== "image";
   return (
-    <div>
-      {field.kind === "textarea" ? (
-        // A textarea can be dictated: the microphone sits at the end of its label row.
-        <div className="mb-1.5 flex items-end justify-between gap-2">
-          <Label htmlFor={id} required={field.required}>
-            {loc(field.label, locale)}
-          </Label>
-          <DictateButton
-            lang={locale}
-            field={loc(field.label, locale)}
-            onText={(text) => onChange(appendDictation(String(value ?? ""), text))}
-          />
+    <div
+      data-help-field={field.name}
+      data-help-lit={lit || undefined}
+      className={cn(lit && LIT_FIELD)}
+    >
+      {/* The label row: a textarea can be dictated, and any field the help names gets a "?". */}
+      {(labelled || ask) && (
+        <div
+          className={cn(
+            "mb-1.5 flex items-end gap-2",
+            labelled ? "justify-between" : "justify-end",
+          )}
+        >
+          {labelled && (
+            <Label htmlFor={id} required={field.required}>
+              {label}
+            </Label>
+          )}
+          <span className="flex items-center gap-1.5">
+            {field.kind === "textarea" && (
+              <DictateButton
+                lang={locale}
+                field={label}
+                onText={(text) => onChange(appendDictation(String(value ?? ""), text))}
+              />
+            )}
+            {ask}
+          </span>
         </div>
-      ) : (
-        field.kind !== "boolean" &&
-        field.kind !== "image" && (
-          <Label htmlFor={id} required={field.required} className="mb-1.5">
-            {loc(field.label, locale)}
-          </Label>
-        )
       )}
       {renderControl(field, id, value, onChange, locale, onFiles, sourceFiles)}
       {field.help && <HelpText>{loc(field.help, locale)}</HelpText>}

@@ -4,15 +4,21 @@ Use this tool **after marking a pile of work**, when you keep seeing the same mi
 
 ## How does it work?
 
-1. **Open the tool from your rubric.** On the rubric page, under *How the group did*, the button *Make group feedback* fills in the counts of the chosen round. You can also paste the results of the test analysis.
-2. **Add example mistakes if you like**, briefly. **No names:** names are replaced in your browser before anything is sent.
-3. You get three to five points, each with how many pieces of work it concerned, what went wrong, a made-up example of good work and a ten-minute exercise. Below them is a short text to share with the group.
+1. **Open the tool from your rubric.** On the rubric page, under *How the group did*, the button *Make group feedback* fills in the counts of the chosen round. You can also paste the results of the test analysis. <!-- fields: groupSummary -->
+2. **Add example mistakes if you like**, briefly. **No names:** names are replaced in your browser before anything is sent. <!-- fields: examples -->
+3. **Add the assignment or test**, if you like. <!-- fields: assignment -->
+4. **Generate.** You get three to five points, each with how many pieces of work it concerned, what went wrong, a made-up example of good work and a ten-minute exercise. Below them is a short text to share with the group.
 
 ## What the tool does and does not do
 
-- **Does:** copy the counts from your rubric or test analysis literally. LimeOnIt counts, the AI does not. LimeOnIt removes a number that is not in your input.
-- **Does not:** use a student's work as an example. The example of good work is made up.
-- **Does not:** judge persons. The debrief is about the work of the group.
+### Does
+
+- Copy the counts from your rubric or test analysis literally. LimeOnIt counts, the AI does not. LimeOnIt removes a number that is not in your input.
+
+### Does not
+
+- Use a student's work as an example. The example of good work is made up.
+- Judge persons. The debrief is about the work of the group.
 
 ## Tips
 

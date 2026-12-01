@@ -1,6 +1,6 @@
 # Met een tool werken
 
-Elke tool zet één methode uit het boek om in een formulier of een gesprek. Bovenaan de toolpagina staat wat de tool doet. Onder **Hulp & voorbeelden** vind je de uitleg van die ene tool.
+Elke tool zet één methode uit het boek om in een formulier of een gesprek. Bovenaan de toolpagina staat wat de tool doet. Met **Hoe werkt dit?** open je naast het formulier de uitleg van die ene tool: de stappen (klik op een stap en het veld waar hij over gaat licht op), wat de tool wel en niet doet, en de onderbouwing. Bij een veld opent het vraagteken de stap die erover gaat.
 
 ## Een formulier invullen
 

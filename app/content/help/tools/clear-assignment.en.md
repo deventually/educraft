@@ -2,17 +2,26 @@
 
 Use this tool when you have an **assignment brief or student guide** that students find hard to follow: long sentences, hidden requirements, submission info in three places. You get a **draft** in plain language (reading level B1 by default), with what the student is going to do, why, the steps, the requirements and how to submit.
 
-## How it works
+## How does it work?
 
-1. **Upload or paste the whole assignment**, including the rubric and the submission info.
-2. **Choose the reading level.** B1 is simple, plain language. Choose B2 or C1 when the subject language itself is part of the learning.
-3. **Name what must stay word for word**, such as terms students must learn. They stay, with a short explanation at A2 and B1.
+1. **Upload or paste the whole assignment**, including the rubric and the submission info. <!-- fields: assignment -->
+2. **Choose the reading level.** B1 is simple, plain language. Choose B2 or C1 when the subject language itself is part of the learning. <!-- fields: readingLevel -->
+3. **Name what must stay word for word**, such as terms students must learn. They stay, with a short explanation at A2 and B1. <!-- fields: keepAsIs -->
+4. **Say who the assignment is for**, if you like. Optional. <!-- fields: audience -->
+5. **Generate.** You get the assignment in plain language, with a requirement check and the open points.
 
-## What the tool does and doesn't do
+## What the tool does and does not do
 
-- **Does:** the same requirements in other words. A requirement check shows, per requirement in your text, where it is in the new version.
-- **Does:** say what is missing ("You name no deadline") and which requirements contradict each other. That place then says *[to be filled in by the teacher: …]*.
-- **Doesn't:** invent a deadline, length or criterion, leave out a requirement or make it stricter, or choose between two requirements that clash.
+### Does
+
+- The same requirements in other words. A requirement check shows, per requirement in your text, where it is in the new version.
+- Say what is missing ("You name no deadline") and which requirements contradict each other. That place then says *[to be filled in by the teacher: …]*.
+
+### Does not
+
+- Invent a deadline, length or criterion.
+- Leave out a requirement or make it stricter.
+- Choose between two requirements that clash.
 
 ## Tips
 

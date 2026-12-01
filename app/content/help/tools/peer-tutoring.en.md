@@ -2,9 +2,25 @@
 
 Peer Tutoring helps you **critically evaluate research sources** with an equal peer alongside you. Use it for a literature review or paper when you want to learn whether a source is reliable, relevant, and peer-reviewed.
 
-## How it works
+## How does it work?
 
-It's a **chat tool**. Give your assignment, discipline, and level; your peer guides you step by step through source evaluation using frameworks like CRAAP, RADAR, and SIFT. Start with a suggestion or type your own question. You can stop or regenerate.
+It's a **chat tool**: your peer guides you step by step through source evaluation using frameworks like CRAAP, RADAR, and SIFT.
+
+1. **Describe your research assignment.** <!-- fields: assignment -->
+2. **Enter your discipline.** <!-- fields: discipline -->
+3. **Start the conversation.** Pick a suggestion or type your own question, preferably with a concrete source. You can stop or regenerate.
+
+## What the tool does and does not do
+
+### Does
+
+- Asks questions that sharpen your own critical thinking about a source.
+- Teaches you to use a framework, so you can do it yourself afterwards.
+
+### Does not
+
+- Hand you the verdict on a source: you practise it yourself.
+- Give medical, legal or other professional advice.
 
 ## Tips
 

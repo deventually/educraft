@@ -5,9 +5,9 @@ import { storageStateOf } from "./users";
 /** Opens a chat tool past its one-time setup card. */
 async function openChat(page: Page) {
   await page.goto("/tools/mentorai");
-  await page.getByLabel(/Vakgebied|Subject/).fill("Programmeren");
-  await page.getByLabel(/achtergrond|background/).fill("Eerstejaars");
-  await page.getByLabel(/vandaag leren|learn today/).fill("Recursie");
+  await page.getByRole("textbox", { name: /Vakgebied|Subject/ }).fill("Programmeren");
+  await page.getByRole("textbox", { name: /achtergrond|background/ }).fill("Eerstejaars");
+  await page.getByRole("textbox", { name: /vandaag leren|learn today/ }).fill("Recursie");
   await page.getByRole("button", { name: /Doorgaan|Continue/ }).click();
   return page.getByRole("textbox", { name: /Jouw bericht|Your message/ });
 }

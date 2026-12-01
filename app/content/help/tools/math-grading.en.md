@@ -2,9 +2,24 @@
 
 Math Grading helps you **mark handwritten math work with structured feedback**. Use it when you have many worked solutions to assess and want to weigh the reasoning, not just the final answer.
 
-## How it works
+## How does it work?
 
-It's a **one-shot generator with image input**. Upload a photo of the handwritten response (PNG or JPEG), give your learning objectives and your rubric; you get a total score, strengths, areas for improvement, detailed feedback, and next steps.
+1. **Upload a photo of the handwritten response** (PNG or JPEG). <!-- fields: handwrittenResponse -->
+2. **Give the learning outcomes or objectives.** <!-- fields: learningContext -->
+3. **Give your rubric or grading criteria**, preferably with points. <!-- fields: rubric -->
+4. **Generate.** You get a total score, strengths, areas for improvement, detailed feedback, and next steps.
+
+## What the tool does and does not do
+
+### Does
+
+- Assesses the reasoning and the steps, not just the final answer.
+- Says exactly which part of the photo is unreadable, and does not assess that part.
+
+### Does not
+
+- Make up steps, notation or scores that are not on the photo.
+- Give a final grade: it is a draft, you assess.
 
 ## Tips
 

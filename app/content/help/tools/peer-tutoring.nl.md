@@ -4,7 +4,23 @@ Peer Tutoring helpt je **onderzoeksbronnen kritisch evalueren** met een gelijkwa
 
 ## Hoe werkt het?
 
-Het is een **gesprekstool**. Geef je opdracht, vakgebied en niveau; je peer begeleidt je stap voor stap door bronevaluatie met frameworks als CRAAP, RADAR en SIFT. Begin met een suggestie of typ je eigen vraag. Je kunt stoppen of opnieuw genereren.
+Het is een **gesprekstool**: je peer begeleidt je stap voor stap door bronevaluatie met frameworks als CRAAP, RADAR en SIFT.
+
+1. **Beschrijf je onderzoeksopdracht.** <!-- fields: assignment -->
+2. **Vul je vakgebied in.** <!-- fields: discipline -->
+3. **Begin het gesprek.** Kies een suggestie of typ je eigen vraag, het liefst met een concrete bron. Je kunt stoppen of opnieuw genereren.
+
+## Wat de tool wél en niet doet
+
+### Wel
+
+- Stelt vragen die je eigen kritisch denken over een bron aanscherpen.
+- Leert je een framework gebruiken, zodat je het daarna zelf kunt.
+
+### Niet
+
+- Het oordeel over een bron voor je geven: je oefent het zelf.
+- Medisch, juridisch of ander professioneel advies geven.
 
 ## Tips
 

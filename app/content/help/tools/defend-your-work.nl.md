@@ -6,17 +6,22 @@ Studenten werken niet in LimeOnIt. Je gebruikt de tool zelf: om te oefenen, om t
 
 ## Hoe werkt het?
 
-1. **Kies het soort werk** en vul het vak of de opleiding en het leerdoel in. Heb je een cursus, dan kun je de leeruitkomsten overnemen.
-2. **Noem eventueel de keuzes** die de student moet kunnen verdedigen, en kies hoe lang het gesprek duurt. Met **Student plakt eerst de kerncijfers** vraagt de deskundige na de opening om een paar cijfers of bevindingen, zonder namen, en vraagt daar scherper op door. Nooit het verslag zelf.
+1. **Kies het soort werk** en vul het vak of de opleiding en het leerdoel in. Heb je een cursus, dan kun je de leeruitkomsten overnemen. <!-- fields: workType, subject, learningObjective -->
+2. **Noem eventueel de keuzes** die de student moet kunnen verdedigen, en kies hoe lang het gesprek duurt. Met **Student plakt eerst de kerncijfers** vraagt de deskundige na de opening om een paar cijfers of bevindingen, zonder namen, en vraagt daar scherper op door. Nooit het verslag zelf. <!-- fields: focusAreas, durationMinutes, askKeyFigures -->
 3. **Speel zelf de student** om te zien hoe de deskundige doorvraagt.
 4. **Kopieer voor je studenten:** de knop in *Jouw instellingen* kopieert de hele tekst, met jouw invoer erin. Je studenten plakken die in hun eigen AI-chat en voeren daar de verdediging.
 
 ## Wat de tool wél en niet doet
 
-- **Wel:** één vraag tegelijk, en doorvragen op vage antwoorden als "menselijke fout" of "het klopte".
-- **Wel:** een fout antwoord niet goedkeuren, maar een vraag stellen waardoor de student de fout zelf vindt. Loopt de student vast, dan helpt de deskundige in drie stappen.
-- **Niet:** de verdediging voor de student schrijven, of de verdediging overslaan als de student daarom vraagt.
-- **Niet:** een cijfer of "geslaagd". De afsluiting zegt of het werk klaar is, of welk begrip de student nog eens moet bekijken. Jij beoordeelt.
+### Wel
+
+- Eén vraag tegelijk, en doorvragen op vage antwoorden als "menselijke fout" of "het klopte".
+- Een fout antwoord niet goedkeuren, maar een vraag stellen waardoor de student de fout zelf vindt. Loopt de student vast, dan helpt de deskundige in drie stappen.
+
+### Niet
+
+- De verdediging voor de student schrijven, of de verdediging overslaan als de student daarom vraagt.
+- Een cijfer of "geslaagd". De afsluiting zegt of het werk klaar is, of welk begrip de student nog eens moet bekijken. Jij beoordeelt.
 
 ## Tips
 

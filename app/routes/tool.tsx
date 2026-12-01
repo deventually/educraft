@@ -26,12 +26,13 @@ import { DossierBar } from "~/components/portfolio/DossierBar";
 import { outcomeLabel } from "~/lib/portfolio/format";
 import { linkTargets } from "~/lib/courses/links";
 import { getToolBySlug } from "~/lib/registry";
-import { getToolHelpOverlay } from "~/lib/help/registry";
+import { toolHelpFor } from "~/lib/help/toolHelp";
 import { getLocale } from "~/lib/i18n/locale.server";
 import { cn } from "~/lib/utils";
 import { modeOf } from "~/lib/registry/modes";
 import { ToolHeader } from "~/components/tool/ToolHeader";
 import { ToolWorkspace } from "~/components/tool/ToolWorkspace";
+import { HelpFrame, ToolHelpProvider } from "~/components/tool/ToolHelp";
 import { useT, useLocale } from "~/lib/i18n/useT";
 import { listAssessmentModels } from "~/server/repositories/assessmentModels.server";
 import { type ModelChoice, STARTER_MODELS, modelsForTool } from "~/lib/assessment-models";
@@ -89,7 +90,8 @@ export async function loader({ params, request }: Route.LoaderArgs) {
   // (instance allow-list, or the teacher's own set). Passed
   // to the pickers so the module-scope catalog no longer wins.
   const catalogModels = await getSelectableModels(user);
-  const helpOverlay = getToolHelpOverlay(tool.id, getLocale(request));
+  // The help panel beside the form (stuk 3): steps, what it does and does not do.
+  const help = toolHelpFor(tool, getLocale(request));
   // Courses only for a tool that can take its learning outcomes (P20.4); the picker
   // needs just the outcome texts, not the whole plan.
   const usesCourses = tool.inputs.some((f) => f.prefillFromCourse);
@@ -165,7 +167,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     studentPrompt,
     localModels,
     catalogModels,
-    helpOverlay,
+    help,
     courses,
     initialCourseId,
     initialItemId,
@@ -286,7 +288,7 @@ export default function ToolPage({ loaderData }: Route.ComponentProps) {
     studentPrompt,
     localModels,
     catalogModels,
-    helpOverlay,
+    help,
     courses,
     initialCourseId,
     initialItemId,
@@ -311,44 +313,48 @@ export default function ToolPage({ loaderData }: Route.ComponentProps) {
   const mode = modeOf(tool);
 
   return (
-    <div className={cn(mode.fillsHeight && "flex min-h-0 flex-1 flex-col")}>
-      {forCriterion && <DossierBar {...forCriterion} />}
-      {forTrack && <TrackBar {...forTrack} />}
-      <ToolHeader tool={tool} verbatim={verbatim} helpOverlay={helpOverlay} locale={locale} t={t} />
-      {aiLimit && aiLimit.state !== "ok" && (
-        <div className="mb-4">
-          <LimitNotice limit={aiLimit} link />
-        </div>
-      )}
-
-      <section
-        id="tool-workspace"
-        className={cn(
-          "scroll-mt-24",
-          // On md+ a chat workspace fills the remaining height and pins its
-          // composer, but keeps a min-height floor so it never collapses when an
-          // expanded ToolHeader pushes it down — the page scrolls instead.
-          mode.fillsHeight && "flex min-h-0 flex-1 flex-col md:min-h-[30rem]",
+    <ToolHelpProvider tool={tool} help={help} verbatim={verbatim}>
+      <div className={cn(mode.fillsHeight && "flex min-h-0 flex-1 flex-col")}>
+        {forCriterion && <DossierBar {...forCriterion} />}
+        {forTrack && <TrackBar {...forTrack} />}
+        <ToolHeader tool={tool} locale={locale} t={t} />
+        {aiLimit && aiLimit.state !== "ok" && (
+          <div className="mb-4">
+            <LimitNotice limit={aiLimit} link />
+          </div>
         )}
-      >
-        <ToolWorkspace
-          key={entry}
-          memoryKey={`${entry}:${tool.slug}`}
-          kind={mode.kind}
-          tool={tool}
-          profiles={profiles}
-          defaultProfileId={defaultProfileId}
-          localModels={localModels}
-          catalogModels={catalogModels}
-          courses={courses}
-          initialCourseId={initialCourseId}
-          initialItemId={initialItemId}
-          resultContext={resultContext}
-          studentPrompt={studentPrompt ?? undefined}
-          assessmentModels={assessmentModels}
-          privacy={privacy}
-        />
-      </section>
-    </div>
+
+        <section
+          id="tool-workspace"
+          className={cn(
+            "scroll-mt-24",
+            // On md+ a chat workspace fills the remaining height and pins its
+            // composer, but keeps a min-height floor so it never collapses when an
+            // expanded ToolHeader pushes it down — the page scrolls instead.
+            mode.fillsHeight && "flex min-h-0 flex-1 flex-col md:min-h-[30rem]",
+          )}
+        >
+          <HelpFrame fill={mode.fillsHeight}>
+            <ToolWorkspace
+              key={entry}
+              memoryKey={`${entry}:${tool.slug}`}
+              kind={mode.kind}
+              tool={tool}
+              profiles={profiles}
+              defaultProfileId={defaultProfileId}
+              localModels={localModels}
+              catalogModels={catalogModels}
+              courses={courses}
+              initialCourseId={initialCourseId}
+              initialItemId={initialItemId}
+              resultContext={resultContext}
+              studentPrompt={studentPrompt ?? undefined}
+              assessmentModels={assessmentModels}
+              privacy={privacy}
+            />
+          </HelpFrame>
+        </section>
+      </div>
+    </ToolHelpProvider>
   );
 }

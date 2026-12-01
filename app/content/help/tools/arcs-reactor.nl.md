@@ -4,7 +4,24 @@ ARCS Reactor helpt je bij **een concreet motivatieprobleem** in je onderwijs. Ge
 
 ## Hoe werkt het?
 
-Het is een **one-shot generator**. Beschrijf je context en het specifieke motivatieprobleem; je krijgt een ARCS-V-diagnose (Attention, Relevance, Confidence, Satisfaction, Volition), 2–3 uitgewerkte "Learning PowerUps", drie remixes en een onderbouwend inzicht.
+1. **Beschrijf je context.** Je vakgebied en het niveau van de cursus. Vorm en groepsgrootte zijn optioneel, maar maken de voorstellen beter uitvoerbaar. <!-- fields: discipline, cursusniveau, modaliteit, groepsgrootte -->
+2. **Beschrijf het motivatieprobleem.** Zo concreet mogelijk: wat doen of laten studenten, en wanneer? <!-- fields: barriere -->
+3. **Vertel iets over je studenten, als je wilt.** Sterktes en uitdagingen sturen de toon van de interventies. <!-- fields: studentkenmerken -->
+4. **Genereer.** Je krijgt een ARCS-V-diagnose (Attention, Relevance, Confidence, Satisfaction, Volition), 2–3 uitgewerkte "Learning PowerUps", drie remixes en een onderbouwend inzicht.
+
+## Wat de tool wél en niet doet
+
+### Wel
+
+- Stelt een diagnose langs de vijf onderdelen van ARCS-V.
+- Werkt 2–3 kleine, concrete interventies uit die bij jouw probleem passen.
+- Geeft remixes, zodat je een interventie kunt aanpassen aan je eigen les.
+
+### Niet
+
+- Generiek advies geven als "maak het boeiend".
+- Onderzoeksclaims verzinnen of overdreven precies maken.
+- Je hele cursus herontwerpen: het gaat om gerichte ingrepen.
 
 ## Tips
 

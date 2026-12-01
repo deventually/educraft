@@ -2,18 +2,25 @@
 
 Use this engagement check when you want to know **how much active thinking** an assignment, lesson or activity asks of your students. For example before you hand out an assignment again, or when you suspect students mostly copy or reread.
 
-## How it works
+## How does it work?
 
-Upload your assignment or lesson plan as Word or PDF, or paste the text. Optionally fill in the learning objective. For six learning principles you get a level from *Absent* (0) to *High* (3), each with a reason from your text:
+1. **Upload your assignment or lesson plan** as Word or PDF, or paste the text. <!-- fields: activity -->
+2. **Fill in the learning objective**, if you like. <!-- fields: learningObjective -->
+3. **Generate.** For six learning principles you get a level from *Absent* (0) to *High* (3), each with a reason from your text. LimeOnIt computes the **score out of 18** itself, not the AI. Below it are two or three improvements for exactly this assignment.
 
-1. retrieval practice;
-2. spaced practice;
-3. interleaving;
-4. dual coding;
-5. concrete examples;
-6. elaboration.
+The six principles: retrieval practice, spaced practice, interleaving, dual coding, concrete examples, and elaboration.
 
-LimeOnIt computes the **score out of 18** itself, not the AI. Below it are two or three improvements for exactly this assignment.
+## What the tool does and does not do
+
+### Does
+
+- Gives every level a reason that points to something in your text: a step, a question or a product.
+- Proposes improvements that fit exactly this assignment.
+
+### Does not
+
+- Count what is not in the text: a principle that does not appear is *Absent*.
+- Say anything about you or your students: a low score is about the design of the activity.
 
 ## Tips
 

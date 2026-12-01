@@ -4,15 +4,24 @@ Gebruik deze tool als je een **opdrachtomschrijving of studentenhandleiding** he
 
 ## Hoe werkt het?
 
-1. **Upload of plak de hele opdracht**, ook de rubric en de inleverinfo.
-2. **Kies het taalniveau.** B1 is eenvoudige, heldere taal. Kies B2 of C1 als de vaktaal zelf deel van het leren is.
-3. **Noem wat letterlijk moet blijven**, zoals vaktermen die studenten moeten leren. Die blijven staan, met een korte uitleg op A2 en B1.
+1. **Upload of plak de hele opdracht**, ook de rubric en de inleverinfo. <!-- fields: assignment -->
+2. **Kies het taalniveau.** B1 is eenvoudige, heldere taal. Kies B2 of C1 als de vaktaal zelf deel van het leren is. <!-- fields: readingLevel -->
+3. **Noem wat letterlijk moet blijven**, zoals vaktermen die studenten moeten leren. Die blijven staan, met een korte uitleg op A2 en B1. <!-- fields: keepAsIs -->
+4. **Vertel voor wie de opdracht is**, als je wilt. Optioneel. <!-- fields: audience -->
+5. **Genereer.** Je krijgt de opdracht in heldere taal, met een eisencheck en de open punten.
 
 ## Wat de tool wél en niet doet
 
-- **Wel:** dezelfde eisen in andere woorden. Een eisencheck laat per eis uit je tekst zien waar die in de nieuwe versie staat.
-- **Wel:** zeggen wat ontbreekt ("Je noemt geen deadline") en eisen die elkaar tegenspreken. Op die plek staat dan *[in te vullen door de docent: …]*.
-- **Niet:** een deadline, omvang of criterium verzinnen, een eis weglaten of strenger maken, of kiezen tussen twee eisen die botsen.
+### Wel
+
+- Dezelfde eisen in andere woorden. Een eisencheck laat per eis uit je tekst zien waar die in de nieuwe versie staat.
+- Zeggen wat ontbreekt ("Je noemt geen deadline") en eisen die elkaar tegenspreken. Op die plek staat dan *[in te vullen door de docent: …]*.
+
+### Niet
+
+- Een deadline, omvang of criterium verzinnen.
+- Een eis weglaten of strenger maken.
+- Kiezen tussen twee eisen die botsen.
 
 ## Tips
 

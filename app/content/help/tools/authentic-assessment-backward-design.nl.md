@@ -4,7 +4,26 @@ Authentieke toetsing helpt je **een realistische beroepstaak ontwerpen in plaats
 
 ## Hoe werkt het?
 
-Het is een **one-shot generator** die Backward Design volgt: van leeruitkomsten en "aanvaardbaar bewijs" naar de taak en de beoordeling. Je krijgt een volledige Assessment Blueprint: de taak, een analytische rubric, een studentgerichte rubric, een feedbackaanzet, en aandacht voor UDL en toetsintegriteit.
+De tool volgt Backward Design: van leeruitkomsten en "aanvaardbaar bewijs" naar de taak en de beoordeling.
+
+1. **Beschrijf je cursus.** Vakgebied en niveau; modaliteit, groepsgrootte en randvoorwaarden als je die wilt meegeven. <!-- fields: discipline, niveau, modaliteit, groepsgrootte, randvoorwaarden -->
+2. **Begin bij de leeruitkomst.** Wat moeten studenten kunnen? Het bewijs dat je daarvoor aanvaardt, mag je erbij zetten. <!-- fields: leeruitkomsten, bewijs -->
+3. **Maak de beroepscontext concreet.** Wie is de student in deze taak, voor wie levert die op, en wat? <!-- fields: authentiekeContext -->
+4. **Kies je rubricraamwerk en hoe vaak er bijgestuurd kan worden.** Allebei optioneel. <!-- fields: rubricFramework, iteratie -->
+5. **Genereer.** Je krijgt een Assessment Blueprint: de taak, een analytische rubric, een studentgerichte rubric, een feedbackaanzet, en aandacht voor UDL en toetsintegriteit.
+
+## Wat de tool wél en niet doet
+
+### Wel
+
+- Ontwerpt de taak vanuit jouw leeruitkomsten en het bewijs dat je zoekt.
+- Schrijft rubricdescriptoren die waarneembaar zijn en terug te voeren op een leeruitkomst.
+- Denkt mee over toegankelijkheid (UDL) en toetsintegriteit.
+
+### Niet
+
+- Standaarden, cijfers of bronnen verzinnen.
+- De toets vaststellen: het ontwerp is een concept, jij beslist.
 
 ## Tips
 

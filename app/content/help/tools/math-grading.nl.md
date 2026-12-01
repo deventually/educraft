@@ -4,7 +4,22 @@ Wiskunde Grading helpt je **handgeschreven wiskundig werk nakijken met gestructu
 
 ## Hoe werkt het?
 
-Het is een **one-shot generator met beeldinvoer**. Upload een foto van het handgeschreven antwoord (PNG of JPEG), geef je leerdoelen en je rubric; je krijgt een totaalscore, sterke punten, verbeterpunten, gedetailleerde feedback en volgende stappen.
+1. **Upload een foto van het handgeschreven antwoord** (PNG of JPEG). <!-- fields: handwrittenResponse -->
+2. **Geef de leeruitkomsten of leerdoelen.** <!-- fields: learningContext -->
+3. **Geef je rubric of beoordelingscriteria**, het liefst met punten. <!-- fields: rubric -->
+4. **Genereer.** Je krijgt een totaalscore, sterke punten, verbeterpunten, gedetailleerde feedback en volgende stappen.
+
+## Wat de tool wél en niet doet
+
+### Wel
+
+- Beoordeelt de redenering en de stappen, niet alleen het eindantwoord.
+- Zegt precies welk deel van de foto onleesbaar is, en beoordeelt dat deel niet.
+
+### Niet
+
+- Stappen, notatie of scores verzinnen die niet op de foto staan.
+- Een definitief cijfer geven: het is een concept, jij beoordeelt.
 
 ## Tips
 

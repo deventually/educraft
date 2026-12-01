@@ -6,16 +6,23 @@ Wil je een hele les of cursus opbouwen vanuit leeruitkomsten en toetsing? Gebrui
 
 ## Hoe werkt het?
 
-1. **Vul het leerdoel in**, met een waarneembaar werkwoord (berekent, legt uit, schrijft). Staat er "begrijpt" of "kent", dan stelt de tool een scherpere formulering voor en bouwt hij de les daarop.
-2. **Beschrijf de inhoud** en, als je dat weet, wat de studenten al kennen.
-3. **Vul de lesduur, de groepsgrootte en de contactvorm in.** De werkvormen passen zich daaraan aan: in een hoorcollege of online les antwoorden alle studenten tegelijk.
-4. **Noem vaste onderdelen**, zoals mededelingen of een pauze. Die krijgen een eigen plek in het tijdsplan.
+1. **Vul het leerdoel in**, met een waarneembaar werkwoord (berekent, legt uit, schrijft). Staat er "begrijpt" of "kent", dan stelt de tool een scherpere formulering voor en bouwt hij de les daarop. <!-- fields: learningGoal -->
+2. **Beschrijf de inhoud** en, als je dat weet, wat de studenten al kennen. <!-- fields: content, priorKnowledge -->
+3. **Vul de lesduur, de groepsgrootte en de contactvorm in.** De werkvormen passen zich daaraan aan: in een hoorcollege of online les antwoorden alle studenten tegelijk. <!-- fields: duration, groupSize, deliveryMode -->
+4. **Noem vaste onderdelen**, zoals mededelingen of een pauze. Die krijgen een eigen plek in het tijdsplan. <!-- fields: constraints -->
+5. **Genereer.** Je krijgt de lesopzet met een tijdsplan en per fase de echte vragen en opgaven.
 
 ## Wat de tool wél en niet doet
 
-- **Wel:** een tijdsplan dat optelt tot je lesduur, elke fase gekoppeld aan je leerdoel, een beslismoment bij de check op begrip (gaat ongeveer 80% goed?), en vragen om er volgende week en volgende maand op terug te komen (Rosenshine, 2012).
-- **Wel:** eerlijk zeggen als de stof niet in de tijd past, of als er voorkennis ontbreekt.
-- **Niet:** je leerdoel vervangen, bronnen verzinnen of stof toevoegen die je niet noemde.
+### Wel
+
+- Een tijdsplan dat optelt tot je lesduur, elke fase gekoppeld aan je leerdoel, een beslismoment bij de check op begrip (gaat ongeveer 80% goed?), en vragen om er volgende week en volgende maand op terug te komen (Rosenshine, 2012).
+- Eerlijk zeggen als de stof niet in de tijd past, of als er voorkennis ontbreekt.
+
+### Niet
+
+- Je leerdoel vervangen.
+- Bronnen verzinnen of stof toevoegen die je niet noemde.
 
 ## Tips
 

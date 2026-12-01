@@ -2,9 +2,26 @@
 
 MentorAI is your **personal mentor**: instead of ready-made answers, the mentor asks questions that get your own thinking going. Use it when you genuinely want to understand something, not just copy the answer.
 
-## How it works
+## How does it work?
 
-It's a **chat tool** based on cognitive apprenticeship (modeling, coaching, scaffolding). Enter your discipline, level, and learning goal; the mentor guides you step by step. Start with a suggestion or type your own. You can stop or regenerate a reply.
+It's a **chat tool** based on cognitive apprenticeship (modeling, coaching, scaffolding).
+
+1. **Enter your discipline.** <!-- fields: discipline -->
+2. **Say what your background and level are.** <!-- fields: studentContext -->
+3. **Say what you want to learn today**, as concretely as you can. <!-- fields: learningGoal -->
+4. **Start the conversation.** Pick a suggestion or type your own. You can stop or regenerate a reply.
+
+## What the tool does and does not do
+
+### Does
+
+- Asks questions that get your own thinking going, and models a step when you are stuck.
+- Builds on what you actually write.
+
+### Does not
+
+- Solve your own assignment for you.
+- Give ready-made answers to copy.
 
 ## Tips
 

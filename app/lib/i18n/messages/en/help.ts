@@ -2,13 +2,11 @@ import type { Messages } from "../nl";
 
 export const help: Messages["help"] = {
   allHelp: "All help",
-  fullHelp: "Help & examples",
   heading: "Help",
   howItWorks: "How does this work?",
-  howToUse: "How to use",
   inputsTitle: "What you fill in",
   intro:
-    "Search for a word, or pick a topic below. New here? Start with Getting started. Help for a tool is also on the tool itself, under Help & examples.",
+    "Search for a word, or pick a topic below. New here? Start with Getting started. Help for a tool is also on the tool itself, under How does this work?",
   noOverlay:
     "A detailed guide for this tool is coming. Above you can see what the tool does and what input it needs.",
   noResults: "Nothing found. Try another word.",
