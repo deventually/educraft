@@ -67,6 +67,26 @@ describe("StartDoors (design routes, step 5)", () => {
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
+  it("marks the chosen door with a check, not only with colour (Helder)", async () => {
+    const user = userEvent.setup();
+    renderDoors();
+    const door = await screen.findByRole("radio", { name: /Ik weet hoe ik toets/ });
+    const card = door.closest("label") as HTMLElement;
+    expect(card.querySelector("[data-check]")).toBeNull();
+    await user.click(door);
+    expect(card.querySelector("[data-check]")).not.toBeNull();
+  });
+
+  it("keeps the tools that fit inside the tell box, after its buttons (Helder)", async () => {
+    const user = userEvent.setup();
+    renderDoors();
+    await user.click(await screen.findByRole("radio", { name: /Ik weet wat ik wil doen/ }));
+    const nav = screen.getByRole("navigation", { name: "Of begin met een tool" });
+    const submit = screen.getByRole("button", { name: "Doe een voorstel" });
+    expect(submit.compareDocumentPosition(nav) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(nav.closest("form")).toBe(submit.closest("form"));
+  });
+
   it("asks for a file only behind the material door", async () => {
     const user = userEvent.setup();
     renderDoors();

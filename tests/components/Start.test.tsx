@@ -4,6 +4,7 @@ import { render, screen, within } from "@testing-library/react";
 import { axe } from "vitest-axe";
 import { createRoutesStub } from "react-router";
 import Start from "~/routes/start";
+import { getMessages } from "~/lib/i18n";
 
 type Data = ComponentProps<typeof Start>["loaderData"];
 
@@ -141,12 +142,10 @@ describe("Start (P27.3)", () => {
     expect(within(list).getByText("2 aandachtspunten")).toBeInTheDocument();
   });
 
-  it("offers 'Eerder gemaakt' and all tools from Start", async () => {
+  it("offers saved work and all tools from Start", async () => {
     renderStart(full);
-    expect(await screen.findByRole("link", { name: "Eerder gemaakt" })).toHaveAttribute(
-      "href",
-      "/projects",
-    );
+    const saved = getMessages("nl").nav.projects;
+    expect(await screen.findByRole("link", { name: saved })).toHaveAttribute("href", "/projects");
     expect(screen.getAllByRole("link", { name: "Alle tools" })[0]).toHaveAttribute(
       "href",
       "/tools",
@@ -198,6 +197,33 @@ describe("Start (P27.3)", () => {
     const empty = renderStart(base);
     await screen.findByRole("heading", { level: 1 });
     expect((await axe(empty.container, axeOpts)).violations).toEqual([]);
+  });
+
+  it("searches with a placeholder that says what the field is for", async () => {
+    renderStart(full);
+    expect(await screen.findByLabelText("Waar wil je mee aan de slag?")).toHaveAttribute(
+      "placeholder",
+      "Zoek een tool",
+    );
+  });
+
+  it("dates recent work briefly and leads from it to all saved work (Helder)", async () => {
+    renderStart(full);
+    const week = await screen.findByRole("region", { name: "Deze week" });
+    expect(within(week).getByText("4 nov")).toHaveAttribute("datetime", "2026-11-04T10:00:00.000Z");
+    const saved = getMessages("nl").nav.projects;
+    expect(within(week).getByRole("link", { name: `Alles in ${saved}` })).toHaveAttribute(
+      "href",
+      "/projects",
+    );
+  });
+
+  it("says in words whether a course has findings, not only in colour (Helder)", async () => {
+    renderStart(full);
+    const list = await screen.findByRole("region", { name: "Je cursussen" });
+    expect(within(list).getByRole("link", { name: /Netwerken/ })).toHaveTextContent(
+      "Geen aandachtspunten",
+    );
   });
 
   it("hints at a start date when no course has one (P22.3)", async () => {
