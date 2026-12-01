@@ -42,6 +42,8 @@ import { addGenerationToTrack, forTrack } from "~/server/tracks.server";
 import { TrackBar } from "~/components/tracks/TrackBar";
 import { privacyPageFor } from "~/server/privacyGate.server";
 import { getReferralGuide } from "~/server/repositories/referralGuide.server";
+import { resumeFor } from "~/server/resume.server";
+import { EntrySeed } from "~/lib/hooks/useEntryMemory";
 
 /** A lesson or test as the tool page needs it: no plan details, no questions. */
 function courseItem(
@@ -179,6 +181,8 @@ export async function loader({ params, request }: Route.LoaderArgs) {
     privacy: await privacyPageFor(user),
     // P39.4: the institution's counters under the result, for a tool that refers on.
     referralGuide: tool.showsReferralGuide ? await getReferralGuide() : null,
+    // Going on from "Mijn werk" (`?resume=`): only the caller's own work of this tool.
+    resume: await resumeFor(user.id, tool, search),
   };
 }
 
@@ -301,6 +305,7 @@ export default function ToolPage({ loaderData }: Route.ComponentProps) {
     aiLimit,
     privacy,
     referralGuide,
+    resume,
   } = loaderData;
   const resultContext = {
     nextTools,
@@ -335,23 +340,29 @@ export default function ToolPage({ loaderData }: Route.ComponentProps) {
           )}
         >
           <HelpFrame fill={mode.fillsHeight}>
-            <ToolWorkspace
-              key={entry}
+            <EntrySeed
               memoryKey={`${entry}:${tool.slug}`}
-              kind={mode.kind}
-              tool={tool}
-              profiles={profiles}
-              defaultProfileId={defaultProfileId}
-              localModels={localModels}
-              catalogModels={catalogModels}
-              courses={courses}
-              initialCourseId={initialCourseId}
-              initialItemId={initialItemId}
-              resultContext={resultContext}
-              studentPrompt={studentPrompt ?? undefined}
-              assessmentModels={assessmentModels}
-              privacy={privacy}
-            />
+              data={resume?.memory}
+              entryId={resume?.entryId}
+            >
+              <ToolWorkspace
+                key={entry}
+                memoryKey={`${entry}:${tool.slug}`}
+                kind={mode.kind}
+                tool={tool}
+                profiles={profiles}
+                defaultProfileId={defaultProfileId}
+                localModels={localModels}
+                catalogModels={catalogModels}
+                courses={courses}
+                initialCourseId={initialCourseId}
+                initialItemId={initialItemId}
+                resultContext={resultContext}
+                studentPrompt={studentPrompt ?? undefined}
+                assessmentModels={assessmentModels}
+                privacy={privacy}
+              />
+            </EntrySeed>
           </HelpFrame>
         </section>
       </div>

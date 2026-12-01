@@ -118,3 +118,57 @@ describe("per-user scoping", () => {
     expect((await repo.listGenerations(USER_A, 50)).some((g) => g.id === row.id)).toBe(false);
   });
 });
+
+describe("versions of one piece of work (verder gaan vanuit Mijn werk)", () => {
+  const save = (userId: string, continues?: string, toolSlug = "lesson-plan") =>
+    repo.saveGeneration({
+      userId,
+      toolSlug,
+      model: "test",
+      input: {},
+      outputLanguage: "nl",
+      outputMarkdown: "# Les",
+      continues,
+    });
+
+  it("keeps a new version under the entry it continues", async () => {
+    const first = await save(USER_A);
+    const second = await save(USER_A, first.id);
+    const third = await save(USER_A, second.id);
+    expect(first.entryId).toBeNull();
+    expect(second.entryId).toBe(first.id);
+    expect(third.entryId).toBe(first.id);
+  });
+
+  it("makes a new entry when the work it continues is not the caller's own of this tool", async () => {
+    const theirs = await save(USER_B);
+    expect((await save(USER_A, theirs.id)).entryId).toBeNull();
+    const other = await save(USER_A, undefined, "differentiation");
+    expect((await save(USER_A, other.id)).entryId).toBeNull();
+  });
+
+  it("knows an entry only for its owner and its own tool", async () => {
+    const first = await save(USER_A);
+    const second = await save(USER_A, first.id);
+    expect(await repo.entryOf(USER_A, "lesson-plan", first.id)).toBe(first.id);
+    // A version points to its entry, and the entry stays known when its first version is gone.
+    expect(await repo.entryOf(USER_A, "lesson-plan", second.id)).toBe(first.id);
+    await repo.deleteGeneration(USER_A, first.id);
+    expect(await repo.entryOf(USER_A, "lesson-plan", first.id)).toBe(first.id);
+    expect(await repo.entryOf(USER_B, "lesson-plan", first.id)).toBeNull();
+    expect(await repo.entryOf(USER_A, "differentiation", first.id)).toBeNull();
+    expect(await repo.entryOf(USER_A, "lesson-plan", "nope")).toBeNull();
+  });
+
+  it("deletes a whole entry with all its versions, only the owner's", async () => {
+    const first = await save(USER_A);
+    const second = await save(USER_A, first.id);
+    const other = await save(USER_A);
+    await repo.deleteGenerationEntry(USER_B, first.id);
+    expect(await repo.getGeneration(USER_A, second.id)).toBeDefined();
+    await repo.deleteGenerationEntry(USER_A, first.id);
+    expect(await repo.getGeneration(USER_A, first.id)).toBeUndefined();
+    expect(await repo.getGeneration(USER_A, second.id)).toBeUndefined();
+    expect(await repo.getGeneration(USER_A, other.id)).toBeDefined();
+  });
+});

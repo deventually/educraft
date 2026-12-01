@@ -4,11 +4,19 @@ Everything you make with the tools is saved automatically under **My work**. You
 
 ## Finding it again
 
-The newest is at the top, in groups: **Today**, **This week**, **Last week** and **Earlier**. Each result is titled with a bit of what you filled in yourself, such as your subject or learning goal, with the tool's name and the course it is linked to below it. That keeps three results of the same tool apart. If you filled nothing in, you see the result's first heading, or the tool's name.
+The newest is at the top, in groups: **Today**, **This week**, **Last week** and **Earlier**. Each result is titled with a bit of what you filled in yourself, such as your subject or learning goal, with the tool's name and the course it is linked to below it. That keeps three results of the same tool apart. Fields LimeOnIt fills in for you, such as your discipline, only count after those. If you filled nothing in, you see the result's first heading, or the tool's name. If the title does not say enough, choose the pencil next to it (**Edit title**) and give the work a title of your own; it holds for all versions. Leave the field empty and LimeOnIt chooses again.
 
 - **Search:** type a word from the title, the tool's name or a course's name.
 - **Show:** choose what you want to see: all, lessons and assignments, tests and rubrics, assessments or conversations.
 - **Preview:** pick a result in the list. Beside it (below it on a phone) you read it again, copy it and find everything you can do with it.
+
+## Continue in the tool
+
+Choose **Continue in the tool** with a result. The tool opens with your form and your result as they were, and for a conversation with the whole conversation, so you carry on where you were. Names that were anonymised show as codes there.
+
+If you then make a new result, it becomes a new **version** of the same work; no separate work is added. The list shows how many versions there are, and the preview shows the newest at the top. A conversation you continue stays one conversation that grows. If you open the tool itself again, for another topic, you do get new work.
+
+Below the result, folded away, are the **Earlier versions**. With each version you can continue from that version, or delete only that version.
 
 ## Exporting to Word or PDF
 
@@ -24,7 +32,7 @@ You can link work to a course: to the whole course, or to one lesson or test in 
 
 ## Deleting
 
-**Delete** removes a result for good. Its link to a course goes too.
+**Delete** removes a result for good, with all its versions. Its link to a course goes too. To remove one version only, delete it under **Earlier versions**.
 
 ## What nobody else sees
 

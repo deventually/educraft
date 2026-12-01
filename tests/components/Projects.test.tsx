@@ -14,6 +14,7 @@ const gen = {
   toolSlug: "guided-reflection-backward-design",
   toolName: { nl: "Begeleide Reflectie", en: "Guided Reflection" },
   kind: "lessons" as string | null,
+  resumable: true,
   stageId: null,
   model: "claude-sonnet-4-6",
   outputLanguage: "nl",
@@ -24,6 +25,8 @@ const gen = {
 
 type Gen = typeof gen & {
   label?: string;
+  entryId?: string;
+  earlier?: { id: string; createdAt: Date }[];
   courseLinks?: { courseId: string; courseName: string; itemTitle: string | null }[];
 };
 type Target = { courseId: string; courseName: string; items: { id: string; title: string }[] };
@@ -204,6 +207,86 @@ describe("Mijn werk", () => {
     const { container } = renderProjects(library);
     await user.type(screen.getByRole("searchbox", { name: "Zoek in je werk" }), "xyz");
     expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+});
+
+describe("Mijn werk — verder gaan", () => {
+  it("goes on in the tool the work came from, where it was left", () => {
+    renderProjects([gen]);
+    expect(within(preview()).getByRole("link", { name: "Ga verder in de tool" })).toHaveAttribute(
+      "href",
+      `/tools/${gen.toolSlug}?resume=${gen.id}`,
+    );
+  });
+
+  it("offers no way back when the tool is gone or switched off", () => {
+    renderProjects([{ ...gen, resumable: false }]);
+    expect(within(preview()).queryByRole("link", { name: "Ga verder in de tool" })).toBeNull();
+  });
+});
+
+describe("Mijn werk — versies", () => {
+  const versioned = {
+    ...gen,
+    entryId: "v1",
+    earlier: [
+      { id: "v2", createdAt: new Date("2026-12-01T08:00:00Z") },
+      { id: "v1", createdAt: new Date("2026-11-30T08:00:00Z") },
+    ],
+  };
+
+  it("keeps the versions of one piece of work together, the newest in front", async () => {
+    const user = userEvent.setup();
+    const { container } = renderProjects([versioned]);
+    expect(rows()).toHaveLength(1);
+    expect(rows()[0]).toHaveTextContent("3 versies");
+    expect(within(preview()).getByText("Versie 3, de nieuwste")).toBeInTheDocument();
+    // The earlier versions are folded away under the work they belong to.
+    const earlier = within(preview()).getByText("Eerdere versies (2)");
+    expect(earlier.closest("details")).not.toHaveAttribute("open");
+    await user.click(earlier);
+    const v2 = within(preview()).getByRole("listitem", { name: /Versie 2/ });
+    expect(within(v2).getByRole("link", { name: "Ga verder vanaf versie 2" })).toHaveAttribute(
+      "href",
+      `/tools/${gen.toolSlug}?resume=v2`,
+    );
+    expect(within(v2).getByRole("button", { name: "Verwijder versie 2" })).toBeInTheDocument();
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
+  it("deletes the whole piece of work with all its versions, after asking", async () => {
+    const user = userEvent.setup();
+    renderProjects([versioned]);
+    await user.click(within(preview()).getByRole("button", { name: "Verwijderen" }));
+    expect(
+      screen.getByText("Dit werk en alle 3 versies worden definitief verwijderd."),
+    ).toBeInTheDocument();
+  });
+
+  it("says nothing about versions for work with only one", () => {
+    renderProjects([gen]);
+    expect(rows()[0]).not.toHaveTextContent(/versies/);
+    expect(within(preview()).queryByText(/Eerdere versies/)).toBeNull();
+  });
+});
+
+describe("Mijn werk — een eigen titel", () => {
+  it("lets the teacher give the work a title of their own", async () => {
+    const user = userEvent.setup();
+    const { container } = renderProjects([{ ...gen, label: "Lesplan SQL-joins", entryId: gen.id }]);
+    await user.click(within(preview()).getByRole("button", { name: "Wijzig titel" }));
+    const field = within(preview()).getByRole("textbox", { name: "Titel" });
+    expect(field).toHaveValue("Lesplan SQL-joins");
+    expect(field).toHaveFocus();
+    expect(field).toHaveAccessibleDescription("Leeg laten: LimeOnIt kiest de titel.");
+    expect(within(preview()).getByRole("button", { name: "Bewaar titel" })).toHaveAttribute(
+      "type",
+      "submit",
+    );
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+    await user.click(within(preview()).getByRole("button", { name: "Annuleer" }));
+    expect(within(preview()).queryByRole("textbox", { name: "Titel" })).toBeNull();
+    expect(within(preview()).getByRole("button", { name: "Wijzig titel" })).toHaveFocus();
   });
 });
 

@@ -79,3 +79,20 @@ export function groupByPeriod<T extends { day: IsoDate }>(
   }
   return groups;
 }
+
+/**
+ * One piece of work per entry (going on from "Mijn werk" makes versions): the newest version
+ * stands for it, the earlier ones go with it. The rows come newest first.
+ */
+export function groupVersions<T extends { id: string; entryId: string | null }>(
+  rows: T[],
+): { entryId: string; latest: T; earlier: T[] }[] {
+  const entries = new Map<string, { entryId: string; latest: T; earlier: T[] }>();
+  for (const row of rows) {
+    const entryId = row.entryId ?? row.id;
+    const entry = entries.get(entryId);
+    if (entry) entry.earlier.push(row);
+    else entries.set(entryId, { entryId, latest: row, earlier: [] });
+  }
+  return [...entries.values()];
+}

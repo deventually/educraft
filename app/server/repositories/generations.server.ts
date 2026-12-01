@@ -5,7 +5,7 @@
  * scoped to its owning `userId` in the WHERE clause (never trust the client).
  */
 import { randomUUID } from "node:crypto";
-import { and, desc, eq, gte, sql } from "drizzle-orm";
+import { and, desc, eq, gte, inArray, or, sql } from "drizzle-orm";
 import { getDb } from "../db.server";
 import { courseLinks, generations, type GenerationRow } from "../schema.server";
 
@@ -18,10 +18,18 @@ export interface SaveGenerationInput {
   contextProfileId?: string | null;
   outputLanguage: string;
   outputMarkdown: string;
+  /**
+   * Going on from "Mijn werk": the work this continues. When it is the caller's own work of
+   * this tool, the result becomes the next version of its entry; otherwise a new entry.
+   */
+  continues?: string;
 }
 
 export async function saveGeneration(input: SaveGenerationInput): Promise<GenerationRow> {
   const id = randomUUID();
+  const entryId = input.continues
+    ? await entryOf(input.userId, input.toolSlug, input.continues)
+    : null;
   const row: GenerationRow = {
     id,
     userId: input.userId,
@@ -33,6 +41,7 @@ export async function saveGeneration(input: SaveGenerationInput): Promise<Genera
     outputLanguage: input.outputLanguage,
     outputMarkdown: input.outputMarkdown,
     createdAt: new Date(),
+    entryId,
   };
   getDb().insert(generations).values(row).run();
   return row;
@@ -73,6 +82,7 @@ export async function upsertChatGeneration(
     outputLanguage: input.outputLanguage,
     outputMarkdown: input.transcript,
     createdAt: existing?.createdAt ?? new Date(),
+    entryId: existing?.entryId ?? null,
   };
   if (existing) {
     getDb()
@@ -107,6 +117,21 @@ export async function listGenerations(userId: string, limit?: number): Promise<G
     .all();
 }
 
+/** The caller's latest work of one tool, newest first (the other steps of a run, P "verder gaan"). */
+export async function listToolGenerations(
+  userId: string,
+  toolSlug: string,
+  limit?: number,
+): Promise<GenerationRow[]> {
+  return getDb()
+    .select()
+    .from(generations)
+    .where(and(eq(generations.userId, userId), eq(generations.toolSlug, toolSlug)))
+    .orderBy(desc(generations.createdAt))
+    .limit(Math.min(limit ?? 50, 500))
+    .all();
+}
+
 export async function getGeneration(
   userId: string,
   id: string,
@@ -132,6 +157,53 @@ export async function countGenerationsByModel(
     .where(gte(generations.createdAt, cutoff))
     .groupBy(generations.model)
     .all();
+}
+
+/**
+ * The entry a piece of work belongs to, when `id` is the caller's own work of `toolSlug`, or
+ * an entry that still has a version of it: a new result then becomes its next version.
+ */
+export async function entryOf(
+  userId: string,
+  toolSlug: string,
+  id: string,
+): Promise<string | null> {
+  const row = getDb()
+    .select({ id: generations.id, entryId: generations.entryId })
+    .from(generations)
+    .where(
+      and(
+        eq(generations.userId, userId),
+        eq(generations.toolSlug, toolSlug),
+        or(eq(generations.id, id), eq(generations.entryId, id)),
+      ),
+    )
+    .get();
+  return row ? (row.entryId ?? row.id) : null;
+}
+
+/** Deletes every version of the caller's entry `entryId`, with their course links. */
+export async function deleteGenerationEntry(userId: string, entryId: string): Promise<void> {
+  const ids = getDb()
+    .select({ id: generations.id })
+    .from(generations)
+    .where(
+      and(
+        eq(generations.userId, userId),
+        or(eq(generations.id, entryId), eq(generations.entryId, entryId)),
+      ),
+    )
+    .all()
+    .map((r) => r.id);
+  if (ids.length === 0) return;
+  getDb().transaction((tx) => {
+    tx.delete(generations)
+      .where(and(eq(generations.userId, userId), inArray(generations.id, ids)))
+      .run();
+    tx.delete(courseLinks)
+      .where(and(eq(courseLinks.userId, userId), inArray(courseLinks.generationId, ids)))
+      .run();
+  });
 }
 
 /** Deletes the generation and its course links in one transaction. */

@@ -49,3 +49,29 @@ describe("workLabel: what tells one saved result from another", () => {
     expect(workLabel(inputs, "not an object")).toBeUndefined();
   });
 });
+
+describe("workLabel — the teacher's own words first", () => {
+  // Fields filled from the teaching context, a course or a track repeat on every result of a
+  // tool, so they say least about which work this is: they come after the typed ones.
+  const fields = [
+    { name: "discipline", kind: "text", prefillFromProfile: { source: "discipline" } },
+    { name: "outcomes", kind: "textarea", prefillFromCourse: { source: "learningOutcomes" } },
+    { name: "criteria", kind: "textarea", prefillFromTrack: { source: "criteria" } },
+    { name: "conditions", kind: "textarea" },
+  ];
+
+  it("leads with a typed field over prefilled ones", () => {
+    expect(
+      workLabel(fields, {
+        discipline: "Informatica",
+        outcomes: "LU1 De student ontwerpt",
+        criteria: "C1",
+        conditions: "Groepsopdracht van vier weken",
+      }),
+    ).toBe("Groepsopdracht van vier weken · LU1 De student ontwerpt");
+  });
+
+  it("still uses prefilled fields when nothing was typed", () => {
+    expect(workLabel(fields, { discipline: "Informatica" })).toBe("Informatica");
+  });
+});

@@ -6,7 +6,7 @@ import type { ContextProfile } from "~/lib/context/types";
 import { DynamicForm, missingRequired } from "./DynamicForm";
 import { useSandbox, type SandboxCourse } from "~/lib/hooks/useSandbox";
 import { useStreamAborts } from "~/lib/hooks/useStreamAborts";
-import { useEntryMemory } from "~/lib/hooks/useEntryMemory";
+import { useContinuedEntry, useEntryMemory } from "~/lib/hooks/useEntryMemory";
 import { StagesMemorySchema } from "~/lib/tool/memory";
 import { CoursePicker } from "./CoursePicker";
 import { ResultActions, type ResultContext } from "./ResultActions";
@@ -102,6 +102,8 @@ export function StageStepper({
       st.output && !st.streaming ? [[id, st.output]] : [],
     ),
   );
+  // Going on from "Mijn werk": a new result is the next version of that piece of work.
+  const continued = useContinuedEntry();
   useEntryMemory(
     memoryKey,
     StagesMemorySchema,
@@ -180,6 +182,7 @@ export function StageStepper({
         courseId: courseId || undefined,
         itemId: (courseId && itemId) || undefined,
         privacy: prepared.approval,
+        entryId: continued,
       },
       {
         onPrivacy: (items) => {

@@ -4,11 +4,19 @@ Alles wat je met de tools maakt, wordt vanzelf bewaard onder **Mijn werk**. Je v
 
 ## Terugvinden
 
-Het nieuwste staat bovenaan, in groepen: **Vandaag**, **Deze week**, **Vorige week** en **Eerder**. Elk resultaat heeft als titel een stukje van wat je zelf invulde, zoals je vak of leerdoel, met daaronder de naam van de tool en de cursus waaraan het gekoppeld is. Zo hou je drie resultaten van dezelfde tool uit elkaar. Vulde je niets in, dan staat er de eerste kop van het resultaat, of de naam van de tool.
+Het nieuwste staat bovenaan, in groepen: **Vandaag**, **Deze week**, **Vorige week** en **Eerder**. Elk resultaat heeft als titel een stukje van wat je zelf invulde, zoals je vak of leerdoel, met daaronder de naam van de tool en de cursus waaraan het gekoppeld is. Zo hou je drie resultaten van dezelfde tool uit elkaar. Velden die LimeOnIt vooraf invult, zoals je vakgebied, tellen pas daarna mee. Vulde je niets in, dan staat er de eerste kop van het resultaat, of de naam van de tool. Zegt de titel niet genoeg, kies dan het potlood naast de titel (**Wijzig titel**) en geef het werk een eigen titel; die geldt voor alle versies. Laat je het veld leeg, dan kiest LimeOnIt weer.
 
 - **Zoeken:** typ een woord uit de titel, de naam van de tool of de naam van een cursus.
 - **Toon:** kies wat je wilt zien: alles, lessen en opdrachten, toetsen en rubrics, beoordelingen of gesprekken.
 - **Voorbeeld:** kies een resultaat in de lijst. Ernaast (op een telefoon eronder) lees je het terug, kopieer je het en staat alles wat je ermee kunt doen.
+
+## Verder gaan in de tool
+
+Kies **Ga verder in de tool** bij een resultaat. De tool opent met je formulier en je resultaat zoals ze waren, en bij een gesprek met het hele gesprek, zodat je verder kunt waar je was. Namen die geanonimiseerd zijn, staan daar als code.
+
+Maak je daarna een nieuw resultaat, dan wordt dat een nieuwe **versie** van hetzelfde werk; er komt geen apart werk bij. In de lijst zie je hoeveel versies er zijn, en bovenaan het voorbeeld staat de nieuwste. Een gesprek dat je voortzet, blijft één gesprek dat langer wordt. Open je de tool zelf opnieuw, voor een ander onderwerp, dan krijg je wel nieuw werk.
+
+Onder het resultaat staan dichtgeklapt de **Eerdere versies**. Bij elke versie kun je verder gaan vanaf die versie, of alleen die versie verwijderen.
 
 ## Exporteren naar Word of PDF
 
@@ -24,7 +32,7 @@ Je kunt werk koppelen aan een cursus: aan de hele cursus, of aan één les of to
 
 ## Verwijderen
 
-Met **Verwijderen** gooi je een resultaat definitief weg. De koppeling met een cursus verdwijnt dan ook.
+Met **Verwijderen** gooi je een resultaat definitief weg, met al zijn versies. De koppeling met een cursus verdwijnt dan ook. Wil je één versie kwijt, verwijder die dan bij **Eerdere versies**.
 
 ## Wat niemand anders ziet
 

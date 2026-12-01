@@ -1,6 +1,6 @@
 import type { Ref } from "react";
-import { Form } from "react-router";
-import { Trash2 } from "lucide-react";
+import { Form, Link } from "react-router";
+import { ArrowRight, Trash2 } from "lucide-react";
 import { ConfirmDialog } from "~/components/ConfirmDialog";
 import { CourseLinkBadges, CourseLinkForm } from "~/components/courses/CourseLinks";
 import { ExportMenu } from "~/components/export/ExportMenu";
@@ -11,6 +11,8 @@ import { fmt } from "~/lib/i18n/format";
 import { useLocale, useT } from "~/lib/i18n/useT";
 import type { WorkItem, WorkTargets } from "./types";
 import { longWhen } from "./when";
+import { WorkTitle } from "./WorkTitle";
+import { WorkVersions } from "./WorkVersions";
 
 interface Props extends WorkTargets {
   id: string;
@@ -36,6 +38,7 @@ export function WorkPreview({
   const m = t.projects;
   const locale = useLocale();
   const headingId = `${id}-title`;
+  const versions = (item.earlier?.length ?? 0) + 1;
   const language = m.languages[item.outputLanguage as keyof typeof m.languages];
   return (
     <section
@@ -45,22 +48,29 @@ export function WorkPreview({
     >
       <div className="flex flex-col gap-2">
         <p className="text-xs font-semibold tracking-[0.08em] text-slate-500 uppercase">{tool}</p>
-        <h2
-          id={headingId}
-          ref={headingRef}
-          tabIndex={-1}
-          className="font-display text-[1.4rem] leading-tight font-semibold tracking-tight break-words text-slate-900 focus:outline-none"
-        >
-          {title}
-        </h2>
+        <WorkTitle id={headingId} headingRef={headingRef} title={title} entryId={item.entryId} />
         <div className="flex flex-wrap gap-1.5">
           <Badge>{longWhen(item.createdAt, locale, timeZone)}</Badge>
+          {versions > 1 && (
+            <Badge className="bg-lime text-lime-ink">{fmt(m.versionLatest, { n: versions })}</Badge>
+          )}
           {item.stageId && <Badge>{item.stageId}</Badge>}
           <CourseLinkBadges links={item.courseLinks ?? []} />
         </div>
       </div>
 
+      {item.resumable && (
+        <Link
+          to={`/tools/${item.toolSlug}?resume=${item.id}`}
+          className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-slate-900 px-5 text-[15px] font-semibold text-white hover:bg-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2"
+        >
+          {m.resume}
+          <ArrowRight className="size-4" aria-hidden />
+        </Link>
+      )}
+
       <ResultPanel markdown={item.outputMarkdown} title={tool} />
+      <WorkVersions item={item} timeZone={timeZone} />
 
       <div className="flex flex-col gap-3">
         <ExportMenu generationId={item.id} />
@@ -98,10 +108,15 @@ export function WorkPreview({
           triggerVariant="ghost"
           triggerClassName="-ml-3 text-red-600 hover:bg-red-50 hover:text-red-700"
           title={m.deleteTitle}
-          description={m.deleteBody}
+          // With versions, the whole piece of work goes: every version of it.
+          description={versions > 1 ? fmt(m.deleteEntryBody, { n: versions }) : m.deleteBody}
           confirmLabel={m.delete}
           cancelLabel={t.confirm.cancel}
-          fields={{ intent: "delete", id: item.id }}
+          fields={
+            versions > 1 && item.entryId
+              ? { intent: "deleteEntry", id: item.entryId }
+              : { intent: "delete", id: item.id }
+          }
         />
       </div>
     </section>
