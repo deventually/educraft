@@ -55,21 +55,21 @@ export function ChatSettingsAside({
   return (
     <aside
       aria-labelledby="chat-settings-heading"
-      className="rounded-2xl border border-slate-200 bg-white p-4"
+      className="rounded-[22px] border border-slate-200 bg-white p-5"
     >
       <h2
         id="chat-settings-heading"
-        className="text-xs font-semibold uppercase tracking-wide text-slate-500"
+        className="text-xs font-semibold uppercase tracking-[0.08em] text-slate-600"
       >
         {t.chat.yourSettings}
       </h2>
 
       {summary.length > 0 && (
-        <dl className="mt-3 space-y-2.5">
+        <dl className="mt-4 space-y-3">
           {summary.map((item) => (
             <div key={item.name}>
-              <dt className="text-[11px] text-slate-500">{item.label}</dt>
-              <dd className="text-sm font-medium text-slate-800">{item.value}</dd>
+              <dt className="text-xs text-slate-600">{item.label}</dt>
+              <dd className="text-sm font-semibold text-slate-900">{item.value}</dd>
             </div>
           ))}
         </dl>
@@ -79,7 +79,7 @@ export function ChatSettingsAside({
         <button
           type="button"
           onClick={onEdit}
-          className="mt-3 inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs font-medium text-slate-600 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+          className="mt-4 inline-flex min-h-9 items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-900 transition-colors hover:border-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2"
         >
           <Pencil className="size-3.5" aria-hidden />
           {t.chat.edit}
@@ -102,7 +102,7 @@ export function ChatSettingsAside({
                 () => showToast({ variant: "error", message: t.chat.copyFailed }),
               );
             }}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-violet-300 bg-violet-50 px-2.5 py-1.5 text-xs font-medium text-violet-800 transition-colors hover:bg-violet-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+            className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3.5 text-sm font-semibold text-slate-900 transition-colors hover:border-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-600 focus-visible:ring-offset-2"
           >
             <Copy className="size-3.5" aria-hidden />
             {t.chat.copyForStudents}
@@ -118,24 +118,24 @@ export function ChatSettingsAside({
           {t.chat.noProfileHint}{" "}
           <Link
             to="/context-profiles"
-            className="font-medium text-violet-700 underline underline-offset-2 hover:text-violet-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+            className="font-medium text-violet-700 underline underline-offset-2 hover:text-violet-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-violet-600"
           >
             {t.tool.noProfileAction}
           </Link>
         </p>
       )}
 
-      <div className="mt-4 space-y-3 border-t border-slate-100 pt-4">
+      <div className="mt-5 space-y-3 border-t border-slate-200 pt-4">
         {/* Output language is not technique: it stays visible. */}
         <div>
-          <Label htmlFor="chat-lang" className="mb-1 text-[11px] text-slate-500">
+          <Label htmlFor="chat-lang" className="mb-1.5">
             {t.tool.outputLanguage}
           </Label>
           <Select
             id="chat-lang"
             value={outputLanguage}
             onChange={(e) => onOutputLanguage(e.target.value as "nl" | "en")}
-            className="h-9 w-full py-0 text-sm"
+            className="h-10 w-full py-0 text-sm"
           >
             <option value="nl">{t.tool.dutch}</option>
             <option value="en">{t.tool.english}</option>
@@ -147,14 +147,14 @@ export function ChatSettingsAside({
           <AdvancedSettings current={selectedName ?? model.selected}>
             {model.options.length > 1 && (
               <div>
-                <Label htmlFor="chat-model" className="mb-1 text-[11px] text-slate-500">
+                <Label htmlFor="chat-model" className="mb-1.5">
                   {t.tool.model}
                 </Label>
                 <Select
                   id="chat-model"
                   value={model.selected}
                   onChange={(e) => model.onSelect(e.target.value)}
-                  className="h-9 w-full py-0 text-sm"
+                  className="h-10 w-full py-0 text-sm"
                 >
                   {model.options.map((m) => (
                     <option key={m.id} value={m.id}>
@@ -176,13 +176,13 @@ export function ChatSettingsAside({
                   <input
                     id="chat-thinking"
                     type="checkbox"
-                    className="size-4 rounded border-slate-300 text-violet-600 focus:ring-violet-500"
+                    className="size-4 rounded border-slate-400 text-violet-600 focus:ring-violet-600"
                     checked={model.thinking}
                     onChange={(e) => model.onThinking(e.target.checked)}
                   />
                   {t.tool.reasoning}
                 </label>
-                <p className="mt-1 text-[11px] text-slate-500">{t.tool.reasoningHint}</p>
+                <p className="mt-1 text-xs text-slate-600">{t.tool.reasoningHint}</p>
               </div>
             )}
           </AdvancedSettings>
