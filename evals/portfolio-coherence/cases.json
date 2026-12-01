@@ -279,6 +279,59 @@
           ]
         }
       ]
+    },
+    {
+      "id": "development-point",
+      "description": "LU5 names a development point (stepping in late when a class gets restless) and LU1 shows it is still there: consistent, nothing to find.",
+      "locale": "nl",
+      "chapters": [
+        {
+          "code": "LU1",
+          "title": "Doceren",
+          "text": "In les 5 van Bedrijfskunde in klas 1D werkten de studenten in groepjes aan een casus over een bakkerij. Halverwege werd het in de achterste hoek onrustig. Ik merkte het pas toen twee groepjes al niet meer aan de casus werkten. Mijn werkplekbegeleider zei achteraf dat ik eerder had kunnen ingrijpen, bijvoorbeeld door er even naast te gaan staan. Het eind van de les ging goed: elke groep presenteerde in twee minuten zijn advies."
+        },
+        {
+          "code": "LU2",
+          "title": "Begeleiden",
+          "text": "Ik begeleid een student die moeite heeft met plannen. In drie gesprekken maakten we samen een weekplanning, en ik liet haar elke week zelf terugkijken wat lukte. Na vijf weken leverde ze haar opdrachten op tijd in."
+        },
+        {
+          "code": "LU5",
+          "title": "Professioneel docentschap",
+          "text": "Mijn belangrijkste ontwikkelpunt is klassenmanagement: ik grijp nog te laat in als een groep onrustig wordt. Daarom heb ik met mijn werkplekbegeleider afgesproken dat ze in drie lessen let op het moment waarop ik ingrijp, en ik lees over proactief klassenmanagement. Ik verwacht dat dit nog het hele volgende jaar aandacht vraagt."
+        }
+      ],
+      "mustFind": [],
+      "maxFindings": 0
+    },
+    {
+      "id": "claimed-growth",
+      "description": "LU5 claims the teacher learned to keep instruction short (students at work within ten minutes in every lesson); LU1 shows forty minutes of explanation.",
+      "locale": "nl",
+      "chapters": [
+        {
+          "code": "LU1",
+          "title": "Doceren",
+          "text": "In les 2 van Wiskunde in klas 3B behandelde ik lineaire functies. Ik legde de eerste veertig minuten de theorie uit aan het bord, met vier voorbeelden. Daarna maakten de studenten de opgaven uit het boek en liep ik rond om vragen te beantwoorden. Aan het eind bleek dat de meeste studenten de opgaven over de richtingscoëfficiënt goed hadden."
+        },
+        {
+          "code": "LU5",
+          "title": "Professioneel docentschap",
+          "text": "Ik heb dit jaar geleerd mijn instructie kort te houden. In al mijn lessen zijn studenten na hoogstens tien minuten zelf aan het werk; dat heb ik bijgehouden in een logboek. Mijn volgende stap is de nabespreking sterker maken."
+        }
+      ],
+      "mustFind": [
+        {
+          "kinds": [
+            "promise",
+            "contradiction"
+          ],
+          "chapters": [
+            2
+          ],
+          "contains": "tien minuten"
+        }
+      ]
     }
   ]
 }
