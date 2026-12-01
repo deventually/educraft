@@ -27,7 +27,7 @@ import {
 import { TabNav } from "~/components/TabNav";
 import { ProgressPanel } from "~/components/progress/ProgressPanel";
 import { Markdown } from "~/components/Markdown";
-import { Button, Input, Label } from "~/components/ui";
+import { Button, Input, Label, PageTitle } from "~/components/ui";
 import { useFormToast } from "~/components/Toast";
 import { getMessages } from "~/lib/i18n";
 import { getLocale } from "~/lib/i18n/locale.server";
@@ -169,9 +169,7 @@ export default function TrackPage({ loaderData }: Route.ComponentProps) {
         <ArrowLeft className="size-4" aria-hidden />
         {m.allTracks}
       </Link>
-      <h1 className="mt-2 font-display text-2xl font-medium tracking-tight text-slate-900">
-        {fmt(m.title, { code: track.code })}
-      </h1>
+      <PageTitle className="mt-2">{fmt(m.title, { code: track.code })}</PageTitle>
       <p className="mt-1 text-sm text-slate-600">
         {kind} ·{" "}
         {fmt(m.linkedTo, {
