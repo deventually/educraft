@@ -26,12 +26,15 @@ import { DivisionSection } from "~/components/organisation/DivisionSection";
 import { ReferralGuideEditor } from "~/components/referrals/ReferralGuideEditor";
 import { getReferralGuide, setReferralGuide } from "~/server/repositories/referralGuide.server";
 import { REFERRAL_KINDS, referralGuideFromForm } from "~/lib/referrals/guide";
+import { SlideTemplateCard } from "~/components/export/SlideTemplateCard";
+import { getSchoolTemplate } from "~/server/repositories/slideTemplates.server";
 
 /**
  * Beheer → Organisatie (BESLUIT-2026-11-12-2): what the institution calls the layer between
  * itself and its programmes, its divisions, and which programme sits under which. The
  * programmes themselves are made by their team on /programmes; here an admin only places them.
- * Also the referral guide (P39.4): which counter helps with which kind of question.
+ * Also the referral guide (P39.4): which counter helps with which kind of question, and the
+ * school's PowerPoint template, which every teacher can choose when exporting slides.
  */
 export async function loader({ request }: Route.LoaderArgs) {
   const admin = await requireRole(request, "admin");
@@ -51,6 +54,7 @@ export async function loader({ request }: Route.LoaderArgs) {
       divisionId: p.divisionId,
     })),
     referralGuide: await getReferralGuide(),
+    slideTemplate: await getSchoolTemplate(admin),
   };
 }
 
@@ -206,6 +210,12 @@ export default function AdminOrganisation({ loaderData }: Route.ComponentProps) 
       )}
 
       <ReferralGuideEditor guide={loaderData.referralGuide} />
+
+      <SlideTemplateCard
+        action="/admin/slide-template"
+        current={loaderData.slideTemplate}
+        scope="school"
+      />
     </div>
   );
 }

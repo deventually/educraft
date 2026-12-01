@@ -166,6 +166,7 @@ describe("ExportPanel: a lesson plan as slides (P30.4)", () => {
           templates: [
             { id: "t-own", name: "Eigen.pptx", scope: "own" },
             { id: "t-team", name: "Huisstijl.potx", scope: "team", teamName: "Biologie" },
+            { id: "t-school", name: "Hogeschool.potx", scope: "school" },
           ],
         }),
       },
@@ -179,8 +180,17 @@ describe("ExportPanel: a lesson plan as slides (P30.4)", () => {
       within(select)
         .getAllByRole("option")
         .map((o) => o.textContent),
-    ).toEqual(["LimeOnIt (standaard)", "Mijn sjabloon: Eigen.pptx", "Biologie: Huisstijl.potx"]);
+    ).toEqual([
+      "LimeOnIt (standaard)",
+      "Mijn sjabloon: Eigen.pptx",
+      "Biologie: Huisstijl.potx",
+      "Van de school: Hogeschool.potx",
+    ]);
     const link = () => screen.getByRole("link", { name: /PowerPoint \(\.pptx\)/ });
+    // A teacher with a template gets it without choosing: their own first.
+    expect(select).toHaveValue("t-own");
+    expect(link()).toHaveAttribute("href", "/work/g3/export/pptx?with=g1&template=t-own");
+    fireEvent.change(select, { target: { value: "" } });
     expect(link()).toHaveAttribute("href", "/work/g3/export/pptx?with=g1");
     fireEvent.change(select, { target: { value: "t-team" } });
     expect(link()).toHaveAttribute("href", "/work/g3/export/pptx?with=g1&template=t-team");

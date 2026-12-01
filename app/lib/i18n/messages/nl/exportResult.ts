@@ -40,12 +40,16 @@ export const exportResult = {
     },
     field: "Sjabloon (.pptx of .potx, max. 10 MB)",
     heading: "PowerPoint-sjabloon",
+    headingSchool: "PowerPoint-sjabloon van de school",
     introOwn:
-      "Upload het PowerPoint-sjabloon van je school. Bij het exporteren van dia's kies je of LimeOnIt dit sjabloon gebruikt: je dia's krijgen dan de indeling \"Titel en inhoud\", met het logo, de kleuren en de letters van het sjabloon.",
+      'Upload het PowerPoint-sjabloon van je school. Bij het exporteren van dia\'s kies je of LimeOnIt dit sjabloon gebruikt: je dia\'s krijgen dan de titeldia en de indeling "Titel en inhoud" van het sjabloon, met het logo, de kleuren en de letters. Wat niet in het tekstvak past, gaat verder op een volgende dia; de letters worden nooit kleiner.',
+    introSchool:
+      'Upload het PowerPoint-sjabloon van de school. Elke docent kan het kiezen bij het exporteren van dia\'s; wie geen eigen of teamsjabloon heeft, krijgt het vanzelf. De dia\'s krijgen de titeldia en de indeling "Titel en inhoud" van het sjabloon, met het logo, de kleuren en de letters.',
     introTeam:
       "Upload een PowerPoint-sjabloon voor dit team. Elk teamlid kan het kiezen bij het exporteren van dia's.",
     own: "Mijn sjabloon: {name}",
     saved: "Sjabloon {name} bewaard.",
+    school: "Van de school: {name}",
     standard: "LimeOnIt (standaard)",
     team: "{team}: {name}",
     upload: "Sjabloon uploaden",

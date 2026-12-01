@@ -1,20 +1,24 @@
 /**
- * PowerPoint templates (P30.7b): at most one per teacher and one per team. Repository rule:
- * a teacher reads and changes only their own; a team's template is set and removed by the
- * team's lead and read by its members, checked in the WHERE clause. The file was checked at
- * the boundary (`checkPptxTemplate`) before it gets here.
+ * PowerPoint templates (P30.7b): at most one per teacher, one per team and one for the school.
+ * Repository rule: a teacher reads and changes only their own; a team's template is set and
+ * removed by the team's lead and read by its members; the school's is set and removed by an
+ * admin and read by everyone of the institution (each institution has its own database). All
+ * checked in the WHERE clause or before the write. The file was checked at the boundary
+ * (`checkPptxTemplate`) before it gets here.
  */
 import { randomUUID } from "node:crypto";
 import { and, asc, eq, sql } from "drizzle-orm";
 import { getDb } from "../db.server";
 import { slideTemplates, teamMembers, teams } from "../schema.server";
 
-type OwnerKind = "user" | "team";
+type OwnerKind = "user" | "team" | "school";
+/** The one owner id of the school's template. */
+const SCHOOL = "school";
 
 export interface SlideTemplateInfo {
   id: string;
   name: string;
-  scope: "own" | "team";
+  scope: "own" | "team" | "school";
   /** The team's name, for a team template. */
   teamName?: string;
   createdAt: Date;
@@ -102,13 +106,48 @@ export async function getTeamTemplate(
   );
 }
 
-/** Where the caller may read a template: their own, or one of a team they are in. */
+/** Only an admin; false for anyone else. */
+export async function saveSchoolTemplate(
+  caller: { role: string },
+  name: string,
+  bytes: Uint8Array,
+): Promise<boolean> {
+  if (caller.role !== "admin") return false;
+  save("school", SCHOOL, name, bytes);
+  return true;
+}
+
+export async function deleteSchoolTemplate(caller: { role: string }): Promise<boolean> {
+  if (caller.role !== "admin") return false;
+  remove("school", SCHOOL);
+  return true;
+}
+
+/** The school's template as an admin sees it on the organisation page; null for anyone else. */
+export async function getSchoolTemplate(caller: {
+  role: string;
+}): Promise<{ name: string; createdAt: Date } | null> {
+  if (caller.role !== "admin") return null;
+  return (
+    getDb()
+      .select({ name: slideTemplates.name, createdAt: slideTemplates.createdAt })
+      .from(slideTemplates)
+      .where(and(eq(slideTemplates.ownerKind, "school"), eq(slideTemplates.ownerId, SCHOOL)))
+      .get() ?? null
+  );
+}
+
+/** Where the caller may read a template: their own, one of a team they are in, the school's. */
 const readableBy = (userId: string) =>
   sql`((${slideTemplates.ownerKind} = 'user' and ${slideTemplates.ownerId} = ${userId})
     or (${slideTemplates.ownerKind} = 'team' and exists (select 1 from ${teamMembers} m
-      where m.team_id = ${slideTemplates.ownerId} and m.user_id = ${userId})))`;
+      where m.team_id = ${slideTemplates.ownerId} and m.user_id = ${userId}))
+    or (${slideTemplates.ownerKind} = 'school' and ${slideTemplates.ownerId} = ${SCHOOL}))`;
 
-/** The templates the caller may use: their own first, then their teams', by team name. */
+const ORDER: Record<string, number> = { user: 0, team: 1, school: 2 };
+const SCOPE = { user: "own", team: "team", school: "school" } as const;
+
+/** The templates the caller may use: their own first, then their teams' by team name, then the school's. */
 export async function listTemplatesForUser(userId: string): Promise<SlideTemplateInfo[]> {
   const rows = getDb()
     .select({
@@ -128,11 +167,11 @@ export async function listTemplatesForUser(userId: string): Promise<SlideTemplat
     .limit(50)
     .all();
   return rows
-    .sort((a, b) => (a.kind === b.kind ? 0 : a.kind === "user" ? -1 : 1))
+    .sort((a, b) => (ORDER[a.kind] ?? 3) - (ORDER[b.kind] ?? 3))
     .map((r) => ({
       id: r.id,
       name: r.name,
-      scope: r.kind === "user" ? ("own" as const) : ("team" as const),
+      scope: SCOPE[r.kind as OwnerKind],
       ...(r.kind === "team" && r.teamName ? { teamName: r.teamName } : {}),
       createdAt: r.createdAt,
     }));
