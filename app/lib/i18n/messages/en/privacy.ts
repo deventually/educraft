@@ -44,8 +44,7 @@ export const privacy: Messages["privacy"] = {
   overviewWordAction: "{action}: {value}",
   preview: "What the AI receives: {field}",
   replaced: "{original} becomes {code}",
-  restoredNote:
-    "The names were put back in your browser. My work keeps the version with codes; the names do not come back there.",
+  restoredNote: "The names were put back in your browser. My work keeps the version with codes.",
   student: "Student name",
   studentNumber: "Student number",
   supervisors: "Supervisors (one per line)",

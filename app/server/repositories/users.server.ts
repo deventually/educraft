@@ -34,6 +34,7 @@ import {
   feedback,
   pilotCheckins,
   generations,
+  workDocuments,
   workTitles,
   instanceSettings,
   passwordResets,
@@ -206,6 +207,7 @@ export async function deleteUserCascade(id: string): Promise<void> {
     tx.delete(aiUsage).where(eq(aiUsage.userId, id)).run();
     tx.delete(generations).where(eq(generations.userId, id)).run();
     tx.delete(workTitles).where(eq(workTitles.userId, id)).run();
+    tx.delete(workDocuments).where(eq(workDocuments.userId, id)).run();
     tx.delete(contextProfiles).where(eq(contextProfiles.userId, id)).run();
     tx.delete(portfolioDossiers).where(eq(portfolioDossiers.userId, id)).run();
     tx.delete(rubricScores).where(eq(rubricScores.userId, id)).run();

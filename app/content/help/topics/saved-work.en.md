@@ -12,11 +12,20 @@ The newest is at the top, in groups: **Today**, **This week**, **Last week** and
 
 ## Continue in the tool
 
-Choose **Continue in the tool** with a result. The tool opens with your form and your result as they were, and for a conversation with the whole conversation, so you carry on where you were. Names that were anonymised show as codes there.
+Choose **Continue in the tool** with a result. The tool opens with your form and your result as they were, and for a conversation with the whole conversation, so you carry on where you were. Names that were anonymised show as codes there, except in student work that was kept (see below).
 
 If you then make a new result, or continue a conversation, it becomes a new **version** of the same work; no separate work is added, and the previous version stays as it was. The work then moves to the top of the list. If you open the tool itself again, for another topic, you do get new work.
 
 When work has more versions, the list shows, for example, **3 versions** under its row. Choose it to unfold the versions, and choose a version to see it in the preview. There you continue from that version, or delete only that version with **Delete this version**. That works for the newest too: the older versions stay.
+
+## Keeping student work
+
+When you assess student work, such as an internship report, LimeOnIt keeps the report and the names behind the codes with your work. If you later choose **Continue in the tool**, the report is back next to your assessment and you read the names as you wrote them. So you can look back and change something for as long as you supervise the student.
+
+- Only you see them; they are never shared.
+- They are stored encrypted on the server.
+- The AI still only gets the text with codes.
+- They go when you delete the work (all versions), when you delete the track, or when the retention period after closing the track has passed. If the work belongs to no track, they go by themselves after a year. Also when your account is deleted.
 
 ## Exporting to Word or PDF
 

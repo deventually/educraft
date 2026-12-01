@@ -21,6 +21,9 @@ export interface ResumeRow {
 
 type ResumeTool = Pick<Tool, "mode" | "chat" | "stages" | "inputs">;
 
+/** The anonymiseerpoort's codes and the names they stand for, kept with student work. */
+type Names = Record<string, string>;
+
 /** Steps of one run are made within this time of each other. */
 const SAME_RUN_MS = 6 * 60 * 60 * 1000;
 
@@ -73,15 +76,20 @@ function sameRun(tool: ResumeTool, [chosen, ...others]: ResumeRow[]) {
   });
 }
 
-const BUILDERS: Record<ToolKind, (tool: ResumeTool, rows: ResumeRow[]) => unknown> = {
-  oneShot: (tool, [row]) =>
+const BUILDERS: Record<
+  ToolKind,
+  (tool: ResumeTool, rows: ResumeRow[], names?: Names | null) => unknown
+> = {
+  // Kept names come back as the code table: the result reads with names, while the form keeps
+  // the coded text, so nothing a name was replaced in can go to the AI again.
+  oneShot: (tool, [row], names) =>
     row && {
       sandbox: sandbox(tool, row),
       output: row.outputMarkdown,
       generationId: row.id,
       outputLanguage: language(row.outputLanguage),
       model: row.model,
-      codes: null,
+      codes: names ?? null,
       sentRedacted: {},
     },
   multiStage: (tool, rows) => {
@@ -119,6 +127,6 @@ const BUILDERS: Record<ToolKind, (tool: ResumeTool, rows: ResumeRow[]) => unknow
  * other rows of the same tool (for the other steps of a multi-step run). The workspace checks
  * it against its own schema, so a shape it does not know is simply not restored.
  */
-export function resumeMemory(tool: ResumeTool, rows: ResumeRow[]): unknown {
-  return BUILDERS[modeOf(tool).kind](tool, rows) ?? null;
+export function resumeMemory(tool: ResumeTool, rows: ResumeRow[], names?: Names | null): unknown {
+  return BUILDERS[modeOf(tool).kind](tool, rows, names) ?? null;
 }

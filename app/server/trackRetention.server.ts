@@ -1,11 +1,13 @@
 /**
- * Wipes internship and thesis tracks once their `purgeAfter` has passed (P38, principle 4):
+ * Wipes internship and thesis tracks once their `purgeAfter` has passed (P38, principle 4), and
+ * kept student work in no track a year after it was kept (BESLUIT-2026-12-01-3):
  * once a day, in every institution's own database, like `aiUsageRetention.server.ts`. Runs
  * whether or not the feature is on, so switching it off never keeps data longer. Never blocks a
  * request and never takes the app down: a failure is logged.
  */
 import { log } from "./log.server";
 import { purgeExpiredTracks } from "./repositories/tracks.server";
+import { purgeOldWorkDocuments } from "./repositories/workDocuments.server";
 import { runWithTenant, servedTenants, type Tenant } from "./tenants.server";
 
 const DAY = 24 * 60 * 60 * 1000;
@@ -20,6 +22,9 @@ export async function retainTracks(
     try {
       const wiped = await runWithTenant(tenant, () => purgeExpiredTracks(now));
       if (wiped > 0) log("tracks.purged", { tenant: tenant.id, tracks: wiped });
+      // Kept student work in no track: a year after it was kept (BESLUIT-2026-12-01-3).
+      const old = await runWithTenant(tenant, () => purgeOldWorkDocuments(now));
+      if (old > 0) log("workDocuments.purged", { tenant: tenant.id, items: old });
       total += wiped;
     } catch (error) {
       log("tracks.purgeFailed", {

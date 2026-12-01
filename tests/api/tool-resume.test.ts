@@ -74,6 +74,42 @@ describe("/tools/:slug?resume=", () => {
     expect((await load("lesson-plan", `?resume=${g.id}`)).resume).toBeNull();
   });
 
+  it("brings back the kept report and the names of student work", async () => {
+    const docs = await import("~/server/repositories/workDocuments.server");
+    const g = await generations.saveGeneration({
+      userId: "res-a",
+      toolSlug: "stage-assessment",
+      input: { document: "Verslag van [STUDENT-1]." },
+      outputMarkdown: "# Beoordeling",
+      model: "test",
+      outputLanguage: "nl",
+    });
+    await docs.keepWorkDocuments("res-a", g.id, {
+      files: [
+        {
+          field: "document",
+          name: "verslag.pdf",
+          type: "application/pdf",
+          bytes: new Uint8Array([1]),
+        },
+      ],
+      codes: { "STUDENT-1": "Jan Jansen" },
+    });
+    const { resume } = (await load("stage-assessment", `?resume=${g.id}`)) as unknown as {
+      resume: {
+        memory: { sandbox: { values: Record<string, unknown> } };
+        documents: { field: string; name: string }[];
+      };
+    };
+    expect(resume.memory.sandbox.values.document).toBe("Verslag van [STUDENT-1].");
+    expect((resume.memory as unknown as { codes: unknown }).codes).toEqual({
+      "STUDENT-1": "Jan Jansen",
+    });
+    expect(resume.documents).toEqual([
+      expect.objectContaining({ field: "document", name: "verslag.pdf", type: "application/pdf" }),
+    ]);
+  });
+
   it("opens empty without resume", async () => {
     expect((await load("lesson-plan", "")).resume).toBeNull();
   });

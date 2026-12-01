@@ -7,7 +7,7 @@
 import { randomUUID } from "node:crypto";
 import { and, asc, desc, eq, inArray, isNotNull, lte, max } from "drizzle-orm";
 import { getDb } from "../db.server";
-import { supervisionTracks, trackRounds } from "../schema.server";
+import { supervisionTracks, trackRounds, workDocuments } from "../schema.server";
 import {
   type MilestoneId,
   purgeDate,
@@ -133,6 +133,8 @@ export async function deleteTrack(userId: string, id: string): Promise<boolean> 
   if (!getRow(userId, id)) return false;
   getDb().transaction((tx) => {
     tx.delete(trackRounds).where(eq(trackRounds.trackId, id)).run();
+    // Kept reports go with their track (BESLUIT-2026-12-01-2).
+    tx.delete(workDocuments).where(eq(workDocuments.trackId, id)).run();
     tx.delete(supervisionTracks).where(ownTrack(userId, id)).run();
   });
   return true;
@@ -201,6 +203,7 @@ export async function purgeExpiredTracks(now: Date): Promise<number> {
   return getDb().transaction((tx) => {
     const ids = tx.select({ id: supervisionTracks.id }).from(supervisionTracks).where(expired);
     tx.delete(trackRounds).where(inArray(trackRounds.trackId, ids)).run();
+    tx.delete(workDocuments).where(inArray(workDocuments.trackId, ids)).run();
     return tx.delete(supervisionTracks).where(expired).run().changes;
   });
 }

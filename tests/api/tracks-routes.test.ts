@@ -329,6 +329,16 @@ describe("milestone 1 through Studentwerk beoordelen", () => {
     });
   });
 
+  it("a kept report goes with the track once the result is added to it", async () => {
+    const docs = await import("~/server/repositories/workDocuments.server");
+    const t = await track();
+    const g = await saved(A);
+    await docs.keepWorkDocuments(A, g.id, { codes: { "STUDENT-1": "Jan" } });
+    await act({ intent: "addToTrack", id: g.id, trackId: t.id, milestone: "start" });
+    await repo.deleteTrack(A, t.id);
+    expect((await docs.workDocumentsFor(A, g.id))?.codes).toBeNull();
+  });
+
   it("refuses to add to a closed track", async () => {
     const t = await track();
     await repo.closeTrack(A, t.id);

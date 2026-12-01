@@ -33,11 +33,20 @@ interface Props {
    * the browser; the field's value is still only the extracted text.
    */
   onDocumentFiles?: (name: string, files: File[]) => void;
+  /** Originals the caller already has (taken up again from "Mijn werk"), for the figures. */
+  documentFiles?: Record<string, File[]>;
   /** Something to show right above a field, by field name (e.g. the assessment model picker). */
   beforeField?: Partial<Record<string, ReactNode>>;
 }
 
-export function DynamicForm({ fields, values, onChange, onDocumentFiles, beforeField }: Props) {
+export function DynamicForm({
+  fields,
+  values,
+  onChange,
+  onDocumentFiles,
+  documentFiles,
+  beforeField,
+}: Props) {
   const locale = useLocale();
   // The files picked per document field, so an image field with `imagesFrom`
   // can offer their figures. They stay in browser memory.
@@ -72,7 +81,11 @@ export function DynamicForm({ fields, values, onChange, onDocumentFiles, beforeF
                   onChange(field.name, v);
                 }}
                 onFiles={(files) => handleFiles(field.name, files)}
-                sourceFiles={field.imagesFrom ? docFiles[field.imagesFrom] : undefined}
+                sourceFiles={
+                  field.imagesFrom
+                    ? (docFiles[field.imagesFrom] ?? documentFiles?.[field.imagesFrom])
+                    : undefined
+                }
               />
             </Fragment>
           ))}

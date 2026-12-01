@@ -344,6 +344,7 @@ export default function ToolPage({ loaderData }: Route.ComponentProps) {
               memoryKey={`${entry}:${tool.slug}`}
               data={resume?.memory}
               entryId={resume?.entryId}
+              documents={resume?.documents}
             >
               <ToolWorkspace
                 key={entry}

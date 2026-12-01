@@ -3,6 +3,7 @@ import { FolderOpen, Plus } from "lucide-react";
 import type { Route } from "./+types/projects._index";
 import {
   deleteGeneration,
+  getGeneration,
   deleteGenerationEntry,
   listGenerations,
 } from "~/server/repositories/generations.server";
@@ -23,6 +24,7 @@ import { useT } from "~/lib/i18n/useT";
 import { todayIn } from "~/lib/calendar/weeks";
 import { groupVersions, workKindOf } from "~/lib/work/library";
 import { getTimeZone } from "~/server/repositories/settings.server";
+import { forgetDocumentsOfGoneWork } from "~/server/repositories/workDocuments.server";
 import {
   forgetTitleOfGoneWork,
   listWorkTitles,
@@ -31,6 +33,12 @@ import {
 import { getMessages } from "~/lib/i18n";
 import { HelpLink } from "~/components/HelpLink";
 
+/** Once no version of a piece of work is left: its title and kept student work go too. */
+async function forgetGoneWork(userId: string, entry: string) {
+  await forgetTitleOfGoneWork(userId, entry);
+  await forgetDocumentsOfGoneWork(userId, entry);
+}
+
 export async function action({ request }: Route.ActionArgs) {
   const user = await requireUser(request);
   const fd = await request.formData();
@@ -38,16 +46,17 @@ export async function action({ request }: Route.ActionArgs) {
   if (linked) return linked;
   if (fd.get("intent") === "delete") {
     // One version (the newest too): the others stay; with the last one goes its title.
+    // The entry comes from the caller's own row, never from the form.
+    const row = await getGeneration(user.id, String(fd.get("id") ?? ""));
     await deleteGeneration(user.id, String(fd.get("id")));
-    const entry = fd.get("entry");
-    if (entry) await forgetTitleOfGoneWork(user.id, String(entry));
+    if (row) await forgetGoneWork(user.id, row.entryId ?? row.id);
     return { ok: true, intent: "delete" };
   }
   if (fd.get("intent") === "deleteEntry") {
     // A piece of work with all its versions; only the caller's own (in the repository).
     const entry = String(fd.get("id") ?? "");
     await deleteGenerationEntry(user.id, entry);
-    await forgetTitleOfGoneWork(user.id, entry);
+    await forgetGoneWork(user.id, entry);
     return { ok: true, intent: "delete" };
   }
   if (fd.get("intent") === "rename") {
