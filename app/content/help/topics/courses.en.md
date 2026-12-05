@@ -11,8 +11,14 @@ A **course** records three things and shows whether they line up:
 The course page has three tabs. It opens on the design:
 
 - **Design:** how to start an empty course, the progress, your learning outcomes beside your lessons and tests per week, the learning strategies in your design and importing from an existing document. Every lesson and test is a card; how it works is in *How the design works*.
-- **Check:** the improvements, the course evaluation, the coverage matrix, the findings and your review team. A number next to it is the number of findings.
+- **Check:** the improvements, the course evaluation, the coverage matrix (when there are tests), the findings and your review team. A number next to it is the number of findings.
 - **Settings and sharing:** what you rarely need: the course details, the schedule, the disciplines, the module guide and module handbook, evidence for your dossier, work you made, the programme, sharing with your team, who works along and the copy for a new run.
+
+## Settings per form
+
+Under **Settings and sharing** you only see what belongs to the form. A course has everything above. A workshop has no EC, module code, examiners, module handbook, disciplines or programme: only the name, the teaching context, the form, the length and the group, work you made, sharing, who works along and a copy for a next time. A single lesson has what a workshop has, without colleagues: sharing with your team is enough. A single test has the study year and the examiners, evidence for your dossier, work you made, sharing, who works along and a copy, but no schedule, EC or module handbook. If a workshop or single lesson still holds something from before, such as disciplines or colleagues, you see that block until it is empty.
+
+Under *What is it?* you change the form. A form that does not fit cannot be chosen; below it you read what has to go first. A course with tests, for example, becomes a single lesson only once the tests are gone, and a single lesson or test has one card. A course in a programme or learning line stays a course until you take it out. That way nothing goes out of sight.
 
 ## Starting a new course
 

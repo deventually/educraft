@@ -6,7 +6,7 @@ export const courseCopy = {
   error: "Kopiëren lukt niet. Kijk de naam en de startdatum na.",
   heading: "Kopiëren voor een nieuwe uitvoering",
   intro:
-    "Geef je deze cursus opnieuw, volgend studiejaar of in een ander semester? Maak een kopie. Leeruitkomsten, toetsen, lessen en rooster gaan mee. Delen, collega's en gekoppeld werk niet. Deze cursus blijft zoals hij is.",
+    "Geef je dit nog een keer, bijvoorbeeld volgend studiejaar? Maak een kopie. Alles wat je ontworpen hebt, gaat mee. Delen, collega's en gekoppeld werk niet. Het origineel blijft zoals het is.",
   name: "Naam van de kopie",
   nameHint: "Zet er bijvoorbeeld het studiejaar bij, zodat je de twee uit elkaar houdt.",
   ownerOnly: "Alleen de eigenaar of een mede-eigenaar kan deze cursus kopiëren.",

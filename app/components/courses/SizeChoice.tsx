@@ -1,12 +1,21 @@
 /**
  * The size of a design (design routes, step 6): a course, a workshop, a single lesson or a
- * single test. Radios, so it works without JavaScript; "course" is stored as no size.
+ * single test. Radios, so it works without JavaScript; "course" is stored as no size. A form the
+ * design does not fit (`refused`) is switched off, with what has to go first beside it.
  */
 import { useId } from "react";
 import { COURSE_SIZES, type CourseSize } from "~/lib/courses/types";
 import { useT } from "~/lib/i18n/useT";
 
-export function SizeChoice({ legend, value }: { legend: string; value?: CourseSize }) {
+export function SizeChoice({
+  legend,
+  value,
+  refused = {},
+}: {
+  legend: string;
+  value?: CourseSize;
+  refused?: Partial<Record<CourseSize, string>>;
+}) {
   const s = useT().courses.size;
   const id = useId();
   return (
@@ -14,16 +23,25 @@ export function SizeChoice({ legend, value }: { legend: string; value?: CourseSi
       <legend className="text-sm font-medium text-slate-800">{legend}</legend>
       <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1">
         {COURSE_SIZES.map((size) => (
-          <label key={size} className="flex items-center gap-1.5 text-sm text-slate-700">
-            <input
-              type="radio"
-              name="size"
-              value={size}
-              id={`${id}-${size}`}
-              defaultChecked={(value ?? "course") === size}
-            />
-            {s.options[size]}
-          </label>
+          <div key={size}>
+            <label className="flex items-center gap-1.5 text-sm text-slate-700">
+              <input
+                type="radio"
+                name="size"
+                value={size}
+                id={`${id}-${size}`}
+                defaultChecked={(value ?? "course") === size}
+                disabled={refused[size] !== undefined}
+                aria-describedby={refused[size] ? `${id}-${size}-why` : undefined}
+              />
+              {s.options[size]}
+            </label>
+            {refused[size] && (
+              <p id={`${id}-${size}-why`} className="max-w-[28ch] text-xs text-slate-600">
+                {refused[size]}
+              </p>
+            )}
+          </div>
         ))}
       </div>
     </fieldset>

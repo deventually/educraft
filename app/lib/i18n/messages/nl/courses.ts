@@ -238,7 +238,7 @@ export const courses = {
   matrix: {
     caption: "Welke activiteit en welke toets dekt welke leeruitkomst",
     covered: "gedekt",
-    empty: "Voeg leeruitkomsten en activiteiten of toetsen toe om de matrix te zien.",
+    empty: "Voeg leeruitkomsten toe om de matrix te zien.",
     notCovered: "niet gedekt",
     outcomeHeader: "Leeruitkomst",
     title: "Dekkingsmatrix",
@@ -327,7 +327,6 @@ export const courses = {
     startDate: "Startdatum",
     startDateHint:
       "Week 1 begint in deze week. De vakantieweken van je school worden overgeslagen. Leeg = alleen weeknummers.",
-    title: "Cursusgegevens",
   },
   size: {
     create: "Wat maak je?",
