@@ -44,3 +44,23 @@ card, those without a week at the end, and the forms to add a lesson or a test b
   the lessons per place. Pure and advisory; `DesignBalance` shows it.
 
 No step here calls an AI model.
+
+## A design per form (step 6)
+
+`CourseData.size` (`course` | `workshop` | `lesson` | `test`, absent is a course) is one optional
+field of the course JSON: no migration. What each form asks lives in one place, `sizeShape`
+(`app/lib/courses/size.ts`), and every screen and check reads that shape instead of the size:
+
+| | weeks | lessons | tests | every outcome tested by | study load (EC, weights) |
+| --- | --- | --- | --- | --- | --- |
+| course | yes | yes | yes | a summative test | yes |
+| workshop | no | yes | yes | nothing (a test is extra) | no |
+| lesson | no | yes | no | nothing | no |
+| test | no | no | yes | any test, formative or summative | no |
+
+- `checkAlignment` asks `outcome-not-taught` only where there are lessons, `outcome-not-assessed`
+  only where `assessedBy` says so, and `weights-not-100` only with a study load.
+- `courseProgress` walks only the steps of the form: details (EC) with a study load, tests with
+  `assessedBy`, lessons where there are lessons, weeks where there are weeks.
+- The AI's test programme and lesson series (`canDesignAssessments`, `canDesignLessons`) are
+  planned over weeks, so they are offered to a course only.
