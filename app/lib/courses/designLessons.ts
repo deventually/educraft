@@ -13,6 +13,7 @@ import { normalizeForMatch } from "~/lib/documents/locate";
 import { checkAlignment } from "./alignment";
 import * as edit from "./edit";
 import { optionalNumber, optionalText } from "./intentFields";
+import { sizeShape } from "./size";
 import { COURSE_LIMITS, CourseDataSchema } from "./schema";
 import { ACTIVITY_KINDS, type ActivityKind, type CourseData } from "./types";
 
@@ -24,9 +25,15 @@ export const DESIGN_LESSONS_LIMITS = {
   notes: 2_000,
 };
 
-/** Step 3 follows step 2: the course has outcomes and tests, and no lessons yet. */
+/**
+ * Step 3 follows step 2: the course has outcomes and tests, and no lessons yet. A series over
+ * weeks: only a course (`sizeShape`), not a workshop, a single lesson or a single test.
+ */
 export const canDesignLessons = (d: CourseData): boolean =>
-  d.outcomes.length > 0 && d.assessments.length > 0 && d.activities.length === 0;
+  sizeShape(d.size).weeks &&
+  d.outcomes.length > 0 &&
+  d.assessments.length > 0 &&
+  d.activities.length === 0;
 
 // ── What the teacher gives ──────────────────────────────────────────────────
 

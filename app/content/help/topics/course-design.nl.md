@@ -40,6 +40,8 @@ Staat er bij een leerstrategie *nog niet*, dan gebruikt geen enkele les hem. Ero
 
 Niet alles is een cursus van weken. Bij **Nieuwe cursus** kies je onder *Wat maak je?* een cursus, een workshop, een losse les of een losse toets. Een cursus plan je per week. Een workshop, losse les of losse toets heeft geen weken: je ziet alles in één lijst. Bij een losse les voeg je alleen lessen toe, bij een losse toets alleen toetsen. Je verandert het later onder **Instellingen en delen**, bij *Wat is het?*.
 
+De controle en de stappen vragen van elke vorm alleen wat erbij hoort. Een losse les en een workshop hoeven niet getoetst te worden; een losse toets hoeft niet onderwezen te worden, maar moet wel elke leeruitkomst toetsen, formatief of summatief. Alleen een cursus vraagt om EC, om weken en om toetsgewichten die samen 100% zijn. Het AI-voorstel voor een toetsprogramma en een lessenreeks over weken krijg je alleen bij een cursus.
+
 ## Oude links
 
 Een link of bladwijzer naar een van de vijf oude tabbladen (Overzicht, Leeruitkomsten, Lessen en toetsen, Documenten en delen) werkt nog: hij opent het tabblad waar het nu staat.
