@@ -23,8 +23,8 @@ const base: Data = {
 const full: Data = {
   ...base,
   courses: [
-    { id: "c1", name: "Databases", findings: 2 },
-    { id: "c2", name: "Netwerken", findings: 0 },
+    { id: "c1", name: "Databases", size: "course", findings: 2 },
+    { id: "c2", name: "Klantgesprek", size: "workshop", findings: 0 },
   ],
   week: {
     findings: [
@@ -78,7 +78,7 @@ describe("Start (P27.3)", () => {
       "Waar begin je mee?",
       "Waar wil je mee aan de slag?",
       "Deze week",
-      "Je cursussen",
+      "Mijn ontwerpen",
     ]);
   });
 
@@ -93,7 +93,7 @@ describe("Start (P27.3)", () => {
       within(course)
         .getAllByRole("option")
         .map((o) => o.textContent),
-    ).toEqual(["Geen cursus", "Databases", "Netwerken"]);
+    ).toEqual(["Geen cursus", "Databases", "Klantgesprek"]);
   });
 
   it("links each result with the chosen course", async () => {
@@ -133,12 +133,18 @@ describe("Start (P27.3)", () => {
       "href",
       "/projects",
     );
-    const list = screen.getByRole("region", { name: "Je cursussen" });
+    const list = screen.getByRole("region", { name: "Mijn ontwerpen" });
     expect(within(list).getByRole("link", { name: /Databases/ })).toHaveAttribute(
       "href",
       "/courses/c1",
     );
     expect(within(list).getByText("2 aandachtspunten")).toBeInTheDocument();
+    // Each design says what it is (design routes, part 4), and the list leads to all of them.
+    expect(within(list).getByRole("link", { name: /Klantgesprek/ })).toHaveTextContent("Workshop");
+    expect(within(list).getByRole("link", { name: "Alle ontwerpen" })).toHaveAttribute(
+      "href",
+      "/courses",
+    );
   });
 
   it("offers 'Mijn werk' and all tools from Start", async () => {
@@ -161,7 +167,7 @@ describe("Start (P27.3)", () => {
     );
     expect(screen.getByText(/OER/)).toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "Deze week" })).toBeNull();
-    expect(screen.queryByRole("region", { name: "Je cursussen" })).toBeNull();
+    expect(screen.queryByRole("region", { name: "Mijn ontwerpen" })).toBeNull();
     expect(screen.queryByLabelText("Voor cursus (optioneel)")).toBeNull();
   });
 
@@ -220,8 +226,8 @@ describe("Start (P27.3)", () => {
 
   it("says in words whether a course has findings, not only in colour (Helder)", async () => {
     renderStart(full);
-    const list = await screen.findByRole("region", { name: "Je cursussen" });
-    expect(within(list).getByRole("link", { name: /Netwerken/ })).toHaveTextContent(
+    const list = await screen.findByRole("region", { name: "Mijn ontwerpen" });
+    expect(within(list).getByRole("link", { name: /Klantgesprek/ })).toHaveTextContent(
       "Geen aandachtspunten",
     );
   });
@@ -248,7 +254,7 @@ describe("Start (P27.3)", () => {
     expect(await screen.findByRole("region", { name: "Deze week · week 47" })).toBeInTheDocument();
     expect(screen.getByText("Niets gepland deze week.")).toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "Deze week" })).toBeNull();
-    expect(screen.getByRole("region", { name: "Je cursussen" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Mijn ontwerpen" })).toBeInTheDocument();
   });
 });
 

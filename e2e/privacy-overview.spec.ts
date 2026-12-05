@@ -12,9 +12,9 @@ test.use({ storageState: storageStateOf("teacher") });
 test("the overview before sending works by keyboard and reflows", async ({ page }) => {
   const csp = watchCsp(page);
   await page.goto("/courses");
-  await page.getByRole("button", { name: "Nieuwe cursus" }).first().click();
+  await page.getByRole("button", { name: "Nieuw ontwerp" }).first().click();
   await page.getByLabel("Naam", { exact: true }).fill("Overzicht (e2e)");
-  await page.getByRole("button", { name: "Cursus aanmaken" }).click();
+  await page.getByRole("button", { name: "Ontwerp aanmaken" }).click();
   await page.waitForURL(/\/courses\/[^/?]+$/);
 
   await page

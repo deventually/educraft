@@ -191,9 +191,8 @@ export const rubricScores = sqliteTable(
 );
 
 /**
- * A teacher's course (brief P20): learning outcomes, activities and assessments as one
- * Zod-validated JSON document (`CourseDataSchema`), edited as a whole, like a context profile.
- * Scoped to its owner.
+ * A teacher's course (brief P20): outcomes, activities and assessments as one Zod-validated JSON
+ * document (`CourseDataSchema`), edited as a whole. Scoped to its owner. Archived: out of lists.
  */
 export const courses = sqliteTable("courses", {
   id: text("id").primaryKey(),
@@ -203,6 +202,7 @@ export const courses = sqliteTable("courses", {
   dataJson: text("data_json").notNull(),
   createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
   updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
+  archivedAt: integer("archived_at", { mode: "timestamp_ms" }),
 });
 
 /**

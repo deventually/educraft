@@ -25,9 +25,12 @@ import { addEvidence } from "~/lib/portfolio/edit";
 import { DossierDataSchema, LIMITS } from "~/lib/portfolio/schema";
 import type { Anchor, CourseEvidencePart, DossierData } from "~/lib/portfolio/types";
 
-/** The courses the teacher can anchor to, with their choices, for the wizard's select. */
+/**
+ * The courses the teacher can anchor to, with their choices, for the wizard's select. An
+ * archived course too: last year's course is still evidence.
+ */
 export async function anchorCourses(userId: string) {
-  return (await listCourses(userId)).map((c) => ({
+  return (await listCourses(userId, { archived: "all" })).map((c) => ({
     id: c.id,
     name: c.name,
     options: anchorOptions(c),

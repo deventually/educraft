@@ -13,9 +13,9 @@ test.use({ storageState: storageStateOf("teacher") });
 test("a lesson card saves itself, moves to a week and takes a method by goal", async ({ page }) => {
   const csp = watchCsp(page);
   await page.goto("/courses");
-  await page.getByRole("button", { name: "Nieuwe cursus" }).first().click();
+  await page.getByRole("button", { name: "Nieuw ontwerp" }).first().click();
   await page.getByLabel("Naam", { exact: true }).fill("Ontwerp (e2e)");
-  await page.getByRole("button", { name: "Cursus aanmaken" }).click();
+  await page.getByRole("button", { name: "Ontwerp aanmaken" }).click();
   await page.waitForURL(/\/courses\/[^/?]+$/);
   const url = page.url();
   const tabs = page.getByRole("navigation", { name: "Onderdelen van de cursus" });

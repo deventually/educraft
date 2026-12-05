@@ -63,7 +63,7 @@ describe("/start (P27.3)", () => {
     const data = await load();
     expect(data.courses).toEqual(
       expect.arrayContaining([
-        { id: mine.id, name: "Plan", findings: 2 },
+        { id: mine.id, name: "Plan", size: "course", findings: 2 },
         expect.objectContaining({ name: "Netjes", findings: 0 }),
       ]),
     );
@@ -108,6 +108,20 @@ describe("/start (P27.3)", () => {
     const theirs = await courses.createCourse("teacher-b", { name: "Niet", data: alignedCourse() });
     expect((await load(`/start?q=rubric&course=${mine.id}`)).course).toBe(mine.id);
     expect((await load(`/start?q=rubric&course=${theirs.id}`)).course).toBeNull();
+  });
+
+  it("names the size of each design and leaves archived designs out (design routes, part 4)", async () => {
+    await signInAs({ id: "arch", name: "Ar" });
+    await courses.createCourse("arch", {
+      name: "Pitch",
+      data: { ...alignedCourse(), size: "workshop" },
+    });
+    const old = await courses.createCourse("arch", { name: "Vorig jaar", data: gappyCourse() });
+    const { setCourseArchived } = await import("~/server/repositories/courseArchive.server");
+    await setCourseArchived("arch", old.id, true);
+    const data = await load();
+    expect(data.courses).toEqual([expect.objectContaining({ name: "Pitch", size: "workshop" })]);
+    expect(data.week.findings.map((f) => f.courseName)).not.toContain("Vorig jaar");
   });
 
   it("leaves courses and findings out when courses are switched off", async () => {

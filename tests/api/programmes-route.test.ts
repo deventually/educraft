@@ -259,6 +259,17 @@ describe("/programmes/:id", () => {
     expect(await act(p!.id, { intent: "remove", courseId: c.id })).toMatchObject({ ok: false });
   });
 
+  it("offers only my courses, no workshop, single lesson or single test (design routes, part 4)", async () => {
+    const p = await repo.createProgramme(ADMIN, teamId, hbo("Alleen cursussen"));
+    const c = await courses.createCourse(me.id, { name: "Statistiek" });
+    for (const size of ["workshop", "lesson", "test"] as const)
+      await courses.createCourse(me.id, {
+        name: `Ontwerp ${size}`,
+        data: { ...c.data, size },
+      });
+    expect((await load(p!.id)).available).toEqual([{ id: c.id, name: "Statistiek" }]);
+  });
+
   it("offers a course I co-own, never one I only edit (BESLUIT-2026-11-10-5)", async () => {
     const members = await import("~/server/repositories/courseMembers.server");
     const p = await repo.createProgramme(ADMIN, teamId, hbo("Deeltijd"));

@@ -29,13 +29,13 @@ test("a teacher adds a colleague and a whole team to a course, and takes the col
   await expect(a.getByRole("row", { name: new RegExp(COLLEAGUE.name) })).toBeVisible();
   await admin.close();
 
-  // The teacher makes a course with Nieuwe cursus and works on it together.
+  // The teacher makes a course with Nieuw ontwerp and works on it together.
   const teacher = await browser.newContext({ storageState: storageStateOf("teacher") });
   const page = await teacher.newPage();
   await page.goto("/courses");
-  await page.getByRole("button", { name: "Nieuwe cursus" }).first().click();
+  await page.getByRole("button", { name: "Nieuw ontwerp" }).first().click();
   await page.getByRole("dialog").getByLabel("Naam", { exact: true }).fill(course);
-  await page.getByRole("dialog").getByRole("button", { name: "Cursus aanmaken" }).click();
+  await page.getByRole("dialog").getByRole("button", { name: "Ontwerp aanmaken" }).click();
   await page.waitForURL(/\/courses\/[^/?]+$/);
   await page.goto(`${new URL(page.url()).pathname}?tab=documents`);
 
