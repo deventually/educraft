@@ -53,8 +53,10 @@ describe("install scripts", () => {
 describe("audited dependencies", () => {
   it.each([
     ["qs", "6.17.0"],
-    ["minimatch", "11.0.1"],
-  ])("every %s in the lockfile is at least %s (moderate advisories)", (name, minimum) => {
+    ["minimatch", "11.0.10"],
+    ["glob", "14.0.6"],
+    ["ws", "8.23.0"],
+  ])("every %s in the lockfile is at least %s (audit advisories)", (name, minimum) => {
     const versions = versionsOf(name);
     expect(versions.length).toBeGreaterThan(0);
     expect(versions.filter((v) => !atLeast(v, minimum))).toEqual([]);
