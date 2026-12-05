@@ -71,6 +71,55 @@ describe("Course list (/courses)", () => {
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
+  it("asks only the fields of the chosen form (ontwerp per vorm, deel 2)", async () => {
+    const user = userEvent.setup();
+    const { container } = renderRoute(CourseList, { courses: [], profiles: [] });
+    await user.click(screen.getAllByRole("button", { name: "Nieuwe cursus" })[0]!);
+    const dialog = screen.getByRole("dialog", { name: "Nieuwe cursus" });
+    const size = within(dialog).getByRole("group", { name: "Wat maak je?" });
+    // A course: name and context, as before.
+    expect(within(dialog).queryByLabelText("Duur in minuten")).toBeNull();
+    expect(within(dialog).queryByRole("group", { name: "Soort toets" })).toBeNull();
+
+    await user.click(within(size).getByRole("radio", { name: "Een losse les" }));
+    expect(within(dialog).getByLabelText("Duur in minuten")).toHaveAttribute(
+      "name",
+      "sessionMinutes",
+    );
+    expect(within(dialog).getByLabelText("Groepsgrootte")).toHaveAttribute("name", "groupSize");
+    const place = within(dialog).getByRole("group", { name: "Waar?" });
+    expect(
+      within(place)
+        .getAllByRole("radio")
+        .map((r) => r.getAttribute("value")),
+    ).toEqual(["", "on-site", "online"]);
+    expect(within(dialog).queryByRole("group", { name: "Contactvorm" })).toBeNull();
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+
+    await user.click(within(size).getByRole("radio", { name: "Een workshop" }));
+    expect(within(dialog).getByLabelText("Duur in minuten")).toBeTruthy();
+    const delivery = within(dialog).getByRole("group", { name: "Contactvorm" });
+    expect(within(delivery).getByRole("radio", { name: "Hybride" })).toHaveAttribute(
+      "value",
+      "hybrid",
+    );
+    expect(within(dialog).queryByRole("group", { name: "Waar?" })).toBeNull();
+
+    await user.click(within(size).getByRole("radio", { name: "Een losse toets" }));
+    expect(within(dialog).queryByLabelText("Duur in minuten")).toBeNull();
+    const kind = within(dialog).getByRole("group", { name: "Soort toets" });
+    expect(within(kind).getByRole("radio", { name: "Summatief" })).toHaveAttribute(
+      "value",
+      "summative",
+    );
+    expect(within(kind).getByRole("radio", { name: "Summatief" })).toBeChecked();
+    expect(within(kind).getByRole("radio", { name: "Formatief" })).toHaveAttribute(
+      "value",
+      "formative",
+    );
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
   it("lists courses with their outcomes and findings as text", async () => {
     const { container } = renderRoute(CourseList, {
       courses: [

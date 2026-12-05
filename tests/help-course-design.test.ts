@@ -66,4 +66,17 @@ describe("help topic course-design", () => {
     expect(en).toContain("a single test need not be taught");
     expect(en).toContain("Only a course asks for EC");
   });
+
+  it("says what each form asks when you make it, and that a single lesson or test is its one card", () => {
+    const nl = getTopic("course-design", "nl") ?? "";
+    expect(nl).toContain(
+      "Bij een workshop en een losse les vul je meteen de duur en de groepsgrootte in",
+    );
+    expect(nl).toContain("De ene les of toets staat meteen als kaart klaar");
+    const en = getTopic("course-design", "en") ?? "";
+    expect(en).toContain(
+      "For a workshop and a single lesson you fill in the length and group size right away",
+    );
+    expect(en).toContain("The one lesson or test is ready as a card at once");
+  });
 });

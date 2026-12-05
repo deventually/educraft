@@ -329,6 +329,14 @@ export const courses: Messages["courses"] = {
   },
   size: {
     create: "What are you making?",
+    fields: {
+      delivery: "Delivery",
+      group: "Group size",
+      minutes: "Length in minutes",
+      place: "Where?",
+      testKind: "Kind of test",
+      unsaid: "Not sure yet",
+    },
     options: {
       course: "A course",
       lesson: "A single lesson",

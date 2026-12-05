@@ -1,12 +1,21 @@
 /**
  * The size of a design (design routes, step 6): a course, a workshop, a single lesson or a
- * single test. Radios, so it works without JavaScript; "course" is stored as no size.
+ * single test. Radios, so it works without JavaScript; "course" is stored as no size. With
+ * `onChange`, the create form shows the fields of the chosen form (ontwerp per vorm, deel 2).
  */
 import { useId } from "react";
 import { COURSE_SIZES, type CourseSize } from "~/lib/courses/types";
 import { useT } from "~/lib/i18n/useT";
 
-export function SizeChoice({ legend, value }: { legend: string; value?: CourseSize }) {
+export function SizeChoice({
+  legend,
+  value,
+  onChange,
+}: {
+  legend: string;
+  value?: CourseSize;
+  onChange?: (size: CourseSize) => void;
+}) {
   const s = useT().courses.size;
   const id = useId();
   return (
@@ -21,6 +30,7 @@ export function SizeChoice({ legend, value }: { legend: string; value?: CourseSi
               value={size}
               id={`${id}-${size}`}
               defaultChecked={(value ?? "course") === size}
+              onChange={onChange ? () => onChange(size) : undefined}
             />
             {s.options[size]}
           </label>

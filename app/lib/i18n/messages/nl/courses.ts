@@ -331,6 +331,14 @@ export const courses = {
   },
   size: {
     create: "Wat maak je?",
+    fields: {
+      delivery: "Contactvorm",
+      group: "Groepsgrootte",
+      minutes: "Duur in minuten",
+      place: "Waar?",
+      testKind: "Soort toets",
+      unsaid: "Weet ik nog niet",
+    },
     options: {
       course: "Een cursus",
       lesson: "Een losse les",
