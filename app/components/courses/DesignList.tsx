@@ -1,5 +1,5 @@
-import { useId } from "react";
-import { Form, Link, useSearchParams } from "react-router";
+import { useEffect, useId, useRef } from "react";
+import { Form, Link, useActionData, useSearchParams } from "react-router";
 import { Archive, ArchiveRestore, Copy, Trash2 } from "lucide-react";
 import type { ProgressStep } from "~/lib/courses/progress";
 import { COURSE_SIZES, type CourseSize } from "~/lib/courses/types";
@@ -161,6 +161,24 @@ function RowFacts({ design }: { design: DesignRow }) {
   );
 }
 
+/** Actions after which the row is gone from where it was: archive, restore and delete. */
+const MOVES = new Set(["archive", "restore", "delete"]);
+
+/**
+ * After a row leaves its list, focus would fall back to the page (WCAG 2.4.3): it goes to the
+ * heading of the list instead, or to the archive's heading when the list is empty.
+ */
+function useFocusAfterMove(hasList: boolean) {
+  const answer = useActionData() as { ok?: boolean; intent?: string } | undefined;
+  const list = useRef<HTMLHeadingElement>(null);
+  const archive = useRef<HTMLHeadingElement>(null);
+  useEffect(() => {
+    if (!answer?.ok || !MOVES.has(answer.intent ?? "")) return;
+    (hasList ? list : archive).current?.focus();
+  }, [answer, hasList]);
+  return { list, archive };
+}
+
 const sizeParam = (value: string | null): CourseSize | null =>
   (COURSE_SIZES as readonly string[]).includes(value ?? "") ? (value as CourseSize) : null;
 
@@ -183,12 +201,18 @@ export function DesignList({
   const [params] = useSearchParams();
   const current = sizeParam(params.get("size"));
   const shown = current ? courses.filter((x) => x.size === current) : courses;
+  const headings = useFocusAfterMove(courses.length > 0);
 
   return (
     <>
       {courses.length > 0 && (
         <section className="mt-8" aria-labelledby={`${id}-list`}>
-          <h2 id={`${id}-list`} className="text-lg font-medium text-slate-900">
+          <h2
+            id={`${id}-list`}
+            ref={headings.list}
+            tabIndex={-1}
+            className="text-lg font-medium text-slate-900"
+          >
             {c.listTitle}
           </h2>
           <SizeFilter courses={courses} current={current} />
@@ -235,7 +259,12 @@ export function DesignList({
       )}
       {archived.length > 0 && (
         <section className="mt-10" aria-labelledby={`${id}-archive`}>
-          <h2 id={`${id}-archive`} className="text-lg font-medium text-slate-900">
+          <h2
+            id={`${id}-archive`}
+            ref={headings.archive}
+            tabIndex={-1}
+            className="text-lg font-medium text-slate-900"
+          >
             {fmt(d.archived.title, { count: archived.length })}
           </h2>
           <p className="mt-1 max-w-[65ch] text-sm text-slate-600">{d.archived.intro}</p>

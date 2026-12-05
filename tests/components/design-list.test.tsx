@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ComponentType } from "react";
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 import { createRoutesStub } from "react-router";
@@ -50,6 +50,20 @@ const names = () =>
   within(list())
     .getAllByRole("listitem")
     .map((li) => within(li).getAllByRole("link")[0]!.textContent);
+
+const List = CourseList as unknown as ComponentType<{ loaderData: unknown }>;
+
+/** The list with an action that answers like the real one, for where focus goes afterwards. */
+function renderWithAction(loaderData: unknown, answer: (intent: string) => unknown) {
+  const Stub = createRoutesStub([
+    {
+      path: "/courses",
+      Component: () => <List loaderData={loaderData} />,
+      action: async ({ request }) => answer(String((await request.formData()).get("intent"))),
+    },
+  ]);
+  return render(<Stub initialEntries={["/courses"]} />);
+}
 
 // Seam: the rendered list at a URL; rows, filter and actions by role and name (design routes, part 4).
 describe("the list of designs (/courses)", () => {
@@ -160,5 +174,37 @@ describe("the list of designs (/courses)", () => {
     ]);
     expect(names()).not.toContain("Oude workshop");
     expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
+  it("puts focus on the list heading after archiving or restoring, not on the page (WCAG 2.4.3)", async () => {
+    const user = userEvent.setup();
+    const archived = [{ id: "a1", name: "Oud", size: "course", owner: true, manage: true }];
+    renderWithAction(data(archived), (intent) => ({ ok: true, intent, message: "Klaar." }));
+    await user.click(screen.getByRole("button", { name: "Archiveren: Databases 1" }));
+    await waitFor(() =>
+      expect(screen.getByRole("heading", { level: 2, name: "Jouw ontwerpen" })).toHaveFocus(),
+    );
+    await user.click(screen.getByRole("button", { name: "Terugzetten: Oud" }));
+    await waitFor(() =>
+      expect(screen.getByRole("heading", { level: 2, name: "Jouw ontwerpen" })).toHaveFocus(),
+    );
+  });
+
+  it("puts focus on the archive heading when the last design was archived", async () => {
+    const user = userEvent.setup();
+    const one = {
+      ...data([{ id: "a1", name: "Oud", size: "course", owner: true, manage: true }]),
+      courses: [],
+    };
+    renderWithAction(one, (intent) => ({ ok: true, intent: intent, message: "Klaar." }));
+    await user.click(screen.getByRole("button", { name: "Verwijderen: Oud" }));
+    await user.click(
+      within(screen.getByRole("dialog", { name: "Ontwerp verwijderen?" })).getByRole("button", {
+        name: "Verwijderen",
+      }),
+    );
+    await waitFor(() =>
+      expect(screen.getByRole("heading", { level: 2, name: "Archief (1)" })).toHaveFocus(),
+    );
   });
 });
