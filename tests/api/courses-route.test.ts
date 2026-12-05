@@ -149,7 +149,8 @@ describe("/courses/:id", () => {
   });
 
   it("changes the size of the design with the settings", async () => {
-    const c = await repo.createCourse("teacher-a", { name: "Maat", data: alignedCourse() });
+    // Empty, so every form fits (a design with tests never becomes a single lesson).
+    const c = await repo.createCourse("teacher-a", { name: "Maat" });
     expect(await act(c.id, { intent: "settings", name: "Maat", size: "test" })).toEqual({
       ok: true,
     });
