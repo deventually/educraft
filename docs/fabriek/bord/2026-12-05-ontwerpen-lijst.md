@@ -1,4 +1,4 @@
-- **Ontwerpen per vorm 4: de lijst Ontwerpen (#PR):** onder *Onderwijs* heet *Cursussen* nu
+- **Ontwerpen per vorm 4: de lijst Ontwerpen (#436):** onder *Onderwijs* heet *Cursussen* nu
   *Ontwerpen*, en op Start heet het blok *Mijn ontwerpen*. Bij elk ontwerp staat of het een
   cursus, workshop, losse les of losse toets is, en met *Toon* filter je op vorm. Elk ontwerp kun
   je in de lijst **dupliceren**, **archiveren** (uit de lijst, op Start en in de tools, maar niet
