@@ -30,7 +30,7 @@ export const menu: Messages["menu"] = {
   },
   breadcrumb: "Breadcrumb",
   education: {
-    courses: "Your courses and your team's",
+    courses: "Courses, workshops, lessons and tests, yours and your team's",
     label: "Education",
     learningLines: "Learning lines",
     learningLinesDescription: "Series of courses across the years",

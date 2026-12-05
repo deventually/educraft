@@ -25,7 +25,7 @@ Dat doet de beheerder. Ga naar **Beheer → Faculteiten en opleidingen** en klik
 
 ## Cursussen toevoegen
 
-Op de pagina van de opleiding klik je op **Cursus toevoegen**. In het venster vink je een of meer van je eigen cursussen aan, of cursussen waarvan je mede-eigenaar bent, en kies je het jaar en de periode. Het jaar loopt van 1 tot en met 8 en de periode van 1 tot en met 6. Allebei mogen leeg blijven; zo'n cursus staat dan onderaan.
+Op de pagina van de opleiding klik je op **Cursus toevoegen**. In het venster vink je een of meer van je eigen cursussen aan, of cursussen waarvan je mede-eigenaar bent, en kies je het jaar en de periode. Het jaar loopt van 1 tot en met 8 en de periode van 1 tot en met 6. Allebei mogen leeg blijven; zo'n cursus staat dan onderaan. Alleen een cursus kan in een opleiding, en dus in een leerlijn: een workshop, losse les of losse toets niet.
 
 Je kunt het ook vanaf de cursus doen. Op de cursuspagina staat **Hoort bij opleiding**. Daar kies je de opleiding, het jaar en de periode.
 

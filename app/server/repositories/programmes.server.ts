@@ -9,7 +9,7 @@
  * (`listProgrammeCourses`, the one read of another teacher's row outside `shares.server.ts`;
  * the learning lines read their courses through it too).
  * Stopping the share, leaving the team or deleting the course takes it out of the programme:
- * every read joins the share, and the team's own clean-up removes the rows.
+ * every read joins the share, and the team's own clean-up removes the rows. Only a course goes in.
  */
 import { randomUUID } from "node:crypto";
 import { and, asc, eq, or, type SQL, sql } from "drizzle-orm";
@@ -34,7 +34,9 @@ import {
   teamMembers,
   users,
 } from "../schema.server";
+import { sizeShape } from "~/lib/courses/size";
 import { courseRoles } from "./courseRoles.server";
+import { getCourse } from "./courses.server";
 import { manageableTeams, myTeams, namesOf, teamsOf } from "./programmeTeams.server";
 import { shareItem } from "./shares.server";
 
@@ -84,8 +86,8 @@ const sharedWithProgramme = (programmeId: SQL | SQLiteColumn | string) =>
 
 /**
  * The courses in a programme, by year, period and name (unplaced last): only those shared with
- * one of its teams by their owner or a co-owner who is still in it, with the course JSON (for
- * the learning line overview). Callers check first that the viewer may read the programme.
+ * one of its teams by their owner or a co-owner who is still in it, and no workshop, lesson or test
+ * (`sizeShape`), with the course JSON (for the learning lines). Callers check the viewer first.
  */
 export function listProgrammeCourses(
   programmeId: string,
@@ -112,7 +114,8 @@ export function listProgrammeCourses(
       asc(courses.name),
     )
     .limit(cap(500))
-    .all();
+    .all()
+    .filter((c) => sizeShape(JSON.parse(c.dataJson).size).programme);
 }
 const isAdmin = (a: Actor) => a.role === "admin";
 
@@ -286,6 +289,8 @@ export async function placeCourse(
 ): Promise<boolean> {
   const parsed = PlacementSchema.safeParse(placement);
   if (!parsed.success) return false;
+  const course = await getCourse(a.id, courseId);
+  if (!course || !sizeShape(course.data.size).programme) return false;
   const db = getDb();
   const mine = myTeams(a.id, programmeId);
   if (mine.length === 0) return false;

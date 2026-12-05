@@ -14,9 +14,21 @@ The course page has three tabs. It opens on the design:
 - **Check:** the improvements, the course evaluation, the coverage matrix, the findings and your review team. A number next to it is the number of findings.
 - **Settings and sharing:** what you rarely need: the course details, the schedule, the disciplines, the module guide and module handbook, evidence for your dossier, work you made, the programme, sharing with your team, who works along and the copy for a new run.
 
+## Your designs
+
+Under **Education → Designs** you find all your designs: your courses, workshops, single lessons and single tests. Each design says what it is. With the buttons at **Show** you see only the courses, workshops, lessons or tests. On **Start** they are under *My designs*.
+
+For each design you can:
+
+- **Duplicate:** you get a copy with the same name and *(copy)* after it. Learning outcomes, tests, lessons, schedule, study year and period come along; the start date, sharing, colleagues who work on it, linked work and reviews do not. The original stays as it is.
+- **Archive:** if you no longer teach it, this takes it out of your list. It is then no longer on Start, in This week or in the tools, but it is not gone: at the bottom of the list it is under **Archive**. There you open it, or put it back in your list with **Restore**. Linked work keeps its label in My work, and you can still use it as evidence in your dossier. Archiving applies to everyone who works on it.
+- **Delete:** the design and its links to your work are then really gone. Your work itself is kept. LimeOnIt asks first whether you are sure.
+
+The owner and a co-owner can duplicate and archive; only the owner can delete.
+
 ## Starting a new course
 
-Under **Courses**, click **New course**. In the window you give the course a name and, if you like, choose a teaching context; then you go straight to the course page.
+Under **Designs**, click **New design**. In the window you give the course a name and, if you like, choose a teaching context; then you go straight to the course page.
 
 When your course is still empty, the Design tab asks how you want to start:
 

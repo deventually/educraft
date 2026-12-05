@@ -29,7 +29,7 @@ export const menu = {
   },
   breadcrumb: "Kruimelpad",
   education: {
-    courses: "Jouw cursussen en die van je team",
+    courses: "Cursussen, workshops, lessen en toetsen, van jou en je team",
     label: "Onderwijs",
     learningLines: "Leerlijnen",
     learningLinesDescription: "Reeksen cursussen over de jaren heen",

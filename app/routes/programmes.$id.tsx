@@ -1,5 +1,6 @@
 import { useId } from "react";
 import { redirect, useActionData } from "react-router";
+import { sizeShape } from "~/lib/courses/size";
 import type { Route } from "./+types/programmes.$id";
 import {
   kindOptions,
@@ -59,8 +60,11 @@ export async function loader({ request, params }: Route.LoaderArgs) {
   const divisions = (await listDivisions()).map(({ id, name }) => ({ id, name }));
   const inProgramme = new Set(programme.courses.map((c) => c.courseId));
   // Only courses you own or co-own can go in; placing shares them with your teams of the
-  // programme (BESLUIT-2026-11-10-5, BESLUIT-2026-11-16-1). An editor's courses are not theirs to place.
-  const managed = (await listCourses(user.id, 500)).filter((c) => c.role !== "editor");
+  // programme (BESLUIT-2026-11-10-5, BESLUIT-2026-11-16-1). An editor's courses are not theirs to place,
+  // and only a course goes in, never a workshop, single lesson or single test (`sizeShape`).
+  const managed = (await listCourses(user.id, { limit: 500 })).filter(
+    (c) => c.role !== "editor" && sizeShape(c.data.size).programme,
+  );
   const mine = new Set(managed.map((c) => c.id));
   const available = managed
     .filter((c) => !inProgramme.has(c.id))

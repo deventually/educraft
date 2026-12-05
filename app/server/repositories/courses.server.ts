@@ -6,10 +6,10 @@
  * Who may do what (BESLUIT-2026-11-10-5): the owner (`courses.user_id`) and the course's
  * editors (`course_members`) read and change its content (`mayEdit`); only the owner
  * deletes it or points it at a context profile (`ownCourse`). Links and reviews stay with
- * the person who made them.
+ * the person who made them. Archiving is in `courseArchive.server.ts`.
  */
 import { randomUUID } from "node:crypto";
-import { and, desc, eq, inArray, or, sql } from "drizzle-orm";
+import { and, desc, eq, inArray, isNotNull, isNull, or, sql } from "drizzle-orm";
 import { CourseDataSchema, COURSE_LIMITS, emptyCourseData } from "~/lib/courses/schema";
 import type { CourseData } from "~/lib/courses/types";
 import { type CourseRun, forNewRun } from "~/lib/courses/newRun";
@@ -42,6 +42,8 @@ export interface Course {
   data: CourseData;
   createdAt: Date;
   updatedAt: Date;
+  /** When it was archived (design routes, part 4); null while it is in use. */
+  archivedAt: Date | null;
 }
 
 export type CourseLink = typeof courseLinks.$inferSelect;
@@ -87,6 +89,7 @@ function rowToCourse({
     data: parseData(JSON.parse(row.dataJson)),
     createdAt: row.createdAt,
     updatedAt: row.updatedAt,
+    archivedAt: row.archivedAt ?? null,
   };
 }
 
@@ -114,12 +117,21 @@ const withOwner = (userId: string) =>
     .from(courses)
     .leftJoin(users, eq(users.id, courses.userId));
 
-/** The caller's own courses and the ones they edit, most recently changed first. */
-export async function listCourses(userId: string, limit?: number): Promise<Course[]> {
+const ARCHIVED = {
+  exclude: isNull(courses.archivedAt),
+  only: isNotNull(courses.archivedAt),
+  all: undefined,
+} as const;
+
+/** The caller's own courses and the ones they edit, newest first; by default not archived. */
+export async function listCourses(
+  userId: string,
+  opts: { limit?: number; archived?: keyof typeof ARCHIVED } = {},
+): Promise<Course[]> {
   return withOwner(userId)
-    .where(mayEdit(userId))
+    .where(and(mayEdit(userId), ARCHIVED[opts.archived ?? "exclude"]))
     .orderBy(desc(courses.updatedAt))
-    .limit(cap(limit))
+    .limit(cap(opts.limit))
     .all()
     .map(rowToCourse);
 }
@@ -160,6 +172,7 @@ export async function createCourse(
     data,
     createdAt: now,
     updatedAt: now,
+    archivedAt: null,
   };
 }
 

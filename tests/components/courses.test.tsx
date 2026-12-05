@@ -41,24 +41,24 @@ function pageData(data: CourseData = alignedCourse()) {
 }
 
 describe("Course list (/courses)", () => {
-  it("creates through Nieuwe cursus, and the empty state opens the same dialog (plan step 6)", async () => {
+  it("creates through Nieuw ontwerp, and the empty state opens the same dialog (plan step 6)", async () => {
     const user = userEvent.setup();
     const { container } = renderRoute(CourseList, { courses: [], profiles: [] });
-    expect(screen.getByRole("heading", { level: 1, name: "Cursussen" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 1, name: "Ontwerpen" })).toBeVisible();
     // No form that is always open: one button, the dialog holds the fields.
     expect(screen.queryByLabelText("Naam")).toBeNull();
-    expect(screen.getByRole("heading", { level: 2, name: "Nog geen cursus" })).toBeVisible();
+    expect(screen.getByRole("heading", { level: 2, name: "Nog geen ontwerp" })).toBeVisible();
     expect(screen.getByRole("link", { name: "Opleidingen" })).toHaveAttribute(
       "href",
       "/programmes",
     );
     expect((await axe(container, axeOpts)).violations).toEqual([]);
-    await user.click(screen.getAllByRole("button", { name: "Nieuwe cursus" })[0]!);
-    const dialog = screen.getByRole("dialog", { name: "Nieuwe cursus" });
+    await user.click(screen.getAllByRole("button", { name: "Nieuw ontwerp" })[0]!);
+    const dialog = screen.getByRole("dialog", { name: "Nieuw ontwerp" });
     expect(within(dialog).getByLabelText("Naam")).toBeRequired();
     expect(within(dialog).getByLabelText("Naam")).toHaveFocus();
     expect(within(dialog).getByLabelText("Onderwijscontext")).toHaveDisplayValue("Geen");
-    expect(within(dialog).getByRole("button", { name: "Cursus aanmaken" })).toBeVisible();
+    expect(within(dialog).getByRole("button", { name: "Ontwerp aanmaken" })).toBeVisible();
     // The size of the design (design routes, step 6), a course unless chosen otherwise.
     const size = within(dialog).getByRole("group", { name: "Wat maak je?" });
     expect(
@@ -77,6 +77,9 @@ describe("Course list (/courses)", () => {
         {
           id: "c1",
           name: "SE jaar 2",
+          size: "course",
+          ownerName: null,
+          manage: true,
           outcomes: 3,
           findings: 2,
           progress: { complete: 2, total: 6, next: "assessments" },
@@ -85,7 +88,7 @@ describe("Course list (/courses)", () => {
       profiles: [{ id: "p1", name: "SE" }],
     });
     expect(screen.getByRole("link", { name: "SE jaar 2" })).toHaveAttribute("href", "/courses/c1");
-    expect(screen.getByText("3 leeruitkomsten · 2 aandachtspunten")).toBeVisible();
+    expect(screen.getByText("Cursus · 3 leeruitkomsten · 2 aandachtspunten")).toBeVisible();
     expect(screen.getByText("2 van 6 stappen klaar · Volgende stap: Toetsen")).toBeVisible();
     expect(screen.getByRole("button", { name: "Verwijderen: SE jaar 2" })).toBeVisible();
     expect((await axe(container, axeOpts)).violations).toEqual([]);

@@ -5,7 +5,7 @@ export const nav: Messages["nav"] = {
   admin: "Admin",
   assessmentModels: "Assessment models",
   closeMenu: "Close menu",
-  courses: "Courses",
+  courses: "Designs",
   help: "Help",
   label: "Main navigation",
   menuLabel: "Mobile navigation",

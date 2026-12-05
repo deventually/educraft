@@ -25,7 +25,7 @@ The admin does this. Go to **Admin → Faculties and programmes** and click **Ne
 
 ## Add courses
 
-On the programme's page, click **Add course**. In the window, tick one or more of your own courses, or courses you co-own, and choose the year and period. The year runs from 1 to 8 and the period from 1 to 6. Both may stay empty; such a course comes last.
+On the programme's page, click **Add course**. In the window, tick one or more of your own courses, or courses you co-own, and choose the year and period. The year runs from 1 to 8 and the period from 1 to 6. Both may stay empty; such a course comes last. Only a course can go in a programme, and so in a learning line: a workshop, single lesson or single test cannot.
 
 You can also do this from the course. The course page has **Belongs to programme**, where you choose the programme, the year and the period.
 

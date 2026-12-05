@@ -4,6 +4,7 @@ import { useId } from "react";
 import { Form, Link } from "react-router";
 import { ArrowRight, Check, GraduationCap, Search, TriangleAlert } from "lucide-react";
 import { courseTabHref } from "~/lib/courses/tabs";
+import type { CourseSize } from "~/lib/courses/types";
 import { fmt } from "~/lib/i18n/format";
 import { loc, type LocalizedText } from "~/lib/i18n/localized";
 import { useLocale, type useT } from "~/lib/i18n/useT";
@@ -233,7 +234,7 @@ export function Courses({
   courses,
 }: {
   t: T;
-  courses: { id: string; name: string; findings: number }[];
+  courses: { id: string; name: string; size: CourseSize; findings: number }[];
 }) {
   const s = t.start;
   const count = (n: number) =>
@@ -256,7 +257,10 @@ export function Courses({
                 <GraduationCap className="size-5" />
               </span>
               <span className="flex min-w-0 flex-1 flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                <span className={cn(rowTitle, "min-w-0")}>{c.name}</span>
+                <span className="flex min-w-0 flex-col">
+                  <span className={rowTitle}>{c.name}</span>
+                  <span className="text-[13px] text-slate-600">{t.designs.sizes[c.size]}</span>
+                </span>
                 <span
                   className={cn(
                     "inline-flex min-h-[26px] items-center gap-1.5 rounded-full px-2.5 text-[12.5px] font-medium whitespace-nowrap",

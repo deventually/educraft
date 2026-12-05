@@ -14,9 +14,21 @@ De cursuspagina heeft drie tabbladen. Je opent hem op het ontwerp:
 - **Controle:** de verbeterpunten, de cursusevaluatie, de dekkingsmatrix, de aandachtspunten en je reviewteam. Staat er een getal bij, dan zijn er zoveel aandachtspunten.
 - **Instellingen en delen:** wat je zelden nodig hebt: de gegevens van de cursus, het lesrooster, de disciplines, de modulewijzer en modulehandleiding, bewijs voor je dossier, gemaakt werk, de opleiding, delen met je team, wie meewerkt en de kopie voor een nieuwe uitvoering.
 
+## Je ontwerpen
+
+Onder **Onderwijs → Ontwerpen** staan al je ontwerpen: je cursussen, workshops, losse lessen en losse toetsen. Bij elk ontwerp staat wat het is. Met de knoppen bij **Toon** zie je alleen de cursussen, workshops, lessen of toetsen. Op **Start** staan ze bij *Mijn ontwerpen*.
+
+Bij elk ontwerp kun je:
+
+- **Dupliceren:** je krijgt een kopie met dezelfde naam en *(kopie)* erachter. Leeruitkomsten, toetsen, lessen, rooster, studiejaar en periode gaan mee; de startdatum, delen, collega's die meewerken, gekoppeld werk en reviews niet. Het origineel blijft zoals het is.
+- **Archiveren:** geef je iets niet meer, dan haal je het zo uit je lijst. Het staat dan niet meer op Start, in Deze week of in de tools, maar het is niet weg: onderaan de lijst staat het bij **Archief**. Daar open je het, of zet je het met **Terugzetten** terug in je lijst. Gekoppeld werk houdt zijn label in Mijn werk, en je kunt het nog als bewijs in je dossier gebruiken. Archiveren geldt voor iedereen die meewerkt.
+- **Verwijderen:** het ontwerp en de koppelingen met je werk zijn dan echt weg. Je werk zelf blijft bewaard. LimeOnIt vraagt eerst of je het zeker weet.
+
+Dupliceren en archiveren kunnen de eigenaar en een mede-eigenaar, verwijderen alleen de eigenaar.
+
 ## Een nieuwe cursus beginnen
 
-Klik bij **Cursussen** op **Nieuwe cursus**. In het venster geef je de cursus een naam en kies je als je wilt een onderwijscontext; daarna kom je meteen op de cursuspagina.
+Klik bij **Ontwerpen** op **Nieuw ontwerp**. In het venster geef je de cursus een naam en kies je als je wilt een onderwijscontext; daarna kom je meteen op de cursuspagina.
 
 Is je cursus nog leeg, dan vraagt het tabblad Ontwerp hoe je wilt beginnen:
 

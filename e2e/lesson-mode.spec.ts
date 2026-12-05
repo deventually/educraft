@@ -11,9 +11,9 @@ test.use({ storageState: storageStateOf("teacher") });
 test("a lesson is given with a presenter screen that follows", async ({ page, context }) => {
   const csp = watchCsp(page);
   await page.goto("/courses");
-  await page.getByRole("button", { name: "Nieuwe cursus" }).first().click();
+  await page.getByRole("button", { name: "Nieuw ontwerp" }).first().click();
   await page.getByLabel("Naam", { exact: true }).fill("Lesmodus (e2e)");
-  await page.getByRole("button", { name: "Cursus aanmaken" }).click();
+  await page.getByRole("button", { name: "Ontwerp aanmaken" }).click();
   await page.waitForURL(/\/courses\/[^/?]+$/);
   await page.goto(`${page.url()}?tab=plan`);
   const add = page.getByRole("button", { name: "Activiteit toevoegen" });

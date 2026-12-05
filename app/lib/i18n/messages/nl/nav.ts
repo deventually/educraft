@@ -3,7 +3,7 @@ export const nav = {
   admin: "Beheer",
   assessmentModels: "Beoordelingsmodellen",
   closeMenu: "Menu sluiten",
-  courses: "Cursussen",
+  courses: "Ontwerpen",
   help: "Help",
   label: "Hoofdnavigatie",
   menuLabel: "Mobiele navigatie",

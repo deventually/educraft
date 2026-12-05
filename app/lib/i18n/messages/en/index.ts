@@ -26,6 +26,7 @@ import { courseImprovements } from "./courseImprovements";
 import { courseMembers } from "./courseMembers";
 import { courseTools } from "./courseTools";
 import { courses } from "./courses";
+import { designs } from "./designs";
 import { documents } from "./documents";
 import { dossierNote } from "./dossierNote";
 import { error } from "./error";
@@ -118,6 +119,7 @@ export const en: Messages = {
   courseMembers,
   courses,
   courseTools,
+  designs,
   documents,
   dossierNote,
   error,

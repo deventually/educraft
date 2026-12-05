@@ -11,13 +11,15 @@ export interface SizeShape {
   lessons: boolean;
   /** Tests can be added. */
   tests: boolean;
+  /** It can be placed in a programme, and so in a learning line: only a course. */
+  programme: boolean;
 }
 
 const SHAPES: Record<CourseSize, SizeShape> = {
-  course: { weeks: true, lessons: true, tests: true },
-  workshop: { weeks: false, lessons: true, tests: true },
-  lesson: { weeks: false, lessons: true, tests: false },
-  test: { weeks: false, lessons: false, tests: true },
+  course: { weeks: true, lessons: true, tests: true, programme: true },
+  workshop: { weeks: false, lessons: true, tests: true, programme: false },
+  lesson: { weeks: false, lessons: true, tests: false, programme: false },
+  test: { weeks: false, lessons: false, tests: true, programme: false },
 };
 
 export function sizeShape(size: CourseSize | undefined): SizeShape {
