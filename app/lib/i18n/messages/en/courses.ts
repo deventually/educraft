@@ -242,7 +242,6 @@ export const courses: Messages["courses"] = {
     title: "Coverage matrix",
   },
   name: "Name",
-  namePlaceholder: "E.g. Software Engineering — year 2",
   noOutcomesYet: "Add learning outcomes first.",
   outcomeLabel: "LO{n}",
   outcomes: {
@@ -329,21 +328,20 @@ export const courses: Messages["courses"] = {
   },
   size: {
     create: "What are you making?",
-    fields: {
-      delivery: "Delivery",
-      group: "Group size",
-      minutes: "Length in minutes",
-      place: "Where?",
-      testKind: "Kind of test",
-      unsaid: "Not sure yet",
-    },
     options: {
       course: "A course",
       lesson: "A single lesson",
       test: "A single test",
       workshop: "A workshop",
     },
+    placeholders: {
+      course: "E.g. Software Engineering — year 2",
+      lesson: "E.g. Normalising to 3NF",
+      test: "E.g. Databases exam",
+      workshop: "E.g. Giving feedback in class",
+    },
     settings: "What is it?",
+    testKind: "Kind of test",
   },
   summary: "{outcomes} learning outcomes · {findings} points of attention",
   tabs: {

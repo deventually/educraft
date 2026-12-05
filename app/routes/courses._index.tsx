@@ -14,7 +14,7 @@ import type { CourseData } from "~/lib/courses/types";
 import { COURSE_LIMITS } from "~/lib/courses/schema";
 import { newDesignData } from "~/lib/courses/newDesign";
 import { NewDesignFields } from "~/components/courses/NewDesignFields";
-import { Input, Label, PageTitle, Select } from "~/components/ui";
+import { PageTitle } from "~/components/ui";
 import { EmptyState } from "~/components/EmptyState";
 import { ConfirmDialog } from "~/components/ConfirmDialog";
 import { useFormToast } from "~/components/Toast";
@@ -125,30 +125,7 @@ export default function CourseList({ loaderData }: Route.ComponentProps) {
           intent="create"
           submitLabel={c.create}
         >
-          <div>
-            <Label htmlFor={`${id}-name`}>{c.name}</Label>
-            <Input
-              id={`${id}-name`}
-              name="name"
-              required
-              maxLength={COURSE_LIMITS.title}
-              placeholder={c.namePlaceholder}
-              className="mt-1"
-              data-autofocus
-            />
-          </div>
-          <div>
-            <Label htmlFor={`${id}-profile`}>{c.profile}</Label>
-            <Select id={`${id}-profile`} name="contextProfileId" className="mt-1">
-              <option value="">{c.profileNone}</option>
-              {profiles.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name}
-                </option>
-              ))}
-            </Select>
-          </div>
-          <NewDesignFields />
+          <NewDesignFields profiles={profiles} />
         </NewDialog>
       </div>
 

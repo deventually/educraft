@@ -22,7 +22,15 @@ export interface SizeShape {
   studyLoad: boolean;
   /** The design is its one card: a single lesson or a single test, made with the design. */
   single: boolean;
+  /** What "Nieuw ontwerp" asks besides name and context (`newDesignData`), in this order. */
+  asks: readonly StartField[];
 }
+
+/**
+ * The fields a new design can ask: the schedule's length, group and delivery, the one lesson's
+ * place and the one test's kind.
+ */
+export type StartField = "sessionMinutes" | "groupSize" | "deliveryMode" | "place" | "testKind";
 
 const SHAPES: Record<CourseSize, SizeShape> = {
   course: {
@@ -32,6 +40,7 @@ const SHAPES: Record<CourseSize, SizeShape> = {
     assessedBy: "summative",
     studyLoad: true,
     single: false,
+    asks: [],
   },
   workshop: {
     weeks: false,
@@ -40,6 +49,7 @@ const SHAPES: Record<CourseSize, SizeShape> = {
     assessedBy: null,
     studyLoad: false,
     single: false,
+    asks: ["sessionMinutes", "groupSize", "deliveryMode"],
   },
   lesson: {
     weeks: false,
@@ -48,6 +58,7 @@ const SHAPES: Record<CourseSize, SizeShape> = {
     assessedBy: null,
     studyLoad: false,
     single: true,
+    asks: ["sessionMinutes", "groupSize", "place"],
   },
   test: {
     weeks: false,
@@ -56,6 +67,7 @@ const SHAPES: Record<CourseSize, SizeShape> = {
     assessedBy: "any",
     studyLoad: false,
     single: true,
+    asks: ["testKind"],
   },
 };
 

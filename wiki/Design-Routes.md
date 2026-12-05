@@ -64,9 +64,11 @@ field of the course JSON: no migration. What each form asks lives in one place, 
   `assessedBy`, lessons where there are lessons, weeks where there are weeks.
 - The AI's test programme and lesson series (`canDesignAssessments`, `canDesignLessons`) are
   planned over weeks, so they are offered to a course only.
-- A new design asks "Wat maak je?" first (`NewDesignFields`), then only that form's fields;
-  `newDesignData` (`app/lib/courses/newDesign.ts`) turns them into the start data. A workshop and
-  a single lesson keep length and group in `schedule` (a workshop also its delivery), a single
-  lesson its place on its card. A single lesson or single test (`single`) starts with its one
-  card, named after the design; `canAdd` offers no second one, and `isEmptyCourse` still counts
-  that card alone as empty, so the design start stays.
+- A new design asks "Wat maak je?" first (`NewDesignFields`, the dialog opens on it), then name
+  and context, then only the fields in that form's `asks`, each with the label of the place it
+  fills (schedule, lesson card, test card). `newDesignData` (`app/lib/courses/newDesign.ts`)
+  reads only those and turns them into the start data. A workshop and a single lesson keep
+  length and group in `schedule` (a workshop also its delivery), a single lesson its place on
+  its card. A single lesson or single test (`single`) starts with its one card, named after the
+  design; `canAdd` offers no second one, and `isEmptyCourse` still counts that card alone as
+  empty, so the design start stays.

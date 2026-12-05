@@ -83,6 +83,27 @@ describe("newDesignData: what a new design starts with", () => {
     expect(newDesignData(fd({ size: "workshop", deliveryMode: "post" }), "x")).toBeNull();
   });
 
+  it("ignores the fields of another form, even when they would be refused there", () => {
+    expect(newDesignData(fd({ size: "workshop", place: "moon", testKind: "final" }), "W")).toEqual({
+      size: "workshop",
+      outcomes: [],
+      activities: [],
+      assessments: [],
+    });
+    const lesson = newDesignData(fd({ size: "lesson", deliveryMode: "hybrid" }), "L");
+    expect(lesson?.schedule).toBeUndefined();
+    expect(
+      newDesignData(fd({ size: "test", sessionMinutes: "5", groupSize: "x" }), "T"),
+    ).not.toBeNull();
+  });
+
+  it("asks each form only its own fields, as data in the shape", () => {
+    expect(sizeShape("course").asks).toEqual([]);
+    expect(sizeShape("workshop").asks).toEqual(["sessionMinutes", "groupSize", "deliveryMode"]);
+    expect(sizeShape("lesson").asks).toEqual(["sessionMinutes", "groupSize", "place"]);
+    expect(sizeShape("test").asks).toEqual(["testKind"]);
+  });
+
   it("still counts as empty with only its one card, so the design start is offered", () => {
     for (const size of ["lesson", "test"] as const) {
       const d = newDesignData(fd({ size }), "Eén")!;

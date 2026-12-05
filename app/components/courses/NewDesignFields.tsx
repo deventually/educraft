@@ -1,12 +1,14 @@
 /**
- * The create form's own fields per form (ontwerp per vorm, deel 2): "Wat maak je?" first, then
- * only what that form needs. A course: nothing more. A workshop: length, group and delivery. A
- * single lesson: length, group and where. A single test: summative or formative (summative
- * unless chosen otherwise, since a test always has a kind). What a field
- * means is decided by `newDesignData`; this only shows it.
+ * The body of "Nieuw ontwerp" (ontwerp per vorm, deel 2): "Wat maak je?" first, then the name
+ * and context every form has, then only the fields that form asks (`SizeShape.asks`). Each field
+ * uses the label and options of the place it fills: the schedule (length, group, delivery), the
+ * lesson card (where) and the test card (kind). What a field means is decided by
+ * `newDesignData`; this only shows it.
  */
-import { useId, useState } from "react";
-import { Input, Label } from "~/components/ui";
+import { type ReactNode, useId, useState } from "react";
+import { Input, Label, Select } from "~/components/ui";
+import { COURSE_LIMITS } from "~/lib/courses/schema";
+import { type StartField, sizeShape } from "~/lib/courses/size";
 import {
   ASSESSMENT_KINDS,
   type CourseSize,
@@ -14,6 +16,7 @@ import {
   LESSON_PLACES,
 } from "~/lib/courses/types";
 import { useT } from "~/lib/i18n/useT";
+import { NumberField } from "./fields";
 import { SizeChoice } from "./SizeChoice";
 
 function Choice({
@@ -25,7 +28,7 @@ function Choice({
   legend: string;
   name: string;
   options: { value: string; label: string }[];
-  /** The option chosen at the start: "Weet ik nog niet" unless said otherwise. */
+  /** The option chosen at the start: the unsaid one ("") unless said otherwise. */
   checked?: string;
 }) {
   const id = useId();
@@ -50,67 +53,78 @@ function Choice({
   );
 }
 
-export function NewDesignFields() {
+export function NewDesignFields({ profiles }: { profiles: { id: string; name: string }[] }) {
   const t = useT();
-  const s = t.courses.size;
-  const f = s.fields;
+  const c = t.courses;
+  const schedule = c.schedule;
+  const card = t.courseTools.card;
   const id = useId();
   const [size, setSize] = useState<CourseSize>("course");
-  const timed = size === "workshop" || size === "lesson";
-  const unsaid = { value: "", label: f.unsaid };
+  const field: Record<StartField, ReactNode> = {
+    sessionMinutes: (
+      <NumberField id={`${id}-minutes`} name="sessionMinutes" label={schedule.sessionMinutes} />
+    ),
+    groupSize: <NumberField id={`${id}-group`} name="groupSize" label={schedule.groupSize} />,
+    deliveryMode: (
+      <Choice
+        legend={schedule.deliveryMode}
+        name="deliveryMode"
+        options={[
+          { value: "", label: schedule.none },
+          ...DELIVERY_MODES.map((m) => ({ value: m, label: schedule.deliveryModes[m] })),
+        ]}
+      />
+    ),
+    place: (
+      <Choice
+        legend={card.place}
+        name="place"
+        options={[
+          { value: "", label: card.places.unsaid },
+          ...LESSON_PLACES.map((p) => ({ value: p, label: card.places[p] })),
+        ]}
+      />
+    ),
+    // A test always has a kind: summative, as on a new test card, unless chosen otherwise.
+    testKind: (
+      <Choice
+        legend={c.size.testKind}
+        name="testKind"
+        options={[...ASSESSMENT_KINDS]
+          .reverse()
+          .map((k) => ({ value: k, label: c.assessments.kinds[k] }))}
+        checked="summative"
+      />
+    ),
+  };
   return (
     <>
-      <SizeChoice legend={s.create} onChange={setSize} />
-      {timed && (
-        <div className="grid gap-3 sm:grid-cols-2">
-          <div>
-            <Label htmlFor={`${id}-minutes`}>{f.minutes}</Label>
-            <Input
-              id={`${id}-minutes`}
-              name="sessionMinutes"
-              inputMode="numeric"
-              className="mt-1"
-            />
-          </div>
-          <div>
-            <Label htmlFor={`${id}-group`}>{f.group}</Label>
-            <Input id={`${id}-group`} name="groupSize" inputMode="numeric" className="mt-1" />
-          </div>
-        </div>
-      )}
-      {size === "workshop" && (
-        <Choice
-          legend={f.delivery}
-          name="deliveryMode"
-          options={[
-            unsaid,
-            ...DELIVERY_MODES.map((m) => ({
-              value: m,
-              label: t.courses.schedule.deliveryModes[m],
-            })),
-          ]}
+      <SizeChoice legend={c.size.create} onChange={setSize} autoFocus />
+      <div>
+        <Label htmlFor={`${id}-name`}>{c.name}</Label>
+        <Input
+          id={`${id}-name`}
+          name="name"
+          required
+          maxLength={COURSE_LIMITS.title}
+          placeholder={c.size.placeholders[size]}
+          className="mt-1"
         />
-      )}
-      {size === "lesson" && (
-        <Choice
-          legend={f.place}
-          name="place"
-          options={[
-            unsaid,
-            ...LESSON_PLACES.map((p) => ({ value: p, label: t.courseTools.card.places[p] })),
-          ]}
-        />
-      )}
-      {size === "test" && (
-        <Choice
-          legend={f.testKind}
-          name="testKind"
-          options={[...ASSESSMENT_KINDS]
-            .reverse()
-            .map((k) => ({ value: k, label: t.courses.assessments.kinds[k] }))}
-          checked="summative"
-        />
-      )}
+      </div>
+      <div>
+        <Label htmlFor={`${id}-profile`}>{c.profile}</Label>
+        <Select id={`${id}-profile`} name="contextProfileId" className="mt-1">
+          <option value="">{c.profileNone}</option>
+          {profiles.map((p) => (
+            <option key={p.id} value={p.id}>
+              {p.name}
+            </option>
+          ))}
+        </Select>
+      </div>
+      {sizeShape(size).asks.map((key) => (
+        <div key={key}>{field[key]}</div>
+      ))}
     </>
   );
 }
