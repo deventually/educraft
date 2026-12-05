@@ -638,8 +638,39 @@ describe("DesignBalance: the learning strategies in the design (step 4)", () => 
 });
 
 describe("ActivitiesSection by size (design routes, step 6)", () => {
-  it("shows a single test without weeks, and only adds tests", async () => {
-    const { container } = renderWeek({ ...alignedCourse(), size: "test" });
+  it("shows a single test as its one card: no second test, no lessons (ontwerp per vorm, deel 2)", async () => {
+    const d = alignedCourse();
+    const { container } = renderWeek({
+      ...d,
+      size: "test",
+      activities: [],
+      assessments: [d.assessments[1]!],
+    });
+    expect(await screen.findByRole("heading", { level: 2, name: "Je toets" })).toBeTruthy();
+    expect(screen.queryByRole("heading", { level: 3, name: "Toets toevoegen" })).toBeNull();
+    expect(
+      screen.queryByRole("heading", { level: 3, name: "Les of opdracht toevoegen" }),
+    ).toBeNull();
+    expect((await axe(container)).violations).toEqual([]);
+  });
+
+  it("shows a single lesson as its one card: no second lesson, no tests", async () => {
+    const d = alignedCourse();
+    renderWeek({ ...d, size: "lesson", activities: [d.activities[0]!], assessments: [] });
+    expect(await screen.findByRole("heading", { level: 2, name: "Je les" })).toBeTruthy();
+    expect(
+      screen.queryByRole("heading", { level: 3, name: "Les of opdracht toevoegen" }),
+    ).toBeNull();
+    expect(screen.queryByRole("heading", { level: 3, name: "Toets toevoegen" })).toBeNull();
+  });
+
+  it("lets a single test without its card add one, without weeks", async () => {
+    const { container } = renderWeek({
+      ...alignedCourse(),
+      size: "test",
+      activities: [],
+      assessments: [],
+    });
     expect(await screen.findByRole("heading", { level: 2, name: "Je toets" })).toBeTruthy();
     expect(screen.queryByRole("heading", { level: 3, name: /^Week/ })).toBeNull();
     expect(
@@ -649,8 +680,8 @@ describe("ActivitiesSection by size (design routes, step 6)", () => {
     expect((await axe(container)).violations).toEqual([]);
   });
 
-  it("shows a single lesson without weeks or a week to move to, and only adds lessons", async () => {
-    renderWeek({ ...alignedCourse(), size: "lesson" });
+  it("lets a single lesson without its card add one, without weeks or a week to move to", async () => {
+    renderWeek({ ...alignedCourse(), size: "lesson", activities: [], assessments: [] });
     expect(await screen.findByRole("heading", { level: 2, name: "Je les" })).toBeTruthy();
     expect(screen.queryByRole("heading", { level: 3, name: /^Week/ })).toBeNull();
     expect(screen.queryByLabelText("Verplaats naar week")).toBeNull();

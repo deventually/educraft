@@ -244,7 +244,6 @@ export const courses = {
     title: "Dekkingsmatrix",
   },
   name: "Naam",
-  namePlaceholder: "Bijv. Software Engineering — jaar 2",
   noOutcomesYet: "Voeg eerst leeruitkomsten toe.",
   outcomeLabel: "LU{n}",
   outcomes: {
@@ -337,7 +336,14 @@ export const courses = {
       test: "Een losse toets",
       workshop: "Een workshop",
     },
+    placeholders: {
+      course: "Bijv. Software Engineering — jaar 2",
+      lesson: "Bijv. Normaliseren tot 3NF",
+      test: "Bijv. Tentamen Databases",
+      workshop: "Bijv. Feedback geven in de klas",
+    },
     settings: "Wat is het?",
+    testKind: "Soort toets",
   },
   summary: "{outcomes} leeruitkomsten · {findings} aandachtspunten",
   tabs: {

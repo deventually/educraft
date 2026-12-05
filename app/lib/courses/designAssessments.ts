@@ -17,6 +17,7 @@ import {
   type ImportProposal,
   weightsOff,
 } from "./import";
+import { sizeShape } from "./size";
 import { COURSE_LIMITS } from "./schema";
 import { ASSESSMENT_KINDS, type AssessmentKind, type CourseData } from "./types";
 
@@ -32,9 +33,12 @@ export const DESIGN_ASSESSMENTS_LIMITS = {
   notes: 2_000,
 };
 
-/** Step 2 follows step 1: the course has outcomes and no tests yet. */
+/**
+ * Step 2 follows step 1: the course has outcomes and no tests yet. A test programme over weeks:
+ * only a course (`sizeShape`), not a workshop, a single lesson or a single test.
+ */
 export const canDesignAssessments = (d: CourseData): boolean =>
-  d.outcomes.length > 0 && d.assessments.length === 0;
+  sizeShape(d.size).weeks && d.outcomes.length > 0 && d.assessments.length === 0;
 
 // ── What the teacher gives ──────────────────────────────────────────────────
 
