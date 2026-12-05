@@ -105,6 +105,7 @@ const ActivitySchema = z.object({
   disciplineId: Id.optional(),
   methods: z.array(LessonMethodSchema).max(COURSE_LIMITS.lessonMethods).optional(),
   place: z.enum(LESSON_PLACES).optional(),
+  inactive: z.boolean().optional(),
 });
 
 const DisciplineSchema = z.object({
@@ -160,6 +161,7 @@ const AssessmentSchema = z.object({
   conduct: LongText.optional(),
   parts: z.array(PartSchema).max(COURSE_LIMITS.parts).optional(),
   analysisNote: LongText.optional(),
+  inactive: z.boolean().optional(),
 });
 
 const ScheduleSchema = z.object({

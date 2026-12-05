@@ -113,6 +113,17 @@ describe("review intent", () => {
     ]);
   });
 
+  it("leaves an inactive lesson or test out of what the hats read (deel 5)", async () => {
+    const data = alignedCourse();
+    data.activities[1]!.inactive = true;
+    const c = await courses.createCourse("teacher-r", { name: "Datamodellering", data });
+    generate.mockResolvedValueOnce(GOOD).mockResolvedValueOnce(DESIGN);
+    await post(c.id, [["intent", "review"]]);
+    const sent = JSON.stringify(generate.mock.calls[0]![0]);
+    expect(sent).toContain("Les normaliseren");
+    expect(sent).not.toContain("Opdracht datamodel");
+  });
+
   it("falls back to the teacher's default model when none is picked", async () => {
     const c = await newCourse();
     generate.mockResolvedValueOnce(GOOD).mockResolvedValueOnce(DESIGN);
