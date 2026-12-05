@@ -8,6 +8,7 @@ import { useId, useState } from "react";
 import { Form } from "react-router";
 import { ACTIVITY_KINDS, type CourseData } from "~/lib/courses/types";
 import { COURSE_LIMITS } from "~/lib/courses/schema";
+import { activePart, type CopyTarget } from "~/lib/courses/cards";
 import { sizeShape } from "~/lib/courses/size";
 import { forDiscipline, weekPlan } from "~/lib/courses/weekPlan";
 import { type CourseTools, NO_COURSE_TOOLS } from "~/lib/registry/courseActions";
@@ -100,6 +101,7 @@ export function ActivitiesSection({
   weekDates,
   currentWeek = null,
   ai = false,
+  targets = [],
 }: {
   data: CourseData;
   courseId?: string;
@@ -113,6 +115,8 @@ export function ActivitiesSection({
   currentWeek?: number | null;
   /** The AI can propose the methods of a lesson. */
   ai?: boolean;
+  /** Where "Kopiëren naar" on a card can go: the other designs the teacher may change. */
+  targets?: CopyTarget[];
 }) {
   const t = useT();
   const m = t.courseTools;
@@ -154,6 +158,7 @@ export function ActivitiesSection({
           data={data}
           assessment={test}
           tools={tools.assessment}
+          targets={targets}
           open={open}
           onToggle={onToggle}
         />
@@ -169,19 +174,21 @@ export function ActivitiesSection({
         work={work.filter((w) => w.itemId === lesson.id)}
         tools={tools.activity}
         ai={ai}
+        targets={targets}
         open={open}
         onToggle={onToggle}
       />
     ) : null;
   };
-  /** "2 lessen · 1 toets": what a week holds, next to its heading. */
+  /** "2 lessen · 1 toets": what a week holds, next to its heading; an inactive card does not count. */
   const count = (items: (typeof groups)[number]["items"]) => {
     const w = m.weekCount;
+    const active = activePart(data);
     const n = (k: "lesson" | "assignment" | "test") =>
       items.filter((i) =>
         k === "test"
-          ? i.kind === "assessment"
-          : i.kind === "activity" && data.activities.find((a) => a.id === i.id)?.kind === k,
+          ? active.assessments.some((a) => a.id === i.id)
+          : active.activities.find((a) => a.id === i.id)?.kind === k,
       ).length;
     const part = (k: number, one: string, many: string) =>
       k === 0 ? null : k === 1 ? one : fmt(many, { n: k });

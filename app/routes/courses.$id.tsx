@@ -6,8 +6,9 @@ import { blueprintOffer, coursePack, loadCourse, saveCourseIntent } from "~/serv
 import { dossierTargets } from "~/server/courseEvidence.server";
 import { loadReviewPanel } from "~/server/agentReview.server";
 import { listProfiles } from "~/server/repositories/profiles.server";
-import { getBreakWeeks, getTimeZone } from "~/server/repositories/settings.server";
-import { courseWeekDates, courseWeekOn, todayIn } from "~/lib/calendar/weeks";
+import { getBreakWeeks } from "~/server/repositories/settings.server";
+import { currentCourseWeek } from "~/server/courseWeek.server";
+import { courseWeekDates } from "~/lib/calendar/weeks";
 import { listLinkedWork } from "~/server/repositories/courses.server";
 import { becomesLesson, courseLessonAction } from "~/server/lessonFromWork.server";
 import { getToolBySlug } from "~/lib/registry";
@@ -44,6 +45,7 @@ import { DisciplinesSection } from "~/components/courses/DisciplinesSection";
 import { CourseSettings } from "~/components/courses/CourseSettings";
 import { CopiedNotice, CourseCopy } from "~/components/courses/CourseCopy";
 import { copyRunAction } from "~/server/courseCopy.server";
+import { cardAction, copyTargets } from "~/server/courseCards.server";
 import { improvementAction } from "~/server/courseImprovements.server";
 import { courseEvaluationAction } from "~/server/courseEvaluation.server";
 import { CourseImprovements } from "~/components/courses/CourseImprovements";
@@ -105,6 +107,7 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     // The AI's methods for a lesson: its own switch (BESLUIT-2026-11-30-5).
     lessonMethods: await isFeatureOn(user, "lessonMethods"),
     tools: await courseToolsFor(user),
+    copyTargets: await copyTargets(user.id, course.id),
     // The Monday of each course week (P22.1), or null without a start date.
     weekDates: course.data.startDate
       ? courseWeekDates(course.data.startDate, await getBreakWeeks(), COURSE_LIMITS.week)
@@ -123,14 +126,6 @@ export async function loader({ request, params }: Route.LoaderArgs) {
   };
 }
 
-/** The course week today falls in (P27.4), or null: no start date, a break, before or after. */
-async function currentCourseWeek(startDate: string | undefined): Promise<number | null> {
-  if (!startDate) return null;
-  const [breakWeeks, timeZone] = await Promise.all([getBreakWeeks(), getTimeZone()]);
-  const on = courseWeekOn(startDate, breakWeeks, todayIn(timeZone, new Date()), COURSE_LIMITS.week);
-  return on.kind === "week" ? on.week : null;
-}
-
 export async function action({ request, params }: Route.ActionArgs) {
   // The owner and the course's members get here; the repositories refuse an editor's share
   // or choice of members (BESLUIT-2026-11-10-5).
@@ -140,6 +135,7 @@ export async function action({ request, params }: Route.ActionArgs) {
     (await memberAction(request, user, course)) ??
     (await courseProgrammeAction(request, user, course.id)) ??
     (await copyRunAction(request, user, course)) ??
+    (await cardAction(request, user, course)) ??
     (await improvementAction(request, user, course)) ??
     (await courseEvaluationAction(request, user, course)) ??
     (await courseLessonAction(request, user.id, course.id)) ??
@@ -203,7 +199,9 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
       if (r.intent === "use-as-evidence") return { variant: "success", message: c.evidence.done };
       if (r.intent === "review" || r.intent === "decide")
         return { variant: r.partial ? "info" : "success", message: r.message };
-      // Sharing, members, programmes and improvements say themselves what they did.
+      // "Kopiëren naar" asks where the outcomes go: the card shows it and takes focus.
+      if ("ask" in r) return null;
+      // Sharing, members, programmes, improvements and cards say themselves what they did.
       if ("message" in r) return { variant: "success", message: r.message };
       if (r.intent === "addAsLesson")
         return { variant: "success", message: t.resultActions.toastLesson };
@@ -332,6 +330,7 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
                 weekDates={weekDates}
                 currentWeek={currentWeek}
                 ai={lessonMethods}
+                targets={loaderData.copyTargets}
               />
             </div>
             <CourseImport

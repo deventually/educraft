@@ -4,6 +4,7 @@
  * `checkAlignment`: it counts, never changes the course, and uses no AI.
  */
 import { STRATEGY_IDS, type StrategyId } from "~/lib/methods/strategies";
+import { activePart } from "./cards";
 import type { CourseData, LessonPlace } from "./types";
 
 export interface DesignBalance {
@@ -15,7 +16,9 @@ export interface DesignBalance {
   places: Record<LessonPlace | "unsaid", number>;
 }
 
-export function designBalance(d: CourseData): DesignBalance {
+export function designBalance(design: CourseData): DesignBalance {
+  // Only the lessons that count (deel 5): an inactive one stays on the board, grey.
+  const d = activePart(design);
   const withMethods = d.activities.filter((a) => (a.methods ?? []).length > 0);
   const uses = (a: (typeof withMethods)[number], s: StrategyId) =>
     (a.methods ?? []).some((m) => m.strategies?.includes(s));

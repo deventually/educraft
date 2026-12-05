@@ -24,6 +24,18 @@ Een toets is ook een kaart, met de leeruitkomsten die hij toetst, de toetsmatrij
 
 Onder de weken voeg je een nieuwe les of opdracht toe, en een nieuwe toets.
 
+## Een kaart dupliceren, kopiëren of uitzetten
+
+Onderaan een open kaart staan de knoppen voor de hele kaart:
+
+- **Dupliceren:** er komt een kopie naast, met *(kopie)* achter de titel. Pas de kopie daarna aan.
+- **Zet op niet actief:** de kaart blijft staan, maar grijs. Hij telt niet mee in de controle, de voortgang, de studielast, Deze week, de kalender en de modulehandleiding, en het Reviewteam ziet hem niet. Met **Zet weer op actief** telt hij weer mee.
+- **Verwijderen:** de kaart is weg.
+
+Met **Kopiëren naar een ander ontwerp** zet je een kopie van de kaart in een ander ontwerp waarin je mag werken. Een losse les krijgt geen toets en een losse toets geen les. Heeft dat ontwerp andere leeruitkomsten, dan kies je per leeruitkomst: koppelen aan een leeruitkomst daar, of als nieuwe toevoegen. Gekoppeld materiaal, de lesmodus en de adviezen blijven bij het origineel, en het origineel verandert niet.
+
+Deelt een collega een ontwerp met je team, dan kun je ook daar elke les of toets kopiëren naar een eigen ontwerp.
+
 ## Een werkvorm bij een doel
 
 Met **Kies een werkvorm bij een doel** kies je eerst wat je wilt bereiken, zoals *Een handeling aanleren* of *Kennis toepassen*, of een leerstrategie, zoals *Ophalen uit het geheugen*. Je krijgt dan werkvormen uit de vaste lijst, elk met wat studenten doen, en zet er een met **Voeg toe** in de les. Er komt geen AI aan te pas: het is een vaste tabel. Wil je dat de AI de hele opbouw van de les voorstelt, gebruik dan **Werkvormen laten voorstellen** (zie *Cursussen en de rode draad*).

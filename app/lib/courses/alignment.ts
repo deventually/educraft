@@ -3,6 +3,7 @@
  * describe gaps, they never change the course. The base for the P21 agents.
  */
 import { type BloomLevel, bloomRank } from "./bloom";
+import { activePart } from "./cards";
 import { type Assessment, type AssessmentCoverage, type CourseData, HOURS_PER_EC } from "./types";
 
 export const FINDING_CODES = [
@@ -66,8 +67,9 @@ export interface CoverageMatrix {
   rows: { outcomeId: string; cells: MatrixCell[] }[];
 }
 
-/** Rows = outcomes; columns = activities, then assessments. */
-export function coverageMatrix(d: CourseData): CoverageMatrix {
+/** Rows = outcomes; columns = activities, then assessments; only active cards (deel 5). */
+export function coverageMatrix(design: CourseData): CoverageMatrix {
+  const d = activePart(design);
   return {
     columns: [
       ...d.activities.map((a) => ({ id: a.id, kind: "activity" as const })),
@@ -93,9 +95,10 @@ export function coverageMatrix(d: CourseData): CoverageMatrix {
  * Findings in a fixed order: per outcome (in outcome order: assessment-level
  * findings in assessment order, then not-taught, then not-assessed), then per
  * activity, then per discipline, then the course-wide weight and study-load checks, then the
- * question-level checks per assessment (P26.1).
+ * question-level checks per assessment (P26.1). An inactive card counts nowhere (deel 5).
  */
-export function checkAlignment(d: CourseData): AlignmentFinding[] {
+export function checkAlignment(design: CourseData): AlignmentFinding[] {
+  const d = activePart(design);
   const findings: AlignmentFinding[] = [];
   const summative = d.assessments.filter((a) => a.kind === "summative");
 

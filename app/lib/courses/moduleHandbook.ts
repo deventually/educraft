@@ -8,13 +8,16 @@ import { type ExportDoc, toExportDoc } from "~/lib/export/doc";
 import { getMessages, type Locale } from "~/lib/i18n";
 import { fmt } from "~/lib/i18n/format";
 import { effectiveCoverage } from "./alignment";
+import { activePart } from "./cards";
 import { table } from "./evidence";
 import { outcomeShortName } from "./findingText";
 import { detailsBlock, outcomesBlock } from "./moduleGuide";
 import type { CourseSource } from "./testDocument";
 import { type Assessment, type CourseData, HOURS_PER_EC } from "./types";
 
-export function moduleHandbookDoc(course: CourseSource, locale: Locale): ExportDoc {
+export function moduleHandbookDoc(source: CourseSource, locale: Locale): ExportDoc {
+  // An inactive card is not part of the module (deel 5).
+  const course = { ...source, data: activePart(source.data) };
   const { data } = course;
   const h = getMessages(locale).courseDocuments.moduleHandbook;
   const blocks = [

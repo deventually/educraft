@@ -8,6 +8,8 @@ import { Button, Input, Label, Select } from "~/components/ui";
 import type { ToolRef } from "~/lib/registry/courseActions";
 import { useLocale, useT } from "~/lib/i18n/useT";
 import { BloomSelect, NumberField, useOutcomeName } from "./fields";
+import type { CopyTarget } from "~/lib/courses/cards";
+import { CardActions } from "./CardActions";
 import { DeepenWith } from "./DeepenWith";
 import { ItemCard, Tag } from "./ItemCard";
 import { ItemsMatrix } from "./ItemsMatrix";
@@ -163,6 +165,7 @@ export function TestCard({
   data,
   assessment: as,
   tools = [],
+  targets = [],
   open,
   onToggle,
 }: {
@@ -170,6 +173,8 @@ export function TestCard({
   data: CourseData;
   assessment: Assessment;
   tools?: ToolRef[];
+  /** Where "Kopiëren naar" can go: the other designs the teacher may change. */
+  targets?: CopyTarget[];
   /** The card is open to edit (the board keeps this). */
   open: boolean;
   onToggle: () => void;
@@ -202,19 +207,19 @@ export function TestCard({
       }
       open={open}
       onToggle={onToggle}
+      inactive={as.inactive}
     >
       <AssessmentForm data={data} assessment={as} />
       <DeepenWith tools={tools} courseId={courseId} itemId={as.id} itemTitle={as.title} />
       <ItemsMatrix data={data} assessment={as} />
       <TestDocuments courseId={courseId} data={data} assessment={as} />
-      <Form method="post" className="border-t border-slate-200 pt-3">
-        <input type="hidden" name="intent" value="remove-assessment" />
-        <input type="hidden" name="id" value={as.id} />
-        <Button type="submit" size="sm" variant="ghost" className="text-red-700 hover:text-red-700">
-          {t.courses.remove}
-          <span className="sr-only">: {as.title}</span>
-        </Button>
-      </Form>
+      <CardActions
+        cardId={as.id}
+        title={as.title}
+        kind="assessment"
+        inactive={as.inactive}
+        targets={targets}
+      />
     </ItemCard>
   );
 }

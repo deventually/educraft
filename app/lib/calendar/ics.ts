@@ -9,6 +9,7 @@
  */
 import { type Locale, getMessages } from "~/lib/i18n";
 import { fmt } from "~/lib/i18n/format";
+import { activePart } from "~/lib/courses/cards";
 import type { CourseData } from "~/lib/courses/types";
 import { addWeeks, type IsoDate } from "./weeks";
 
@@ -56,14 +57,16 @@ export function courseToIcs(
   now: Date,
 ): string {
   const m = getMessages(locale);
+  // An inactive card is not given, so it is not in the calendar (deel 5).
+  const data = activePart(course.data);
   const items = [
-    ...course.data.activities.map((a) => ({
+    ...data.activities.map((a) => ({
       id: a.id,
       title: a.title,
       week: a.week,
       kind: m.courses.activities.kinds[a.kind],
     })),
-    ...course.data.assessments.map((a) => ({
+    ...data.assessments.map((a) => ({
       id: a.id,
       title: a.title,
       week: a.week,

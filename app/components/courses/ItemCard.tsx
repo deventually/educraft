@@ -24,6 +24,7 @@ export function ItemCard({
   open,
   onToggle,
   ink = false,
+  inactive = false,
   children,
 }: {
   itemId: string;
@@ -42,12 +43,15 @@ export function ItemCard({
   onToggle: () => void;
   /** Dark while closed, to make a summative test stand out. */
   ink?: boolean;
+  /** Switched off for now (deel 5): grey and dashed, with why it does not count. */
+  inactive?: boolean;
   /** The open part: the forms. */
   children: ReactNode;
 }) {
   const t = useT();
   const id = useId();
-  const dark = ink && !open;
+  const c = t.courseCards;
+  const dark = ink && !open && !inactive;
   return (
     <Ink.Provider value={dark}>
       <li
@@ -55,7 +59,12 @@ export function ItemCard({
         className={cn(
           "scroll-mt-20 rounded-[22px] border p-4 shadow-sm sm:px-5",
           dark ? "border-slate-900 bg-slate-900 text-slate-50" : "bg-white",
-          open ? "border-slate-900 shadow-md" : !dark && "border-slate-200",
+          inactive && "border-dashed bg-slate-50 shadow-none",
+          open
+            ? "border-slate-900 shadow-md"
+            : inactive
+              ? "border-slate-400"
+              : !dark && "border-slate-200",
         )}
       >
         <div className="flex flex-wrap items-start gap-x-4 gap-y-3">
@@ -69,12 +78,14 @@ export function ItemCard({
               >
                 {eyebrow}
               </span>
+              {inactive && <Tag line>{c.inactive}</Tag>}
               {tags}
             </div>
             <h4 className="font-display text-lg font-semibold break-words">{title}</h4>
             {lead && (
               <p className={cn("text-sm", dark ? "text-slate-200" : "text-slate-600")}>{lead}</p>
             )}
+            {inactive && <p className="text-xs text-slate-600">{c.inactiveHint}</p>}
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {actions}
