@@ -38,7 +38,7 @@ Staat er bij een leerstrategie *nog niet*, dan gebruikt geen enkele les hem. Ero
 
 ## Een cursus, workshop, losse les of losse toets
 
-Niet alles is een cursus van weken. Bij **Nieuwe cursus** kies je onder *Wat maak je?* een cursus, een workshop, een losse les of een losse toets. Een cursus plan je per week. Een workshop, losse les of losse toets heeft geen weken: je ziet alles in één lijst. Bij een losse les voeg je alleen lessen toe, bij een losse toets alleen toetsen. Je verandert het later onder **Instellingen en delen**, bij *Wat is het?*.
+Niet alles is een cursus van weken. Bij **Nieuwe cursus** kies je eerst, onder *Wat maak je?*, een cursus, een workshop, een losse les of een losse toets. Bij een workshop en een losse les vul je meteen de duur en de groepsgrootte in, en of het fysiek of online is; bij een losse toets of hij formatief of summatief is. Alles is optioneel. Een cursus plan je per week. Een workshop, losse les of losse toets heeft geen weken: je ziet alles in één lijst. De ene les of toets staat meteen als kaart klaar, met de naam van je ontwerp; een tweede les of toets komt er niet bij, want dan is het een workshop of cursus. Je verandert het later onder **Instellingen en delen**, bij *Wat is het?*.
 
 De controle en de stappen vragen van elke vorm alleen wat erbij hoort. Een losse les en een workshop hoeven niet getoetst te worden; een losse toets hoeft niet onderwezen te worden, maar moet wel elke leeruitkomst toetsen, formatief of summatief. Alleen een cursus vraagt om EC, om weken en om toetsgewichten die samen 100% zijn. Het AI-voorstel voor een toetsprogramma en een lessenreeks over weken krijg je alleen bij een cursus.
 

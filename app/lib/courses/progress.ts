@@ -92,9 +92,13 @@ export function courseProgress(d: CourseData, findings: Finding[]): CourseProgre
   };
 }
 
-/** No outcomes, lessons or tests yet: the course wizard offers how to start. */
+/**
+ * No outcomes, lessons or tests yet: the course wizard offers how to start. A single lesson or
+ * single test is made with its one card (`newDesignData`), so that card alone is still empty.
+ */
 export const isEmptyCourse = (d: CourseData): boolean =>
-  d.outcomes.length + d.activities.length + d.assessments.length === 0;
+  d.outcomes.length === 0 &&
+  d.activities.length + d.assessments.length <= (sizeShape(d.size).single ? 1 : 0);
 
 const count = (done: number, total: number) => ({
   done,

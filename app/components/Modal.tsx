@@ -4,9 +4,25 @@ const FOCUSABLE =
   'a[href],button:not([disabled]),input:not([disabled]):not([type="hidden"]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])';
 
 /**
+ * A radio group is one tab stop: its checked radio, or its first while none is checked. The
+ * other radios are not where Tab lands, so the trap does not wrap to them.
+ */
+function skippedRadio(el: HTMLElement): boolean {
+  if (!(el instanceof HTMLInputElement) || el.type !== "radio" || el.checked || !el.name) {
+    return false;
+  }
+  const group = [...(el.form?.elements ?? el.ownerDocument.getElementsByTagName("input"))].filter(
+    (o): o is HTMLInputElement =>
+      o instanceof HTMLInputElement && o.type === "radio" && o.name === el.name,
+  );
+  return group.some((o) => o.checked) || group[0] !== el;
+}
+
+/**
  * The modal frame every dialog shares (`role="dialog"`, `aria-modal`): a backdrop, focus
  * moves in on open (to the first `[data-autofocus]`) and back to what had it on close,
- * Escape closes, and Tab stays inside. Render it only while open.
+ * Escape closes, and Tab stays inside, counting a radio group as one stop. Render it only while
+ * open.
  */
 export function Modal({
   titleId,
@@ -37,7 +53,7 @@ export function Modal({
     }
     if (e.key !== "Tab") return;
     const focusables = [...(ref.current?.querySelectorAll<HTMLElement>(FOCUSABLE) ?? [])].filter(
-      (el) => !el.closest("[hidden]"),
+      (el) => !el.closest("[hidden]") && !skippedRadio(el),
     );
     const first = focusables[0];
     const last = focusables.at(-1);
