@@ -65,6 +65,8 @@ export interface Activity {
   inactive?: boolean;
   /** The workshop it came in with (`CourseData.blocks`, deel 6); absent is a card of its own. */
   blockId?: string;
+  /** Where this copy comes from (deel 7); absent for a card made here or moved here. */
+  copiedFrom?: CopyOrigin;
 }
 
 /** One method in a lesson: a catalogue id, never free text (BESLUIT-2026-11-30-6). */
@@ -165,6 +167,8 @@ export interface Assessment {
   inactive?: boolean;
   /** The workshop it came in with (`CourseData.blocks`, deel 6); absent is a card of its own. */
   blockId?: string;
+  /** Where this copy comes from (deel 7); absent for a card made here or moved here. */
+  copiedFrom?: CopyOrigin;
 }
 
 /** How a course meets; option values are stable slugs, never shown. */
@@ -182,6 +186,14 @@ export interface CourseSchedule {
   sessionMinutes?: number;
   groupSize?: number;
   deliveryMode?: DeliveryMode;
+}
+
+/** The design and card a copy was made from, and the day (`YYYY-MM-DD`); see `origin.ts`. */
+export interface CopyOrigin {
+  designId: string;
+  cardId?: string;
+  name: string;
+  at: string;
 }
 
 /**

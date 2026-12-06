@@ -22,6 +22,7 @@ import { acceptsCard, type CopyTarget } from "~/lib/courses/cards";
 import { CardActions } from "./CardActions";
 import { DeepenWith } from "./DeepenWith";
 import { NumberField, OutcomeChecks, useOutcomeName } from "./fields";
+import { OriginTags } from "./CardOrigin";
 import { BlockTag, ItemCard, Tag } from "./ItemCard";
 import { LessonMethods } from "./LessonMethods";
 import { LessonTimeline } from "./LessonTimeline";
@@ -79,6 +80,7 @@ export function LessonCard({
       tags={
         <>
           <BlockTag data={data} blockId={lesson.blockId} />
+          <OriginTags card={lesson} />
           {lesson.place && <Tag>{c.places[lesson.place]}</Tag>}
           {lesson.hours !== undefined && (
             <Tag>{`${lesson.hours} ${t.courses.hours.toLowerCase()}`}</Tag>

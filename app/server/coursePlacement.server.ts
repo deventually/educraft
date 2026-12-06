@@ -4,8 +4,9 @@
  * module parses the form (Zod), asks where the outcomes go when that is a real choice, and
  * answers.
  *
- * Who may: a move and a detach are for the owner and co-owners of both designs; a copy needs
- * only the right to change the course it goes into, so an editor of a lesson can copy it.
+ * Who may (deel 7): only who would lose something takes it away. A move is for the owner of the
+ * design, into a course they own or co-own; a detach for the owner of the course. A copy needs
+ * only the right to change the course it goes into, so a co-owner or editor copies.
  */
 import { z } from "zod";
 import type { User } from "./auth.server";
@@ -24,18 +25,36 @@ import {
   placeOutcomes,
   suggestPlacement,
 } from "~/lib/courses/place";
+import { copiesByCard, originOf } from "~/lib/courses/origin";
+import type { CardOriginData } from "~/lib/courses/origin";
 import { COURSE_LIMITS } from "~/lib/courses/schema";
 import { getMessages } from "~/lib/i18n";
 import { fmt } from "~/lib/i18n/format";
 import { getLocale } from "~/lib/i18n/locale.server";
 
+/**
+ * Where the cards of this design went and what the caller can open (deel 7): copies in any design
+ * the caller works on, archived ones too. A colleague's copy the caller cannot see stays unseen.
+ */
+export async function cardOrigins(userId: string, designId: string): Promise<CardOriginData> {
+  const designs = await listCourses(userId, { limit: 500, archived: "all" });
+  return { copies: copiesByCard(designId, designs), open: designs.map((d) => d.id) };
+}
+
 /** The courses the caller may change, for a workshop, single lesson or single test; else none. */
-export async function placeTargets(userId: string, design: Course): Promise<PlaceTarget[]> {
+export async function placeTargets(userId: string, design: Design): Promise<PlaceTarget[]> {
   if (!isLoose(design.data)) return [];
+  const owns = design.role === "owner";
   return (await listCourses(userId, { limit: 500 }))
     .filter((c) => c.id !== design.id && isCourse(c.data))
-    .map((c) => ({ id: c.id, name: c.name, move: c.role !== "editor" }));
+    .map((c) => ({ id: c.id, name: c.name, move: owns && c.role !== "editor" }));
 }
+
+/**
+ * The design being placed: the caller's role on it, or none for a colleague's design shared
+ * with their team (P28.4), which they may only copy.
+ */
+type Design = { id: string; name: string; data: Course["data"]; role?: Course["role"] };
 
 type Intent = "place-in-course" | "detach-card";
 
@@ -63,19 +82,20 @@ const fieldsOf = (fd: FormData) =>
 export async function placeAction(
   request: Request,
   user: User,
-  design: Course,
+  design: Design,
 ): Promise<PlaceActionResult | null> {
   const fd = await request.clone().formData();
   const intent = fd.get("intent");
   if (intent === "place-in-course") return place(request, user, design, fd);
-  if (intent === "detach-card") return detach(request, user, design, fd);
+  if (intent === "detach-card" && design.role)
+    return detach(request, user, { ...design, role: design.role }, fd);
   return null;
 }
 
 async function place(
   request: Request,
   user: User,
-  design: Course,
+  design: Design,
   fd: FormData,
 ): Promise<PlaceActionResult> {
   const intent = "place-in-course" as const;
@@ -89,7 +109,8 @@ async function place(
   if (!form.success || !target) return refuse(m.errors.notFound);
   const { mode, confirm } = form.data;
   const week = typeof form.data.week === "number" ? form.data.week : undefined;
-  if (mode === "move" && (design.role === "editor" || target.role === "editor"))
+  // Only who loses the design takes it away (deel 7): its owner; into a course they manage.
+  if (mode === "move" && (design.role !== "owner" || target.role === "editor"))
     return refuse(m.errors.manageOnly);
   if (!isCourse(target.data) || !isLoose(design.data)) return refuse(m.errors.notCourse);
 
@@ -120,6 +141,7 @@ async function place(
     : suggested;
   const placed = placeInCourse({ name: design.name, data: design.data }, target.data, choices, {
     mode,
+    origin: originOf(design),
     ...(week !== undefined && { week }),
   });
   if (!placed.ok) return refuse(fmt(m.errors[ERRORS[placed.error]], { target: target.name }));
@@ -137,13 +159,13 @@ async function place(
 async function detach(
   request: Request,
   user: User,
-  course: Course,
+  course: Design & { role: Course["role"] },
   fd: FormData,
 ): Promise<PlaceActionResult> {
   const intent = "detach-card" as const;
   const m = getMessages(getLocale(request)).coursePlace;
   const refuse = (error: string) => ({ ok: false as const, intent, error });
-  if (course.role === "editor") return refuse(m.errors.manageOnly);
+  if (course.role !== "owner") return refuse(m.errors.manageOnly);
   const form = DetachForm.safeParse(fieldsOf(fd));
   const taken = form.success ? detachFromCourse(course.data, form.data.id) : null;
   if (!taken?.ok) return refuse(m.errors.notFound);

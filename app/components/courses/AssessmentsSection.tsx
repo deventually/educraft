@@ -11,6 +11,7 @@ import { BloomSelect, NumberField, useOutcomeName } from "./fields";
 import { acceptsCard, type CopyTarget } from "~/lib/courses/cards";
 import { CardActions } from "./CardActions";
 import { DeepenWith } from "./DeepenWith";
+import { OriginTags } from "./CardOrigin";
 import { BlockTag, ItemCard, Tag } from "./ItemCard";
 import { ItemsMatrix } from "./ItemsMatrix";
 import { TestDocuments } from "./TestDocuments";
@@ -197,6 +198,7 @@ export function TestCard({
       tags={
         <>
           <BlockTag data={data} blockId={as.blockId} />
+          <OriginTags card={as} />
           {as.weight !== undefined && <Tag>{`${as.weight}%`}</Tag>}
           {as.supervised !== undefined && (
             <Tag>{a.supervisedMeta[as.supervised ? "true" : "false"]}</Tag>

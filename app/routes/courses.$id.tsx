@@ -41,7 +41,8 @@ import { ArchivedNotice } from "~/components/courses/ArchivedNotice";
 import { restoreOnPage } from "~/server/designList.server";
 import { copyRunAction } from "~/server/courseCopy.server";
 import { cardAction, copyTargets } from "~/server/courseCards.server";
-import { placeAction, placeTargets } from "~/server/coursePlacement.server";
+import { cardOrigins, placeAction, placeTargets } from "~/server/coursePlacement.server";
+import { CardOrigins } from "~/components/courses/CardOrigin";
 import { improvementAction } from "~/server/courseImprovements.server";
 import { courseEvaluationAction } from "~/server/courseEvaluation.server";
 import { CourseImprovements } from "~/components/courses/CourseImprovements";
@@ -107,6 +108,8 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     copyTargets: await copyTargets(user.id, course.id),
     // "Onderbrengen bij een cursus" (deel 6): only a workshop, single lesson or single test.
     placeTargets: await placeTargets(user.id, course),
+    // "Kopie van" and "Gekopieerd naar" on the cards (deel 7).
+    origins: await cardOrigins(user.id, course.id),
     // The Monday of each course week (P22.1), or null without a start date.
     weekDates: course.data.startDate
       ? courseWeekDates(course.data.startDate, await getBreakWeeks(), COURSE_LIMITS.week)
@@ -324,17 +327,19 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
                 />
                 <DesignBalance balance={designBalance(data)} />
               </div>
-              <ActivitiesSection
-                data={data}
-                courseId={course.id}
-                tools={tools}
-                work={linkedWork}
-                weekDates={weekDates}
-                currentWeek={currentWeek}
-                ai={lessonMethods}
-                targets={loaderData.copyTargets}
-                detach={members?.myRole !== "editor"}
-              />
+              <CardOrigins value={loaderData.origins}>
+                <ActivitiesSection
+                  data={data}
+                  courseId={course.id}
+                  tools={tools}
+                  work={linkedWork}
+                  weekDates={weekDates}
+                  currentWeek={currentWeek}
+                  ai={lessonMethods}
+                  targets={loaderData.copyTargets}
+                  detach={isOwner}
+                />
+              </CardOrigins>
             </div>
             <CourseImport
               courseName={course.name}

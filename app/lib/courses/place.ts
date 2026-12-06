@@ -19,7 +19,14 @@ import {
 } from "./cards";
 import { COURSE_LIMITS } from "./schema";
 import { sizeShape } from "./size";
-import type { CardBlock, CourseData, CourseSize, Improvement, LearningOutcome } from "./types";
+import type {
+  CardBlock,
+  CopyOrigin,
+  CourseData,
+  CourseSize,
+  Improvement,
+  LearningOutcome,
+} from "./types";
 
 /** A design that can go into a course: a workshop, a single lesson or a single test. */
 export const isLoose = (d: CourseData): boolean => (d.size ?? "course") !== "course";
@@ -78,7 +85,7 @@ export function placeInCourse(
   source: { name: string; data: CourseData },
   target: CourseData,
   choices: OutcomeChoices,
-  options: { mode: "move" | "copy"; week?: number },
+  options: { mode: "move" | "copy"; week?: number; origin?: CopyOrigin },
 ): PlaceResult {
   if (!isCourse(target)) return { ok: false, error: "not-course" };
   if (!isLoose(source.data)) return { ok: false, error: "not-loose" };
@@ -117,6 +124,7 @@ export function placeInCourse(
     const copy = cloneCard(c, (o) => map.get(o) ?? o, { weeks: false, keep });
     if (options.week !== undefined) copy.card.week = options.week;
     if (block) copy.card.blockId = block.id;
+    if (!keep && options.origin) copy.card.copiedFrom = { ...options.origin, cardId: c.card.id };
     return copy;
   });
 

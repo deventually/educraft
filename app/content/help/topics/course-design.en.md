@@ -47,7 +47,9 @@ When the course has other learning outcomes, you choose per outcome: link it to 
 
 A workshop goes into the course as one block. Every card says *Workshop:* with its name, so you keep recognising it. Open a card in a course and choose **Take out** to make it a single lesson or single test again. On a card of a workshop the button is **Take the workshop out**: the whole workshop leaves, with its name, length and group. Your linked work and lesson mode come along; the course keeps its learning outcomes.
 
-Only the owner or a co-owner, of the design and of the course, can move or take out. An editor can copy. A design you take out is yours.
+Only whoever would lose something takes it away. Only the owner of a design can move it, into a course they own or co-own. Only the owner of the course can take something out. A co-owner or editor can copy. Want a lesson from a course on its own while the course keeps it? Choose **Duplicate** first and take out the copy.
+
+From then on a copy is its own version: what you change in one does not change in the other. A copy shows **Copy of** with the design and the day you copied. The original shows **Copied to** with the designs that hold a copy. So you always see where a lesson also lives.
 
 ## A method by goal
 
