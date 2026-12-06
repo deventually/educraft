@@ -9,7 +9,7 @@ import { Form } from "react-router";
 import { ACTIVITY_KINDS, type CourseData } from "~/lib/courses/types";
 import { COURSE_LIMITS } from "~/lib/courses/schema";
 import { activePart, type CopyTarget } from "~/lib/courses/cards";
-import { sizeShape } from "~/lib/courses/size";
+import { canAdd, sizeShape } from "~/lib/courses/size";
 import { forDiscipline, weekPlan } from "~/lib/courses/weekPlan";
 import { type CourseTools, NO_COURSE_TOOLS } from "~/lib/registry/courseActions";
 import { Button, Card, Input, Label, Select } from "~/components/ui";
@@ -126,6 +126,7 @@ export function ActivitiesSection({
   const plan = forDiscipline(weekPlan(data), disciplineId || null);
   // A workshop, single lesson or single test has no weeks: one list (design routes, step 6).
   const shape = sizeShape(data.size);
+  const adding = canAdd(data);
   const all = [...plan.weeks.flatMap((w) => w.items), ...plan.unscheduled];
   const groups = shape.weeks
     ? [
@@ -247,13 +248,13 @@ export function ActivitiesSection({
         </ol>
       )}
       <div className="mt-6 grid gap-3">
-        {shape.lessons && (
+        {adding.lessons && (
           <Card className="p-4">
             <h3 className="mb-3 font-medium text-slate-900">{m.add.lesson}</h3>
             <ActivityForm data={data} />
           </Card>
         )}
-        {shape.tests && (
+        {adding.tests && (
           <Card className="p-4">
             <h3 className="mb-3 font-medium text-slate-900">{m.add.test}</h3>
             <AssessmentForm data={data} />

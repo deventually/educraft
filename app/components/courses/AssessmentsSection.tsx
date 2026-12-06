@@ -8,7 +8,7 @@ import { Button, Input, Label, Select } from "~/components/ui";
 import type { ToolRef } from "~/lib/registry/courseActions";
 import { useLocale, useT } from "~/lib/i18n/useT";
 import { BloomSelect, NumberField, useOutcomeName } from "./fields";
-import type { CopyTarget } from "~/lib/courses/cards";
+import { acceptsCard, type CopyTarget } from "~/lib/courses/cards";
 import { CardActions } from "./CardActions";
 import { DeepenWith } from "./DeepenWith";
 import { ItemCard, Tag } from "./ItemCard";
@@ -218,6 +218,7 @@ export function TestCard({
         title={as.title}
         kind="assessment"
         inactive={as.inactive}
+        canDuplicate={acceptsCard(data, "assessment")}
         targets={targets}
       />
     </ItemCard>

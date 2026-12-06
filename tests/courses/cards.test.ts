@@ -110,6 +110,17 @@ describe("acceptsCard: what a design can hold, by its size", () => {
     expect(acceptsCard(of("lesson"), "assessment")).toBe(false);
     expect(acceptsCard(of("test"), "activity")).toBe(false);
   });
+
+  it("lets a single lesson or single test hold only its one card", () => {
+    const empty: CourseData = { size: "lesson", outcomes: [], activities: [], assessments: [] };
+    expect(acceptsCard(empty, "activity")).toBe(true);
+    const one = { ...empty, activities: [alignedCourse().activities[0]!] };
+    expect(acceptsCard(one, "activity")).toBe(false);
+    expect(copyCardTo(alignedCourse(), ACT2, one, { [LO1]: NEW_OUTCOME })).toEqual({
+      ok: false,
+      error: "not-accepted",
+    });
+  });
 });
 
 describe("cardOutcomes and suggestOutcomes: which outcomes go along, and where", () => {

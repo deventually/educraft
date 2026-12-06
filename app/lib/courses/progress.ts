@@ -2,9 +2,12 @@
  * How far a course is, as the steps of backwards design: details, learning outcomes, then how
  * they are assessed, then the lessons towards that, the weeks, and the check. Pure and advisory,
  * like `checkAlignment`: it reads the course and its findings, never changes them, uses no AI.
+ * A design walks only the steps of its size (`sizeShape`): a single lesson has no tests, a single
+ * test no lessons, and only a course has a study load and weeks.
  */
 import type { AlignmentFinding as Finding } from "./alignment";
 import { activePart } from "./cards";
+import { sizeShape } from "./size";
 import type { CourseTab } from "./tabs";
 import type { CourseData } from "./types";
 
@@ -42,30 +45,33 @@ export function courseProgress(design: CourseData, findings: Finding[]): CourseP
   const planned = items.filter((i) => i.week !== undefined).length;
   const assessed = outcomes - missing("outcome-not-assessed");
   const taught = outcomes - missing("outcome-not-taught");
-  const steps: ProgressStep[] = [
-    {
+  const shape = sizeShape(d.size);
+  const all: (ProgressStep | false)[] = [
+    shape.studyLoad && {
       id: "details",
       tab: "settings",
       anchor: "course-settings",
       ...count(d.ec === undefined ? 0 : 1, 1),
     },
     { id: "outcomes", tab: "design", anchor: "course-outcomes", ...count(outcomes, outcomes) },
-    {
+    shape.assessedBy !== null && {
       id: "assessments",
       tab: "design",
       anchor: BOARD,
       ...count(assessed, outcomes),
       complete:
-        outcomes > 0 && d.assessments.some((a) => a.kind === "summative") && assessed === outcomes,
+        outcomes > 0 &&
+        d.assessments.some((a) => shape.assessedBy === "any" || a.kind === "summative") &&
+        assessed === outcomes,
     },
-    {
+    shape.lessons && {
       id: "lessons",
       tab: "design",
       anchor: BOARD,
       ...count(taught, outcomes),
       complete: outcomes > 0 && taught === outcomes && d.activities.length > 0,
     },
-    {
+    shape.weeks && {
       id: "weeks",
       tab: "design",
       anchor: BOARD,
@@ -80,6 +86,7 @@ export function courseProgress(design: CourseData, findings: Finding[]): CourseP
       complete: outcomes > 0 && findings.length === 0,
     },
   ];
+  const steps = all.filter((s): s is ProgressStep => s !== false);
   return {
     steps,
     complete: steps.filter((s) => s.complete).length,
@@ -88,9 +95,13 @@ export function courseProgress(design: CourseData, findings: Finding[]): CourseP
   };
 }
 
-/** No outcomes, lessons or tests yet: the course wizard offers how to start. */
+/**
+ * No outcomes, lessons or tests yet: the course wizard offers how to start. A single lesson or
+ * single test is made with its one card (`newDesignData`), so that card alone is still empty.
+ */
 export const isEmptyCourse = (d: CourseData): boolean =>
-  d.outcomes.length + d.activities.length + d.assessments.length === 0;
+  d.outcomes.length === 0 &&
+  d.activities.length + d.assessments.length <= (sizeShape(d.size).single ? 1 : 0);
 
 const count = (done: number, total: number) => ({
   done,

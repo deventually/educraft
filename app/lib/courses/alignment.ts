@@ -4,6 +4,7 @@
  */
 import { type BloomLevel, bloomRank } from "./bloom";
 import { activePart } from "./cards";
+import { sizeShape } from "./size";
 import { type Assessment, type AssessmentCoverage, type CourseData, HOURS_PER_EC } from "./types";
 
 export const FINDING_CODES = [
@@ -95,12 +96,18 @@ export function coverageMatrix(design: CourseData): CoverageMatrix {
  * Findings in a fixed order: per outcome (in outcome order: assessment-level
  * findings in assessment order, then not-taught, then not-assessed), then per
  * activity, then per discipline, then the course-wide weight and study-load checks, then the
- * question-level checks per assessment (P26.1). An inactive card counts nowhere (deel 5).
+ * question-level checks per assessment (P26.1). The design's size decides what is asked
+ * (`sizeShape`): a single test is not taught, a single lesson or a workshop not tested. An
+ * inactive card counts nowhere (deel 5).
  */
 export function checkAlignment(design: CourseData): AlignmentFinding[] {
   const d = activePart(design);
   const findings: AlignmentFinding[] = [];
+  const shape = sizeShape(d.size);
   const summative = d.assessments.filter((a) => a.kind === "summative");
+  // The tests that must cover every outcome: none in a workshop or a single lesson.
+  const assessing =
+    shape.assessedBy === "any" ? d.assessments : shape.assessedBy ? summative : null;
 
   for (const o of d.outcomes) {
     const teaching = d.activities.filter((a) => a.outcomeIds.includes(o.id));
@@ -131,9 +138,9 @@ export function checkAlignment(design: CourseData): AlignmentFinding[] {
           itemId: a.id,
         });
     }
-    if (teaching.length === 0)
+    if (shape.lessons && teaching.length === 0)
       findings.push({ code: "outcome-not-taught", severity: "warning", outcomeId: o.id });
-    if (!summative.some((a) => effectiveCoverage(a).some((c) => c.outcomeId === o.id)))
+    if (assessing && !assessing.some((a) => effectiveCoverage(a).some((c) => c.outcomeId === o.id)))
       findings.push({ code: "outcome-not-assessed", severity: "warning", outcomeId: o.id });
   }
 
@@ -152,7 +159,11 @@ export function checkAlignment(design: CourseData): AlignmentFinding[] {
         });
 
   const weights = summative.flatMap((a) => (a.weight === undefined ? [] : [a.weight]));
-  if (weights.length > 0 && Math.abs(weights.reduce((s, w) => s + w, 0) - 100) > 0.01)
+  if (
+    shape.studyLoad &&
+    weights.length > 0 &&
+    Math.abs(weights.reduce((s, w) => s + w, 0) - 100) > 0.01
+  )
     findings.push({ code: "weights-not-100", severity: "info" });
 
   const hours = [...d.activities, ...d.assessments].reduce((s, i) => s + (i.hours ?? 0), 0);

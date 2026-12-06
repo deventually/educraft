@@ -11,7 +11,7 @@
  */
 import { normalizeForMatch } from "~/lib/documents/locate";
 import { COURSE_LIMITS } from "./schema";
-import { sizeShape } from "./size";
+import { canAdd, sizeShape } from "./size";
 import type { Activity, Assessment, CourseData, LearningOutcome } from "./types";
 
 export type CardKind = "activity" | "assessment";
@@ -37,10 +37,13 @@ export function findCard(d: CourseData, id: string): Card | null {
   return assessment ? { kind: "assessment", card: assessment } : null;
 }
 
-/** Whether a design of this size holds lessons (activities) or tests (`sizeShape`). */
+/**
+ * Whether one more card of this kind may go into the design (`canAdd`): lessons and tests where
+ * its size has them, and in a single lesson or single test only its one card.
+ */
 export function acceptsCard(d: CourseData, kind: CardKind): boolean {
-  const shape = sizeShape(d.size);
-  return kind === "activity" ? shape.lessons : shape.tests;
+  const room = canAdd(d);
+  return kind === "activity" ? room.lessons : room.tests;
 }
 
 /** Whether one more card of this kind fits within the design's limits. */

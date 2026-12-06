@@ -10,7 +10,7 @@ export const courseCards: Messages["courseCards"] = {
       invalid: "Choose what happens to every learning outcome.",
       limit: "This no longer fits in {target}: it is full of learning outcomes, lessons or tests.",
       notAccepted:
-        "{target} cannot hold this card: a single lesson has no test and a single test no lesson.",
+        "{target} cannot hold this card: a single lesson has no test, a single test no lesson, and each only one card.",
       notFound: "That design or card is not there (any more), or you may not change it.",
     },
     heading: "Copy to another design",
@@ -31,6 +31,7 @@ export const courseCards: Messages["courseCards"] = {
   duplicated: "A copy of {title} is next to it.",
   errors: {
     limit: "No more lessons or tests fit in this design.",
+    single: "A single lesson or single test has one card. Copy it to a workshop or a course.",
   },
   inactive: "Inactive",
   inactiveHint:

@@ -109,6 +109,17 @@ describe("A card's own actions: duplicate, switch off, copy to, remove (deel 5)"
     ).toEqual(["Workshop SQL", "Losse toets"]);
   });
 
+  it("offers no Dupliceren in a single lesson, which holds only its one card", async () => {
+    const d = alignedCourse();
+    renderBoard({
+      data: { ...d, size: "lesson", activities: [d.activities[0]!], assessments: [] },
+    });
+    await openCard(ACT1, "Les normaliseren");
+    const card = cardOf(ACT1);
+    expect(within(card).queryByRole("button", { name: /^Dupliceren/ })).toBeNull();
+    expect(within(card).getByRole("button", { name: /^Zet op niet actief/ })).toBeVisible();
+  });
+
   it("says so when there is no other design to copy to", async () => {
     renderBoard({ targets: [{ id: "t-test", name: "Losse toets", accepts: ["assessment"] }] });
     await openCard(ACT1, "Les normaliseren");

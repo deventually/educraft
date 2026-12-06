@@ -49,8 +49,9 @@ forms and saves. `CardActions` sits at the foot of every open card.
   its questions and its parts, always active. `set-card-active` switches it off or on. Both are for
   whoever may change the design's content (owner, co-owner, editor), like adding or removing.
 - `copy-card-to` (`copyCardTo`) copies into another design the caller may change (`getCourse`), from
-  their own design or one shared with their team (`courses.shared.$id`). The target's size must
-  hold the kind (`acceptsCard`). Each outcome the card uses gets a choice: one of the target's
+  their own design or one shared with their team (`courses.shared.$id`). The target must have
+  room for the kind (`acceptsCard`, which reads `canAdd`: a single lesson or test holds one card,
+  so it offers no duplicate either). Each outcome the card uses gets a choice: one of the target's
   (`suggestOutcomes` proposes the one with the same text) or `NEW_OUTCOME`. Only when an outcome
   has no twin does the server answer with a question (`CopyAsk`) that the card shows. The week
   comes along only where the target has weeks, a discipline only by the same name; linked work,
@@ -67,3 +68,31 @@ forms and saves. `CardActions` sits at the foot of every open card.
   the lessons per place. Pure and advisory; `DesignBalance` shows it.
 
 No step here calls an AI model.
+
+## A design per form (step 6)
+
+`CourseData.size` (`course` | `workshop` | `lesson` | `test`, absent is a course) is one optional
+field of the course JSON: no migration. What each form asks lives in one place, `sizeShape`
+(`app/lib/courses/size.ts`), and every screen and check reads that shape instead of the size:
+
+| | weeks | lessons | tests | every outcome tested by | study load (EC, weights) |
+| --- | --- | --- | --- | --- | --- |
+| course | yes | yes | yes | a summative test | yes |
+| workshop | no | yes | yes | nothing (a test is extra) | no |
+| lesson | no | yes | no | nothing | no |
+| test | no | no | yes | any test, formative or summative | no |
+
+- `checkAlignment` asks `outcome-not-taught` only where there are lessons, `outcome-not-assessed`
+  only where `assessedBy` says so, and `weights-not-100` only with a study load.
+- `courseProgress` walks only the steps of the form: details (EC) with a study load, tests with
+  `assessedBy`, lessons where there are lessons, weeks where there are weeks.
+- The AI's test programme and lesson series (`canDesignAssessments`, `canDesignLessons`) are
+  planned over weeks, so they are offered to a course only.
+- A new design asks "Wat maak je?" first (`NewDesignFields`, the dialog opens on it), then name
+  and context, then only the fields in that form's `asks`, each with the label of the place it
+  fills (schedule, lesson card, test card). `newDesignData` (`app/lib/courses/newDesign.ts`)
+  reads only those and turns them into the start data. A workshop and a single lesson keep
+  length and group in `schedule` (a workshop also its delivery), a single lesson its place on
+  its card. A single lesson or single test (`single`) starts with its one card, named after the
+  design; `canAdd` offers no second one, and `isEmptyCourse` still counts that card alone as
+  empty, so the design start stays.

@@ -11,10 +11,10 @@ import { SharedWithMe } from "~/components/sharing/SharedWithMe";
 import { checkAlignment } from "~/lib/courses/alignment";
 import { courseProgress } from "~/lib/courses/progress";
 import type { CourseData } from "~/lib/courses/types";
-import { COURSE_LIMITS, emptyCourseData } from "~/lib/courses/schema";
-import { sizeFromForm } from "~/lib/courses/size";
-import { SizeChoice } from "~/components/courses/SizeChoice";
-import { Input, Label, PageTitle, Select } from "~/components/ui";
+import { COURSE_LIMITS } from "~/lib/courses/schema";
+import { newDesignData } from "~/lib/courses/newDesign";
+import { NewDesignFields } from "~/components/courses/NewDesignFields";
+import { PageTitle } from "~/components/ui";
 import { EmptyState } from "~/components/EmptyState";
 import { ConfirmDialog } from "~/components/ConfirmDialog";
 import { useFormToast } from "~/components/Toast";
@@ -76,10 +76,9 @@ export async function action({ request }: Route.ActionArgs) {
     if (!name || name.length > COURSE_LIMITS.title)
       return { ok: false as const, error: m.errorName };
     const contextProfileId = String(fd.get("contextProfileId") ?? "") || null;
-    // The size of the design (design routes, step 6): a course, workshop, lesson or test.
-    const size = sizeFromForm(fd.get("size"));
-    if (size === null) return { ok: false as const, error: m.errorInvalid };
-    const data = size ? { ...emptyCourseData(), size } : undefined;
+    // What the design is, and only the fields of that form (ontwerp per vorm, deel 2).
+    const data = newDesignData(fd, name);
+    if (data === null) return { ok: false as const, error: m.errorInvalid };
     const course = await createCourse(user.id, { name, contextProfileId, data }).catch(() => null);
     if (!course) return { ok: false as const, error: m.errorInvalid };
     return redirect(`/courses/${course.id}`);
@@ -126,30 +125,7 @@ export default function CourseList({ loaderData }: Route.ComponentProps) {
           intent="create"
           submitLabel={c.create}
         >
-          <div>
-            <Label htmlFor={`${id}-name`}>{c.name}</Label>
-            <Input
-              id={`${id}-name`}
-              name="name"
-              required
-              maxLength={COURSE_LIMITS.title}
-              placeholder={c.namePlaceholder}
-              className="mt-1"
-              data-autofocus
-            />
-          </div>
-          <div>
-            <Label htmlFor={`${id}-profile`}>{c.profile}</Label>
-            <Select id={`${id}-profile`} name="contextProfileId" className="mt-1">
-              <option value="">{c.profileNone}</option>
-              {profiles.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name}
-                </option>
-              ))}
-            </Select>
-          </div>
-          <SizeChoice legend={c.size.create} />
+          <NewDesignFields profiles={profiles} />
         </NewDialog>
       </div>
 

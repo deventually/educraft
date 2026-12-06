@@ -81,6 +81,27 @@ describe("duplicating a card on the course page", () => {
     expect(titles).toEqual(["Les normaliseren", "Les normaliseren (kopie)", "Opdracht datamodel"]);
   });
 
+  it("refuses a second card in a single lesson", async () => {
+    const single: CourseData = {
+      ...workshop(),
+      size: "lesson",
+      activities: [{ ...alignedCourse().activities[0]!, outcomeIds: [] }],
+    };
+    const c = await courses.createCourse("card-a", { name: "Losse les", data: single });
+    expect(
+      await post(c.id, [
+        ["intent", "duplicate-card"],
+        ["id", ACT1],
+      ]),
+    ).toEqual({
+      ok: false,
+      intent: "duplicate-card",
+      error:
+        "Een losse les of losse toets heeft één kaart. Kopieer hem naar een workshop of cursus.",
+    });
+    expect((await dataOf("card-a", c.id)).activities).toHaveLength(1);
+  });
+
   it("names the copy in the teacher's language, and refuses an unknown card", async () => {
     const c = await courses.createCourse("card-a", { name: "Databases", data: alignedCourse() });
     await post(
@@ -275,7 +296,7 @@ describe("copying a card to another design", () => {
       ok: false,
       intent: "copy-card-to",
       error:
-        "Losse les kan deze kaart niet bevatten: een losse les heeft geen toets en een losse toets geen les.",
+        "Losse les kan deze kaart niet bevatten: een losse les heeft geen toets, een losse toets geen les, en elk maar één kaart.",
     });
     expect(await copy(source.id)).toMatchObject({ ok: false, intent: "copy-card-to" });
     expect((await dataOf("card-c", stranger.id)).assessments).toEqual([]);

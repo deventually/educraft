@@ -18,7 +18,7 @@ import type { ToolRef } from "~/lib/registry/courseActions";
 import { fmt } from "~/lib/i18n/format";
 import { type LocalizedText, loc } from "~/lib/i18n/localized";
 import { useLocale, useT } from "~/lib/i18n/useT";
-import type { CopyTarget } from "~/lib/courses/cards";
+import { acceptsCard, type CopyTarget } from "~/lib/courses/cards";
 import { CardActions } from "./CardActions";
 import { DeepenWith } from "./DeepenWith";
 import { NumberField, OutcomeChecks, useOutcomeName } from "./fields";
@@ -116,6 +116,7 @@ export function LessonCard({
         title={lesson.title}
         kind="activity"
         inactive={lesson.inactive}
+        canDuplicate={acceptsCard(data, "activity")}
         targets={targets}
       />
     </ItemCard>

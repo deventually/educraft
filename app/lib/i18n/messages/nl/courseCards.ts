@@ -8,7 +8,7 @@ export const courseCards = {
       invalid: "Kies voor elke leeruitkomst wat ermee gebeurt.",
       limit: "In {target} past dit niet meer: het zit vol met leeruitkomsten, lessen of toetsen.",
       notAccepted:
-        "{target} kan deze kaart niet bevatten: een losse les heeft geen toets en een losse toets geen les.",
+        "{target} kan deze kaart niet bevatten: een losse les heeft geen toets, een losse toets geen les, en elk maar één kaart.",
       notFound: "Dat ontwerp of die kaart is er niet (meer), of je mag er niets aan veranderen.",
     },
     heading: "Kopiëren naar een ander ontwerp",
@@ -29,6 +29,8 @@ export const courseCards = {
   duplicated: "Er staat een kopie van {title} naast.",
   errors: {
     limit: "Er passen geen lessen of toetsen meer bij dit ontwerp.",
+    single:
+      "Een losse les of losse toets heeft één kaart. Kopieer hem naar een workshop of cursus.",
   },
   inactive: "Niet actief",
   inactiveHint:

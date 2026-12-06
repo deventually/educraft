@@ -85,6 +85,7 @@ export async function cardAction(
   let data: CourseData;
   let message: string;
   if (intent === "duplicate-card") {
+    if (!acceptsCard(course.data, found.kind)) return refused(m.courseCards.errors.single);
     if (!hasRoom(course.data, found.kind)) return refused(m.courseCards.errors.limit);
     data = duplicateCard(course.data, found.card.id, fmt(m.courseCards.copyTitle, { title }));
     message = fmt(m.courseCards.duplicated, { title });

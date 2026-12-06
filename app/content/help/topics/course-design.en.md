@@ -32,7 +32,7 @@ At the bottom of an open card are the buttons for the whole card:
 - **Make inactive:** the card stays, but grey. It does not count in the check, the progress, the study load, This week, the calendar or the module handbook, and the review team does not see it. With **Make active again** it counts again.
 - **Remove:** the card is gone.
 
-With **Copy to another design** you put a copy of the card in another design you may work in. A single lesson gets no test and a single test no lesson. Does that design have other learning outcomes, then you choose per learning outcome: link it to a learning outcome there, or add it as a new one. Linked material, lesson mode and the advice stay with the original, and the original does not change.
+With **Copy to another design** you put a copy of the card in another design you may work in. A single lesson gets no test and a single test no lesson, and a single lesson or single test has only one card. So there is no **Duplicate** there. Does that design have other learning outcomes, then you choose per learning outcome: link it to a learning outcome there, or add it as a new one. Linked material, lesson mode and the advice stay with the original, and the original does not change.
 
 When a colleague shares a design with your team, you can copy any lesson or test from it into a design of your own as well.
 
@@ -50,7 +50,9 @@ When a strategy says *not yet*, no lesson uses it. Below it you see how many les
 
 ## A course, workshop, single lesson or single test
 
-Not everything is a course of several weeks. Under **New course** you choose a course, a workshop, a single lesson or a single test at *What are you making?*. You plan a course by week. A workshop, single lesson or single test has no weeks: you see everything in one list. In a single lesson you only add lessons, in a single test only tests. You change it later under **Settings and sharing**, at *What is it?*.
+Not everything is a course of several weeks. Under **New course** you first choose a course, a workshop, a single lesson or a single test at *What are you making?*. For a workshop and a single lesson you fill in the length and group size right away, and whether it is on site or online; for a single test whether it is formative or summative. All of it is optional. You plan a course by week. A workshop, single lesson or single test has no weeks: you see everything in one list. The one lesson or test is ready as a card at once, with the name of your design; no second lesson or test is added, since then it is a workshop or a course. You change it later under **Settings and sharing**, at *What is it?*.
+
+The check and the steps ask each form only what belongs to it. A single lesson and a workshop need not be tested; a single test need not be taught, but it does test every learning outcome, formative or summative. Only a course asks for EC, for weeks and for test weights that add up to 100%. The AI proposal for a test programme and a lesson series over weeks is for a course only.
 
 ## Old links
 

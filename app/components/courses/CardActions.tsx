@@ -56,12 +56,15 @@ export function CardActions({
   title,
   kind,
   inactive = false,
+  canDuplicate = true,
   targets,
 }: {
   cardId: string;
   title: string;
   kind: CardKind;
   inactive?: boolean;
+  /** Not in a single lesson or single test, which holds only its one card. */
+  canDuplicate?: boolean;
   /** The other designs the teacher may change: where a copy can go. */
   targets: CopyTarget[];
 }) {
@@ -70,7 +73,9 @@ export function CardActions({
   return (
     <div className="grid gap-4 border-t border-slate-200 pt-3">
       <div className="flex flex-wrap items-center gap-2">
-        <CardButton intent="duplicate-card" cardId={cardId} title={title} label={c.duplicate} />
+        {canDuplicate && (
+          <CardButton intent="duplicate-card" cardId={cardId} title={title} label={c.duplicate} />
+        )}
         <CardButton
           intent="set-card-active"
           cardId={cardId}
