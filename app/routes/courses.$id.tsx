@@ -37,6 +37,8 @@ import { canDesignLessons } from "~/lib/courses/designLessons";
 import { courseProgress, isEmptyCourse } from "~/lib/courses/progress";
 import { CourseSettingsTab } from "~/components/courses/CourseSettingsTab";
 import { CopiedNotice } from "~/components/courses/CourseCopy";
+import { ArchivedNotice } from "~/components/courses/ArchivedNotice";
+import { restoreOnPage } from "~/server/designList.server";
 import { copyRunAction } from "~/server/courseCopy.server";
 import { cardAction, copyTargets } from "~/server/courseCards.server";
 import { placeAction, placeTargets } from "~/server/coursePlacement.server";
@@ -87,6 +89,8 @@ export async function loader({ request, params }: Route.LoaderArgs) {
       data: course.data,
     },
     profiles,
+    // Archived (design routes, part 4): said on the page; the owner or a co-owner puts it back.
+    archived: course.archivedAt ? { canRestore: course.role !== "editor" } : null,
     findings: checkAlignment(course.data),
     matrix: coverageMatrix(course.data),
     linkedWork,
@@ -131,6 +135,7 @@ export async function action({ request, params }: Route.ActionArgs) {
     (await courseProgrammeAction(request, user, course.id)) ??
     (await copyRunAction(request, user, course)) ??
     (await cardAction(request, user, course)) ??
+    (await restoreOnPage(request, user, course.id)) ??
     (await placeAction(request, user, course)) ??
     (await improvementAction(request, user, course)) ??
     (await courseEvaluationAction(request, user, course)) ??
@@ -253,6 +258,7 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
         {c.back}
       </Link>
       <PageTitle className="mt-2">{course.name}</PageTitle>
+      {loaderData.archived && <ArchivedNotice canRestore={loaderData.archived.canRestore} />}
       {members && members.myRole !== "owner" && (
         <p className="mt-2 max-w-[65ch] text-sm text-slate-600">
           {fmt(t.courseMembers.youAre, {

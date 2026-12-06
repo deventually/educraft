@@ -121,3 +121,47 @@ describe("/courses: the list of designs", () => {
     expect(await repo.getCourse("des-a", old.id)).toBeNull();
   });
 });
+
+// Seam: the design's own page, signed in for real (design routes, part 4, follow-up).
+describe("/courses/:id of an archived design", () => {
+  const page = async (id: string) =>
+    (await (
+      await import("~/routes/courses.$id")
+    ).loader({
+      request: signedRequest(`http://localhost/courses/${id}`),
+      params: { id },
+    } as never)) as { archived: { canRestore: boolean } | null };
+  const restore = async (id: string) =>
+    (await import("~/routes/courses.$id")).action({
+      request: signedRequest(`http://localhost/courses/${id}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded", Cookie: "lang=nl" },
+        body: new URLSearchParams({ intent: "restore" }).toString(),
+      }),
+      params: { id },
+    } as never);
+
+  it("says it is archived, and the owner puts it back from there", async () => {
+    const old = await repo.createCourse("des-a", { name: "Uit het archief" });
+    expect((await page(old.id)).archived).toBeNull();
+    await act({ intent: "archive", id: old.id });
+    expect((await page(old.id)).archived).toEqual({ canRestore: true });
+
+    expect(await restore(old.id)).toEqual({
+      ok: true,
+      intent: "restore",
+      message: "Teruggezet in je ontwerpen.",
+    });
+    expect((await repo.getCourse("des-a", old.id))?.archivedAt).toBeNull();
+  });
+
+  it("tells an editor too, who cannot put it back", async () => {
+    const theirs = await repo.createCourse("des-b", { name: "Archief van Bram" });
+    await members.setCourseMember("des-b", theirs.id, "des-a", "editor");
+    const { setCourseArchived } = await import("~/server/repositories/courseArchive.server");
+    await setCourseArchived("des-b", theirs.id, true);
+    expect((await page(theirs.id)).archived).toEqual({ canRestore: false });
+    expect(await restore(theirs.id)).toMatchObject({ ok: false, intent: "restore" });
+    expect((await repo.getCourse("des-b", theirs.id))?.archivedAt).not.toBeNull();
+  });
+});

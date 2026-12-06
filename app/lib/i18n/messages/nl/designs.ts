@@ -6,6 +6,10 @@ export const designs = {
       "Ontwerpen die je niet meer geeft. Ze staan niet in je lijst, op Start of in de tools, maar zijn niet weg: je kunt ze openen, terugzetten of verwijderen.",
     title: "Archief ({count})",
   },
+  archivedNotice: {
+    body: "Het staat niet in je lijst, op Start of in de tools. Je kunt het wel openen en aanpassen.",
+    title: "Dit ontwerp staat in het archief",
+  },
   copyName: "{name} (kopie)",
   duplicate: "Dupliceren",
   errorNotAllowed:
