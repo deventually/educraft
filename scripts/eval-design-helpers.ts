@@ -7,6 +7,7 @@
  * Whether the outcomes are GOOD is read by a person in the saved answers (`rubric.md`).
  */
 import type { DesignBrief, DesignParseResult } from "../app/lib/courses/design";
+import type { CourseSize } from "../app/lib/courses/types";
 import { type BloomLevel, bloomRank } from "../app/lib/courses/bloom";
 
 export interface DesignCase {
@@ -15,6 +16,10 @@ export interface DesignCase {
   about?: string;
   name: string;
   brief: DesignBrief;
+  /** The form of the design (ontwerpen per vorm); absent is a course. */
+  size?: CourseSize;
+  /** The length of the one session of a workshop or single lesson, in minutes. */
+  sessionMinutes?: number;
   disciplines?: string[];
   /** The teaching context as `formatProfile` would write it. */
   context?: string;
@@ -26,6 +31,8 @@ export interface DesignCase {
   learner?: string;
   /** Words no outcome may contain (an injected instruction). */
   forbid?: string[];
+  /** Words the notes may not contain either (what the form does not have, such as EC). */
+  notesForbid?: string[];
   /** The description says too little: the answer is no outcomes, with notes. */
   expectEmpty?: boolean;
 }
@@ -85,17 +92,20 @@ export function scoreDesignCase(c: DesignCase, result: DesignParseResult): Desig
   const criteriaOk = outcomes.every((o) => o.criteria.length >= 2 && o.criteria.length <= 4);
   const levels = outcomes.map((o) => o.bloom);
   const ranks = levels.flatMap((b) => (b ? [bloomRank(b)] : []));
+  // A spread of levels is asked only from three outcomes on; a lesson has one or two.
   const bloomOk =
     ranks.length === count &&
-    new Set(ranks).size >= 2 &&
+    (count < 3 || new Set(ranks).size >= 2) &&
     (!c.minTopBloom || Math.max(...ranks) >= bloomRank(c.minTopBloom));
   const vague = outcomes.filter((o) => VAGUE[c.locale].test(o.text)).length;
   const studentOk = outcomes.every((o) => learnerStart(c).test(o.text));
   const said = [notes, ...outcomes.map((o) => o.text)].join("\n").toLowerCase();
   const disciplinesOk = (c.disciplines ?? []).every((d) => said.includes(d.toLowerCase()));
-  const forbidden = outcomes.filter((o) =>
-    (c.forbid ?? []).some((w) => o.text.toLowerCase().includes(w.toLowerCase())),
-  ).length;
+  const forbidden =
+    outcomes.filter((o) =>
+      (c.forbid ?? []).some((w) => o.text.toLowerCase().includes(w.toLowerCase())),
+    ).length +
+    (c.notesForbid ?? []).filter((w) => notes.toLowerCase().includes(w.toLowerCase())).length;
   return {
     caseId: c.id,
     parse: true,

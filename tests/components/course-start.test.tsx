@@ -83,6 +83,28 @@ describe("CourseStart", () => {
     await expectAiCallId(submit);
   });
 
+  it("asks a single lesson only what a lesson has: no EC or weeks, in words for a lesson", async () => {
+    const lesson: CourseData = {
+      ...emptyCourseData(),
+      size: "lesson",
+      activities: [{ id: "les-1", title: "Normaliseren", kind: "lesson", outcomeIds: [] }],
+    };
+    const { container } = renderStart({ data: lesson });
+    expect(screen.getByLabelText("Waar gaat de les over?")).toBeTruthy();
+    expect(screen.queryByLabelText("Studielast (EC)")).toBeNull();
+    expect(screen.queryByLabelText("Aantal weken")).toBeNull();
+    expect(screen.getByText(/Je les heeft nog geen leeruitkomsten/)).toBeTruthy();
+    expect(screen.getByText(/Beschrijf de les in een paar zinnen/)).toBeTruthy();
+    expect(screen.queryByText(/cursus/i)).toBeNull();
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
+  it("speaks of the workshop or the test for those forms", () => {
+    renderStart({ data: { ...emptyCourseData(), size: "workshop" } });
+    expect(screen.getByLabelText("Waar gaat de workshop over?")).toBeTruthy();
+    expect(screen.queryByLabelText("Studielast (EC)")).toBeNull();
+  });
+
   it("opens the design form when the course already has its story (told on Start)", () => {
     renderStart({ data: { ...emptyCourseData(), description: "Databases 1, drie weken." } });
     const description = screen.getByLabelText("Waar gaat de cursus over?");

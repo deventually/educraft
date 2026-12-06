@@ -13,7 +13,8 @@ import { BLOOM_LEVELS, type BloomLevel } from "./bloom";
 import type { ImportOutcome, ImportProposal } from "./import";
 import { optionalNumber } from "./intentFields";
 import { COURSE_LIMITS } from "./schema";
-import type { CourseData } from "./types";
+import { sizeShape } from "./size";
+import type { CourseData, CourseSize } from "./types";
 
 export const DESIGN_LIMITS = {
   /** The teacher's description: a few sentences, never a whole document. */
@@ -38,8 +39,12 @@ const BriefSchema = z.object({
   weeks: optionalNumber(1, COURSE_LIMITS.week, true),
 });
 
-/** The design form, checked again on the server; `null` for anything off. */
-export function parseDesignBrief(fd: FormData): DesignBrief | null {
+/**
+ * The design form, checked again on the server; `null` for anything off. Only a course has a
+ * study load and weeks (`sizeShape`): for another form they are not read.
+ */
+export function parseDesignBrief(fd: FormData, size?: CourseSize): DesignBrief | null {
+  const shape = sizeShape(size);
   const one = (name: string) => {
     const v = fd.get(name);
     return typeof v === "string" ? v : undefined;
@@ -51,7 +56,11 @@ export function parseDesignBrief(fd: FormData): DesignBrief | null {
   });
   if (!r.success) return null;
   const { description, ec, weeks } = r.data;
-  return { description, ...(ec ? { ec } : {}), ...(weeks ? { weeks } : {}) };
+  return {
+    description,
+    ...(ec && shape.studyLoad ? { ec } : {}),
+    ...(weeks && shape.weeks ? { weeks } : {}),
+  };
 }
 
 /**
@@ -73,10 +82,13 @@ export function applyDesignBrief(d: CourseData, b: DesignBrief): CourseData {
 
 /**
  * How many outcomes the proposal has, decided here and not by the model (which leaned to five
- * for every course): from the study load, else the weeks. Up to 5 EC (or 8 weeks) 3 to 4, larger
- * 4 to 6, and 3 to 5 when neither is known.
+ * for every course). A workshop, single lesson or single test has its own few (`sizeShape`). A
+ * course goes by the study load, else the weeks: up to 5 EC (or 8 weeks) 3 to 4, larger 4 to 6,
+ * and 3 to 5 when neither is known.
  */
-export function outcomeRange(b: DesignBrief): { min: number; max: number } {
+export function outcomeRange(b: DesignBrief, size?: CourseSize): { min: number; max: number } {
+  const own = sizeShape(size).outcomeCount;
+  if (own) return own;
   const small = b.ec !== undefined ? b.ec <= 5 : b.weeks !== undefined ? b.weeks <= 8 : undefined;
   if (small === undefined) return { min: 3, max: 5 };
   return small ? { min: 3, max: 4 } : { min: 4, max: 6 };
@@ -85,6 +97,10 @@ export function outcomeRange(b: DesignBrief): { min: number; max: number } {
 export interface OutcomesDesignInput {
   name: string;
   brief: DesignBrief;
+  /** The form of the design; absent is a course. */
+  size?: CourseSize;
+  /** The length of the one session (a workshop or single lesson), in minutes. */
+  sessionMinutes?: number;
   /** The names of the course's disciplines, so the outcomes cover them. */
   disciplines: string[];
   /** The course's context profile (level, sector), as `formatProfile` writes it; "" for none. */
@@ -94,14 +110,19 @@ export interface OutcomesDesignInput {
 /** The user message: what is known about the course, and the description as data. */
 export function buildOutcomesDesignMessage(input: OutcomesDesignInput): string {
   const { brief } = input;
-  const parts = [`<course>${input.name.trim().slice(0, COURSE_LIMITS.title)}</course>`];
+  const parts = [
+    `<course>${input.name.trim().slice(0, COURSE_LIMITS.title)}</course>`,
+    `<form>${input.size ?? "course"}</form>`,
+  ];
+  if (input.sessionMinutes)
+    parts.push(`<sessionLength>${input.sessionMinutes} min</sessionLength>`);
   if (brief.ec) parts.push(`<studyLoad>${brief.ec} EC</studyLoad>`);
   if (brief.weeks) parts.push(`<weeks>${brief.weeks}</weeks>`);
   if (input.disciplines.length)
     parts.push(
       `<disciplines>\n${input.disciplines.map((n) => `- ${n}`).join("\n")}\n</disciplines>`,
     );
-  const range = outcomeRange(brief);
+  const range = outcomeRange(brief, input.size);
   parts.push(`<outcomeCount>${range.min}-${range.max}</outcomeCount>`);
   if (input.context.trim()) parts.push(wrapAsData("context", input.context.trim()));
   parts.push(wrapAsData("description", brief.description, DESIGN_LIMITS.description));

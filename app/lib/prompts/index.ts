@@ -69,6 +69,7 @@ import { COURSE_IMPORT_PROMPT } from "./course-import@v1.prompt";
 import { COURSE_IMPORT_PROMPT_V2 } from "./course-import@v2.prompt";
 import { COURSE_IMPORT_PROMPT_V3 } from "./course-import@v3.prompt";
 import { COURSE_DESIGN_OUTCOMES_PROMPT } from "./course-design-outcomes@v1.prompt";
+import { COURSE_DESIGN_OUTCOMES_PROMPT_V2 } from "./course-design-outcomes@v2.prompt";
 import { COURSE_DESIGN_ASSESSMENTS_PROMPT } from "./course-design-assessments@v1.prompt";
 import { COURSE_DESIGN_ASSESSMENTS_PROMPT_V2 } from "./course-design-assessments@v2.prompt";
 import { COURSE_DESIGN_LESSONS_PROMPT } from "./course-design-lessons@v1.prompt";
@@ -185,6 +186,7 @@ const ALL: PromptDef[] = [
   COURSE_IMPORT_PROMPT_V2,
   COURSE_IMPORT_PROMPT_V3,
   COURSE_DESIGN_OUTCOMES_PROMPT,
+  COURSE_DESIGN_OUTCOMES_PROMPT_V2,
   COURSE_DESIGN_ASSESSMENTS_PROMPT,
   COURSE_DESIGN_ASSESSMENTS_PROMPT_V2,
   COURSE_DESIGN_LESSONS_PROMPT,

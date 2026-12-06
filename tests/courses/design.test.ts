@@ -240,3 +240,46 @@ describe("applyDesignBrief", () => {
     });
   });
 });
+
+describe("leeruitkomsten voorstellen per vorm (ontwerpen per vorm)", () => {
+  it("reads EC and weeks only for a course: a workshop, lesson or test has neither", () => {
+    const fields = { description: DESCRIPTION, ec: "5", weeks: "8" };
+    expect(parseDesignBrief(form(fields))).toEqual({ description: DESCRIPTION, ec: 5, weeks: 8 });
+    expect(parseDesignBrief(form(fields), "course")).toEqual({
+      description: DESCRIPTION,
+      ec: 5,
+      weeks: 8,
+    });
+    for (const size of ["workshop", "lesson", "test"] as const)
+      expect(parseDesignBrief(form(fields), size), size).toEqual({ description: DESCRIPTION });
+  });
+
+  it("proposes few outcomes for a single session or a single test, whatever the brief says", () => {
+    expect(outcomeRange({ description: "x" }, "lesson")).toEqual({ min: 1, max: 2 });
+    expect(outcomeRange({ description: "x" }, "workshop")).toEqual({ min: 1, max: 3 });
+    expect(outcomeRange({ description: "x" }, "test")).toEqual({ min: 1, max: 3 });
+    expect(outcomeRange({ description: "x", ec: 6 }, "course")).toEqual({ min: 4, max: 6 });
+  });
+
+  it("tells the model the form and the length of the session", () => {
+    const m = buildOutcomesDesignMessage({
+      name: "Normaliseren",
+      brief: { description: DESCRIPTION },
+      size: "lesson",
+      sessionMinutes: 90,
+      disciplines: [],
+      context: "",
+    });
+    expect(m).toContain("<form>lesson</form>");
+    expect(m).toContain("<sessionLength>90 min</sessionLength>");
+    expect(m).toContain("<outcomeCount>1-2</outcomeCount>");
+    expect(m).not.toContain("<studyLoad>");
+    const course = buildOutcomesDesignMessage({
+      name: "Databases",
+      brief: { description: DESCRIPTION, ec: 5 },
+      disciplines: [],
+      context: "",
+    });
+    expect(course).toContain("<form>course</form>");
+  });
+});

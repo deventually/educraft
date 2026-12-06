@@ -31,9 +31,21 @@ export const courseDesign: Messages["courseDesign"] = {
     weight: "Weight (the AI's proposal)",
     weightsOff: "The proposed weights do not add up to 100%. Adjust them before you add.",
   },
-  description: "What is the course about?",
-  descriptionHelp:
-    "Two to five sentences: what is the course about, and what should students be able to do at the end? The AI also uses the course's teaching context and disciplines.",
+  description: {
+    course: "What is the course about?",
+    lesson: "What is the lesson about?",
+    test: "What is the test about?",
+    workshop: "What is the workshop about?",
+  },
+  descriptionHelp: {
+    course:
+      "Two to five sentences: what is the course about, and what should students be able to do at the end? The AI also uses the course's teaching context and disciplines.",
+    lesson:
+      "Two to five sentences: what is the lesson about, and what should students be able to do at the end of it? The AI also uses the teaching context and the length of the lesson.",
+    test: "Two to five sentences: what does the test assess, and what should students show? The AI also uses the teaching context.",
+    workshop:
+      "Two to five sentences: what is the workshop about, and what should participants be able to do at the end? The AI also uses the teaching context and the length of the workshop.",
+  },
   ec: "Study load (EC)",
   errors: {
     failed: "Could not propose learning outcomes. Try again, or write them yourself.",
@@ -140,7 +152,15 @@ export const courseDesign: Messages["courseDesign"] = {
       title: "Start empty",
     },
     design: {
-      body: "Describe the course in a few sentences. The AI proposes learning outcomes with success criteria; you choose and edit.",
+      body: {
+        course:
+          "Describe the course in a few sentences. The AI proposes learning outcomes with success criteria; you choose and edit.",
+        lesson:
+          "Describe the lesson in a few sentences. The AI proposes one or two lesson goals with success criteria; you choose and edit.",
+        test: "Describe the test in a few sentences. The AI proposes the learning outcomes it assesses, with success criteria; you choose and edit.",
+        workshop:
+          "Describe the workshop in a few sentences. The AI proposes a few learning outcomes with success criteria; you choose and edit.",
+      },
       title: "Design in broad outline",
     },
     document: {
@@ -148,7 +168,14 @@ export const courseDesign: Messages["courseDesign"] = {
       cta: "To import",
       title: "Start from a document",
     },
-    intro: "Your course is still empty. Choose how to start; you can change everything later.",
+    intro: {
+      course: "Your course is still empty. Choose how to start; you can change everything later.",
+      lesson:
+        "Your lesson has no learning outcomes yet. Choose how to start; you can change everything later.",
+      test: "Your test has no learning outcomes yet. Choose how to start; you can change everything later.",
+      workshop:
+        "Your workshop is still empty. Choose how to start; you can change everything later.",
+    },
     title: "How do you want to start?",
   },
   submit: "Propose learning outcomes",
