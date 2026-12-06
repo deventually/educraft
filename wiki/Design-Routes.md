@@ -78,8 +78,21 @@ Pure in `app/lib/courses/place.ts`, forms in `coursePlacement.server.ts`, writes
   Ids stay; the outcomes come along as copies (the course keeps its own); the caller's own links
   and lesson runs of those cards follow, a colleague's links stay with the course at no card.
   The new design is the caller's; the context profile only when they own the course.
-- Move and detach are for the owner and co-owners on both sides; an editor may copy. Enforced in
-  the repository and the form handler; the UI only hides.
+- Who may (deel 7): only who would lose something takes it away. A move is for the owner of the
+  design (into a course they own or co-own), a detach for the owner of the course. Co-owners and
+  editors copy. Enforced in the repository and the form handler; the UI only hides.
+- A colleague's workshop, single lesson or single test shared with the team (P28.4) can be copied
+  whole into an own course from `courses.shared.$id` (`placeAction` without a role: copy only).
+
+### Where a copy comes from (deel 7)
+
+A copy is its own version; nothing is linked live. `Activity.copiedFrom` / `Assessment.copiedFrom`
+(`CopyOrigin`: design id, card id, name, day; optional, no migration) is set by `copyCardTo` and by
+`placeInCourse` in copy mode (`originOf`, `app/lib/courses/origin.ts`); a move, a detach and a
+duplicate keep what the card had. The board shows it with `OriginTags` (`CardOrigin.tsx`):
+"Kopie van <ontwerp> (dag)" on a copy, and "Gekopieerd naar <ontwerpen>" on the original, from
+`copiesByCard` over the designs the viewer works on (`cardOrigins`). A design is a link only when
+the viewer can open it; a colleague's copy the viewer cannot see stays unseen.
 
 ## Method, learning strategy and on site or online (step 4)
 

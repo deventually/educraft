@@ -327,7 +327,7 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
                 />
                 <DesignBalance balance={designBalance(data)} />
               </div>
-              <CardOrigins value={loaderData.origins}>
+              <CardOrigins value={loaderData.origins ?? { copies: {}, open: [] }}>
                 <ActivitiesSection
                   data={data}
                   courseId={course.id}

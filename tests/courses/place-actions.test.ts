@@ -330,9 +330,15 @@ describe("copying a colleague's shared design into a course (deel 7)", () => {
     } as never)) as Result;
 
   it("offers the caller's courses and copies the whole design, never moves it", async () => {
-    const theirs = await courses.createCourse("pl-b", { name: "Workshop van Bram", data: workshop() });
+    const theirs = await courses.createCourse("pl-b", {
+      name: "Workshop van Bram",
+      data: workshop(),
+    });
     await shares.shareItem("pl-b", "course", theirs.id, team);
-    const course = await courses.createCourse("pl-a", { name: "Mijn cursus", data: alignedCourse() });
+    const course = await courses.createCourse("pl-a", {
+      name: "Mijn cursus",
+      data: alignedCourse(),
+    });
     const page = (await shared.loader({
       request: signedRequest(`http://localhost/courses/shared/${theirs.id}`),
       params: { id: theirs.id },
