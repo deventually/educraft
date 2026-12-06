@@ -266,7 +266,7 @@ function FindingBody({ finding, data }: { finding: ReviewFinding; data: CourseDa
         <Info className="mt-0.5 size-4 shrink-0 text-sky-600" aria-hidden />
       )}
       <div>
-        <p className="text-xs text-slate-500">{item ? fmt(p.about, { item }) : p.wholeCourse}</p>
+        <p className="text-xs text-slate-500">{item ? fmt(p.about, { item }) : p.wholeDesign}</p>
         <p>
           <strong className="font-medium">{p.severity[finding.severity]}:</strong> {finding.message}
         </p>

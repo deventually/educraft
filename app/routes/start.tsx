@@ -94,10 +94,7 @@ export async function loader({ request }: Route.LoaderArgs) {
       listCourseLinksForUser(user.id, 500),
       getBreakWeeks(),
       getTimeZone(),
-      openAgentFindings(
-        user,
-        dated.map((c) => c.id),
-      ),
+      openAgentFindings(user, dated),
       courseToolsFor(user),
     ]);
     const input = {

@@ -444,9 +444,9 @@ describe("hats an admin switched off (/admin/agents)", () => {
     const c = await newCourse();
     generate.mockResolvedValueOnce(GOOD).mockResolvedValueOnce(DESIGN);
     await post(c.id, [["intent", "review"]]);
-    expect((await agentReview.openAgentFindings(currentUser.value, [c.id]))?.[c.id]).toBe(2);
+    expect((await agentReview.openAgentFindings(currentUser.value, [c]))?.[c.id]).toBe(2);
     await settings.setAgentStand("assessment-expert", "off");
-    expect((await agentReview.openAgentFindings(currentUser.value, [c.id]))?.[c.id]).toBe(1);
+    expect((await agentReview.openAgentFindings(currentUser.value, [c]))?.[c.id]).toBe(1);
   });
 
   it("leaves the panel out and runs nothing when every hat is off", async () => {
@@ -555,8 +555,89 @@ describe("the teacher's own choice of hats", () => {
     const c = await newCourse();
     generate.mockResolvedValueOnce(GOOD).mockResolvedValueOnce(DESIGN);
     await post(c.id, [["intent", "review"]]);
-    expect((await agentReview.openAgentFindings(currentUser.value, [c.id]))?.[c.id]).toBe(2);
+    expect((await agentReview.openAgentFindings(currentUser.value, [c]))?.[c.id]).toBe(2);
     await choices.setAgentChoices("teacher-r", { "assessment-expert": "off" });
-    expect((await agentReview.openAgentFindings(currentUser.value, [c.id]))?.[c.id]).toBe(1);
+    expect((await agentReview.openAgentFindings(currentUser.value, [c]))?.[c.id]).toBe(1);
+  });
+});
+
+describe("hats per form (ontwerpen per vorm)", () => {
+  let choices: typeof import("~/server/repositories/agentChoices.server");
+  let agentReview: typeof import("~/server/agentReview.server");
+  const everyHat = () => Object.fromEntries(AGENTS.map((a) => [a.id, "on" as const]));
+  beforeAll(async () => {
+    choices = await import("~/server/repositories/agentChoices.server");
+    agentReview = await import("~/server/agentReview.server");
+  });
+  beforeEach(() => choices.setAgentChoices("teacher-r", everyHat()));
+  afterEach(() =>
+    choices.setAgentChoices(
+      "teacher-r",
+      Object.fromEntries(AGENTS.map((a) => [a.id, a.teacherDefault])),
+    ),
+  );
+
+  const singleLesson = () =>
+    courses.createCourse("teacher-r", {
+      name: "Normaliseren",
+      data: {
+        size: "lesson",
+        ec: 5,
+        schedule: { sessionMinutes: 90 },
+        outcomes: [{ id: LO1, text: "Je normaliseert een tabel.", bloom: "apply" }],
+        activities: [{ id: "les-1", title: "Normaliseren", kind: "lesson", outcomeIds: [LO1] }],
+        assessments: [],
+      },
+    });
+
+  async function load(id: string) {
+    const request = new Request(`http://localhost/courses/${id}`);
+    return (await detail.loader({ request, params: { id } } as never)) as {
+      review: { choices: { agentId: string }[] } | null;
+    };
+  }
+
+  it("lets only the hats with something to review read a single lesson, as a lesson", async () => {
+    const c = await singleLesson();
+    generate.mockResolvedValue(DESIGN);
+    await post(c.id, [["intent", "review"]]);
+    const ran = (await reviews.listReviewsForCourse("teacher-r", c.id)).map((r) => r.agentId);
+    expect(ran.sort()).toEqual(
+      AGENTS.filter((a) => a.id !== "ai-resilience")
+        .map((a) => a.id)
+        .sort(),
+    );
+    const sent = String(generate.mock.calls[0]![0].messages[0].content);
+    expect(sent).toContain('<design form="lesson"');
+    expect(sent).not.toContain("EC");
+    expect(sent).not.toContain("<assessments>");
+    generate.mockReset();
+  });
+
+  it("offers only those hats in the panel, and leaves the choice of the others alone", async () => {
+    const c = await singleLesson();
+    expect((await load(c.id)).review?.choices.map((a) => a.agentId)).not.toContain("ai-resilience");
+    generate.mockResolvedValueOnce(DESIGN);
+    await post(c.id, [
+      ["intent", "review"],
+      ["agentsChosen", "1"],
+      ["agent", "designer"],
+    ]);
+    const after = await choices.getAgentChoices("teacher-r");
+    expect(after.designer).toBe("on");
+    expect(after.student).toBe("off");
+    // Not shown for a lesson, so not unticked either: it still reviews the teacher's courses.
+    expect(after["ai-resilience"]).toBe("on");
+  });
+
+  it("counts no open advice of a hat that does not review this form", async () => {
+    const c = await singleLesson();
+    await reviews.saveReview("teacher-r", {
+      courseId: c.id,
+      agentId: "ai-resilience",
+      model: "claude-sonnet-5-5",
+      findings: [{ severity: "info", message: "Oud advies.", suggestion: "" }],
+    });
+    expect(await agentReview.openAgentFindings(currentUser.value, [c])).toEqual({});
   });
 });

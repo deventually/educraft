@@ -15,6 +15,15 @@ Boven **Laat reviewen** staat bij **Wie zit in je reviewteam?** elke reviewer me
 
 Meer reviewers betekent meer advies, maar een review duurt dan ook langer. Kies de reviewers die nu bij je cursus passen.
 
+## Per vorm
+
+Je reviewteam kijkt naar elk ontwerp: een cursus, een workshop, een losse les of een losse toets. Elke reviewer weet welke vorm het is en beoordeelt alleen wat bij die vorm hoort. Bij een workshop, losse les of losse toets vraagt geen reviewer om EC, weken of toetsen die de vorm niet heeft.
+
+- **Een cursus** krijgt alles wat hieronder per reviewer staat, week voor week.
+- **Een workshop of losse les** wordt bekeken als één bijeenkomst: het doel, de werkvormen in hun volgorde, of de minuten passen in de duur, en of het past bij de groep en bij fysiek of online.
+- **Een losse toets** wordt bekeken als die ene toets: past de vorm bij de leeruitkomsten, zijn de onderdelen, de cesuur en de afname duidelijk.
+- Een losse les heeft geen toetsen, dus AI-bestendigheid kijkt daar niet mee. Een losse toets heeft geen lessen, dus de Ontwerper kijkt daar niet mee. Je ziet die reviewer dan ook niet in de lijst; je keuze voor je andere ontwerpen blijft staan.
+
 ## Toetsdeskundige
 
 De reviewer Toetsdeskundige kijkt als een ervaren toetsdeskundige uit een examencommissie naar de toetsing van je cursus. De vraag is: meten je toetsen wat je leeruitkomsten beloven?

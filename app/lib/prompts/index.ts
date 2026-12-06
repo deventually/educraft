@@ -85,6 +85,12 @@ import { AGENT_PROFESSIONAL_PRACTICE_V2_PROMPT } from "./agent-professional-prac
 import { AGENT_STUDENT_PROMPT } from "./agent-student@v1.prompt";
 import { AGENT_STUDENT_V2_PROMPT } from "./agent-student@v2.prompt";
 import { AGENT_INCLUSION_PROMPT } from "./agent-inclusion@v1.prompt";
+import { AGENT_ASSESSMENT_PROMPT_V3 } from "./agent-assessment@v3.prompt";
+import { AGENT_DESIGN_PROMPT_V2 } from "./agent-design@v2.prompt";
+import { AGENT_AI_RESILIENCE_PROMPT_V2 } from "./agent-ai-resilience@v2.prompt";
+import { AGENT_PROFESSIONAL_PRACTICE_V3_PROMPT } from "./agent-professional-practice@v3.prompt";
+import { AGENT_STUDENT_V3_PROMPT } from "./agent-student@v3.prompt";
+import { AGENT_INCLUSION_PROMPT_V2 } from "./agent-inclusion@v2.prompt";
 import {
   COGNITIVE_ARCHITECT_ANALYST,
   COGNITIVE_ARCHITECT_GENERATOR,
@@ -103,6 +109,13 @@ const ALL: PromptDef[] = [
   AGENT_ASSESSMENT_PROMPT,
   AGENT_ASSESSMENT_PROMPT_V2,
   AGENT_DESIGN_PROMPT,
+  // Ontwerpen per vorm: every hat reads `<design form="…">`.
+  AGENT_ASSESSMENT_PROMPT_V3,
+  AGENT_DESIGN_PROMPT_V2,
+  AGENT_AI_RESILIENCE_PROMPT_V2,
+  AGENT_PROFESSIONAL_PRACTICE_V3_PROMPT,
+  AGENT_STUDENT_V3_PROMPT,
+  AGENT_INCLUSION_PROMPT_V2,
   GUIDED_REFLECTION_PROMPT,
   GUIDED_REFLECTION_PROMPT_V2,
   AUTHENTIC_ASSESSMENT_PROMPT,

@@ -8,6 +8,13 @@ import type { LocalizedText } from "~/lib/i18n/localized";
 export const AGENT_TARGETS = ["course", "generation"] as const;
 export type AgentTarget = (typeof AGENT_TARGETS)[number];
 
+/**
+ * A part of a design a hat can need (ontwerpen per vorm): its lessons or its tests. The size of
+ * a design says which parts it has (`sizeShape`), so a single lesson has no tests.
+ */
+export const DESIGN_PARTS = ["lessons", "tests"] as const;
+export type DesignPart = (typeof DESIGN_PARTS)[number];
+
 export interface Agent {
   id: string;
   /** Shown to the teacher, e.g. "Toetsdeskundige". */
@@ -19,6 +26,11 @@ export interface Agent {
   focus: LocalizedText;
   /** Whether the hat looks along for a teacher who never chose (the teacher's own switch). */
   teacherDefault: AgentStand;
+  /**
+   * What the hat reviews: a design whose form lacks one of these parts gets no review from it
+   * (the designer needs lessons, AI resilience needs tests). Absent = every form.
+   */
+  needs?: DesignPart[];
 }
 
 /**

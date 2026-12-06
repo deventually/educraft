@@ -7,7 +7,7 @@
 import { z } from "zod";
 import { buildReviewMessage, LINKED_LIMITS, type LinkedWorkInput } from "~/lib/agents/input";
 import { parseAgentReview } from "~/lib/agents/filter";
-import { activeAgents, chosenAgents } from "~/lib/agents/registry";
+import { activeAgents, agentsForForm, chosenAgents } from "~/lib/agents/registry";
 import {
   type Agent,
   DECISION_REASON_MAX,
@@ -24,6 +24,7 @@ import {
 import { syncModelRegistry } from "./modelRegistry.server";
 import { checkAlignment } from "~/lib/courses/alignment";
 import { activePart } from "~/lib/courses/cards";
+import type { CourseSize } from "~/lib/courses/types";
 import type { Locale } from "~/lib/i18n";
 import type { User } from "./auth.server";
 import {
@@ -49,8 +50,12 @@ import { getAgentChoices, setAgentChoices } from "./repositories/agentChoices.se
 
 const EVENT = "agent-review";
 
-/** The course hats an admin has not switched off on /admin/agents. */
-const courseAgents = async (): Promise<Agent[]> => activeAgents("course", await getAgentStands());
+/**
+ * The course hats an admin has not switched off on /admin/agents, that have something to review
+ * in a design of this size (a single lesson has no tests, a single test no lessons).
+ */
+const courseAgents = async (size: CourseSize | undefined): Promise<Agent[]> =>
+  agentsForForm(activeAgents("course", await getAgentStands()), size);
 
 /** Of the hats the admin has on, the ones this teacher chose. */
 const teacherAgents = async (user: User, active: Agent[]): Promise<Agent[]> =>
@@ -132,8 +137,9 @@ export async function reviewCourse(
   /** The hats the teacher ticked (remembered as their choice); absent = their earlier choice. */
   ticked?: string[],
 ): Promise<ReviewResult> {
-  const active = await courseAgents();
+  const active = await courseAgents(course.data.size);
   if (active.length === 0) return { ok: false, error: "failed" };
+  // Only the hats this form shows: a hat left out for a lesson keeps its tick for courses.
   if (ticked)
     await setAgentChoices(
       user.id,
@@ -211,7 +217,7 @@ export interface ReviewPanelData {
 /** The panel's loader data; null when role agents, or every hat, are switched off. */
 export async function loadReviewPanel(user: User, course: Course): Promise<ReviewPanelData | null> {
   if (!(await isFeatureOn(user, "roleAgents"))) return null;
-  const active = await courseAgents();
+  const active = await courseAgents(course.data.size);
   if (active.length === 0) return null;
   const chosen = await teacherAgents(user, active);
   const all = await listReviewsForCourse(user.id, course.id);
@@ -260,19 +266,20 @@ export async function loadReviewPanel(user: User, course: Course): Promise<Revie
 
 /**
  * Open role-agent findings per course (P22.3): findings of each active agent's latest
- * review without a decision. Null when role agents are switched off for this teacher.
+ * review without a decision, of the hats that review the design's form. Null when role agents
+ * are switched off for this teacher.
  */
 export async function openAgentFindings(
   user: User,
-  courseIds: string[],
+  designs: { id: string; data: { size?: CourseSize } }[],
 ): Promise<Record<string, number> | null> {
   if (!(await isFeatureOn(user, "roleAgents"))) return null;
-  const agents = await teacherAgents(user, await courseAgents());
+  const chosen = await teacherAgents(user, activeAgents("course", await getAgentStands()));
   const out: Record<string, number> = {};
-  for (const courseId of courseIds) {
+  for (const { id: courseId, data } of designs) {
     const all = await listReviewsForCourse(user.id, courseId);
     let open = 0;
-    for (const agent of agents) {
+    for (const agent of agentsForForm(chosen, data.size)) {
       const latest = all.find((r) => r.agentId === agent.id);
       if (!latest) continue;
       const decided = new Set((await listDecisions(user.id, latest.id)).map((d) => d.findingId));
