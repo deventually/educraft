@@ -30,7 +30,7 @@ export const courses = {
     weight: "Weging (%)",
     weightHint: "Alleen voor summatieve toetsen.",
   },
-  back: "Alle cursussen",
+  back: "Alle ontwerpen",
   bloomLabel: "Bloom-niveau",
   bloomNone: "Geen niveau",
   blueprint: {
@@ -61,12 +61,12 @@ export const courses = {
       "Let op: de regel Totaal klopt niet met de rijen. LimeOnIt neemt de rijen over, niet het totaal.",
     unknown: "onbekend",
   },
-  create: "Cursus aanmaken",
-  createTitle: "Nieuwe cursus",
+  create: "Ontwerp aanmaken",
+  createTitle: "Nieuw ontwerp",
   delete: "Verwijderen",
   deleteBody:
-    "De cursus en de koppelingen met je werk worden definitief verwijderd. Je werk zelf blijft bewaard.",
-  deleteTitle: "Cursus verwijderen?",
+    "Het ontwerp en de koppelingen met je werk worden definitief verwijderd. Je werk zelf blijft bewaard. Wil je het alleen uit je lijst halen? Kies dan Archiveren.",
+  deleteTitle: "Ontwerp verwijderen?",
   disciplines: {
     add: "Discipline toevoegen",
     empty: "Nog geen disciplines.",
@@ -80,8 +80,8 @@ export const courses = {
   },
   edit: "Bewerken",
   emptyBody:
-    "Een cursus legt vast wat studenten moeten leren, hoe je het onderwijst en hoe je het toetst. LimeOnIt wijst dan aan waar dat niet op elkaar aansluit.",
-  emptyTitle: "Nog geen cursus",
+    "Een ontwerp, of het nu een cursus, workshop, losse les of losse toets is, legt vast wat studenten moeten leren, hoe je het onderwijst en hoe je het toetst. LimeOnIt wijst dan aan waar dat niet op elkaar aansluit.",
+  emptyTitle: "Nog geen ontwerp",
   errorInvalid: "Dat kon niet worden opgeslagen. Controleer de velden en probeer het opnieuw.",
   errorName: "Geef de cursus een naam van hooguit 200 tekens.",
   errorNotFound: "Dit onderdeel bestaat niet meer. Vernieuw de pagina.",
@@ -133,7 +133,7 @@ export const courses = {
     severity: { info: "Ter info", warning: "Let op" },
     title: "Aandachtspunten",
   },
-  heading: "Cursussen",
+  heading: "Ontwerpen",
   help: "Hoe werkt dit?",
   helpDesign: "Zo werkt het ontwerp",
   hours: "Uren",
@@ -195,7 +195,7 @@ export const courses = {
     weightsOff: "De wegingen in het document tellen niet op tot 100%. LimeOnIt past ze niet aan.",
   },
   intro:
-    "Leg per cursus de leeruitkomsten, lessen en toetsen vast. Je ziet meteen wat nog niet onderwezen of getoetst wordt.",
+    "Je cursussen, workshops, losse lessen en losse toetsen. Leg per ontwerp de leeruitkomsten, lessen en toetsen vast. Je ziet meteen wat nog niet klopt.",
   items: {
     actions: "Acties",
     add: "Vraag toevoegen",
@@ -234,7 +234,7 @@ export const courses = {
     unlinkFrom: "Ontkoppel van {course}",
     wholeCourse: "{course} — hele cursus",
   },
-  listTitle: "Jouw cursussen",
+  listTitle: "Jouw ontwerpen",
   matrix: {
     caption: "Welke activiteit en welke toets dekt welke leeruitkomst",
     covered: "gedekt",
@@ -353,7 +353,7 @@ export const courses = {
     settings: "Instellingen en delen",
   },
   title: "Titel",
-  toastDeleted: "Cursus verwijderd.",
+  toastDeleted: "Ontwerp verwijderd.",
   toastSaved: "Opgeslagen.",
   week: "Week",
 };

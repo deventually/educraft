@@ -40,4 +40,9 @@ describe("the size of a design (design routes, step 6)", () => {
   it("gives only a course a study load", () => {
     expect(COURSE_SIZES.filter((size) => sizeShape(size).studyLoad)).toEqual(["course"]);
   });
+
+  it("puts only a course in a programme or a learning line (design routes, part 4)", () => {
+    expect(COURSE_SIZES.filter((size) => sizeShape(size).programme)).toEqual(["course"]);
+    expect(sizeShape(undefined).programme).toBe(true);
+  });
 });

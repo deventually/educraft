@@ -85,8 +85,8 @@ describe("help topic course-design", () => {
 
   it("says what each form asks when you make it, and that a single lesson or test is its one card", () => {
     const nl = getTopic("course-design", "nl") ?? "";
-    expect(nl).toContain("Bij **Nieuwe cursus** kies je eerst, onder *Wat maak je?*");
-    expect(getTopic("course-design", "en")).toContain("Under **New course** you first choose");
+    expect(nl).toContain("Bij **Nieuw ontwerp** kies je eerst, onder *Wat maak je?*");
+    expect(getTopic("course-design", "en")).toContain("Under **New design** you first choose");
     expect(nl).toContain(
       "Bij een workshop en een losse les vul je meteen de duur en de groepsgrootte in",
     );

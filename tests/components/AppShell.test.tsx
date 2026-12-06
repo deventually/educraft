@@ -70,14 +70,14 @@ describe("AppShell top navigation", () => {
 
   it("leaves 'BDB/BKE' out of menu and footer when the workplace is off (P27)", async () => {
     renderShellWithUser({ name: "T", role: "teacher", portfolio: false });
-    await screen.findAllByRole("link", { name: "Cursussen" });
+    await screen.findAllByRole("link", { name: "Ontwerpen" });
     expect(screen.queryByRole("link", { name: "BDB/BKE" })).toBeNull();
   });
 
-  it("leaves 'Cursussen' out of menu and footer when courses are off for the user (P28.3)", async () => {
+  it("leaves 'Ontwerpen' out of menu and footer when courses are off for the user (P28.3)", async () => {
     renderShellWithUser({ name: "T", role: "teacher", features: { courses: false } });
     await screen.findAllByRole("link", { name: "Mijn werk" });
-    expect(screen.queryByRole("link", { name: "Cursussen" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Ontwerpen" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Onderwijs" })).toBeNull();
   });
 
@@ -289,7 +289,7 @@ describe("AppShell main menu (plan eenvoudiger beheer en navigatie)", () => {
     const button = within(primary).getByRole("button", { name: "Onderwijs" });
     await user.click(button);
     await user.keyboard("{ArrowDown}");
-    expect(within(primary).getByRole("link", { name: "Cursussen" })).toHaveFocus();
+    expect(within(primary).getByRole("link", { name: "Ontwerpen" })).toHaveFocus();
     await user.keyboard("{Escape}");
     expect(button).toHaveAttribute("aria-expanded", "false");
     expect(button).toHaveFocus();

@@ -11,9 +11,9 @@ test.use({ storageState: storageStateOf("teacher") });
 test("a new course asks how to start, and the design form works by keyboard", async ({ page }) => {
   const csp = watchCsp(page);
   await page.goto("/courses");
-  await page.getByRole("button", { name: "Nieuwe cursus" }).first().click();
+  await page.getByRole("button", { name: "Nieuw ontwerp" }).first().click();
   await page.getByLabel("Naam", { exact: true }).fill("Databases (e2e)");
-  await page.getByRole("button", { name: "Cursus aanmaken" }).click();
+  await page.getByRole("button", { name: "Ontwerp aanmaken" }).click();
   await page.waitForURL(/\/courses\/[^/?]+$/);
 
   const start = page.getByRole("region", { name: "Hoe wil je beginnen?" });
@@ -48,9 +48,9 @@ test("a new course asks how to start, and the design form works by keyboard", as
 test("a course with outcomes and no tests offers the test programme", async ({ page }) => {
   const csp = watchCsp(page);
   await page.goto("/courses");
-  await page.getByRole("button", { name: "Nieuwe cursus" }).first().click();
+  await page.getByRole("button", { name: "Nieuw ontwerp" }).first().click();
   await page.getByLabel("Naam", { exact: true }).fill("Toetsprogramma (e2e)");
-  await page.getByRole("button", { name: "Cursus aanmaken" }).click();
+  await page.getByRole("button", { name: "Ontwerp aanmaken" }).click();
   await page.waitForURL(/\/courses\/[^/?]+$/);
   const url = page.url();
 
@@ -85,9 +85,9 @@ test("a course with outcomes and no tests offers the test programme", async ({ p
 test("a course with outcomes and tests offers the lesson series", async ({ page }) => {
   const csp = watchCsp(page);
   await page.goto("/courses");
-  await page.getByRole("button", { name: "Nieuwe cursus" }).first().click();
+  await page.getByRole("button", { name: "Nieuw ontwerp" }).first().click();
   await page.getByLabel("Naam", { exact: true }).fill("Lessenreeks (e2e)");
-  await page.getByRole("button", { name: "Cursus aanmaken" }).click();
+  await page.getByRole("button", { name: "Ontwerp aanmaken" }).click();
   await page.waitForURL(/\/courses\/[^/?]+$/);
   const url = page.url();
 
@@ -134,7 +134,7 @@ test("a single lesson starts by keyboard with only its fields and its one card",
 }) => {
   const csp = watchCsp(page);
   await page.goto("/courses");
-  await page.getByRole("button", { name: "Nieuwe cursus" }).first().click();
+  await page.getByRole("button", { name: "Nieuw ontwerp" }).first().click();
   const dialog = page.getByRole("dialog");
   const course = dialog.getByRole("radio", { name: "Een cursus" });
   await expect(course).toBeFocused();
@@ -166,7 +166,7 @@ test("a single lesson starts by keyboard with only its fields and its one card",
   expect(await dialog.evaluate((d) => d.scrollWidth - d.clientWidth)).toBeLessThanOrEqual(0);
   await page.setViewportSize({ width: 1280, height: 800 });
 
-  await dialog.getByRole("button", { name: "Cursus aanmaken" }).click();
+  await dialog.getByRole("button", { name: "Ontwerp aanmaken" }).click();
   await page.waitForURL(/\/courses\/[^/?]+$/);
   await expect(page.getByText("Normaliseren (e2e)").first()).toBeVisible();
   await expect(page.getByText("Fysiek").first()).toBeVisible();

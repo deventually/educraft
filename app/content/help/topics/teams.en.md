@@ -18,7 +18,7 @@ Choose **Share** on the course, rubric or teaching context, and then the team. C
 
 Sharing only lets colleagues read. To work on a course together, click **Add a colleague** on the course, under *Work on this course together*. You tick one or more colleagues you share a team with, and you choose a role:
 
-- An **editor** sees the course under **Courses**, with the owner's name on it, and changes outcomes, activities, assessments and settings.
+- An **editor** sees the course under **Designs**, with the owner's name on it, and changes outcomes, activities, assessments and settings.
 - A **co-owner** can do that too, and can also share the course with their own team and add or remove co-owners and editors. That way a module team can run a course together.
 - Only the **owner** deletes the course, chooses its educational context and hands it over.
 

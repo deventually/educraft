@@ -14,6 +14,18 @@ De cursuspagina heeft drie tabbladen. Je opent hem op het ontwerp:
 - **Controle:** de verbeterpunten, de cursusevaluatie, de dekkingsmatrix (als er toetsen zijn), de aandachtspunten en je reviewteam. Staat er een getal bij, dan zijn er zoveel aandachtspunten.
 - **Instellingen en delen:** wat je zelden nodig hebt: de gegevens van de cursus, het lesrooster, de disciplines, de modulewijzer en modulehandleiding, bewijs voor je dossier, gemaakt werk, de opleiding, delen met je team, wie meewerkt en de kopie voor een nieuwe uitvoering.
 
+## Je ontwerpen
+
+Onder **Onderwijs → Ontwerpen** staan al je ontwerpen: je cursussen, workshops, losse lessen en losse toetsen. Bij elk ontwerp staat wat het is. Met de knoppen bij **Toon** zie je alleen de cursussen, workshops, lessen of toetsen. Op **Start** staan ze bij *Mijn ontwerpen*.
+
+Bij elk ontwerp kun je:
+
+- **Dupliceren:** je krijgt een kopie met dezelfde naam en *(kopie)* erachter. Leeruitkomsten, toetsen, lessen, rooster, studiejaar en periode gaan mee; de startdatum, delen, collega's die meewerken, gekoppeld werk en reviews niet. Het origineel blijft zoals het is.
+- **Archiveren:** geef je iets niet meer, dan haal je het zo uit je lijst. Het staat dan niet meer op Start, in Deze week of in de tools, maar het is niet weg: onderaan de lijst staat het bij **Archief**. Daar open je het, of zet je het met **Terugzetten** terug in je lijst. Gekoppeld werk houdt zijn label in Mijn werk, en je kunt het nog als bewijs in je dossier gebruiken. Archiveren geldt voor iedereen die meewerkt.
+- **Verwijderen:** het ontwerp en de koppelingen met je werk zijn dan echt weg. Je werk zelf blijft bewaard. LimeOnIt vraagt eerst of je het zeker weet.
+
+Dupliceren en archiveren kunnen de eigenaar en een mede-eigenaar, verwijderen alleen de eigenaar.
+
 ## Instellingen per vorm
 
 Onder **Instellingen en delen** zie je alleen wat bij de vorm hoort. Een cursus heeft alles hierboven. Een workshop heeft geen EC, modulecode, examinatoren, modulehandleiding, disciplines of opleiding: alleen de naam, de onderwijscontext, de vorm, de duur en de groep, gemaakt werk, delen, wie meewerkt en een kopie voor een volgende keer. Een losse les heeft hetzelfde als een workshop, maar zonder collega's en contactvorm: delen met je team is genoeg, en waar de les is, zet je op de kaart. Een losse toets heeft het studiejaar en de examinatoren, bewijs voor je dossier, gemaakt werk, delen, wie meewerkt en een kopie, maar geen rooster, EC of modulehandleiding. Staat er bij een workshop of losse les nog iets van vroeger, zoals disciplines of collega's, dan zie je dat blok tot het leeg is.
@@ -22,7 +34,7 @@ Bij *Wat is het?* wissel je van vorm. Een vorm die niet past, kun je niet kiezen
 
 ## Een nieuwe cursus beginnen
 
-Klik bij **Cursussen** op **Nieuwe cursus**. In het venster geef je de cursus een naam en kies je als je wilt een onderwijscontext; daarna kom je meteen op de cursuspagina.
+Klik bij **Ontwerpen** op **Nieuw ontwerp**. In het venster geef je de cursus een naam en kies je als je wilt een onderwijscontext; daarna kom je meteen op de cursuspagina.
 
 Is je cursus nog leeg, dan vraagt het tabblad Ontwerp hoe je wilt beginnen:
 

@@ -1,4 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
+import { emptyCourseData } from "~/lib/courses/schema";
 
 // Isolated in-memory SQLite before any server module loads.
 process.env.DATABASE_URL = "file::memory:";
@@ -129,6 +130,26 @@ describe("courses in a programme", () => {
       },
     ]);
     expect((await repo.listProgrammes(lead))[0]?.courseCount).toBe(1);
+  });
+
+  it("places only a course: a workshop, lesson or test stays out and unshared (design routes, part 4)", async () => {
+    const { lead, member, team } = await world();
+    const p = (await repo.createProgramme(ADMIN, team.id, hbo("Voltijd")))!;
+    const workshop = await courses.createCourse(member.id, {
+      name: "Klantgesprek",
+      data: { ...emptyCourseData(), size: "workshop" },
+    });
+    expect(await repo.placeCourse(member, p.id, workshop.id, { year: 1 })).toBe(false);
+    expect(await shares.listItemShares(member.id, "course", workshop.id)).toEqual([]);
+
+    // A course placed earlier that later became a single lesson is no longer shown.
+    const course = await courses.createCourse(member.id, { name: "Programmeren 1" });
+    expect(await repo.placeCourse(member, p.id, course.id, { year: 1 })).toBe(true);
+    await courses.updateCourse(member.id, course.id, {
+      data: { ...course.data, size: "lesson" },
+    });
+    expect((await repo.getProgramme(lead, p.id))?.courses).toEqual([]);
+    expect((await repo.listProgrammes(lead)).find((x) => x.id === p.id)?.courseCount).toBe(0);
   });
 
   it("places one course in several programmes, each with its own place; placing again moves it", async () => {

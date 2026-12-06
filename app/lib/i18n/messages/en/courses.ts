@@ -28,7 +28,7 @@ export const courses: Messages["courses"] = {
     weight: "Weight (%)",
     weightHint: "Summative assessments only.",
   },
-  back: "All courses",
+  back: "All designs",
   bloomLabel: "Bloom level",
   bloomNone: "No level",
   blueprint: {
@@ -59,12 +59,12 @@ export const courses: Messages["courses"] = {
       "Note: the Total line does not match the rows. LimeOnIt uses the rows, not the total.",
     unknown: "unknown",
   },
-  create: "Create course",
-  createTitle: "New course",
+  create: "Create design",
+  createTitle: "New design",
   delete: "Delete",
   deleteBody:
-    "The course and its links to your work are deleted for good. Your work itself is kept.",
-  deleteTitle: "Delete course?",
+    "The design and its links to your work are deleted for good. Your work itself is kept. Only want it out of your list? Choose Archive instead.",
+  deleteTitle: "Delete design?",
   disciplines: {
     add: "Add discipline",
     empty: "No disciplines yet.",
@@ -78,8 +78,8 @@ export const courses: Messages["courses"] = {
   },
   edit: "Edit",
   emptyBody:
-    "A course records what students should learn, how you teach it and how you assess it. LimeOnIt then points out where these do not line up.",
-  emptyTitle: "No course yet",
+    "A design, whether a course, workshop, single lesson or single test, records what students should learn, how you teach it and how you assess it. LimeOnIt then points out where these do not line up.",
+  emptyTitle: "No design yet",
   errorInvalid: "That could not be saved. Check the fields and try again.",
   errorName: "Give the course a name of at most 200 characters.",
   errorNotFound: "This item no longer exists. Refresh the page.",
@@ -130,7 +130,7 @@ export const courses: Messages["courses"] = {
     severity: { info: "For your information", warning: "Attention" },
     title: "Points of attention",
   },
-  heading: "Courses",
+  heading: "Designs",
   help: "How does this work?",
   helpDesign: "How the design works",
   hours: "Hours",
@@ -193,7 +193,7 @@ export const courses: Messages["courses"] = {
     weightsOff: "The weights in the document do not add up to 100%. LimeOnIt does not change them.",
   },
   intro:
-    "Record the learning outcomes, lessons and assessments of each course. You see at once what is not yet taught or assessed.",
+    "Your courses, workshops, single lessons and single tests. Record the learning outcomes, lessons and assessments of each design. You see at once what does not line up yet.",
   items: {
     actions: "Actions",
     add: "Add question",
@@ -232,7 +232,7 @@ export const courses: Messages["courses"] = {
     unlinkFrom: "Unlink from {course}",
     wholeCourse: "{course} — whole course",
   },
-  listTitle: "Your courses",
+  listTitle: "Your designs",
   matrix: {
     caption: "Which activity and which assessment covers which learning outcome",
     covered: "covered",
@@ -351,7 +351,7 @@ export const courses: Messages["courses"] = {
     settings: "Settings and sharing",
   },
   title: "Title",
-  toastDeleted: "Course deleted.",
+  toastDeleted: "Design deleted.",
   toastSaved: "Saved.",
   week: "Week",
 };

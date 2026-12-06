@@ -24,6 +24,8 @@ export interface SizeShape {
   single: boolean;
   /** What "Nieuw ontwerp" asks besides name and context (`newDesignData`), in this order. */
   asks: readonly StartField[];
+  /** It can be placed in a programme, and so in a learning line: only a course. */
+  programme: boolean;
 }
 
 /**
@@ -41,6 +43,7 @@ const SHAPES: Record<CourseSize, SizeShape> = {
     studyLoad: true,
     single: false,
     asks: [],
+    programme: true,
   },
   workshop: {
     weeks: false,
@@ -50,6 +53,7 @@ const SHAPES: Record<CourseSize, SizeShape> = {
     studyLoad: false,
     single: false,
     asks: ["sessionMinutes", "groupSize", "deliveryMode"],
+    programme: false,
   },
   lesson: {
     weeks: false,
@@ -59,6 +63,7 @@ const SHAPES: Record<CourseSize, SizeShape> = {
     studyLoad: false,
     single: true,
     asks: ["sessionMinutes", "groupSize", "place"],
+    programme: false,
   },
   test: {
     weeks: false,
@@ -68,6 +73,7 @@ const SHAPES: Record<CourseSize, SizeShape> = {
     studyLoad: false,
     single: true,
     asks: ["testKind"],
+    programme: false,
   },
 };
 

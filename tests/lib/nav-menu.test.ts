@@ -43,10 +43,10 @@ describe("main menu", () => {
     expect(work).toMatchObject({ kind: "link", link: { to: "/projects" } });
   });
 
-  it("opens Onderwijs on courses, programmes, learning lines and teams, each with a line that says what it is", () => {
+  it("opens Onderwijs on designs, programmes, learning lines and teams, each with a line that says what it is", () => {
     const onderwijs = mainMenu(nl, teacher).find((e) => e.label === "Onderwijs");
     expect(links(onderwijs).map((l) => [l.label, l.to])).toEqual([
-      ["Cursussen", "/courses"],
+      ["Ontwerpen", "/courses"],
       ["Opleidingen", "/programmes"],
       ["Leerlijnen", "/learning-lines"],
       ["Teams", "/teams"],

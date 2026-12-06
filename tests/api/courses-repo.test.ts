@@ -82,7 +82,7 @@ describe("courses repository", () => {
   });
 
   it("caps the list and orders newest first", async () => {
-    expect(await repo.listCourses(A, 1)).toHaveLength(1);
+    expect(await repo.listCourses(A, { limit: 1 })).toHaveLength(1);
     const times = (await repo.listCourses(A)).map((c) => c.updatedAt.getTime());
     expect([...times].sort((x, y) => y - x)).toEqual(times);
   });

@@ -18,7 +18,7 @@ Kies **Delen** op de cursus, de rubric of de onderwijscontext, en dan het team. 
 
 Delen geeft collega's alleen leesrecht. Wil je met iemand samen aan een cursus werken, klik dan op de cursus, bij *Samen aan deze cursus werken*, op **Collega toevoegen**. Je vinkt een of meer collega's aan met wie je een team deelt, en je kiest een rol:
 
-- Een **bewerker** ziet de cursus bij **Cursussen**, met de naam van de eigenaar erbij, en past leeruitkomsten, activiteiten, toetsen en instellingen aan.
+- Een **bewerker** ziet de cursus bij **Ontwerpen**, met de naam van de eigenaar erbij, en past leeruitkomsten, activiteiten, toetsen en instellingen aan.
 - Een **mede-eigenaar** kan dat ook, en mag de cursus daarnaast delen met een eigen team en mede-eigenaars en bewerkers toevoegen of weghalen. Zo kan een moduleteam een cursus samen beheren.
 - Alleen de **eigenaar** verwijdert de cursus, kiest de onderwijscontext en draagt de cursus over.
 

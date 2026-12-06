@@ -1,9 +1,10 @@
 import { useId } from "react";
 import { Link, redirect, useActionData } from "react-router";
-import { GraduationCap, Trash2 } from "lucide-react";
+import { GraduationCap } from "lucide-react";
 import type { Route } from "./+types/courses._index";
 import { requireCourseUser } from "~/server/courses.server";
 import { createCourse, deleteCourse, listCourses } from "~/server/repositories/courses.server";
+import { designListAction } from "~/server/designList.server";
 import { listProfiles } from "~/server/repositories/profiles.server";
 import { copySharedItem } from "~/server/repositories/shares.server";
 import { sharedWithMe } from "~/server/sharing.server";
@@ -15,17 +16,16 @@ import { COURSE_LIMITS } from "~/lib/courses/schema";
 import { newDesignData } from "~/lib/courses/newDesign";
 import { NewDesignFields } from "~/components/courses/NewDesignFields";
 import { PageTitle } from "~/components/ui";
+import { DesignList } from "~/components/courses/DesignList";
 import { EmptyState } from "~/components/EmptyState";
-import { ConfirmDialog } from "~/components/ConfirmDialog";
 import { useFormToast } from "~/components/Toast";
 import { NewDialog } from "~/components/connections/NewDialog";
 import { useT } from "~/lib/i18n/useT";
 import { getMessages } from "~/lib/i18n";
 import { getLocale } from "~/lib/i18n/locale.server";
-import { fmt } from "~/lib/i18n/format";
 
 export function meta() {
-  return [{ title: "Cursussen — LimeOnIt" }];
+  return [{ title: "Ontwerpen — LimeOnIt" }];
 }
 
 /** The findings and how far the course is, for one line in the list. */
@@ -37,27 +37,49 @@ function progressSummary(data: CourseData) {
 
 export async function loader({ request }: Route.LoaderArgs) {
   const user = await requireCourseUser(request);
-  const courses = (await listCourses(user.id)).map((c) => ({
+  const [active, archived] = await Promise.all([
+    listCourses(user.id),
+    listCourses(user.id, { archived: "only" }),
+  ]);
+  const courses = active.map((c) => ({
     id: c.id,
     name: c.name,
+    // A course, workshop, single lesson or single test (design routes, part 4).
+    size: c.data.size ?? "course",
     // A course the viewer works on with a colleague (BESLUIT-2026-11-10-5); null = their own.
     ownerName: c.ownerId === user.id ? null : c.ownerName,
     role: c.role,
+    // Duplicate and archive: the owner or a co-owner (`designListAction`).
+    manage: c.role !== "editor",
     outcomes: c.data.outcomes.length,
     ...progressSummary(c.data),
   }));
   const profiles = (await listProfiles(user.id)).map((p) => ({ id: p.id, name: p.name }));
   // "Van mijn team" (P28.4): colleagues' courses shared with the viewer's teams.
   // A course the viewer already edits is in their own list, not again here.
-  const mine = new Set(courses.map((c) => c.id));
+  const mine = new Set([...active, ...archived].map((c) => c.id));
   const shared = (await sharedWithMe(user, "course")).filter((s) => !mine.has(s.id));
-  return { courses, profiles, shared };
+  return {
+    courses,
+    // Out of the list, not gone: open, restore or (the owner) delete.
+    archived: archived.map((c) => ({
+      id: c.id,
+      name: c.name,
+      size: c.data.size ?? "course",
+      owner: c.role === "owner",
+      manage: c.role !== "editor",
+    })),
+    profiles,
+    shared,
+  };
 }
 
 export async function action({ request }: Route.ActionArgs) {
   const user = await requireCourseUser(request);
   const fd = await request.formData();
   const m = getMessages(getLocale(request)).courses;
+  const row = await designListAction(request, user, fd);
+  if (row) return row;
   const intent = fd.get("intent");
   if (intent === "delete") {
     const deleted = await deleteCourse(user.id, String(fd.get("id") ?? ""));
@@ -95,10 +117,10 @@ export default function CourseList({ loaderData }: Route.ComponentProps) {
     result: (d) => {
       if (!d) return null;
       if (!d.ok) return { variant: "error", message: d.error };
-      return { variant: "success", message: c.toastDeleted };
+      return { variant: "success", message: "message" in d ? d.message : c.toastDeleted };
     },
   });
-  const { courses, profiles, shared = [] } = loaderData;
+  const { courses, archived = [], profiles, shared = [] } = loaderData;
 
   return (
     <div className="w-full min-w-0">
@@ -129,7 +151,7 @@ export default function CourseList({ loaderData }: Route.ComponentProps) {
         </NewDialog>
       </div>
 
-      {courses.length === 0 ? (
+      {courses.length === 0 && archived.length === 0 && (
         <EmptyState
           icon={<GraduationCap aria-hidden />}
           title={c.emptyTitle}
@@ -139,69 +161,8 @@ export default function CourseList({ loaderData }: Route.ComponentProps) {
             onClick: () => document.getElementById(`${id}-new`)?.click(),
           }}
         />
-      ) : (
-        <section className="mt-8" aria-labelledby={`${id}-list`}>
-          <h2 id={`${id}-list`} className="text-lg font-medium text-slate-900">
-            {c.listTitle}
-          </h2>
-          <ul className="mt-3 space-y-3">
-            {courses.map((course) => (
-              <li
-                key={course.id}
-                className="flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white px-4 py-3 shadow-sm"
-              >
-                <div className="min-w-0">
-                  <Link
-                    to={`/courses/${course.id}`}
-                    className="font-medium text-slate-900 underline-offset-2 hover:underline"
-                  >
-                    {course.name}
-                  </Link>
-                  <p className="text-sm text-slate-600">
-                    {fmt(c.summary, { outcomes: course.outcomes, findings: course.findings })}
-                  </p>
-                  {course.progress && (
-                    <p className="text-sm text-slate-600">
-                      {[
-                        fmt(c.progress.summary, {
-                          done: course.progress.complete,
-                          total: course.progress.total,
-                        }),
-                        course.progress.next &&
-                          fmt(c.progress.next, {
-                            step: c.progress.steps[course.progress.next].title,
-                          }),
-                      ]
-                        .filter(Boolean)
-                        .join(" · ")}
-                    </p>
-                  )}
-                  {course.ownerName && (
-                    <p className="text-sm text-slate-600">
-                      {fmt(t.courseMembers.ownerBadge, {
-                        owner: course.ownerName,
-                        role: t.courseMembers.roles[course.role ?? "editor"],
-                      })}
-                    </p>
-                  )}
-                </div>
-                {!course.ownerName && (
-                  <ConfirmDialog
-                    triggerLabel={`${c.delete}: ${course.name}`}
-                    triggerIcon={<Trash2 className="size-4" aria-hidden />}
-                    triggerIconOnly
-                    title={c.deleteTitle}
-                    description={c.deleteBody}
-                    confirmLabel={c.delete}
-                    cancelLabel={t.confirm.cancel}
-                    fields={{ intent: "delete", id: course.id }}
-                  />
-                )}
-              </li>
-            ))}
-          </ul>
-        </section>
       )}
+      <DesignList courses={courses} archived={archived} />
       <SharedWithMe items={shared} viewHref={(id) => `/courses/shared/${id}`} />
     </div>
   );

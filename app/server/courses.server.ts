@@ -244,10 +244,12 @@ async function runCourseIntent(
   return saved ? { ok: true } : { ok: false, error: m.errorInvalid };
 }
 
-/** The course targets and the links per generation, for "Mijn werk" (P20.4). */
+/** The targets and links per generation for "Mijn werk" (P20.4); archived: a badge, no target. */
 export async function loadCourseLinks(userId: string) {
-  const [courses, links] = await Promise.all([listCourses(userId), listCourseLinksForUser(userId)]);
-  return { targets: linkTargets(courses), byGeneration: linksByGeneration(links, courses) };
+  const all = listCourses(userId, { archived: "all" });
+  const [courses, links] = await Promise.all([all, listCourseLinksForUser(userId)]);
+  const targets = linkTargets(courses.filter((c) => !c.archivedAt));
+  return { targets, byGeneration: linksByGeneration(links, courses) };
 }
 
 export type CourseLinkResult =

@@ -8,9 +8,21 @@ const topic = (id: string, lang: "nl" | "en") =>
   readFileSync(`app/content/help/topics/${id}.${lang}.md`, "utf8");
 
 describe("help names the fixed buttons (plan step 6)", () => {
-  it("makes a course with Nieuwe cursus", () => {
-    expect(topic("courses", "nl")).toContain("**Nieuwe cursus**");
-    expect(topic("courses", "en")).toContain("**New course**");
+  it("makes a design with Nieuw ontwerp, under Ontwerpen", () => {
+    expect(topic("courses", "nl")).toContain("Klik bij **Ontwerpen** op **Nieuw ontwerp**");
+    expect(topic("courses", "en")).toContain("Under **Designs**, click **New design**");
+  });
+
+  it("explains duplicating, archiving and deleting a design in the list (design routes, part 4)", () => {
+    expect(topic("courses", "nl")).toMatch(
+      /## Je ontwerpen[\s\S]*\*\*Dupliceren:\*\*[\s\S]*\*\*Archiveren:\*\*[\s\S]*\*\*Terugzetten\*\*[\s\S]*\*\*Verwijderen:\*\*/,
+    );
+    expect(topic("courses", "en")).toMatch(
+      /## Your designs[\s\S]*\*\*Duplicate:\*\*[\s\S]*\*\*Archive:\*\*[\s\S]*\*\*Restore\*\*[\s\S]*\*\*Delete:\*\*/,
+    );
+    // Not in a programme: only a course goes there.
+    expect(topic("programmes", "nl")).toContain("Alleen een cursus kan in een opleiding");
+    expect(topic("programmes", "en")).toContain("Only a course can go in a programme");
   });
 
   it("adds courses to a learning line with Cursus toevoegen, and takes one off with Weghalen", () => {

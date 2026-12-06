@@ -154,6 +154,8 @@ export async function loader({ request }: Route.LoaderArgs) {
       ? checked.map(({ course: c, findings: fs }) => ({
           id: c.id,
           name: c.name,
+          // A course, workshop, single lesson or single test (design routes, part 4).
+          size: c.data.size ?? "course",
           findings: fs.length,
         }))
       : null,
