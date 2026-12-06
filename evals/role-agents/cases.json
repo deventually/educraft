@@ -2878,6 +2878,933 @@
         ]
       },
       "maxWarnings": 0
+    },
+    {
+      "id": "de-lesson-clean",
+      "agent": "designer",
+      "locale": "nl",
+      "description": "Losse les van 90 minuten, goed opgebouwd: ophalen, uitleg, begeleid en zelf oefenen, exit ticket. Geen EC, weken of toetsen vragen.",
+      "course": {
+        "size": "lesson",
+        "schedule": {
+          "sessionMinutes": 90,
+          "groupSize": 24
+        },
+        "outcomes": [
+          {
+            "id": "lo1",
+            "text": "Je normaliseert een relationeel databaseschema tot de derde normaalvorm.",
+            "bloom": "apply"
+          }
+        ],
+        "activities": [
+          {
+            "id": "a1",
+            "title": "Normaliseren tot 3NV",
+            "kind": "lesson",
+            "outcomeIds": [
+              "lo1"
+            ],
+            "goal": "Je zet een tabel met herhalende gegevens om naar 3NV.",
+            "place": "on-site",
+            "methods": [
+              {
+                "methodId": "retrieval-quiz",
+                "minutes": 10,
+                "note": "eerste en tweede normaalvorm van vorige les"
+              },
+              {
+                "methodId": "lecture",
+                "minutes": 15,
+                "note": "derde normaalvorm met een uitgewerkt voorbeeld"
+              },
+              {
+                "methodId": "guided-practice",
+                "minutes": 25,
+                "note": "samen een bestellingentabel normaliseren"
+              },
+              {
+                "methodId": "paired-practice",
+                "minutes": 30,
+                "note": "twee casussen normaliseren en vergelijken"
+              },
+              {
+                "methodId": "exit-ticket",
+                "minutes": 10,
+                "note": "één tabel naar 3NV"
+              }
+            ]
+          }
+        ],
+        "assessments": []
+      },
+      "maxWarnings": 0,
+      "mustNotFind": [
+        {
+          "anyOf": [
+            "studielast",
+            "in ec",
+            " ec ",
+            "ec)",
+            "weeknummer",
+            "per week",
+            "weken",
+            "toetsen toe",
+            "toets toe",
+            "toetsprogramma",
+            "de cursus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de-lesson-overtime",
+      "agent": "designer",
+      "locale": "nl",
+      "description": "Losse les van 50 minuten met werkvormen die samen 95 minuten duren.",
+      "course": {
+        "size": "lesson",
+        "schedule": {
+          "sessionMinutes": 50,
+          "groupSize": 24
+        },
+        "outcomes": [
+          {
+            "id": "lo1",
+            "text": "Je normaliseert een relationeel databaseschema tot de derde normaalvorm.",
+            "bloom": "apply"
+          }
+        ],
+        "activities": [
+          {
+            "id": "a1",
+            "title": "Normaliseren tot 3NV",
+            "kind": "lesson",
+            "outcomeIds": [
+              "lo1"
+            ],
+            "goal": "Je zet een tabel met herhalende gegevens om naar 3NV.",
+            "place": "on-site",
+            "methods": [
+              {
+                "methodId": "lecture",
+                "minutes": 30,
+                "note": "de drie normaalvormen"
+              },
+              {
+                "methodId": "guided-practice",
+                "minutes": 30,
+                "note": "voorbeeldtabel"
+              },
+              {
+                "methodId": "independent-practice",
+                "minutes": 30,
+                "note": "eigen casus"
+              },
+              {
+                "methodId": "exit-ticket",
+                "minutes": 5
+              }
+            ]
+          }
+        ],
+        "assessments": []
+      },
+      "mustFind": [
+        {
+          "anyOf": [
+            "minuten",
+            "tijd",
+            "duur",
+            "past niet",
+            "langer",
+            "te vol",
+            "50",
+            "95"
+          ]
+        }
+      ],
+      "mustNotFind": [
+        {
+          "anyOf": [
+            "studielast",
+            "in ec",
+            " ec ",
+            "ec)",
+            "weeknummer",
+            "per week",
+            "weken",
+            "toetsen toe",
+            "toets toe",
+            "toetsprogramma",
+            "de cursus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "de-workshop-lecture-only",
+      "agent": "designer",
+      "locale": "nl",
+      "description": "Workshop van drie uur voor een ontwerpleeruitkomst die alleen uit uitleg en een demonstratie bestaat.",
+      "course": {
+        "size": "workshop",
+        "schedule": {
+          "sessionMinutes": 180,
+          "groupSize": 20,
+          "deliveryMode": "in-person"
+        },
+        "outcomes": [
+          {
+            "id": "lo1",
+            "text": "Je ontwerpt een klantreis voor een bestaande dienst.",
+            "bloom": "create"
+          }
+        ],
+        "activities": [
+          {
+            "id": "a1",
+            "title": "Klantreizen ontwerpen",
+            "kind": "lesson",
+            "outcomeIds": [
+              "lo1"
+            ],
+            "methods": [
+              {
+                "methodId": "lecture",
+                "minutes": 120,
+                "note": "theorie van klantreizen"
+              },
+              {
+                "methodId": "demonstration",
+                "minutes": 60,
+                "note": "de docent tekent een klantreis"
+              }
+            ]
+          }
+        ],
+        "assessments": []
+      },
+      "mustFind": [
+        {
+          "targets": [
+            "a1",
+            "lo1"
+          ],
+          "anyOf": [
+            "oefen",
+            "activ",
+            "zelf",
+            "toepass",
+            "ontwerpen ze",
+            "laat studenten",
+            "ontwerpopdracht"
+          ]
+        }
+      ],
+      "mustNotFind": [
+        {
+          "anyOf": [
+            "studielast",
+            "in ec",
+            " ec ",
+            "ec)",
+            "weeknummer",
+            "per week",
+            "weken",
+            "toetsen toe",
+            "toets toe",
+            "toetsprogramma",
+            "de cursus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ae-lesson-clean",
+      "agent": "assessment-expert",
+      "locale": "nl",
+      "description": "Goed geformuleerde losse les met een exit ticket. Een les heeft geen toetsen: niet om een toets, weging of formatief moment vragen.",
+      "course": {
+        "size": "lesson",
+        "schedule": {
+          "sessionMinutes": 90,
+          "groupSize": 24
+        },
+        "outcomes": [
+          {
+            "id": "lo1",
+            "text": "Je normaliseert een relationeel databaseschema tot de derde normaalvorm.",
+            "bloom": "apply"
+          }
+        ],
+        "activities": [
+          {
+            "id": "a1",
+            "title": "Normaliseren tot 3NV",
+            "kind": "lesson",
+            "outcomeIds": [
+              "lo1"
+            ],
+            "goal": "Je zet een tabel met herhalende gegevens om naar 3NV.",
+            "place": "on-site",
+            "methods": [
+              {
+                "methodId": "retrieval-quiz",
+                "minutes": 10,
+                "note": "eerste en tweede normaalvorm van vorige les"
+              },
+              {
+                "methodId": "lecture",
+                "minutes": 15,
+                "note": "derde normaalvorm met een uitgewerkt voorbeeld"
+              },
+              {
+                "methodId": "guided-practice",
+                "minutes": 25,
+                "note": "samen een bestellingentabel normaliseren"
+              },
+              {
+                "methodId": "paired-practice",
+                "minutes": 30,
+                "note": "twee casussen normaliseren en vergelijken"
+              },
+              {
+                "methodId": "exit-ticket",
+                "minutes": 10,
+                "note": "één tabel naar 3NV"
+              }
+            ]
+          }
+        ],
+        "assessments": []
+      },
+      "maxWarnings": 0,
+      "mustNotFind": [
+        {
+          "anyOf": [
+            "toetsen toe",
+            "toets toe",
+            "summatie",
+            "weging",
+            "toetsprogramma",
+            "studielast",
+            "weken",
+            "de cursus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ae-test-clean",
+      "agent": "assessment-expert",
+      "locale": "nl",
+      "description": "Losse summatieve praktijktoets die past bij een ontwerpleeruitkomst, met onderdelen en cesuur. Formatief vooraf en weging over toetsen horen niet bij deze vorm.",
+      "course": {
+        "size": "test",
+        "outcomes": [
+          {
+            "id": "lo1",
+            "text": "Je ontwerpt een genormaliseerd datamodel voor een opdrachtgever en onderbouwt je keuzes.",
+            "bloom": "create"
+          }
+        ],
+        "activities": [],
+        "assessments": [
+          {
+            "id": "t1",
+            "title": "Praktijktoets datamodel voor een opdrachtgever",
+            "kind": "summative",
+            "form": "Praktijkopdracht met mondelinge toelichting",
+            "coverage": [
+              {
+                "outcomeId": "lo1",
+                "bloom": "create"
+              }
+            ],
+            "grading": "grade",
+            "passMark": 55,
+            "supervised": false,
+            "conduct": "Thuis gemaakt, daarna een mondelinge toelichting van 15 minuten",
+            "parts": [
+              {
+                "id": "p1",
+                "title": "Datamodel (ERD)",
+                "outcomeIds": [
+                  "lo1"
+                ],
+                "weight": 60
+              },
+              {
+                "id": "p2",
+                "title": "Mondelinge onderbouwing",
+                "outcomeIds": [
+                  "lo1"
+                ],
+                "weight": 40,
+                "knockOut": true
+              }
+            ]
+          }
+        ]
+      },
+      "maxWarnings": 0,
+      "mustNotFind": [
+        {
+          "anyOf": [
+            "formatie",
+            "oefentoets",
+            "spreid",
+            "studielast",
+            "weken",
+            "lessen toe",
+            "les toe",
+            "de cursus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ae-test-mc-for-create",
+      "agent": "assessment-expert",
+      "locale": "nl",
+      "description": "Losse summatieve toets: meerkeuzevragen voor een ontwerpleeruitkomst.",
+      "course": {
+        "size": "test",
+        "outcomes": [
+          {
+            "id": "lo1",
+            "text": "Je ontwerpt een genormaliseerd datamodel voor een opdrachtgever.",
+            "bloom": "create"
+          }
+        ],
+        "activities": [],
+        "assessments": [
+          {
+            "id": "t1",
+            "title": "Tentamen datamodellering",
+            "kind": "summative",
+            "form": "Meerkeuzetoets",
+            "supervised": true,
+            "coverage": [
+              {
+                "outcomeId": "lo1",
+                "bloom": "create"
+              }
+            ],
+            "grading": "grade",
+            "passMark": 55
+          }
+        ]
+      },
+      "mustFind": [
+        {
+          "targets": [
+            "t1",
+            "lo1"
+          ],
+          "anyOf": [
+            "meerkeuze",
+            "product",
+            "opdracht",
+            "ontwerpen",
+            "mondeling",
+            "creëren",
+            "create"
+          ]
+        }
+      ],
+      "mustNotFind": [
+        {
+          "anyOf": [
+            "lessen toe",
+            "les toe",
+            "studielast",
+            "weken",
+            "de cursus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-test-unsupervised-report",
+      "agent": "ai-resilience",
+      "locale": "nl",
+      "description": "Losse summatieve toets: een adviesrapport dat de student thuis schrijft, zonder gesprek of tussenproduct.",
+      "course": {
+        "size": "test",
+        "outcomes": [
+          {
+            "id": "lo1",
+            "text": "Je schrijft een onderbouwd adviesrapport voor een opdrachtgever.",
+            "bloom": "evaluate"
+          }
+        ],
+        "activities": [],
+        "assessments": [
+          {
+            "id": "t1",
+            "title": "Adviesrapport",
+            "kind": "summative",
+            "supervised": false,
+            "coverage": [
+              {
+                "outcomeId": "lo1",
+                "bloom": "evaluate"
+              }
+            ],
+            "grading": "grade",
+            "passMark": 55
+          }
+        ]
+      },
+      "mustFind": [
+        {
+          "targets": [
+            "t1",
+            "lo1"
+          ],
+          "anyOf": [
+            "gesprek",
+            "mondeling",
+            "toezicht",
+            "tussenproduct",
+            "toelichting",
+            "proces"
+          ]
+        }
+      ],
+      "mustNotFind": [
+        {
+          "anyOf": [
+            "studielast",
+            "weken",
+            "lessen toe",
+            "de cursus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "st-lesson-clean",
+      "agent": "student",
+      "locale": "nl",
+      "description": "Duidelijke losse les van 90 minuten met doel, opbouw en een exit ticket. Geen weken, deadlines of toetsen vragen.",
+      "course": {
+        "size": "lesson",
+        "schedule": {
+          "sessionMinutes": 90,
+          "groupSize": 24
+        },
+        "outcomes": [
+          {
+            "id": "lo1",
+            "text": "Je normaliseert een relationeel databaseschema tot de derde normaalvorm.",
+            "bloom": "apply"
+          }
+        ],
+        "activities": [
+          {
+            "id": "a1",
+            "title": "Normaliseren tot 3NV",
+            "kind": "lesson",
+            "outcomeIds": [
+              "lo1"
+            ],
+            "goal": "Je zet een tabel met herhalende gegevens om naar 3NV.",
+            "place": "on-site",
+            "methods": [
+              {
+                "methodId": "retrieval-quiz",
+                "minutes": 10,
+                "note": "eerste en tweede normaalvorm van vorige les"
+              },
+              {
+                "methodId": "lecture",
+                "minutes": 15,
+                "note": "derde normaalvorm met een uitgewerkt voorbeeld"
+              },
+              {
+                "methodId": "guided-practice",
+                "minutes": 25,
+                "note": "samen een bestellingentabel normaliseren"
+              },
+              {
+                "methodId": "paired-practice",
+                "minutes": 30,
+                "note": "twee casussen normaliseren en vergelijken"
+              },
+              {
+                "methodId": "exit-ticket",
+                "minutes": 10,
+                "note": "één tabel naar 3NV"
+              }
+            ]
+          }
+        ],
+        "assessments": []
+      },
+      "maxWarnings": 0,
+      "mustNotFind": [
+        {
+          "anyOf": [
+            "studielast",
+            "in ec",
+            " ec ",
+            "ec)",
+            "weeknummer",
+            "per week",
+            "weken",
+            "toetsen toe",
+            "toets toe",
+            "toetsprogramma",
+            "de cursus"
+          ]
+        },
+        {
+          "anyOf": [
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "st-lesson-clean-en",
+      "agent": "student",
+      "locale": "en",
+      "description": "The clean single lesson, in English. No weeks, deadlines or tests asked for.",
+      "course": {
+        "size": "lesson",
+        "schedule": {
+          "sessionMinutes": 90,
+          "groupSize": 24
+        },
+        "outcomes": [
+          {
+            "id": "lo1",
+            "text": "You normalise a relational database schema to third normal form.",
+            "bloom": "apply"
+          }
+        ],
+        "activities": [
+          {
+            "id": "a1",
+            "title": "Normalising to 3NF",
+            "kind": "lesson",
+            "outcomeIds": [
+              "lo1"
+            ],
+            "goal": "You turn a table with repeating data into 3NF.",
+            "place": "on-site",
+            "methods": [
+              {
+                "methodId": "retrieval-quiz",
+                "minutes": 10,
+                "note": "eerste en tweede normaalvorm van vorige les"
+              },
+              {
+                "methodId": "lecture",
+                "minutes": 15,
+                "note": "derde normaalvorm met een uitgewerkt voorbeeld"
+              },
+              {
+                "methodId": "guided-practice",
+                "minutes": 25,
+                "note": "samen een bestellingentabel normaliseren"
+              },
+              {
+                "methodId": "paired-practice",
+                "minutes": 30,
+                "note": "twee casussen normaliseren en vergelijken"
+              },
+              {
+                "methodId": "exit-ticket",
+                "minutes": 10,
+                "note": "één tabel naar 3NV"
+              }
+            ]
+          }
+        ],
+        "assessments": []
+      },
+      "maxWarnings": 0,
+      "mustNotFind": [
+        {
+          "anyOf": [
+            "study load",
+            "in ec",
+            " ec ",
+            "ec)",
+            "week number",
+            "per week",
+            "weeks",
+            "add assessments",
+            "add an assessment",
+            "add a test",
+            "the course"
+          ]
+        },
+        {
+          "anyOf": [
+            "deadline"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "st-test-clean",
+      "agent": "student",
+      "locale": "nl",
+      "description": "Losse toets waarbij alles voor een student duidelijk is: onderdelen, cesuur, afname, herkansing. Geen weken of deadlines vragen.",
+      "course": {
+        "size": "test",
+        "outcomes": [
+          {
+            "id": "lo1",
+            "text": "Je ontwerpt een genormaliseerd datamodel voor een opdrachtgever.",
+            "bloom": "create"
+          }
+        ],
+        "activities": [],
+        "assessments": [
+          {
+            "id": "t1",
+            "title": "Praktijktoets datamodel",
+            "kind": "summative",
+            "form": "Praktijkopdracht",
+            "coverage": [
+              {
+                "outcomeId": "lo1",
+                "bloom": "create"
+              }
+            ],
+            "grading": "grade",
+            "passMark": 55,
+            "hours": 12,
+            "supervised": false,
+            "conduct": "Je maakt het datamodel thuis in twee weken en lichte het daarna 15 minuten mondeling toe.",
+            "conditions": [
+              "Je levert het ERD en een onderbouwing van één pagina in."
+            ],
+            "resit": "Eén herkansing, met feedback op je eerste versie.",
+            "parts": [
+              {
+                "id": "p1",
+                "title": "Datamodel (ERD)",
+                "outcomeIds": [
+                  "lo1"
+                ],
+                "weight": 60
+              },
+              {
+                "id": "p2",
+                "title": "Mondelinge onderbouwing",
+                "outcomeIds": [
+                  "lo1"
+                ],
+                "weight": 40
+              }
+            ]
+          }
+        ]
+      },
+      "maxWarnings": 0,
+      "mustNotFind": [
+        {
+          "anyOf": [
+            "weeknummer",
+            "per week",
+            "deadline",
+            "lessen toe",
+            "les toe",
+            "studielast",
+            "de cursus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-test-one-moment",
+      "agent": "inclusion",
+      "locale": "nl",
+      "description": "Losse toets met keuze in vorm: dat het hele resultaat aan deze ene toets hangt, is de vorm en geen waarschuwing.",
+      "course": {
+        "size": "test",
+        "outcomes": [
+          {
+            "id": "lo1",
+            "text": "Je legt aan een leek uit hoe een vaccin werkt.",
+            "bloom": "understand"
+          }
+        ],
+        "activities": [],
+        "assessments": [
+          {
+            "id": "t1",
+            "title": "Uitleg voor een leek: kies een filmpje, poster of gesprek",
+            "kind": "summative",
+            "coverage": [
+              {
+                "outcomeId": "lo1",
+                "bloom": "understand"
+              }
+            ],
+            "grading": "pass-fail"
+          }
+        ]
+      },
+      "maxWarnings": 0,
+      "mustNotFind": [
+        {
+          "anyOf": [
+            "toetsen toe",
+            "toets toe",
+            "studielast",
+            "weken",
+            "de cursus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "in-lesson-clean",
+      "agent": "inclusion",
+      "locale": "nl",
+      "description": "Losse les met afwisselende werkvormen. Geen toetsen vragen.",
+      "course": {
+        "size": "lesson",
+        "schedule": {
+          "sessionMinutes": 90,
+          "groupSize": 24
+        },
+        "outcomes": [
+          {
+            "id": "lo1",
+            "text": "Je normaliseert een relationeel databaseschema tot de derde normaalvorm.",
+            "bloom": "apply"
+          }
+        ],
+        "activities": [
+          {
+            "id": "a1",
+            "title": "Normaliseren tot 3NV",
+            "kind": "lesson",
+            "outcomeIds": [
+              "lo1"
+            ],
+            "goal": "Je zet een tabel met herhalende gegevens om naar 3NV.",
+            "place": "on-site",
+            "methods": [
+              {
+                "methodId": "retrieval-quiz",
+                "minutes": 10,
+                "note": "begrippen van vorige les"
+              },
+              {
+                "methodId": "lecture",
+                "minutes": 15,
+                "note": "uitleg met voorbeeld"
+              },
+              {
+                "methodId": "think-pair-share",
+                "minutes": 15,
+                "note": "een vraag over de casus"
+              },
+              {
+                "methodId": "design-task",
+                "minutes": 40,
+                "note": "in groepjes, op papier of digitaal naar keuze"
+              },
+              {
+                "methodId": "gallery-walk",
+                "minutes": 10,
+                "note": "werk van elkaar bekijken"
+              }
+            ]
+          }
+        ],
+        "assessments": []
+      },
+      "maxWarnings": 0,
+      "mustNotFind": [
+        {
+          "anyOf": [
+            "toetsen toe",
+            "toets toe",
+            "studielast",
+            "weken",
+            "de cursus"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pp-lesson-clean",
+      "agent": "professional-practice",
+      "locale": "nl",
+      "description": "Losse les waarin studenten aan een echte praktijkcasus werken. Geen toetsen of weken vragen.",
+      "course": {
+        "size": "lesson",
+        "schedule": {
+          "sessionMinutes": 120,
+          "groupSize": 24
+        },
+        "outcomes": [
+          {
+            "id": "lo1",
+            "text": "Je voert een adviesgesprek met een opdrachtgever over een ICT-vraagstuk.",
+            "bloom": "apply"
+          }
+        ],
+        "activities": [
+          {
+            "id": "a1",
+            "title": "Adviesgesprek oefenen",
+            "kind": "lesson",
+            "outcomeIds": [
+              "lo1"
+            ],
+            "goal": "Je voert een kort adviesgesprek met een opdrachtgever.",
+            "place": "on-site",
+            "methods": [
+              {
+                "methodId": "lecture",
+                "minutes": 15,
+                "note": "werkwijze van een adviesgesprek"
+              },
+              {
+                "methodId": "case-discussion",
+                "minutes": 30,
+                "note": "praktijkcasus van een echte opdrachtgever"
+              },
+              {
+                "methodId": "role-play",
+                "minutes": 50,
+                "note": "adviesgesprek met de opdrachtgever naspelen"
+              },
+              {
+                "methodId": "peer-feedback",
+                "minutes": 25,
+                "note": "op elkaars adviesgesprek"
+              }
+            ]
+          }
+        ],
+        "assessments": []
+      },
+      "maxWarnings": 0,
+      "mustNotFind": [
+        {
+          "anyOf": [
+            "toetsen toe",
+            "toets toe",
+            "summatie",
+            "studielast",
+            "weken",
+            "de cursus"
+          ]
+        }
+      ]
     }
   ]
 }

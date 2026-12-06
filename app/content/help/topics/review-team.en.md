@@ -15,6 +15,15 @@ Above **Get a review**, **Who is on your review team?** lists each reviewer with
 
 More reviewers means more advice, but a review also takes longer. Pick the reviewers that fit your course right now.
 
+## Per form
+
+Your review team looks at every design: a course, a workshop, a single lesson or a single test. Each reviewer knows which form it is and reviews only what belongs to that form. For a workshop, single lesson or single test, no reviewer asks for EC, weeks or tests the form does not have.
+
+- **A course** gets everything listed per reviewer below, week by week.
+- **A workshop or single lesson** is looked at as one session: the goal, the methods in their order, whether the minutes fit the length, and whether it fits the group and being on site or online.
+- **A single test** is looked at as that one test: does its form fit the learning outcomes, and are its parts, pass mark and conduct clear.
+- A single lesson has no tests, so AI resilience does not look at it. A single test has no lessons, so the Designer does not look at it. You then don't see that reviewer in the list; your choice for your other designs stays as it was.
+
 ## Assessment expert
 
 The Assessment expert reviewer looks at your course's assessment like an experienced assessment expert from an examination board. The question is: do your assessments measure what your learning outcomes promise?

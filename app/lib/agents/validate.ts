@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { PROMPTS } from "~/lib/prompts";
-import { AGENT_STANDS, AGENT_TARGETS, type Agent } from "./types";
+import { AGENT_STANDS, AGENT_TARGETS, type Agent, DESIGN_PARTS } from "./types";
 
 export interface AgentValidationIssue {
   agent: string;
@@ -14,6 +14,7 @@ const AgentSchema = z.object({
   watches: z.array(z.enum(AGENT_TARGETS)).min(1),
   focus: z.object({ nl: z.string().trim().min(1), en: z.string().trim().min(1) }),
   teacherDefault: z.enum(AGENT_STANDS),
+  needs: z.array(z.enum(DESIGN_PARTS)).optional(),
 });
 
 /** Structural checks for the hat registry; empty = healthy. */

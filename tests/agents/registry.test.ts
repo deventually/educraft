@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   activeAgents,
   AGENTS,
+  agentsForForm,
   agentsWatching,
   chosenAgents,
   getAgent,
@@ -77,6 +78,42 @@ describe("agent registry (P21.1)", () => {
   });
 });
 
+describe("hats per form (ontwerpen per vorm)", () => {
+  const ids = (size?: "workshop" | "lesson" | "test") =>
+    agentsForForm(AGENTS, size).map((a) => a.id);
+
+  it("lets every hat review a course and a workshop", () => {
+    expect(ids()).toEqual(AGENTS.map((a) => a.id));
+    expect(ids("workshop")).toEqual(AGENTS.map((a) => a.id));
+  });
+
+  it("describes every hat without assuming a course, since every form gets it", () => {
+    for (const a of AGENTS) {
+      expect(loc(a.focus, "nl"), a.id).not.toMatch(/cursus/i);
+      expect(loc(a.focus, "en"), a.id).not.toMatch(/course/i);
+    }
+  });
+
+  it("leaves out a hat whose ground the form does not have", () => {
+    // A single lesson has no tests: nothing for AI resilience to look at.
+    expect(ids("lesson")).toEqual([
+      "assessment-expert",
+      "designer",
+      "professional-practice",
+      "student",
+      "inclusion",
+    ]);
+    // A single test has no lessons: nothing for the designer to look at.
+    expect(ids("test")).toEqual([
+      "assessment-expert",
+      "ai-resilience",
+      "professional-practice",
+      "student",
+      "inclusion",
+    ]);
+  });
+});
+
 describe("the teacher's own choice of hats", () => {
   it("gives every reviewer a one-line focus; only the first two are on for a teacher by default", () => {
     expect(AGENTS.filter((a) => a.teacherDefault === "on").map((a) => a.id)).toEqual([
@@ -132,6 +169,12 @@ describe("validateAgents", () => {
   it("rejects a hat without a bilingual focus or with an unknown teacher default", () => {
     expect(validateAgents([{ ...valid(), focus: { nl: "Iets", en: "" } }])).toHaveLength(1);
     const bad = { ...valid(), teacherDefault: "maybe" } as unknown as Agent;
+    expect(validateAgents([bad])).toHaveLength(1);
+  });
+
+  it("rejects an unknown part a hat needs", () => {
+    expect(validateAgents([{ ...valid(), needs: ["tests"] }])).toEqual([]);
+    const bad = { ...valid(), needs: ["weeks"] } as unknown as Agent;
     expect(validateAgents([bad])).toHaveLength(1);
   });
 

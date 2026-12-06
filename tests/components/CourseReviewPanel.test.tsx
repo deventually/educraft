@@ -145,14 +145,14 @@ describe("CourseReviewPanel", () => {
   it("names the hats that are on in its intro (an admin can switch one off)", () => {
     renderPanel(notYet);
     expect(
-      screen.getByText(/je reviewteam kijkt je cursus na: toetsdeskundige en ontwerper\./i),
+      screen.getByText(/je reviewteam kijkt je ontwerp na: toetsdeskundige en ontwerper\./i),
     ).toBeVisible();
   });
 
   it("names a single hat when only one is on", () => {
     // The admin switched the assessment expert off: it is neither run nor offered.
     renderPanel([notYet[1]!], 0, undefined, choicesFor([notYet[1]!], [notYet[1]!]));
-    expect(screen.getByText(/kijkt je cursus na: ontwerper\./i)).toBeVisible();
+    expect(screen.getByText(/kijkt je ontwerp na: ontwerper\./i)).toBeVisible();
     expect(screen.queryByText(/toetsdeskundige/i)).toBeNull();
   });
 
@@ -192,6 +192,23 @@ describe("CourseReviewPanel", () => {
     expect(form.querySelector('input[name="findingId"]')).toHaveValue("f1");
     expect(screen.getByText("Geen adviezen van deze reviewer.")).toBeVisible();
     expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
+  it("says a finding without an item is about the whole design, whatever its form", () => {
+    const agents = reviewed();
+    agents[1] = {
+      ...agents[1]!,
+      review: {
+        id: "rev-2",
+        model: "Opus 5.5",
+        stale: false,
+        findings: [{ id: "f1", severity: "info", message: "Weinig afwisseling.", suggestion: "" }],
+      },
+    };
+    renderPanel(agents);
+    const item = screen.getByText("Weinig afwisseling.").closest("li") as HTMLElement;
+    expect(within(item).getByText("Over het hele ontwerp")).toBeVisible();
+    expect(screen.queryByText(/hele cursus/i)).toBeNull();
   });
 
   it("folds decided findings away with the decision and the reason", () => {
