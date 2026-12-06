@@ -1,4 +1,4 @@
-- **Reviewers per vorm (ontwerpen per vorm):** het reviewteam weet nu of het een cursus, workshop,
+- **Reviewers per vorm (ontwerpen per vorm, #441):** het reviewteam weet nu of het een cursus, workshop,
   losse les of losse toets bekijkt, en beoordeelt alleen wat bij die vorm hoort. Bij een losse les
   of losse toets vraagt geen reviewer meer om EC, weken of toetsen. Een losse les wordt bekeken als
   één les (doel, werkvormen, past het in de tijd), een losse toets als die ene toets (vorm,
