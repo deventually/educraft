@@ -53,3 +53,15 @@ export async function designListAction(
   if (!(await setCourseArchived(user.id, id, archived))) return refused;
   return { ok: true, intent, message: archived ? m.toastArchived : m.toastRestored };
 }
+
+/** "Terugzetten" on the design's own page: the `restore` intent for that design; null otherwise. */
+export async function restoreOnPage(
+  request: Request,
+  user: User,
+  courseId: string,
+): Promise<DesignListResult | null> {
+  const fd = await request.clone().formData();
+  if (fd.get("intent") !== "restore") return null;
+  fd.set("id", courseId);
+  return designListAction(request, user, fd);
+}

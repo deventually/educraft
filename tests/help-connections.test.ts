@@ -20,6 +20,9 @@ describe("help names the fixed buttons (plan step 6)", () => {
     expect(topic("courses", "en")).toMatch(
       /## Your designs[\s\S]*\*\*Duplicate:\*\*[\s\S]*\*\*Archive:\*\*[\s\S]*\*\*Restore\*\*[\s\S]*\*\*Delete:\*\*/,
     );
+    // The design's own page says it is archived.
+    expect(topic("courses", "nl")).toContain("bovenaan dat het in het archief staat");
+    expect(topic("courses", "en")).toContain("at the top that it is in the archive");
     // Not in a programme: only a course goes there.
     expect(topic("programmes", "nl")).toContain("Alleen een cursus kan in een opleiding");
     expect(topic("programmes", "en")).toContain("Only a course can go in a programme");

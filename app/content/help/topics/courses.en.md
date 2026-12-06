@@ -21,7 +21,7 @@ Under **Education → Designs** you find all your designs: your courses, worksho
 For each design you can:
 
 - **Duplicate:** you get a copy with the same name and *(copy)* after it. Learning outcomes, tests, lessons, schedule, study year and period come along; the start date, sharing, colleagues who work on it, linked work and reviews do not. The original stays as it is.
-- **Archive:** if you no longer teach it, this takes it out of your list. It is then no longer on Start, in This week or in the tools, but it is not gone: at the bottom of the list it is under **Archive**. There you open it, or put it back in your list with **Restore**. Linked work keeps its label in My work, and you can still use it as evidence in your dossier. Archiving applies to everyone who works on it.
+- **Archive:** if you no longer teach it, this takes it out of your list. It is then no longer on Start, in This week or in the tools, but it is not gone: at the bottom of the list it is under **Archive**. There you open it, or put it back in your list with **Restore**. When you open an archived design, it says at the top that it is in the archive, also with **Restore**. Linked work keeps its label in My work, and you can still use it as evidence in your dossier. Archiving applies to everyone who works on it.
 - **Delete:** the design and its links to your work are then really gone. Your work itself is kept. LimeOnIt asks first whether you are sure.
 
 The owner and a co-owner can duplicate and archive; only the owner can delete.
