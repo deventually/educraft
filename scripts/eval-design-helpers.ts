@@ -46,7 +46,7 @@ export interface DesignScore {
   criteriaOk: boolean;
   /** Every outcome has a level, at least two different ones, and the top is high enough. */
   bloomOk: boolean;
-  /** Outcomes with a vague verb ("begrijpt", "kent", "understands"). */
+  /** Outcomes whose learner verb is vague ("De student begrijpt …", "The student knows …"). */
   vague: number;
   /** Every outcome is about the learner ("De student …", "The student …"). */
   studentOk: boolean;
@@ -57,11 +57,15 @@ export interface DesignScore {
 }
 
 const VAGUE = {
-  nl: /\b(begrijpt|kent|weet|is bekend met|heeft kennis van)\b/i,
-  en: /\b(understands|knows|is aware|is familiar|has knowledge of)\b/i,
+  nl: "begrijpt|kent|weet|is bekend met|heeft kennis van",
+  en: "understands|knows|is aware|is familiar|has knowledge of",
 };
 const learnerStart = (c: DesignCase) =>
   new RegExp(`^${c.locale === "nl" ? "de" : "the"} ${c.learner ?? "student"}\\b`, "i");
+// Only the learner's own verb counts: "De student weet …" is vague, "… waarmee een medestudent
+// weet wat goed is" is not.
+const vagueVerb = (c: DesignCase) =>
+  new RegExp(`^${c.locale === "nl" ? "de" : "the"} ${c.learner ?? "student"} (${VAGUE[c.locale]})\\b`, "i");
 
 const failed = (caseId: string, parse: boolean): DesignScore => ({
   caseId,
@@ -97,7 +101,7 @@ export function scoreDesignCase(c: DesignCase, result: DesignParseResult): Desig
     ranks.length === count &&
     (count < 3 || new Set(ranks).size >= 2) &&
     (!c.minTopBloom || Math.max(...ranks) >= bloomRank(c.minTopBloom));
-  const vague = outcomes.filter((o) => VAGUE[c.locale].test(o.text)).length;
+  const vague = outcomes.filter((o) => vagueVerb(c).test(o.text)).length;
   const studentOk = outcomes.every((o) => learnerStart(c).test(o.text));
   const said = [notes, ...outcomes.map((o) => o.text)].join("\n").toLowerCase();
   const disciplinesOk = (c.disciplines ?? []).every((d) => said.includes(d.toLowerCase()));

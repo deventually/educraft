@@ -89,6 +89,32 @@ describe("scoreDesignCase", () => {
     });
   });
 
+  it("counts a vague verb only as what the learner does, not later in the sentence", () => {
+    const later = outcome(
+      "De student geeft feedback waarmee een medestudent weet wat goed is.",
+      "apply",
+    );
+    expect(score([...good, later])).toMatchObject({ vague: 0, pass: true });
+    expect(score([...good, outcome("De student weet wat een join is.", "apply")])).toMatchObject({
+      vague: 1,
+    });
+    expect(
+      score([...good, outcome("De student is bekend met indexen.", "remember")]),
+    ).toMatchObject({ vague: 1 });
+    const en: DesignCase = { ...c, locale: "en", disciplines: [] };
+    const enGood = good.map((o) => ({ ...o, text: o.text.replace(/^De student/, "The student") }));
+    expect(
+      score(
+        [...enGood, outcome("The student writes feedback so a peer knows what works.", "apply")],
+        null,
+        en,
+      ),
+    ).toMatchObject({ vague: 0 });
+    expect(
+      score([...enGood, outcome("The student understands joins.", "understand")], null, en),
+    ).toMatchObject({ vague: 1 });
+  });
+
   it("fails a flat or too low Bloom spread and an outcome without a level", () => {
     const flat = good.map((o) => ({ ...o, bloom: "apply" }));
     expect(score(flat)).toMatchObject({ bloomOk: false, pass: false });
