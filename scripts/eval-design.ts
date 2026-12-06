@@ -24,7 +24,7 @@ import {
 } from "./eval-design-helpers";
 
 const EVALS_DIR = join(process.cwd(), "evals");
-const PROMPT_ID = "course-design-outcomes@v1";
+const PROMPT_ID = "course-design-outcomes@v2";
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
@@ -50,6 +50,8 @@ async function main() {
     const message = buildOutcomesDesignMessage({
       name: c.name,
       brief: c.brief,
+      size: c.size,
+      sessionMinutes: c.sessionMinutes,
       disciplines: c.disciplines ?? [],
       context: c.context ?? "",
     });

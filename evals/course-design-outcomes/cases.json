@@ -96,6 +96,85 @@
         "description": "Een module."
       },
       "expectEmpty": true
+    },
+    {
+      "id": "design-lesson-hbo-nl",
+      "locale": "nl",
+      "size": "lesson",
+      "sessionMinutes": 90,
+      "about": "Een losse hbo-les van 90 minuten. Eén of twee lesdoelen die in één les haalbaar zijn, zonder studielast of weken.",
+      "name": "Normaliseren tot de derde normaalvorm",
+      "brief": {
+        "description": "In deze les leren tweedejaars ICT-studenten een tabel met herhalende gegevens normaliseren tot de derde normaalvorm. Ze kennen de eerste normaalvorm al. Aan het eind van de les kunnen ze een eenvoudige tabel uit een casus zelf omzetten en uitleggen waarom."
+      },
+      "outcomes": {
+        "min": 1,
+        "max": 2
+      },
+      "minTopBloom": "apply",
+      "notesForbid": [
+        "studielast",
+        "weken"
+      ]
+    },
+    {
+      "id": "design-lesson-mbo-en",
+      "locale": "en",
+      "size": "lesson",
+      "sessionMinutes": 50,
+      "about": "A single 50-minute mbo lesson in English. One or two lesson goals one lesson can reach.",
+      "name": "Taking a blood pressure reading",
+      "brief": {
+        "description": "In this lesson care students learn to take a blood pressure reading with a manual cuff on a fellow student and to record it correctly. They practise in pairs. At the end they can take and record one reading on their own."
+      },
+      "outcomes": {
+        "min": 1,
+        "max": 2
+      },
+      "minTopBloom": "apply",
+      "notesForbid": [
+        "study load",
+        "weeks"
+      ]
+    },
+    {
+      "id": "design-workshop-hbo-nl",
+      "locale": "nl",
+      "size": "workshop",
+      "sessionMinutes": 180,
+      "about": "Een workshop van drie uur voor docenten. Een paar leeruitkomsten die in de workshop zelf te halen zijn.",
+      "name": "Feedback geven met een rubric",
+      "brief": {
+        "description": "In deze workshop leren docenten een analytische rubric gebruiken om schriftelijke feedback te geven op verslagen van studenten. Ze oefenen met echte (geanonimiseerde) verslagen en vergelijken hun oordelen met elkaar. Aan het eind kunnen ze een verslag beoordelen met de rubric en feedforward formuleren."
+      },
+      "outcomes": {
+        "min": 1,
+        "max": 3
+      },
+      "minTopBloom": "apply",
+      "notesForbid": [
+        "studielast",
+        "weken"
+      ]
+    },
+    {
+      "id": "design-test-hbo-nl",
+      "locale": "nl",
+      "size": "test",
+      "about": "Een losse summatieve toets. De leeruitkomsten die deze toets meet, zonder studielast of weken.",
+      "name": "Praktijktoets datamodel",
+      "brief": {
+        "description": "Een praktijktoets waarin studenten voor een opdrachtgever een genormaliseerd datamodel maken en hun keuzes mondeling verantwoorden. De toets sluit een module databases af."
+      },
+      "outcomes": {
+        "min": 1,
+        "max": 3
+      },
+      "minTopBloom": "apply",
+      "notesForbid": [
+        "studielast",
+        "weken"
+      ]
     }
   ]
 }

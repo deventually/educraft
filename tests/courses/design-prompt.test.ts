@@ -214,3 +214,43 @@ describe("course-design-lessons@v1 prompt", () => {
     expect(headings(p.runtime.nl)).toBe(headings(p.runtime.en));
   });
 });
+
+describe("course-design-outcomes@v2 prompt (ontwerpen per vorm)", () => {
+  const p = getPrompt("course-design-outcomes@v2");
+
+  it("reads the form and the session length, and keeps the contract and tags of v1", () => {
+    for (const lang of ["nl", "en"] as const) {
+      const text = p.runtime[lang];
+      expect(text).toContain("Voice & Bounds");
+      expect(text).not.toMatch(/\{\{/);
+      for (const key of ["outcomes", "text", "bloom", "criteria", "notes"])
+        expect(text).toContain(`"${key}"`);
+      for (const tag of [
+        "<course>",
+        "<form>",
+        "<sessionLength>",
+        "<studyLoad>",
+        "<weeks>",
+        "<disciplines>",
+        "<context>",
+        "<description>",
+        "<outcomeCount>",
+      ])
+        expect(text).toContain(tag);
+    }
+  });
+
+  it("writes outcomes a single lesson, workshop or test can carry", () => {
+    expect(p.runtime.nl).toMatch(/tussen 1 en 6/);
+    expect(p.runtime.en).toMatch(/between 1 and 6/);
+    for (const word of ["## Vorm van het ontwerp", "losse les", "workshop", "losse toets"])
+      expect(p.runtime.nl).toContain(word);
+    for (const word of ["## The form of the design", "single lesson", "workshop", "single test"])
+      expect(p.runtime.en).toContain(word);
+  });
+
+  it("keeps the two languages structurally the same", () => {
+    const headings = (s: string) => s.split("\n").filter((l) => l.startsWith("## ")).length;
+    expect(headings(p.runtime.nl)).toBe(headings(p.runtime.en));
+  });
+});

@@ -24,6 +24,14 @@ describe("course-design-outcomes eval cases (wizard, step 1)", () => {
     expect(cases.some((c) => c.locale === "en")).toBe(true);
     expect(cases.some((c) => c.expectEmpty)).toBe(true);
   });
+
+  it("has a lesson, a workshop and a single test, each with its own few outcomes", () => {
+    for (const size of ["lesson", "workshop", "test"] as const) {
+      const own = cases.filter((c) => c.size === size);
+      expect(own.length, size).toBeGreaterThan(0);
+      for (const k of own) expect(k.outcomes?.max, k.id).toBeLessThanOrEqual(3);
+    }
+  });
 });
 
 const c: DesignCase = {
@@ -86,6 +94,31 @@ describe("scoreDesignCase", () => {
     expect(score(flat)).toMatchObject({ bloomOk: false, pass: false });
     expect(score([...good, outcome("De student test een query.", "")])).toMatchObject({
       bloomOk: false,
+    });
+  });
+
+  it("asks no spread of levels from one or two outcomes (a single lesson)", () => {
+    const lesson: DesignCase = {
+      ...c,
+      disciplines: [],
+      minTopBloom: "apply",
+      outcomes: { min: 1, max: 2 },
+    };
+    expect(score([good[1]], null, lesson)).toMatchObject({ bloomOk: true, pass: true });
+    expect(score([good[1], good[1]], null, lesson)).toMatchObject({ bloomOk: true });
+  });
+
+  it("fails notes that bring up what the form does not have", () => {
+    const lesson: DesignCase = {
+      ...c,
+      disciplines: [],
+      minTopBloom: undefined,
+      outcomes: { min: 1, max: 3 },
+      notesForbid: ["studielast"],
+    };
+    expect(score(good, "Ik ging uit van een studielast van 5 EC.", lesson)).toMatchObject({
+      forbidden: 1,
+      pass: false,
     });
   });
 

@@ -120,6 +120,37 @@ describe("design-outcomes", () => {
     expect(saved).toMatchObject({ ec: 5, schedule: { weeks: 8 }, description: DESCRIPTION });
   });
 
+  it("asks for a lesson's goals as a lesson, and keeps no EC or weeks on it", async () => {
+    const course = await repo.createCourse("teacher-d", {
+      name: "Normaliseren",
+      data: {
+        size: "lesson",
+        schedule: { sessionMinutes: 90 },
+        outcomes: [],
+        activities: [{ id: "les-1", title: "Normaliseren", kind: "lesson", outcomeIds: [] }],
+        assessments: [],
+      },
+    });
+    generate.mockResolvedValueOnce({ text: answer, usage: { output: 80 } });
+    await post(
+      course.id,
+      design([
+        ["ec", "5"],
+        ["weeks", "8"],
+      ]),
+    );
+    const call = generate.mock.calls[0]![0];
+    expect(call.system).toContain("losse les");
+    const message = call.messages[0].content as string;
+    expect(message).toContain("<form>lesson</form>");
+    expect(message).toContain("<sessionLength>90 min</sessionLength>");
+    expect(message).toContain("<outcomeCount>1-2</outcomeCount>");
+    expect(message).not.toContain("<studyLoad>");
+    const saved = (await repo.getCourse("teacher-d", course.id))?.data;
+    expect(saved?.ec).toBeUndefined();
+    expect(saved?.schedule).toEqual({ sessionMinutes: 90 });
+  });
+
   it("adds the ticked outcomes through import-apply", async () => {
     const course = await repo.createCourse("teacher-d", { name: "Apply" });
     const r = await post(course.id, [

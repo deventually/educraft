@@ -31,6 +31,7 @@ import {
   parseLessonsSelection,
 } from "~/lib/courses/designLessons";
 import type { ImportProposal } from "~/lib/courses/import";
+import { sizeShape } from "~/lib/courses/size";
 import type { CourseData } from "~/lib/courses/types";
 import { getMessages, type Locale } from "~/lib/i18n";
 import type { User } from "./auth.server";
@@ -118,7 +119,9 @@ async function designCourseOutcomes(
   locale: Locale,
 ): Promise<DesignResult<ImportProposal>> {
   await requireFeature(user, "courseDesign");
-  const brief = parseDesignBrief(fd);
+  // Only a course has a study load and weeks: a lesson's form never stores them.
+  const size = course.data.size;
+  const brief = parseDesignBrief(fd, size);
   if (!brief) return { ok: false, error: "invalid" };
   const blocked = await quotaGate(user);
   if (blocked) return { ok: false, error: blocked };
@@ -127,13 +130,17 @@ async function designCourseOutcomes(
   const data = applyDesignBrief(course.data, brief);
   await updateCourse(user.id, course.id, { data });
 
+  const session = data.schedule?.sessionMinutes;
   const message = buildOutcomesDesignMessage({
     name: course.name,
     brief,
+    size,
+    // The length of the one session matters for a workshop or lesson, not for a course's weeks.
+    ...(session && !sizeShape(size).weeks ? { sessionMinutes: session } : {}),
     disciplines: (data.disciplines ?? []).map((d) => d.name),
     context: await courseContext(course, locale),
   });
-  const r = await propose(user, "course-design-outcomes@v1", message, locale, (raw) =>
+  const r = await propose(user, "course-design-outcomes@v2", message, locale, (raw) =>
     parseOutcomesDesign(raw, data),
   );
   return r.ok ? { ...r, proposal: await withBloomCheck(user, r.proposal, locale) } : r;

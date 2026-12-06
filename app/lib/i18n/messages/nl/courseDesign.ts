@@ -31,9 +31,21 @@ export const courseDesign = {
     weight: "Weging (voorstel van de AI)",
     weightsOff: "De voorgestelde wegingen tellen niet op tot 100%. Pas ze aan voordat je toevoegt.",
   },
-  description: "Waar gaat de cursus over?",
-  descriptionHelp:
-    "Twee tot vijf zinnen: waar gaat de cursus over, en wat moeten studenten aan het eind kunnen? De AI gebruikt ook de onderwijscontext en de disciplines van de cursus.",
+  description: {
+    course: "Waar gaat de cursus over?",
+    lesson: "Waar gaat de les over?",
+    test: "Waar gaat de toets over?",
+    workshop: "Waar gaat de workshop over?",
+  },
+  descriptionHelp: {
+    course:
+      "Twee tot vijf zinnen: waar gaat de cursus over, en wat moeten studenten aan het eind kunnen? De AI gebruikt ook de onderwijscontext en de disciplines van de cursus.",
+    lesson:
+      "Twee tot vijf zinnen: waar gaat de les over, en wat moeten studenten aan het eind van de les kunnen? De AI gebruikt ook de onderwijscontext en de duur van de les.",
+    test: "Twee tot vijf zinnen: wat toetst de toets, en wat moeten studenten laten zien? De AI gebruikt ook de onderwijscontext.",
+    workshop:
+      "Twee tot vijf zinnen: waar gaat de workshop over, en wat moeten deelnemers aan het eind kunnen? De AI gebruikt ook de onderwijscontext en de duur van de workshop.",
+  },
   ec: "Studielast (EC)",
   errors: {
     failed:
@@ -147,7 +159,15 @@ export const courseDesign = {
       title: "Begin leeg",
     },
     design: {
-      body: "Beschrijf de cursus in een paar zinnen. De AI stelt leeruitkomsten met succescriteria voor; jij kiest en past aan.",
+      body: {
+        course:
+          "Beschrijf de cursus in een paar zinnen. De AI stelt leeruitkomsten met succescriteria voor; jij kiest en past aan.",
+        lesson:
+          "Beschrijf de les in een paar zinnen. De AI stelt een of twee lesdoelen met succescriteria voor; jij kiest en past aan.",
+        test: "Beschrijf de toets in een paar zinnen. De AI stelt de leeruitkomsten voor die hij toetst, met succescriteria; jij kiest en past aan.",
+        workshop:
+          "Beschrijf de workshop in een paar zinnen. De AI stelt een paar leeruitkomsten met succescriteria voor; jij kiest en past aan.",
+      },
       title: "In grote lijnen ontwerpen",
     },
     document: {
@@ -155,7 +175,13 @@ export const courseDesign = {
       cta: "Naar importeren",
       title: "Begin met een document",
     },
-    intro: "Je cursus is nog leeg. Kies hoe je begint; je kunt later alles aanpassen.",
+    intro: {
+      course: "Je cursus is nog leeg. Kies hoe je begint; je kunt later alles aanpassen.",
+      lesson:
+        "Je les heeft nog geen leeruitkomsten. Kies hoe je begint; je kunt later alles aanpassen.",
+      test: "Je toets heeft nog geen leeruitkomsten. Kies hoe je begint; je kunt later alles aanpassen.",
+      workshop: "Je workshop is nog leeg. Kies hoe je begint; je kunt later alles aanpassen.",
+    },
     title: "Hoe wil je beginnen?",
   },
   submit: "Leeruitkomsten voorstellen",

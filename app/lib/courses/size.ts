@@ -26,6 +26,11 @@ export interface SizeShape {
   asks: readonly StartField[];
   /** It can be placed in a programme, and so in a learning line: only a course. */
   programme: boolean;
+  /**
+   * How many learning outcomes the AI proposes when the design starts (`outcomeRange`): a few for
+   * one session or one test; `null` for a course, where the study load decides.
+   */
+  outcomeCount: { min: number; max: number } | null;
 }
 
 /**
@@ -44,6 +49,7 @@ const SHAPES: Record<CourseSize, SizeShape> = {
     single: false,
     asks: [],
     programme: true,
+    outcomeCount: null,
   },
   workshop: {
     weeks: false,
@@ -54,6 +60,7 @@ const SHAPES: Record<CourseSize, SizeShape> = {
     single: false,
     asks: ["sessionMinutes", "groupSize", "deliveryMode"],
     programme: false,
+    outcomeCount: { min: 1, max: 3 },
   },
   lesson: {
     weeks: false,
@@ -64,6 +71,7 @@ const SHAPES: Record<CourseSize, SizeShape> = {
     single: true,
     asks: ["sessionMinutes", "groupSize", "place"],
     programme: false,
+    outcomeCount: { min: 1, max: 2 },
   },
   test: {
     weeks: false,
@@ -74,6 +82,7 @@ const SHAPES: Record<CourseSize, SizeShape> = {
     single: true,
     asks: ["testKind"],
     programme: false,
+    outcomeCount: { min: 1, max: 3 },
   },
 };
 
