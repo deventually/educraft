@@ -56,17 +56,44 @@ export interface DesignScore {
   pass: boolean;
 }
 
-const VAGUE = {
-  nl: "begrijpt|kent|weet|is bekend met|heeft kennis van",
-  en: "understands|knows|is aware|is familiar|has knowledge of",
-};
 const learnerStart = (c: DesignCase) =>
   new RegExp(`^${c.locale === "nl" ? "de" : "the"} ${c.learner ?? "student"}\\b`, "i");
-// Only the learner's own verb counts: "De student weet …" is vague, "… waarmee een medestudent
-// weet wat goed is" is not.
-const vagueVerb = (c: DesignCase) =>
-  new RegExp(`^${c.locale === "nl" ? "de" : "the"} ${c.learner ?? "student"} (${VAGUE[c.locale]})\\b`, "i");
 
+// A vague verb counts only when the learner is the one who knows or understands: as the main
+// verb ("De student weet …"), as a second main verb ("… en begrijpt …") or in a clause about the
+// learner ("… laat zien dat hij … begrijpt"). "… waarmee een medestudent weet …" is not vague.
+const VAGUE = {
+  nl: {
+    main: "begrijpt|kent|weet|is bekend met|heeft kennis van",
+    clause: "begrijpt|begrijpen|kent|kennen|weet|weten|bekend is met|bekend zijn met|kennis heeft van",
+    joins: "dat|zodat|waarmee|waardoor|omdat",
+    and: "en",
+    pronouns: "hij of zij|hij\\/zij|hij|zij|ze",
+    stops: "die|dat|wat|wie|welke|waarmee|zodat|waardoor|omdat|en",
+  },
+  en: {
+    main: "understands|knows|is aware|is familiar|has knowledge of",
+    clause:
+      "understands|understand|knows|know|is aware|are aware|is familiar|are familiar|has knowledge of|have knowledge of",
+    joins: "that|so that|so",
+    and: "and",
+    pronouns: "he or she|he\\/she|he|she|they",
+    stops: "who|which|that|what|so|and",
+  },
+};
+const vagueVerb = (c: DesignCase) => {
+  const v = VAGUE[c.locale];
+  const learner = `${c.locale === "nl" ? "de" : "the"} ${c.learner ?? "student"}`;
+  const inClause = `(?:(?!\\b(?:${v.stops})\\b)[^.;:,])*?`;
+  return new RegExp(
+    [
+      `^${learner} (?:${v.main})\\b`,
+      `\\b${v.and} (?:${v.main})\\b`,
+      `\\b(?:${v.joins}) (?:${v.pronouns}|${learner})\\b${inClause}\\b(?:${v.clause})\\b`,
+    ].join("|"),
+    "i",
+  );
+};
 const failed = (caseId: string, parse: boolean): DesignScore => ({
   caseId,
   parse,

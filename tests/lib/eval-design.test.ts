@@ -89,30 +89,40 @@ describe("scoreDesignCase", () => {
     });
   });
 
-  it("counts a vague verb only as what the learner does, not later in the sentence", () => {
-    const later = outcome(
+  it("counts a vague verb only when the learner is the one who knows or understands", () => {
+    const nl = (text: string) => score([...good, outcome(text, "apply")]).vague;
+    // The learner's own verb, wherever it stands.
+    for (const text of [
+      "De student weet wat een join is.",
+      "De student is bekend met indexen.",
+      "De student schrijft SQL en begrijpt joins.",
+      "De student laat zien dat hij normaliseren begrijpt.",
+      "De student toont aan dat zij de normaalvormen kent.",
+      "De student laat zien dat de student weet wat een sleutel is.",
+    ])
+      expect(nl(text), text).toBe(1);
+    // Someone else knows: not vague.
+    for (const text of [
       "De student geeft feedback waarmee een medestudent weet wat goed is.",
-      "apply",
-    );
-    expect(score([...good, later])).toMatchObject({ vague: 0, pass: true });
-    expect(score([...good, outcome("De student weet wat een join is.", "apply")])).toMatchObject({
-      vague: 1,
-    });
-    expect(
-      score([...good, outcome("De student is bekend met indexen.", "remember")]),
-    ).toMatchObject({ vague: 1 });
+      "De student informeert de klant zodat die weet wat er verandert.",
+      "De student legt uit wat de opdrachtgever al kent.",
+    ])
+      expect(nl(text), text).toBe(0);
+
     const en: DesignCase = { ...c, locale: "en", disciplines: [] };
     const enGood = good.map((o) => ({ ...o, text: o.text.replace(/^De student/, "The student") }));
-    expect(
-      score(
-        [...enGood, outcome("The student writes feedback so a peer knows what works.", "apply")],
-        null,
-        en,
-      ),
-    ).toMatchObject({ vague: 0 });
-    expect(
-      score([...enGood, outcome("The student understands joins.", "understand")], null, en),
-    ).toMatchObject({ vague: 1 });
+    const enVague = (text: string) => score([...enGood, outcome(text, "apply")], null, en).vague;
+    for (const text of [
+      "The student understands joins.",
+      "The student writes SQL and knows what an index does.",
+      "The student shows that they understand normalisation.",
+    ])
+      expect(enVague(text), text).toBe(1);
+    for (const text of [
+      "The student writes feedback so a peer knows what works.",
+      "The student explains what the client already knows.",
+    ])
+      expect(enVague(text), text).toBe(0);
   });
 
   it("fails a flat or too low Bloom spread and an outcome without a level", () => {
