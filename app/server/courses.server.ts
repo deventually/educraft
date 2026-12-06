@@ -39,6 +39,7 @@ import { type CourseImportResult, extractCourseImport } from "./courseImport.ser
 import { type CourseDesignActionResult, courseDesignIntent } from "./courseDesign.server";
 import { type LessonMethodsActionResult, lessonMethodsIntent } from "./lessonMethods.server";
 import { addCourseToDossier } from "./courseEvidence.server";
+import { saveCourseSettings } from "./courseSettings.server";
 import { getGeneration } from "./repositories/generations.server";
 import { getToolBySlug } from "~/lib/registry";
 import {
@@ -52,7 +53,6 @@ import {
 import { addAssessment, setAssessmentItems } from "~/lib/courses/edit";
 import type { CourseData } from "~/lib/courses/types";
 import { type DesignStep, nextDesignStep } from "~/lib/courses/wizard";
-import { sizeFromForm } from "~/lib/courses/size";
 
 export type CourseActionResult =
   | { ok: true; intent?: undefined }
@@ -235,43 +235,7 @@ async function runCourseIntent(
     return { ok: true, intent, partial: true, message: fmt(a.review.partial, { agents: names }) };
   }
 
-  if (intent === "settings") {
-    const name = String(fd.get("name") ?? "").trim();
-    if (!name || name.length > COURSE_LIMITS.title) return { ok: false, error: m.errorName };
-    // Only the owner chooses the context profile; an editor's form has no such field.
-    const contextProfileId =
-      course.ownerId === user.id
-        ? String(fd.get("contextProfileId") ?? "") || null
-        : course.contextProfileId;
-    // The settings form also carries the EC and the start date (P22.1); each goes through the same
-    // intent boundary as the rest of the editor. The module details have their own form.
-    let data = course.data;
-    for (const [fields, intent] of [
-      [["ec"], "set-ec"],
-      [["startDate"], "set-start-date"],
-    ] as const) {
-      if (!fields.some((f) => fd.has(f))) continue;
-      const one = new FormData();
-      one.set("intent", intent);
-      for (const field of fields) one.set(field, String(fd.get(field) ?? ""));
-      const r = applyCourseIntent(data, one);
-      if (!r.ok) return { ok: false, error: m.errorInvalid };
-      data = r.data;
-    }
-    // The size of the design (design routes, step 6); a form without the field leaves it.
-    if (fd.has("size")) {
-      const size = sizeFromForm(fd.get("size"));
-      if (size === null) return { ok: false, error: m.errorInvalid };
-      const { size: _old, ...rest } = data;
-      data = size ? { ...rest, size } : rest;
-    }
-    const saved = await updateCourse(user.id, course.id, {
-      name,
-      contextProfileId,
-      data,
-    }).catch(() => null);
-    return saved ? { ok: true } : { ok: false, error: m.errorInvalid };
-  }
+  if (intent === "settings") return saveCourseSettings(user, course, fd, locale);
 
   const result = applyCourseIntent(course.data, fd, { pack: await coursePack(course) });
   if (!result.ok)

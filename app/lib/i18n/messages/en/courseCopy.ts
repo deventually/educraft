@@ -8,7 +8,7 @@ export const courseCopy: Messages["courseCopy"] = {
   error: "Copying did not work. Check the name and the start date.",
   heading: "Copy for a new run",
   intro:
-    "Teaching this course again, next study year or in another semester? Make a copy. Learning outcomes, tests, lessons and schedule come along. Sharing, colleagues and linked work do not. This course stays as it is.",
+    "Giving this again, next study year for example? Make a copy. Everything you designed comes along. Sharing, colleagues and linked work do not. The original stays as it is.",
   name: "Name of the copy",
   nameHint: "Add the study year, for example, so you can tell the two apart.",
   ownerOnly: "Only the owner or a co-owner can copy this course.",

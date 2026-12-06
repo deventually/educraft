@@ -6,7 +6,10 @@ import { useLocale, useT } from "~/lib/i18n/useT";
 import { useOutcomeName } from "./fields";
 import { useQuestionCount } from "./ItemsMatrix";
 
-/** Outcomes × (activities, then assessments). Coverage is shown as text, never colour alone. */
+/**
+ * Outcomes × (activities, then assessments). Coverage is shown as text, never colour alone. Only a
+ * design with tests has one: without tests there is nothing to check the coverage of.
+ */
 export function CoverageMatrix({ data, matrix }: { data: CourseData; matrix: Matrix }) {
   const t = useT();
   const m = t.courses.matrix;
@@ -14,6 +17,7 @@ export function CoverageMatrix({ data, matrix }: { data: CourseData; matrix: Mat
   const outcomeName = useOutcomeName();
   const questions = useQuestionCount();
   const id = useId();
+  if (data.assessments.length === 0) return null;
   const titleOf = (col: Matrix["columns"][number]) =>
     (col.kind === "activity" ? data.activities : data.assessments).find((i) => i.id === col.id)
       ?.title ?? "";

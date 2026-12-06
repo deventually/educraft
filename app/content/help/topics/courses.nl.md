@@ -11,7 +11,7 @@ Een **cursus** legt drie dingen vast en laat zien of ze op elkaar aansluiten:
 De cursuspagina heeft drie tabbladen. Je opent hem op het ontwerp:
 
 - **Ontwerp:** bij een lege cursus hoe je begint, de voortgang, je leeruitkomsten naast je lessen en toetsen per week, de leerstrategieën in je ontwerp en importeren uit een bestaand document. Elke les en toets is een kaart; hoe die werkt, lees je bij *Zo werkt het ontwerp*.
-- **Controle:** de verbeterpunten, de cursusevaluatie, de dekkingsmatrix, de aandachtspunten en je reviewteam. Staat er een getal bij, dan zijn er zoveel aandachtspunten.
+- **Controle:** de verbeterpunten, de cursusevaluatie, de dekkingsmatrix (als er toetsen zijn), de aandachtspunten en je reviewteam. Staat er een getal bij, dan zijn er zoveel aandachtspunten.
 - **Instellingen en delen:** wat je zelden nodig hebt: de gegevens van de cursus, het lesrooster, de disciplines, de modulewijzer en modulehandleiding, bewijs voor je dossier, gemaakt werk, de opleiding, delen met je team, wie meewerkt en de kopie voor een nieuwe uitvoering.
 
 ## Je ontwerpen
@@ -25,6 +25,12 @@ Bij elk ontwerp kun je:
 - **Verwijderen:** het ontwerp en de koppelingen met je werk zijn dan echt weg. Je werk zelf blijft bewaard. LimeOnIt vraagt eerst of je het zeker weet.
 
 Dupliceren en archiveren kunnen de eigenaar en een mede-eigenaar, verwijderen alleen de eigenaar.
+
+## Instellingen per vorm
+
+Onder **Instellingen en delen** zie je alleen wat bij de vorm hoort. Een cursus heeft alles hierboven. Een workshop heeft geen EC, modulecode, examinatoren, modulehandleiding, disciplines of opleiding: alleen de naam, de onderwijscontext, de vorm, de duur en de groep, gemaakt werk, delen, wie meewerkt en een kopie voor een volgende keer. Een losse les heeft hetzelfde als een workshop, maar zonder collega's en contactvorm: delen met je team is genoeg, en waar de les is, zet je op de kaart. Een losse toets heeft het studiejaar en de examinatoren, bewijs voor je dossier, gemaakt werk, delen, wie meewerkt en een kopie, maar geen rooster, EC of modulehandleiding. Staat er bij een workshop of losse les nog iets van vroeger, zoals disciplines of collega's, dan zie je dat blok tot het leeg is.
+
+Bij *Wat is het?* wissel je van vorm. Een vorm die niet past, kun je niet kiezen; eronder staat wat er eerst weg moet. Een cursus met toetsen wordt bijvoorbeeld pas een losse les als de toetsen weg zijn, en een losse les of toets heeft één kaart. Een cursus in een opleiding of leerlijn blijft een cursus tot je hem daaruit haalt. Zo verdwijnt er niets uit beeld.
 
 ## Een nieuwe cursus beginnen
 
