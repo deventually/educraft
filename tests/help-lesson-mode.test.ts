@@ -47,3 +47,14 @@ describe("help topic courses: statements with colours", () => {
       expect(en, s).toContain(s);
   });
 });
+
+describe("help topic courses: giving a lesson next to a presentation", () => {
+  it("explains the clock off the screen and the floating timer", () => {
+    const nl = getTopic("courses", "nl") ?? "";
+    const en = getTopic("courses", "en") ?? "";
+    for (const s of ["**Klok op het scherm**", "**Zwevende timer**", "PowerPoint"])
+      expect(nl, s).toContain(s);
+    for (const s of ["**Clock on the screen**", "**Floating timer**", "PowerPoint"])
+      expect(en, s).toContain(s);
+  });
+});

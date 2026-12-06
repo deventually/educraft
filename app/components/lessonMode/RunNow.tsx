@@ -7,7 +7,6 @@
 import type { ReactNode } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button, Card } from "~/components/ui";
-import { useToast } from "~/components/Toast";
 import { useMethodNames } from "~/components/courses/useMethodNames";
 import { getMethod } from "~/lib/methods/catalogue";
 import { clock, type LessonRun, leftOf, type RunAction } from "~/lib/lessonMode/run";
@@ -17,6 +16,7 @@ import { cn } from "~/lib/utils";
 import { LivePrompts } from "./LivePrompts";
 import { PhaseBar } from "./PhaseBar";
 import { LIME_BUTTON } from "./buttons";
+import { usePhaseControls } from "./usePhaseControls";
 
 export function RunNow({
   run,
@@ -34,22 +34,12 @@ export function RunNow({
   const m = useT().lessonMode;
   const locale = useLocale();
   const names = useMethodNames();
-  const { showToast } = useToast();
+  const { go, addTwo } = usePhaseControls(run, dispatch, onLast);
   const phase = run.phases[run.current];
   if (!phase) return null;
   const left = leftOf(phase);
   const name = names.method(phase.methodId);
   const next = run.phases[run.current + 1];
-  const go = (index: number) => {
-    const to = run.phases[index];
-    if (!to || index === run.current) return;
-    dispatch({ type: "go", index });
-    if (index === run.phases.length - 1) onLast();
-    showToast({
-      variant: "info",
-      message: fmt(m.nextToast, { n: index + 1, name: names.method(to.methodId) }),
-    });
-  };
   return (
     <>
       <div className="mt-7">
@@ -85,14 +75,7 @@ export function RunNow({
               <Button type="button" variant="secondary" onClick={() => dispatch({ type: "pause" })}>
                 {run.running ? m.pause : m.resume}
               </Button>
-              <Button
-                type="button"
-                variant="secondary"
-                onClick={() => {
-                  dispatch({ type: "addMinutes", minutes: 2 });
-                  showToast({ variant: "info", message: fmt(m.plusToast, { name }) });
-                }}
-              >
+              <Button type="button" variant="secondary" onClick={addTwo}>
                 {m.plus}
               </Button>
               {next && (

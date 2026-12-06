@@ -27,6 +27,12 @@ export const lessonMode = {
   endsOf: "Expected to end after {n} of {total} min",
   entry: "Teach this lesson",
   eyebrow: "Lesson mode · {course}",
+  floating: {
+    blocked: "The floating timer did not open. Allow pop-ups for LimeOnIt and try again.",
+    hint: "A small window with the clock that stays on top of your presentation.",
+    open: "Floating timer",
+    title: "Timer · {lesson}",
+  },
   last: {
     heading: "Last time, {date}",
     notes: "Your notes",
@@ -100,6 +106,9 @@ export const lessonMode = {
     waiting: "Start the lesson on your teacher screen.",
   },
   screenBack: "Show screen",
+  screenClock: "Clock on the screen",
+  screenClockOff: "The class no longer sees the clock.",
+  screenClockOn: "The class sees the clock again.",
   title: "Lesson mode",
   whatHappens: "What happens",
 };
