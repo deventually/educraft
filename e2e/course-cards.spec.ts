@@ -7,9 +7,9 @@ test.use({ storageState: storageStateOf("teacher") });
 /** A new course with one lesson; its card is open to edit. Returns the course's URL. */
 async function courseWithLesson(page: import("@playwright/test").Page, name: string) {
   await page.goto("/courses");
-  await page.getByRole("button", { name: "Nieuwe cursus" }).first().click();
+  await page.getByRole("button", { name: "Nieuw ontwerp" }).first().click();
   await page.getByLabel("Naam", { exact: true }).fill(name);
-  await page.getByRole("button", { name: "Cursus aanmaken" }).click();
+  await page.getByRole("button", { name: "Ontwerp aanmaken" }).click();
   await page.waitForURL(/\/courses\/[^/?]+$/);
   const add = page.getByRole("button", { name: "Activiteit toevoegen" });
   await page.locator("form", { has: add }).getByLabel("Titel").fill("Normaliseren");

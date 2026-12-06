@@ -38,7 +38,7 @@ const KINDS: CardKind[] = ["activity", "assessment"];
 
 /** The designs the caller may change, but `sourceId`: where "Kopiëren naar" can go. */
 export async function copyTargets(userId: string, sourceId: string): Promise<CopyTarget[]> {
-  return (await listCourses(userId, 500))
+  return (await listCourses(userId, { limit: 500 }))
     .filter((c) => c.id !== sourceId)
     .map((c) => ({ id: c.id, name: c.name, accepts: KINDS.filter((k) => acceptsCard(c.data, k)) }))
     .filter((c) => c.accepts.length > 0);
