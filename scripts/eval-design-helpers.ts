@@ -46,7 +46,7 @@ export interface DesignScore {
   criteriaOk: boolean;
   /** Every outcome has a level, at least two different ones, and the top is high enough. */
   bloomOk: boolean;
-  /** Outcomes with a vague verb ("begrijpt", "kent", "understands"). */
+  /** Outcomes whose learner verb is vague ("De student begrijpt …", "The student knows …"). */
   vague: number;
   /** Every outcome is about the learner ("De student …", "The student …"). */
   studentOk: boolean;
@@ -56,13 +56,44 @@ export interface DesignScore {
   pass: boolean;
 }
 
-const VAGUE = {
-  nl: /\b(begrijpt|kent|weet|is bekend met|heeft kennis van)\b/i,
-  en: /\b(understands|knows|is aware|is familiar|has knowledge of)\b/i,
-};
 const learnerStart = (c: DesignCase) =>
   new RegExp(`^${c.locale === "nl" ? "de" : "the"} ${c.learner ?? "student"}\\b`, "i");
 
+// A vague verb counts only when the learner is the one who knows or understands: as the main
+// verb ("De student weet …"), as a second main verb ("… en begrijpt …") or in a clause about the
+// learner ("… laat zien dat hij … begrijpt"). "… waarmee een medestudent weet …" is not vague.
+const VAGUE = {
+  nl: {
+    main: "begrijpt|kent|weet|is bekend met|heeft kennis van",
+    clause: "begrijpt|begrijpen|kent|kennen|weet|weten|bekend is met|bekend zijn met|kennis heeft van",
+    joins: "dat|zodat|waarmee|waardoor|omdat",
+    and: "en",
+    pronouns: "hij of zij|hij\\/zij|hij|zij|ze",
+    stops: "die|dat|wat|wie|welke|waarmee|zodat|waardoor|omdat|en",
+  },
+  en: {
+    main: "understands|knows|is aware|is familiar|has knowledge of",
+    clause:
+      "understands|understand|knows|know|is aware|are aware|is familiar|are familiar|has knowledge of|have knowledge of",
+    joins: "that|so that|so",
+    and: "and",
+    pronouns: "he or she|he\\/she|he|she|they",
+    stops: "who|which|that|what|so|and",
+  },
+};
+const vagueVerb = (c: DesignCase) => {
+  const v = VAGUE[c.locale];
+  const learner = `${c.locale === "nl" ? "de" : "the"} ${c.learner ?? "student"}`;
+  const inClause = `(?:(?!\\b(?:${v.stops})\\b)[^.;:,])*?`;
+  return new RegExp(
+    [
+      `^${learner} (?:${v.main})\\b`,
+      `\\b${v.and} (?:${v.main})\\b`,
+      `\\b(?:${v.joins}) (?:${v.pronouns}|${learner})\\b${inClause}\\b(?:${v.clause})\\b`,
+    ].join("|"),
+    "i",
+  );
+};
 const failed = (caseId: string, parse: boolean): DesignScore => ({
   caseId,
   parse,
@@ -97,7 +128,7 @@ export function scoreDesignCase(c: DesignCase, result: DesignParseResult): Desig
     ranks.length === count &&
     (count < 3 || new Set(ranks).size >= 2) &&
     (!c.minTopBloom || Math.max(...ranks) >= bloomRank(c.minTopBloom));
-  const vague = outcomes.filter((o) => VAGUE[c.locale].test(o.text)).length;
+  const vague = outcomes.filter((o) => vagueVerb(c).test(o.text)).length;
   const studentOk = outcomes.every((o) => learnerStart(c).test(o.text));
   const said = [notes, ...outcomes.map((o) => o.text)].join("\n").toLowerCase();
   const disciplinesOk = (c.disciplines ?? []).every((d) => said.includes(d.toLowerCase()));

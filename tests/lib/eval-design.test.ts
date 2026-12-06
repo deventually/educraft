@@ -89,6 +89,42 @@ describe("scoreDesignCase", () => {
     });
   });
 
+  it("counts a vague verb only when the learner is the one who knows or understands", () => {
+    const nl = (text: string) => score([...good, outcome(text, "apply")]).vague;
+    // The learner's own verb, wherever it stands.
+    for (const text of [
+      "De student weet wat een join is.",
+      "De student is bekend met indexen.",
+      "De student schrijft SQL en begrijpt joins.",
+      "De student laat zien dat hij normaliseren begrijpt.",
+      "De student toont aan dat zij de normaalvormen kent.",
+      "De student laat zien dat de student weet wat een sleutel is.",
+    ])
+      expect(nl(text), text).toBe(1);
+    // Someone else knows: not vague.
+    for (const text of [
+      "De student geeft feedback waarmee een medestudent weet wat goed is.",
+      "De student informeert de klant zodat die weet wat er verandert.",
+      "De student legt uit wat de opdrachtgever al kent.",
+    ])
+      expect(nl(text), text).toBe(0);
+
+    const en: DesignCase = { ...c, locale: "en", disciplines: [] };
+    const enGood = good.map((o) => ({ ...o, text: o.text.replace(/^De student/, "The student") }));
+    const enVague = (text: string) => score([...enGood, outcome(text, "apply")], null, en).vague;
+    for (const text of [
+      "The student understands joins.",
+      "The student writes SQL and knows what an index does.",
+      "The student shows that they understand normalisation.",
+    ])
+      expect(enVague(text), text).toBe(1);
+    for (const text of [
+      "The student writes feedback so a peer knows what works.",
+      "The student explains what the client already knows.",
+    ])
+      expect(enVague(text), text).toBe(0);
+  });
+
   it("fails a flat or too low Bloom spread and an outcome without a level", () => {
     const flat = good.map((o) => ({ ...o, bloom: "apply" }));
     expect(score(flat)).toMatchObject({ bloomOk: false, pass: false });
