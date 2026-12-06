@@ -198,6 +198,18 @@ describe("copying a card to another design", () => {
     expect(page.copyTargets.map((t) => t.id)).not.toContain(source.id);
   });
 
+  it("does not offer an archived design (design routes, part 4)", async () => {
+    const { setCourseArchived } = await import("~/server/repositories/courseArchive.server");
+    const source = await courses.createCourse("card-a", { name: "Bron 2", data: alignedCourse() });
+    const old = await courses.createCourse("card-a", { name: "Gearchiveerd", data: workshop() });
+    await setCourseArchived("card-a", old.id, true);
+    const page = (await detail.loader({
+      request: signedRequest(`http://localhost/courses/${source.id}`),
+      params: { id: source.id },
+    } as never)) as { copyTargets: { name: string }[] };
+    expect(page.copyTargets.map((t) => t.name)).not.toContain("Gearchiveerd");
+  });
+
   it("copies straight away when every outcome has a place, and leaves the original", async () => {
     const source = await courses.createCourse("card-a", { name: "Bron", data: alignedCourse() });
     const target = await courses.createCourse("card-a", {
