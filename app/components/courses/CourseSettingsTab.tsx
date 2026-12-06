@@ -2,7 +2,8 @@
  * "Instellingen en delen" of a design, per form (design routes, step 6): the details, the
  * schedule and the blocks its form needs (`settingsSections`), plus any block that still holds
  * something, so nothing goes out of sight. A form the design does not fit (`sizeRefusals`) is
- * switched off in the details, with what has to go first.
+ * switched off in the details, with what has to go first. A workshop, single lesson or single
+ * test can go into a course from here ("Onderbrengen bij een cursus", deel 6).
  */
 import { Fragment, type ReactNode } from "react";
 import { type DossierTarget, CourseEvidence } from "./CourseEvidence";
@@ -13,11 +14,13 @@ import { CourseSettings } from "./CourseSettings";
 import { DisciplinesSection } from "./DisciplinesSection";
 import { type LinkedWorkItem, LinkedWorkSection } from "./LinkedWorkSection";
 import { ModuleGuideSection } from "./ModuleGuideSection";
+import { PlaceInCourse } from "./PlaceInCourse";
 import {
   CourseProgrammes,
   type CourseProgrammesData,
 } from "~/components/programmes/CourseProgrammes";
 import { ShareWithTeam, type ShareWithTeamProps } from "~/components/sharing/ShareWithTeam";
+import { isLoose, type PlaceTarget } from "~/lib/courses/place";
 import { settingsSections, sizeRefusals } from "~/lib/courses/sizeSettings";
 import { COURSE_SIZES, type CourseData, type CourseSize } from "~/lib/courses/types";
 import { useT } from "~/lib/i18n/useT";
@@ -31,6 +34,7 @@ export function CourseSettingsTab({
   programmes,
   sharing,
   members,
+  placeTargets = [],
 }: {
   course: { id: string; name: string; contextProfileId: string | null; data: CourseData };
   profiles: { id: string; name: string }[];
@@ -40,6 +44,8 @@ export function CourseSettingsTab({
   programmes: CourseProgrammesData;
   sharing: ShareWithTeamProps;
   members: CourseMembersProps | null;
+  /** The courses a workshop, single lesson or single test can go into (deel 6). */
+  placeTargets?: PlaceTarget[];
 }) {
   const f = useT().designForm;
   const { data } = course;
@@ -79,6 +85,9 @@ export function CourseSettingsTab({
       {sections.map((s) => (
         <Fragment key={s}>{blocks[s]}</Fragment>
       ))}
+      {isLoose(data) && (
+        <PlaceInCourse targets={placeTargets} canMove={members?.myRole !== "editor"} />
+      )}
       {members?.myRole !== "editor" && <CourseCopy name={course.name} data={data} />}
     </>
   );

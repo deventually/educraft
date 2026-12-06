@@ -7,6 +7,8 @@
  */
 import { createContext, type ReactNode, useContext, useId } from "react";
 import { Button } from "~/components/ui";
+import type { CourseData } from "~/lib/courses/types";
+import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
 import { cn } from "~/lib/utils";
 
@@ -129,4 +131,11 @@ export function Tag({ line = false, children }: { line?: boolean; children: Reac
       {children}
     </span>
   );
+}
+
+/** "Workshop: <name>" on a card that came into the course with a workshop (deel 6). */
+export function BlockTag({ data, blockId }: { data: CourseData; blockId?: string }) {
+  const p = useT().coursePlace;
+  const block = blockId ? data.blocks?.find((b) => b.id === blockId) : undefined;
+  return block ? <Tag>{fmt(p.block, { name: block.name })}</Tag> : null;
 }

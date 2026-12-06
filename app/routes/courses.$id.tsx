@@ -41,6 +41,7 @@ import { ArchivedNotice } from "~/components/courses/ArchivedNotice";
 import { restoreOnPage } from "~/server/designList.server";
 import { copyRunAction } from "~/server/courseCopy.server";
 import { cardAction, copyTargets } from "~/server/courseCards.server";
+import { placeAction, placeTargets } from "~/server/coursePlacement.server";
 import { improvementAction } from "~/server/courseImprovements.server";
 import { courseEvaluationAction } from "~/server/courseEvaluation.server";
 import { CourseImprovements } from "~/components/courses/CourseImprovements";
@@ -104,6 +105,8 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     lessonMethods: await isFeatureOn(user, "lessonMethods"),
     tools: await courseToolsFor(user),
     copyTargets: await copyTargets(user.id, course.id),
+    // "Onderbrengen bij een cursus" (deel 6): only a workshop, single lesson or single test.
+    placeTargets: await placeTargets(user.id, course),
     // The Monday of each course week (P22.1), or null without a start date.
     weekDates: course.data.startDate
       ? courseWeekDates(course.data.startDate, await getBreakWeeks(), COURSE_LIMITS.week)
@@ -133,6 +136,7 @@ export async function action({ request, params }: Route.ActionArgs) {
     (await copyRunAction(request, user, course)) ??
     (await cardAction(request, user, course)) ??
     (await restoreOnPage(request, user, course.id)) ??
+    (await placeAction(request, user, course)) ??
     (await improvementAction(request, user, course)) ??
     (await courseEvaluationAction(request, user, course)) ??
     (await courseLessonAction(request, user.id, course.id)) ??
@@ -329,6 +333,7 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
                 currentWeek={currentWeek}
                 ai={lessonMethods}
                 targets={loaderData.copyTargets}
+                detach={members?.myRole !== "editor"}
               />
             </div>
             <CourseImport
@@ -377,6 +382,7 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
             programmes={programmes}
             sharing={sharing}
             members={members}
+            placeTargets={loaderData.placeTargets}
           />
         )}
       </div>
