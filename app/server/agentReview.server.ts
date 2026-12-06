@@ -23,6 +23,7 @@ import {
 } from "~/lib/ai/models";
 import { syncModelRegistry } from "./modelRegistry.server";
 import { checkAlignment } from "~/lib/courses/alignment";
+import { activePart } from "~/lib/courses/cards";
 import type { Locale } from "~/lib/i18n";
 import type { User } from "./auth.server";
 import {
@@ -148,7 +149,9 @@ export async function reviewCourse(
   if (blocked) return { ok: false, error: blocked };
 
   const rejected = await listRejectedFindings(user.id, course.id, 500);
-  const input = { course: course.data, alignment: checkAlignment(course.data), rejected };
+  // The hats read the design as the check does: without its inactive cards (deel 5).
+  const counted = { ...course, data: activePart(course.data) };
+  const input = { course: counted.data, alignment: checkAlignment(counted.data), rejected };
   const message = buildReviewMessage(input, locale);
   const linkedWork = includeLinked ? await loadLinkedWork(user.id, course.id) : [];
   const withLinked = linkedWork.length
@@ -158,7 +161,7 @@ export async function reviewCourse(
   const failed: Agent[] = [];
   for (const agent of agents) {
     const text = agent.watches.includes("generation") ? withLinked : message;
-    const ok = await runAgent(user, course, agent, text, rejected, locale, model).catch(
+    const ok = await runAgent(user, counted, agent, text, rejected, locale, model).catch(
       () => false,
     );
     if (ok) reviewed.push(agent.id);

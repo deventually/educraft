@@ -3,6 +3,7 @@ import { Form, Link, redirect, useActionData } from "react-router";
 import { ArrowLeft, CopyPlus } from "lucide-react";
 import type { Route } from "./+types/courses.shared.$id";
 import { requireCourseUser } from "~/server/courses.server";
+import { copyCardAction, copyTargets } from "~/server/courseCards.server";
 import {
   copySharedItem,
   getSharedCourse,
@@ -13,6 +14,7 @@ import { coverageMatrix } from "~/lib/courses/alignment";
 import { bloomLabel } from "~/lib/courses/bloom";
 import { Button, Card, PageTitle } from "~/components/ui";
 import { CoverageMatrix } from "~/components/courses/CoverageMatrix";
+import { SharedCards } from "~/components/courses/SharedCards";
 import { Markdown } from "~/components/Markdown";
 import { useFormToast } from "~/components/Toast";
 import { getMessages } from "~/lib/i18n";
@@ -42,16 +44,28 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     createdAt: w.createdAt,
     outputMarkdown: w.outputMarkdown,
   }));
-  return { course, matrix: coverageMatrix(course.data), work };
+  return {
+    course,
+    matrix: coverageMatrix(course.data),
+    work,
+    // "Kopiëren naar": a lesson or test into a design of the caller's own (deel 5).
+    copyTargets: await copyTargets(user.id, course.id),
+  };
 }
 
 export async function action({ request, params }: Route.ActionArgs) {
   const user = await requireCourseUser(request);
-  const fd = await request.formData();
+  const notShared = getMessages(getLocale(request)).sharing.errorNotFound;
+  const fd = await request.clone().formData();
+  if (fd.get("intent") === "copy-card-to") {
+    // A lesson or test into an own design; the colleague's design stays as it is.
+    const source = await getSharedCourse(user.id, params.id);
+    if (!source) return { ok: false as const, error: notShared };
+    return copyCardAction(request, user, source);
+  }
   if (fd.get("intent") !== "copy") return { ok: false as const, error: "invalid" };
   const copyId = await copySharedItem(user.id, "course", params.id);
-  if (!copyId)
-    return { ok: false as const, error: getMessages(getLocale(request)).sharing.errorNotFound };
+  if (!copyId) return { ok: false as const, error: notShared };
   return redirect(`/courses/${copyId}`);
 }
 
@@ -62,9 +76,15 @@ export default function SharedCoursePage({ loaderData }: Route.ComponentProps) {
   const locale = useLocale();
   const actionData = useActionData<typeof action>();
   useFormToast(actionData, {
-    result: (r) => (r && !r.ok ? { variant: "error", message: r.error } : null),
+    result: (r) => {
+      if (!r) return null;
+      if (!r.ok) return { variant: "error", message: r.error };
+      // "Kopiëren naar": done, or the card asks where the outcomes go (and takes focus).
+      if ("ask" in r) return null;
+      return "message" in r ? { variant: "success", message: r.message } : null;
+    },
   });
-  const { course, matrix, work } = loaderData;
+  const { course, matrix, work, copyTargets = [] } = loaderData;
   const { data } = course;
   const workId = useId();
   const listId = useId();
@@ -111,6 +131,7 @@ export default function SharedCoursePage({ loaderData }: Route.ComponentProps) {
             </ol>
           )}
         </section>
+        <SharedCards data={data} targets={copyTargets} />
         <CoverageMatrix data={data} matrix={matrix} />
         <section aria-labelledby={workId}>
           <h2 id={workId} className="text-lg font-medium text-slate-900">

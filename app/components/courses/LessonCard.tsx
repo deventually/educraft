@@ -6,10 +6,10 @@
  * discipline wait under "Meer" in the same form, so every save sends the whole lesson.
  */
 import { useId } from "react";
-import { Form, Link } from "react-router";
+import { Link } from "react-router";
 import { Play } from "lucide-react";
 import { AutoSaveForm } from "~/components/admin/AutoSaveForm";
-import { Button, Input, Label, Select, Textarea } from "~/components/ui";
+import { Input, Label, Select, Textarea } from "~/components/ui";
 import { ACTIVITY_KINDS, type Activity, type CourseData, LESSON_PLACES } from "~/lib/courses/types";
 import { COURSE_LIMITS } from "~/lib/courses/schema";
 import { sizeShape } from "~/lib/courses/size";
@@ -18,6 +18,8 @@ import type { ToolRef } from "~/lib/registry/courseActions";
 import { fmt } from "~/lib/i18n/format";
 import { type LocalizedText, loc } from "~/lib/i18n/localized";
 import { useLocale, useT } from "~/lib/i18n/useT";
+import { acceptsCard, type CopyTarget } from "~/lib/courses/cards";
+import { CardActions } from "./CardActions";
 import { DeepenWith } from "./DeepenWith";
 import { NumberField, OutcomeChecks, useOutcomeName } from "./fields";
 import { ItemCard, Tag } from "./ItemCard";
@@ -40,6 +42,7 @@ export function LessonCard({
   work = [],
   tools = [],
   ai = false,
+  targets = [],
   open,
   onToggle,
 }: {
@@ -52,6 +55,8 @@ export function LessonCard({
   tools?: ToolRef[];
   /** The AI can propose the methods of a lesson. */
   ai?: boolean;
+  /** Where "Kopiëren naar" can go: the other designs the teacher may change. */
+  targets?: CopyTarget[];
   /** The card is open to edit (the board keeps this). */
   open: boolean;
   onToggle: () => void;
@@ -94,6 +99,7 @@ export function LessonCard({
       }
       open={open}
       onToggle={onToggle}
+      inactive={lesson.inactive}
     >
       <LessonDetails data={data} lesson={lesson} />
       {isLesson && (
@@ -105,14 +111,14 @@ export function LessonCard({
       {courseId && (
         <DeepenWith tools={tools} courseId={courseId} itemId={lesson.id} itemTitle={lesson.title} />
       )}
-      <Form method="post" className="border-t border-slate-200 pt-3">
-        <input type="hidden" name="intent" value="remove-activity" />
-        <input type="hidden" name="id" value={lesson.id} />
-        <Button type="submit" size="sm" variant="ghost" className="text-red-700 hover:text-red-700">
-          {t.courses.remove}
-          <span className="sr-only">: {lesson.title}</span>
-        </Button>
-      </Form>
+      <CardActions
+        cardId={lesson.id}
+        title={lesson.title}
+        kind="activity"
+        inactive={lesson.inactive}
+        canDuplicate={acceptsCard(data, "activity")}
+        targets={targets}
+      />
     </ItemCard>
   );
 }

@@ -6,6 +6,7 @@
  */
 import { addWeeks, courseWeekOn, type IsoDate, isoWeek, mondayOf } from "~/lib/calendar/weeks";
 import { checkAlignment } from "~/lib/courses/alignment";
+import { activePart } from "~/lib/courses/cards";
 import type { CourseData } from "~/lib/courses/types";
 
 /** Assessments of this many previous weeks are listed under "to grade". */
@@ -77,8 +78,9 @@ function list(rows: WeekRow[]): WeekList {
   return { rows: rows.slice(0, MAX_ROWS), more: Math.max(0, rows.length - MAX_ROWS) };
 }
 
-/** Activities first, then assessments, each in course order. */
-function rowsOf(d: CourseData): WeekRow[] {
+/** Activities first, then assessments, each in course order; inactive cards are not given. */
+function rowsOf(design: CourseData): WeekRow[] {
+  const d = activePart(design);
   const dated = <T extends { id: string; title: string; week?: number }>(
     items: T[],
     kind: WeekRow["kind"],

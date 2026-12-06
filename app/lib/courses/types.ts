@@ -61,6 +61,8 @@ export interface Activity {
   methods?: LessonMethod[];
   /** On site or online, per lesson (step 4); absent means not said. */
   place?: LessonPlace;
+  /** Switched off for now: on the board, grey, and nowhere else (`activePart`). Absent = active. */
+  inactive?: boolean;
 }
 
 /** One method in a lesson: a catalogue id, never free text (BESLUIT-2026-11-30-6). */
@@ -157,6 +159,8 @@ export interface Assessment {
   parts?: AssessmentPart[];
   /** The teacher's own notes on the test analysis, for the test dossier (P35.2). */
   analysisNote?: string;
+  /** Switched off for now: on the board, grey, and nowhere else (`activePart`). Absent = active. */
+  inactive?: boolean;
 }
 
 /** How a course meets; option values are stable slugs, never shown. */

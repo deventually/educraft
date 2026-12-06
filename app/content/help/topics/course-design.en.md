@@ -24,6 +24,18 @@ A test is a card too, with the learning outcomes it assesses, the blueprint, the
 
 Below the weeks you add a new lesson or assignment, and a new test.
 
+## Duplicating, copying or switching off a card
+
+At the bottom of an open card are the buttons for the whole card:
+
+- **Duplicate:** a copy appears next to it, with *(copy)* after the title. Then change the copy.
+- **Make inactive:** the card stays, but grey. It does not count in the check, the progress, the study load, This week, the calendar or the module handbook, and the review team does not see it. With **Make active again** it counts again.
+- **Remove:** the card is gone.
+
+With **Copy to another design** you put a copy of the card in another design you may work in. A single lesson gets no test and a single test no lesson, and a single lesson or single test has only one card. So there is no **Duplicate** there. Does that design have other learning outcomes, then you choose per learning outcome: link it to a learning outcome there, or add it as a new one. Linked material, lesson mode and the advice stay with the original, and the original does not change.
+
+When a colleague shares a design with your team, you can copy any lesson or test from it into a design of your own as well.
+
 ## A method by goal
 
 With **Choose a method by goal** you first choose what you want to achieve, such as *Learning a skill* or *Applying knowledge*, or a learning strategy, such as *Retrieval Practice*. You then get methods from the fixed list, each with what students do, and put one in the lesson with **Add**. No AI is involved: it is a fixed table. If you want the AI to propose the whole build-up of the lesson, use **Have methods proposed** (see *Courses and the alignment spine*).

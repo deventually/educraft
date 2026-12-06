@@ -9,6 +9,22 @@ describe("help topic course-design", () => {
     expect(teaching.indexOf("course-design")).toBe(teaching.indexOf("courses") + 1);
   });
 
+  it("explains duplicating, copying and switching off a card, in both languages (deel 5)", () => {
+    const nl = getTopic("course-design", "nl") ?? "";
+    const en = getTopic("course-design", "en") ?? "";
+    expect(nl).toContain("## Een kaart dupliceren, kopiëren of uitzetten");
+    for (const s of [
+      "**Dupliceren:**",
+      "**Kopiëren naar een ander ontwerp**",
+      "**Zet op niet actief:**",
+    ])
+      expect(nl, s).toContain(s);
+    expect(nl).toMatch(/controle, de voortgang, de studielast, Deze week, de kalender/);
+    expect(en).toContain("## Duplicating, copying or switching off a card");
+    for (const s of ["**Duplicate:**", "**Copy to another design**", "**Make inactive:**"])
+      expect(en, s).toContain(s);
+  });
+
   it("explains the three tabs, the card, the method by goal and the strategies", () => {
     const nl = getTopic("course-design", "nl") ?? "";
     const en = getTopic("course-design", "en") ?? "";

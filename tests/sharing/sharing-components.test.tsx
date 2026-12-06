@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { ReactNode } from "react";
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
 import { createRoutesStub } from "react-router";
@@ -122,6 +122,31 @@ describe("the read-only pages (P28.4)", () => {
     expect(screen.getByRole("button", { name: /Maak een kopie/ })).toBeTruthy();
     expect(screen.getByText("Les voorbereiden")).toBeTruthy();
     expect(screen.queryByRole("textbox")).toBeNull();
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
+  it("a shared course: every lesson and test with Kopiëren naar an own design (deel 5)", async () => {
+    const data = alignedCourse();
+    data.activities[1]!.inactive = true;
+    const loaderData = {
+      course: { id: "c1", name: "Anatomie", ownerName: "Anna", data },
+      matrix: coverageMatrix(data),
+      work: [],
+      copyTargets: [{ id: "mine", name: "Mijn workshop", accepts: ["activity", "assessment"] }],
+    };
+    const { container } = renderAt(() => <CoursePage loaderData={loaderData} />);
+    const cards = screen.getByRole("region", { name: "Lessen en toetsen" });
+    expect(
+      within(cards)
+        .getAllByRole("heading", { level: 3 })
+        .map((h) => h.textContent),
+    ).toEqual(["Les normaliseren", "Opdracht datamodel", "Oefentoets", "Eindopdracht"]);
+    expect(within(cards).getAllByText("Niet actief")).toHaveLength(1);
+    expect(
+      within(cards).getAllByRole("group", { name: "Kopiëren naar een ander ontwerp" }),
+    ).toHaveLength(4);
+    expect(within(cards).getByRole("button", { name: /^Kopiëren\W+Eindopdracht$/ })).toBeTruthy();
+    expect(within(cards).queryByRole("button", { name: /Dupliceren|Verwijderen/ })).toBeNull();
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 

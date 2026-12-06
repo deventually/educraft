@@ -6,6 +6,7 @@
  * test no lessons, and only a course has a study load and weeks.
  */
 import type { AlignmentFinding as Finding } from "./alignment";
+import { activePart } from "./cards";
 import { sizeShape } from "./size";
 import type { CourseTab } from "./tabs";
 import type { CourseData } from "./types";
@@ -35,7 +36,9 @@ export interface CourseProgress {
   next: ProgressStep | null;
 }
 
-export function courseProgress(d: CourseData, findings: Finding[]): CourseProgress {
+export function courseProgress(design: CourseData, findings: Finding[]): CourseProgress {
+  // An inactive card is not progress (deel 5); the findings already leave it out.
+  const d = activePart(design);
   const outcomes = d.outcomes.length;
   const missing = (code: Finding["code"]) => findings.filter((f) => f.code === code).length;
   const items = [...d.activities, ...d.assessments];

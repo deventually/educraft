@@ -3,6 +3,7 @@
  * describe gaps, they never change the course. The base for the P21 agents.
  */
 import { type BloomLevel, bloomRank } from "./bloom";
+import { activePart } from "./cards";
 import { sizeShape } from "./size";
 import { type Assessment, type AssessmentCoverage, type CourseData, HOURS_PER_EC } from "./types";
 
@@ -67,8 +68,9 @@ export interface CoverageMatrix {
   rows: { outcomeId: string; cells: MatrixCell[] }[];
 }
 
-/** Rows = outcomes; columns = activities, then assessments. */
-export function coverageMatrix(d: CourseData): CoverageMatrix {
+/** Rows = outcomes; columns = activities, then assessments; only active cards (deel 5). */
+export function coverageMatrix(design: CourseData): CoverageMatrix {
+  const d = activePart(design);
   return {
     columns: [
       ...d.activities.map((a) => ({ id: a.id, kind: "activity" as const })),
@@ -95,9 +97,11 @@ export function coverageMatrix(d: CourseData): CoverageMatrix {
  * findings in assessment order, then not-taught, then not-assessed), then per
  * activity, then per discipline, then the course-wide weight and study-load checks, then the
  * question-level checks per assessment (P26.1). The design's size decides what is asked
- * (`sizeShape`): a single test is not taught, a single lesson or a workshop not tested.
+ * (`sizeShape`): a single test is not taught, a single lesson or a workshop not tested. An
+ * inactive card counts nowhere (deel 5).
  */
-export function checkAlignment(d: CourseData): AlignmentFinding[] {
+export function checkAlignment(design: CourseData): AlignmentFinding[] {
+  const d = activePart(design);
   const findings: AlignmentFinding[] = [];
   const shape = sizeShape(d.size);
   const summative = d.assessments.filter((a) => a.kind === "summative");
