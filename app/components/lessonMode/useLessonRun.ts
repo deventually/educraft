@@ -93,13 +93,13 @@ export function useLessonRun(key: string, fresh: () => LessonRun) {
       channel.current = null;
     };
   }, [key]);
-  const { current, left, running, blank, done, prompt } = screen;
+  const { current, left, running, blank, done, prompt, clock } = screen;
   useEffect(() => {
     channel.current?.postMessage({
       type: "state",
-      state: { current, left, running, blank, done, prompt },
+      state: { current, left, running, blank, done, prompt, clock },
     } satisfies ScreenMessage);
-  }, [current, left, running, blank, done, prompt]);
+  }, [current, left, running, blank, done, prompt, clock]);
 
   const clear = useCallback(() => {
     write(key, null);

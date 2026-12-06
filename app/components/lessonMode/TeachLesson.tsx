@@ -16,6 +16,7 @@ import { cn } from "~/lib/utils";
 import { useT } from "~/lib/i18n/useT";
 import { useMethodNames } from "~/components/courses/useMethodNames";
 import type { LessonLook } from "~/lib/lessonMode/look";
+import { FloatingTimer } from "./FloatingTimer";
 import { LastTime } from "./LastTime";
 import { LivePrompts } from "./LivePrompts";
 import { RunNotes } from "./RunNotes";
@@ -92,6 +93,28 @@ export function TeachLesson({ course, lesson, limit, last }: TeachLessonProps) {
               >
                 {m.blank}
               </Button>
+              <Button
+                type="button"
+                size="sm"
+                variant="secondary"
+                aria-pressed={run.screenClock}
+                className="aria-pressed:border-lime aria-pressed:bg-lime aria-pressed:text-lime-ink"
+                onClick={() => {
+                  dispatch({ type: "screenClock" });
+                  showToast({
+                    variant: "info",
+                    message: run.screenClock ? m.screenClockOff : m.screenClockOn,
+                  });
+                }}
+              >
+                {m.screenClock}
+              </Button>
+              <FloatingTimer
+                title={lesson.title}
+                run={run}
+                dispatch={dispatch}
+                onLast={moveFocus}
+              />
               <Button
                 type="button"
                 size="sm"

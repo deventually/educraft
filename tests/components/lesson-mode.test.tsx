@@ -7,6 +7,7 @@ import { PresenterScreen } from "~/components/lessonMode/PresenterScreen";
 import { runKey } from "~/components/lessonMode/useLessonRun";
 import { ActivitiesSection } from "~/components/courses/ActivitiesSection";
 import { runFromLesson, runReducer } from "~/lib/lessonMode/run";
+import { FakeChannel } from "../helpers/fakeChannel";
 
 const axeOpts = { rules: { "color-contrast": { enabled: false } } };
 
@@ -233,21 +234,6 @@ describe("TeachLesson", () => {
 });
 
 /** A channel between windows, in memory: what one posts, the others with that name hear. */
-class FakeChannel {
-  static open: FakeChannel[] = [];
-  onmessage: ((e: { data: unknown }) => void) | null = null;
-  constructor(public name: string) {
-    FakeChannel.open.push(this);
-  }
-  postMessage(data: unknown) {
-    for (const c of FakeChannel.open)
-      if (c !== this && c.name === this.name) c.onmessage?.({ data });
-  }
-  close() {
-    FakeChannel.open = FakeChannel.open.filter((c) => c !== this);
-  }
-}
-
 describe("statements with colours", () => {
   it("are prepared before the lesson, per phase", () => {
     teach();

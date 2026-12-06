@@ -66,8 +66,22 @@ test("a lesson is given with a presenter screen that follows", async ({ page, co
   await expectNoAxeViolations(page);
   await expectNoAxeViolations(screen);
 
-  await page.getByRole("button", { name: /Volgende: Exit ticket/ }).click();
+  // The class does not have to see the time.
+  await page.getByRole("button", { name: "Klok op het scherm" }).click();
+  await expect(screen.getByRole("timer")).toHaveCount(0);
+  await page.getByRole("button", { name: "Klok op het scherm" }).click();
+  await expect(screen.getByRole("timer")).toBeVisible();
+
+  // The floating timer: a small window above the teacher's own presentation, the same run.
+  const [small] = await Promise.all([
+    context.waitForEvent("page"),
+    page.getByRole("button", { name: /Zwevende timer/ }).click(),
+  ]);
+  await expect(small.getByRole("timer")).toBeVisible();
+  await expectNoAxeViolations(small);
+  await small.getByRole("button", { name: /Volgende: Exit ticket/ }).click();
   await expect(screen.getByRole("heading", { level: 1, name: /Exit ticket/ })).toBeVisible();
+  await expect(page.getByText("Nu · fase 2 van 2")).toBeVisible();
 
   // A reload keeps the lesson, paused.
   await page.reload();

@@ -27,6 +27,13 @@ export const lessonMode = {
   endsOf: "Verwacht klaar na {n} van {total} min",
   entry: "Geef deze les",
   eyebrow: "Lesmodus · {course}",
+  floating: {
+    blocked:
+      "De zwevende timer ging niet open. Sta pop-ups toe voor LimeOnIt en probeer het opnieuw.",
+    hint: "Een klein venster met de klok dat boven je presentatie blijft.",
+    open: "Zwevende timer",
+    title: "Timer · {lesson}",
+  },
   last: {
     heading: "De vorige keer, {date}",
     notes: "Je notities",
@@ -105,6 +112,9 @@ export const lessonMode = {
     waiting: "Start de les op je docentscherm.",
   },
   screenBack: "Scherm terug",
+  screenClock: "Klok op het scherm",
+  screenClockOff: "De klas ziet de klok niet meer.",
+  screenClockOn: "De klas ziet de klok weer.",
   title: "Lesmodus",
   whatHappens: "Wat er gebeurt",
 };

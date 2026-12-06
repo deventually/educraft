@@ -41,7 +41,8 @@ export function PresenterScreen({ course, lesson }: Omit<TeachLessonProps, "limi
           {lesson.title}
           {shown && ` · ${fmt(s.phase, { n: (state?.current ?? 0) + 1, total: methods.length })}`}
         </p>
-        {shown && (
+        {/* A teacher page from before the clock could go off sends no `clock`: show it. */}
+        {shown && state.clock !== false && (
           <p
             role="timer"
             aria-label={state.left < 0 ? m.clockOver : m.clockLabel}

@@ -158,6 +158,7 @@ describe("screenOf", () => {
       blank: false,
       done: false,
       prompt: null,
+      clock: true,
     });
     expect(JSON.stringify(s)).not.toContain("Jan");
   });
@@ -200,5 +201,27 @@ describe("statements on the screen", () => {
       shown: null,
       next: 1,
     });
+  });
+});
+
+describe("the clock on the screen", () => {
+  it("is on, and the teacher takes it off the screen and puts it back", () => {
+    const r = started();
+    expect(screenOf(r).clock).toBe(true);
+    const off = play(r, { type: "screenClock" });
+    expect(screenOf(off).clock).toBe(false);
+    expect(off.phases[0]?.plan).toBe(10);
+    expect(screenOf(play(off, { type: "screenClock" })).clock).toBe(true);
+  });
+
+  it("stays off after a reload, and an older run comes back with the clock on", () => {
+    const off = play(started(), { type: "screenClock" });
+    expect(parseRun(JSON.parse(JSON.stringify(off)), runFromLesson(lesson, 45))?.screenClock).toBe(
+      false,
+    );
+    const { screenClock: _, ...old } = started();
+    expect(parseRun(JSON.parse(JSON.stringify(old)), runFromLesson(lesson, 45))?.screenClock).toBe(
+      true,
+    );
   });
 });

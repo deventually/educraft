@@ -36,6 +36,8 @@ export interface LessonRun {
   /** The lesson length in minutes, when the schedule has one. */
   limit?: number;
   blank: boolean;
+  /** The class sees the clock on the presenter screen; the teacher can take it off. */
+  screenClock: boolean;
   notes: RunNote[];
   /** Statements on the screen and what the teacher saw (step L2). */
   live: LiveState;
@@ -50,6 +52,7 @@ export type RunAction =
   | { type: "addMinutes"; minutes: number }
   | { type: "note"; text: string }
   | { type: "blank" }
+  | { type: "screenClock" }
   | { type: "end" }
   | { type: "resume" }
   | LiveAction;
@@ -77,6 +80,7 @@ export function runFromLesson(lesson: Pick<Activity, "methods">, limit?: number)
     elapsed: 0,
     ...(limit ? { limit } : {}),
     blank: false,
+    screenClock: true,
     notes: [],
     live: emptyLive(),
   };
@@ -118,6 +122,8 @@ export function runReducer(r: LessonRun, a: RunAction): LessonRun {
     }
     case "blank":
       return { ...r, blank: !r.blank };
+    case "screenClock":
+      return { ...r, screenClock: !r.screenClock };
     case "end":
       return { ...r, stage: "done", running: false, blank: false };
     case "resume":
@@ -148,6 +154,8 @@ export interface ScreenState {
   done: boolean;
   /** The statement on the screen, when it belongs to this phase. */
   prompt: string | null;
+  /** The class sees the clock. */
+  clock: boolean;
 }
 
 export function screenOf(r: LessonRun): ScreenState {
@@ -160,6 +168,7 @@ export function screenOf(r: LessonRun): ScreenState {
     done: r.stage === "done",
     prompt:
       r.live.prompts.find((x) => x.id === r.live.shown && x.phase === r.current)?.text ?? null,
+    clock: r.screenClock,
   };
 }
 
@@ -187,6 +196,8 @@ const RunSchema = z.object({
   elapsed: z.number().min(0),
   limit: z.number().int().optional(),
   blank: z.boolean(),
+  // A run kept before the clock could go off the screen shows it.
+  screenClock: z.boolean().default(true),
   notes: z
     .array(
       z.object({
