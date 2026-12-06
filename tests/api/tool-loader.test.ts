@@ -148,6 +148,43 @@ describe("tool loader — courses (P20, 20.4)", () => {
     expect(course?.disciplines).toEqual([{ id: "web", name: "Webtech", hoursPerWeek: 6 }]);
   });
 
+  // Ontwerpen vanuit werkvormen: the methods on a lesson's card and its place go along.
+  it("passes a lesson's methods, in the page's language, and where it takes place", async () => {
+    const repo = await import("~/server/repositories/courses.server");
+    const mine = await repo.createCourse("tool-loader-teacher", {
+      name: "Klantgesprekken",
+      data: {
+        outcomes: [],
+        activities: [
+          {
+            id: "a1",
+            title: "Oefenen",
+            kind: "lesson",
+            outcomeIds: [],
+            place: "online",
+            methods: [{ methodId: "role-play", minutes: 20 }],
+          },
+          { id: "a2", title: "Zonder werkvormen", kind: "lesson", outcomeIds: [] },
+        ],
+        assessments: [],
+      },
+    });
+    const data = (await loadSlug("lesson-plan")) as unknown as {
+      courses: { id: string; items: unknown[] }[];
+    };
+    expect(data.courses.find((c) => c.id === mine.id)?.items).toEqual([
+      {
+        id: "a1",
+        title: "Oefenen",
+        kind: "activity",
+        outcomeIds: [],
+        methods: "Werkvormen die al in deze les staan, in deze volgorde:\n- Rollenspel (20 min)",
+        place: "online",
+      },
+      { id: "a2", title: "Zonder werkvormen", kind: "activity", outcomeIds: [] },
+    ]);
+  });
+
   it("offers no courses to a tool without course fields", async () => {
     const data = await loadSlug("mentorai");
     expect(data.courses).toEqual([]);

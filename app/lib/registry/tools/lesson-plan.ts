@@ -139,6 +139,7 @@ export const lessonPlan: Tool = {
     },
     {
       name: "constraints",
+      prefillFromCourse: { source: "lessonMethods" },
       label: {
         nl: "Vaste onderdelen en bijzonderheden (optioneel)",
         en: "Fixed parts and particulars (optional)",

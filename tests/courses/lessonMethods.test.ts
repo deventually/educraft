@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applyMethodEdit, parseMethodEdit } from "~/lib/courses/lessonMethods";
+import { applyMethodEdit, methodsBrief, parseMethodEdit } from "~/lib/courses/lessonMethods";
 import type { CourseData } from "~/lib/courses/types";
 
 const course = (methods?: CourseData["activities"][number]["methods"]): CourseData => ({
@@ -72,5 +72,35 @@ describe("a teacher adds or removes a method of a lesson", () => {
     expect(two.ok && two.data.activities[0]?.methods).toEqual([{ methodId: "exit-ticket" }]);
     const one = applyMethodEdit(course([{ methodId: "lecture" }]), remove!);
     expect(one.ok && "methods" in one.data.activities[0]!).toBe(false);
+  });
+});
+
+// Ontwerpen vanuit werkvormen: Les voorbereiden starts from the methods on the card.
+describe("the methods of a lesson as Les voorbereiden reads them", () => {
+  const methods = [
+    { methodId: "role-play", minutes: 20, note: "Een klantgesprek oefenen." },
+    { methodId: "exit-ticket" },
+  ];
+
+  it("names each method in order, with its minutes and what it is about", () => {
+    expect(methodsBrief(methods, "nl")).toBe(
+      [
+        "Werkvormen die al in deze les staan, in deze volgorde:",
+        "- Rollenspel (20 min): Een klantgesprek oefenen.",
+        "- Exit ticket / éénminuutbriefje",
+      ].join("\n"),
+    );
+    expect(methodsBrief(methods, "en")).toBe(
+      [
+        "Methods already in this lesson, in this order:",
+        "- Role play (20 min): Een klantgesprek oefenen.",
+        "- Exit ticket / one-minute paper",
+      ].join("\n"),
+    );
+  });
+
+  it("is empty for a lesson without methods", () => {
+    expect(methodsBrief(undefined, "nl")).toBe("");
+    expect(methodsBrief([], "en")).toBe("");
   });
 });
