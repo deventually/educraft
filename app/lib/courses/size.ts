@@ -1,6 +1,8 @@
 /**
- * What the design shows for its size (design routes, step 6): only a course is planned in
- * weeks; a single lesson has no tests and a single test no lessons. Pure, no AI.
+ * What a design asks of its size (design routes, step 6), in one place: only a course is planned
+ * in weeks and has a study load; a single lesson has no tests and a single test no lessons. The
+ * board, the check (`checkAlignment`), the progress and the AI's course steps all read this
+ * shape, so no screen branches on the size itself. Pure, no AI.
  */
 import { COURSE_SIZES, type CourseSize } from "./types";
 
@@ -11,13 +13,20 @@ export interface SizeShape {
   lessons: boolean;
   /** Tests can be added. */
   tests: boolean;
+  /**
+   * What must test every learning outcome: a summative test (a course), any test (a single test,
+   * which is the test itself), or nothing (a workshop or a single lesson, where a test is extra).
+   */
+  assessedBy: "summative" | "any" | null;
+  /** EC and test weights that add up to 100%: the details of a course. */
+  studyLoad: boolean;
 }
 
 const SHAPES: Record<CourseSize, SizeShape> = {
-  course: { weeks: true, lessons: true, tests: true },
-  workshop: { weeks: false, lessons: true, tests: true },
-  lesson: { weeks: false, lessons: true, tests: false },
-  test: { weeks: false, lessons: false, tests: true },
+  course: { weeks: true, lessons: true, tests: true, assessedBy: "summative", studyLoad: true },
+  workshop: { weeks: false, lessons: true, tests: true, assessedBy: null, studyLoad: false },
+  lesson: { weeks: false, lessons: true, tests: false, assessedBy: null, studyLoad: false },
+  test: { weeks: false, lessons: false, tests: true, assessedBy: "any", studyLoad: false },
 };
 
 export function sizeShape(size: CourseSize | undefined): SizeShape {

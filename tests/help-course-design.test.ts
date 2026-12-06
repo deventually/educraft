@@ -55,4 +55,15 @@ describe("help topic course-design", () => {
     expect(en).toContain("*What are you making?*");
     expect(en).toContain("*What is it?*");
   });
+
+  it("says the check and the steps ask each form only what it needs", () => {
+    const nl = getTopic("course-design", "nl") ?? "";
+    expect(nl).toContain("Een losse les en een workshop hoeven niet getoetst te worden");
+    expect(nl).toContain("een losse toets hoeft niet onderwezen te worden");
+    expect(nl).toContain("Alleen een cursus vraagt om EC");
+    const en = getTopic("course-design", "en") ?? "";
+    expect(en).toContain("A single lesson and a workshop need not be tested");
+    expect(en).toContain("a single test need not be taught");
+    expect(en).toContain("Only a course asks for EC");
+  });
 });

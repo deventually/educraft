@@ -40,6 +40,8 @@ When a strategy says *not yet*, no lesson uses it. Below it you see how many les
 
 Not everything is a course of several weeks. Under **New course** you choose a course, a workshop, a single lesson or a single test at *What are you making?*. You plan a course by week. A workshop, single lesson or single test has no weeks: you see everything in one list. In a single lesson you only add lessons, in a single test only tests. You change it later under **Settings and sharing**, at *What is it?*.
 
+The check and the steps ask each form only what belongs to it. A single lesson and a workshop need not be tested; a single test need not be taught, but it does test every learning outcome, formative or summative. Only a course asks for EC, for weeks and for test weights that add up to 100%. The AI proposal for a test programme and a lesson series over weeks is for a course only.
+
 ## Old links
 
 A link or bookmark to one of the five old tabs (Overview, Learning outcomes, Lessons and tests, Documents and sharing) still works: it opens the tab where that part is now.
