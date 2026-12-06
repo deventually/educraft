@@ -56,10 +56,10 @@ describe("Course list (/courses)", () => {
     await user.click(screen.getAllByRole("button", { name: "Nieuw ontwerp" })[0]!);
     const dialog = screen.getByRole("dialog", { name: "Nieuw ontwerp" });
     expect(within(dialog).getByLabelText("Naam")).toBeRequired();
-    expect(within(dialog).getByLabelText("Naam")).toHaveFocus();
     expect(within(dialog).getByLabelText("Onderwijscontext")).toHaveDisplayValue("Geen");
     expect(within(dialog).getByRole("button", { name: "Ontwerp aanmaken" })).toBeVisible();
-    // The size of the design (design routes, step 6), a course unless chosen otherwise.
+    // "Wat maak je?" comes first (ontwerp per vorm, deel 2): the dialog opens on it, before the
+    // name, a course unless chosen otherwise.
     const size = within(dialog).getByRole("group", { name: "Wat maak je?" });
     expect(
       within(size)
@@ -67,7 +67,67 @@ describe("Course list (/courses)", () => {
         .map((r) => r.getAttribute("value")),
     ).toEqual(["course", "workshop", "lesson", "test"]);
     expect(within(size).getByRole("radio", { name: "Een cursus" })).toBeChecked();
+    expect(within(size).getByRole("radio", { name: "Een cursus" })).toHaveFocus();
+    expect(
+      size.compareDocumentPosition(within(dialog).getByLabelText("Naam")) &
+        Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
     expect(within(size).getByRole("radio", { name: "Een losse toets" })).toBeTruthy();
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
+  it("asks only the fields of the chosen form (ontwerp per vorm, deel 2)", async () => {
+    const user = userEvent.setup();
+    const { container } = renderRoute(CourseList, { courses: [], profiles: [] });
+    await user.click(screen.getAllByRole("button", { name: "Nieuw ontwerp" })[0]!);
+    const dialog = screen.getByRole("dialog", { name: "Nieuw ontwerp" });
+    const size = within(dialog).getByRole("group", { name: "Wat maak je?" });
+    const minutes = "Duur van een lesmoment (minuten)";
+    const name = within(dialog).getByLabelText("Naam");
+    // A course: name and context, as before.
+    expect(within(dialog).queryByLabelText(minutes)).toBeNull();
+    expect(within(dialog).queryByRole("group", { name: "Soort toets" })).toBeNull();
+    expect(name).toHaveAttribute("placeholder", "Bijv. Software Engineering — jaar 2");
+
+    // The same labels as the schedule and the lesson card, which these fields fill.
+    await user.click(within(size).getByRole("radio", { name: "Een losse les" }));
+    expect(within(dialog).getByLabelText(minutes)).toHaveAttribute("name", "sessionMinutes");
+    expect(within(dialog).getByLabelText("Groepsgrootte")).toHaveAttribute("name", "groupSize");
+    const place = within(dialog).getByRole("group", { name: "Waar" });
+    expect(
+      within(place)
+        .getAllByRole("radio")
+        .map((r) => r.getAttribute("value")),
+    ).toEqual(["", "on-site", "online"]);
+    expect(within(place).getByRole("radio", { name: "Niet gezegd" })).toBeChecked();
+    expect(within(dialog).queryByRole("group", { name: "Contactvorm" })).toBeNull();
+    expect(name).toHaveAttribute("placeholder", "Bijv. Normaliseren tot 3NF");
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+
+    await user.click(within(size).getByRole("radio", { name: "Een workshop" }));
+    expect(within(dialog).getByLabelText(minutes)).toBeTruthy();
+    const delivery = within(dialog).getByRole("group", { name: "Contactvorm" });
+    expect(within(delivery).getByRole("radio", { name: "Niet ingevuld" })).toBeChecked();
+    expect(within(delivery).getByRole("radio", { name: "Hybride" })).toHaveAttribute(
+      "value",
+      "hybrid",
+    );
+    expect(within(dialog).queryByRole("group", { name: "Waar" })).toBeNull();
+    expect(name).toHaveAttribute("placeholder", "Bijv. Feedback geven in de klas");
+
+    await user.click(within(size).getByRole("radio", { name: "Een losse toets" }));
+    expect(within(dialog).queryByLabelText(minutes)).toBeNull();
+    expect(name).toHaveAttribute("placeholder", "Bijv. Tentamen Databases");
+    const kind = within(dialog).getByRole("group", { name: "Soort toets" });
+    expect(within(kind).getByRole("radio", { name: "Summatief" })).toHaveAttribute(
+      "value",
+      "summative",
+    );
+    expect(within(kind).getByRole("radio", { name: "Summatief" })).toBeChecked();
+    expect(within(kind).getByRole("radio", { name: "Formatief" })).toHaveAttribute(
+      "value",
+      "formative",
+    );
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 

@@ -55,4 +55,30 @@ describe("help topic course-design", () => {
     expect(en).toContain("*What are you making?*");
     expect(en).toContain("*What is it?*");
   });
+
+  it("says the check and the steps ask each form only what it needs", () => {
+    const nl = getTopic("course-design", "nl") ?? "";
+    expect(nl).toContain("Een losse les en een workshop hoeven niet getoetst te worden");
+    expect(nl).toContain("een losse toets hoeft niet onderwezen te worden");
+    expect(nl).toContain("Alleen een cursus vraagt om EC");
+    const en = getTopic("course-design", "en") ?? "";
+    expect(en).toContain("A single lesson and a workshop need not be tested");
+    expect(en).toContain("a single test need not be taught");
+    expect(en).toContain("Only a course asks for EC");
+  });
+
+  it("says what each form asks when you make it, and that a single lesson or test is its one card", () => {
+    const nl = getTopic("course-design", "nl") ?? "";
+    expect(nl).toContain("Bij **Nieuw ontwerp** kies je eerst, onder *Wat maak je?*");
+    expect(getTopic("course-design", "en")).toContain("Under **New design** you first choose");
+    expect(nl).toContain(
+      "Bij een workshop en een losse les vul je meteen de duur en de groepsgrootte in",
+    );
+    expect(nl).toContain("De ene les of toets staat meteen als kaart klaar");
+    const en = getTopic("course-design", "en") ?? "";
+    expect(en).toContain(
+      "For a workshop and a single lesson you fill in the length and group size right away",
+    );
+    expect(en).toContain("The one lesson or test is ready as a card at once");
+  });
 });

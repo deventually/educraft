@@ -122,3 +122,55 @@ test("a course with outcomes and tests offers the lesson series", async ({ page 
   expect(overflow).toBeLessThanOrEqual(0);
   expect(csp).toEqual([]);
 });
+
+/**
+ * Ontwerp per vorm, deel 2: "Nieuw ontwerp" opens on "Wat maak je?". By keyboard a teacher
+ * picks a single lesson, sees only its fields, and lands on a design with its one lesson card
+ * and no button for a second. axe finds nothing in the dialog, nothing is cut off at 200% text
+ * size, and 320px does not scroll sideways.
+ */
+test("a single lesson starts by keyboard with only its fields and its one card", async ({
+  page,
+}) => {
+  const csp = watchCsp(page);
+  await page.goto("/courses");
+  await page.getByRole("button", { name: "Nieuw ontwerp" }).first().click();
+  const dialog = page.getByRole("dialog");
+  const course = dialog.getByRole("radio", { name: "Een cursus" });
+  await expect(course).toBeFocused();
+  await expect(dialog.getByLabel("Duur van een lesmoment (minuten)")).toHaveCount(0);
+
+  // Arrow keys move through a radio group: workshop, then single lesson.
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowDown");
+  await expect(dialog.getByRole("radio", { name: "Een losse les" })).toBeChecked();
+  await expect(dialog.getByRole("group", { name: "Contactvorm" })).toHaveCount(0);
+  await expect(dialog.getByRole("group", { name: "Waar" })).toBeVisible();
+  await expectNoAxeViolations(page);
+
+  await page.keyboard.press("Tab");
+  await expect(dialog.getByLabel("Naam", { exact: true })).toBeFocused();
+  await page.keyboard.type("Normaliseren (e2e)");
+  await dialog.getByLabel("Duur van een lesmoment (minuten)").fill("90");
+  await dialog.getByRole("radio", { name: "Fysiek" }).check();
+
+  // At 200% text size nothing in the dialog is cut off (1.4.4); 320px does not scroll (1.4.10).
+  const bigText = await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+  expect(await dialog.evaluate((d) => d.scrollWidth - d.clientWidth)).toBeLessThanOrEqual(0);
+  await bigText.evaluate((style) => (style as HTMLStyleElement).remove());
+  await page.setViewportSize({ width: 320, height: 800 });
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+  expect(await dialog.evaluate((d) => d.scrollWidth - d.clientWidth)).toBeLessThanOrEqual(0);
+  await page.setViewportSize({ width: 1280, height: 800 });
+
+  await dialog.getByRole("button", { name: "Ontwerp aanmaken" }).click();
+  await page.waitForURL(/\/courses\/[^/?]+$/);
+  await expect(page.getByText("Normaliseren (e2e)").first()).toBeVisible();
+  await expect(page.getByText("Fysiek").first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Activiteit toevoegen" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Hoe wil je beginnen?" })).toBeVisible();
+  expect(csp).toEqual([]);
+});
