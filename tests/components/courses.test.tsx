@@ -379,10 +379,21 @@ describe("Course editor (/courses/:id)", () => {
     expect(screen.getByText("Nog geen leeruitkomsten.")).toBeVisible();
     expect((await axe(outcomes.container, axeOpts)).violations).toEqual([]);
     outcomes.unmount();
-    renderRoute(CoursePage, pageData(emptyCourseData()), "/?tab=check");
-    expect(
-      screen.getByText("Voeg leeruitkomsten en activiteiten of toetsen toe om de matrix te zien."),
-    ).toBeVisible();
+    const check = renderRoute(CoursePage, pageData(emptyCourseData()), "/?tab=check");
+    // Without tests there is no coverage to show; with a test, the matrix asks for outcomes.
+    expect(screen.queryByRole("heading", { name: "Dekkingsmatrix" })).toBeNull();
+    check.unmount();
+    const withTest = { ...emptyCourseData(), assessments: alignedCourse().assessments };
+    renderRoute(
+      CoursePage,
+      pageData({
+        ...withTest,
+        outcomes: [],
+        assessments: [{ ...withTest.assessments[0]!, coverage: [] }],
+      }),
+      "/?tab=check",
+    );
+    expect(screen.getByText("Voeg leeruitkomsten toe om de matrix te zien.")).toBeVisible();
     cleanup();
     const { container } = renderRoute(CoursePage, pageData(emptyCourseData()), "/");
     expect(screen.getAllByText("Voeg eerst leeruitkomsten toe.").length).toBeGreaterThan(0);
@@ -792,7 +803,7 @@ describe("Course page — blueprint and marking model", () => {
 
   it("changes the size of the design under the course details (design routes, step 6)", () => {
     renderRoute(CoursePage, pageData({ ...alignedCourse(), size: "workshop" }), "/?tab=settings");
-    const settings = screen.getByRole("region", { name: "Cursusgegevens" });
+    const settings = screen.getByRole("region", { name: "Workshopgegevens" });
     const size = within(settings).getByRole("group", { name: "Wat is het?" });
     expect(within(size).getByRole("radio", { name: "Een workshop" })).toBeChecked();
     expect(within(size).getByRole("radio", { name: "Een cursus" })).not.toBeChecked();

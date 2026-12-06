@@ -1,6 +1,7 @@
 import { useId } from "react";
 import { Form } from "react-router";
 import { COURSE_LIMITS } from "~/lib/courses/schema";
+import { sizeSettings } from "~/lib/courses/sizeSettings";
 import type { CourseData } from "~/lib/courses/types";
 import { Button, Card, Input, Label } from "~/components/ui";
 import { useT } from "~/lib/i18n/useT";
@@ -50,17 +51,20 @@ function Field({
 /**
  * "Kopiëren voor een nieuwe uitvoering", on the overview tab for the owner: a copy of the
  * course for its next run, with the study year, semester or period and start date the teacher
- * chooses. The start date starts empty: last run's date is never the next one.
+ * chooses, as far as its form has them (`sizeSettings`): a workshop or a single lesson only a
+ * name, a single test also its study year. The start date starts empty: last run's date is never
+ * the next one.
  */
 export function CourseCopy({
   name,
   data,
 }: {
   name: string;
-  data: Pick<CourseData, "studyYear" | "phase">;
+  data: Pick<CourseData, "studyYear" | "phase" | "size">;
 }) {
   const c = useT().courseCopy;
   const id = useId();
+  const asks = new Set(sizeSettings(data.size).copy);
   return (
     <section aria-labelledby={id}>
       <h2 id={id} className="text-lg font-medium text-slate-900">
@@ -80,28 +84,34 @@ export function CourseCopy({
               maxLength={COURSE_LIMITS.title}
               required
             />
-            <Field
-              id={`${id}-year`}
-              name="studyYear"
-              label={c.studyYear}
-              defaultValue={data.studyYear}
-              maxLength={COURSE_LIMITS.code}
-            />
-            <Field
-              id={`${id}-phase`}
-              name="phase"
-              label={c.phase}
-              hint={c.phaseHint}
-              defaultValue={data.phase}
-              maxLength={COURSE_LIMITS.title}
-            />
-            <Field
-              id={`${id}-start`}
-              name="startDate"
-              type="date"
-              label={c.startDate}
-              hint={c.startDateHint}
-            />
+            {asks.has("studyYear") && (
+              <Field
+                id={`${id}-year`}
+                name="studyYear"
+                label={c.studyYear}
+                defaultValue={data.studyYear}
+                maxLength={COURSE_LIMITS.code}
+              />
+            )}
+            {asks.has("phase") && (
+              <Field
+                id={`${id}-phase`}
+                name="phase"
+                label={c.phase}
+                hint={c.phaseHint}
+                defaultValue={data.phase}
+                maxLength={COURSE_LIMITS.title}
+              />
+            )}
+            {asks.has("startDate") && (
+              <Field
+                id={`${id}-start`}
+                name="startDate"
+                type="date"
+                label={c.startDate}
+                hint={c.startDateHint}
+              />
+            )}
           </div>
           <Button type="submit" size="sm" variant="secondary">
             {c.submit}

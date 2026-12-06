@@ -19,8 +19,6 @@ import { OutcomesSection } from "~/components/courses/OutcomesSection";
 import { ActivitiesSection } from "~/components/courses/ActivitiesSection";
 import { CoverageMatrix } from "~/components/courses/CoverageMatrix";
 import { FindingsList } from "~/components/courses/FindingsList";
-import { LinkedWorkSection } from "~/components/courses/LinkedWorkSection";
-import { CourseEvidence } from "~/components/courses/CourseEvidence";
 import { CourseDesignAssessments } from "~/components/courses/CourseDesignAssessments";
 import { CourseDesignLessons, useLessonsProposal } from "~/components/courses/CourseDesignLessons";
 import { CourseImport, useImportProposal } from "~/components/courses/CourseImport";
@@ -29,21 +27,16 @@ import { useDesignChain } from "~/components/courses/useDesignChain";
 import { CourseReviewPanel } from "~/components/courses/CourseReviewPanel";
 import { DesignBalance } from "~/components/courses/DesignBalance";
 import { designBalance } from "~/lib/courses/balance";
-import { ModuleGuideSection } from "~/components/courses/ModuleGuideSection";
 import { courseToolsFor } from "~/server/courseTools.server";
 import { isFeatureOn } from "~/server/availability.server";
 import { shareAction, shareControls } from "~/server/sharing.server";
-import { ShareWithTeam } from "~/components/sharing/ShareWithTeam";
 import { managesCourse, memberAction, memberControls } from "~/server/courseMembers.server";
-import { CourseMembers } from "~/components/courses/CourseMembers";
-import { CourseSchedule } from "~/components/courses/CourseSchedule";
 import { CourseProgress } from "~/components/courses/CourseProgress";
 import { canDesignAssessments } from "~/lib/courses/designAssessments";
 import { canDesignLessons } from "~/lib/courses/designLessons";
 import { courseProgress, isEmptyCourse } from "~/lib/courses/progress";
-import { DisciplinesSection } from "~/components/courses/DisciplinesSection";
-import { CourseSettings } from "~/components/courses/CourseSettings";
-import { CopiedNotice, CourseCopy } from "~/components/courses/CourseCopy";
+import { CourseSettingsTab } from "~/components/courses/CourseSettingsTab";
+import { CopiedNotice } from "~/components/courses/CourseCopy";
 import { copyRunAction } from "~/server/courseCopy.server";
 import { cardAction, copyTargets } from "~/server/courseCards.server";
 import { improvementAction } from "~/server/courseImprovements.server";
@@ -52,7 +45,6 @@ import { CourseImprovements } from "~/components/courses/CourseImprovements";
 import { CourseEvaluationPanel } from "~/components/courses/CourseEvaluationPanel";
 import { CourseTabs } from "~/components/courses/CourseTabs";
 import { courseTab } from "~/lib/courses/tabs";
-import { CourseProgrammes } from "~/components/programmes/CourseProgrammes";
 import { courseProgrammeAction } from "~/server/programmes.server";
 import { placeOptions, programmesOfCourse } from "~/server/repositories/programmes.server";
 import { linesOfCourse } from "~/server/repositories/learningLines.server";
@@ -370,25 +362,16 @@ export default function CoursePage({ loaderData }: Route.ComponentProps) {
           </>
         )}
         {tab === "settings" && (
-          <>
-            <CourseSettings
-              courseId={course.id}
-              name={course.name}
-              contextProfileId={course.contextProfileId}
-              data={data}
-              profiles={profiles}
-              isOwner={isOwner}
-            />
-            <CourseSchedule schedule={data.schedule} />
-            <DisciplinesSection data={data} />
-            <ModuleGuideSection courseId={course.id} data={data} />
-            <CourseEvidence data={data} dossiers={dossiers} />
-            <LinkedWorkSection work={linkedWork} data={data} />
-            <CourseProgrammes {...programmes} />
-            <ShareWithTeam {...sharing} />
-            {members && <CourseMembers {...members} />}
-            {members?.myRole !== "editor" && <CourseCopy name={course.name} data={data} />}
-          </>
+          <CourseSettingsTab
+            course={course}
+            profiles={profiles}
+            isOwner={isOwner}
+            dossiers={dossiers}
+            linkedWork={linkedWork}
+            programmes={programmes}
+            sharing={sharing}
+            members={members}
+          />
         )}
       </div>
     </div>
