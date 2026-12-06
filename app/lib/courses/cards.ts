@@ -12,7 +12,7 @@
 import { normalizeForMatch } from "~/lib/documents/locate";
 import { COURSE_LIMITS } from "./schema";
 import { canAdd, sizeShape } from "./size";
-import type { Activity, Assessment, CourseData, LearningOutcome } from "./types";
+import type { Activity, Assessment, CopyOrigin, CourseData, LearningOutcome } from "./types";
 
 export type CardKind = "activity" | "assessment";
 
@@ -237,6 +237,7 @@ export function copyCardTo(
   id: string,
   target: CourseData,
   choices: OutcomeChoices,
+  origin?: CopyOrigin,
 ): CopyCardResult {
   const found = findCard(source, id);
   if (!found) return { ok: false, error: "not-found" };
@@ -268,6 +269,7 @@ export function copyCardTo(
     weeks: sizeShape(target.size).weeks,
     disciplineId: discipline?.id,
   });
+  if (origin) copy.card.copiedFrom = origin;
   const next = structuredClone(target);
   return { ok: true, data: withCard({ ...next, outcomes: [...next.outcomes, ...added] }, copy) };
 }

@@ -94,6 +94,13 @@ const LessonMethodSchema = z.object({
   strategies: z.array(z.enum(STRATEGY_IDS)).max(STRATEGY_IDS.length).optional(),
 });
 
+const OriginSchema = z.object({
+  designId: Id,
+  cardId: Id.optional(),
+  name: z.string().min(1).max(COURSE_LIMITS.title),
+  at: IsoDateSchema,
+});
+
 const ActivitySchema = z.object({
   id: Id,
   title: z.string().min(1).max(COURSE_LIMITS.title),
@@ -107,6 +114,7 @@ const ActivitySchema = z.object({
   place: z.enum(LESSON_PLACES).optional(),
   inactive: z.boolean().optional(),
   blockId: Id.optional(),
+  copiedFrom: OriginSchema.optional(),
 });
 
 const DisciplineSchema = z.object({
@@ -164,6 +172,7 @@ const AssessmentSchema = z.object({
   analysisNote: LongText.optional(),
   inactive: z.boolean().optional(),
   blockId: Id.optional(),
+  copiedFrom: OriginSchema.optional(),
 });
 
 const ScheduleSchema = z.object({

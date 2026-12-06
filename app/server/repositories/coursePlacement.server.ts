@@ -3,7 +3,8 @@
  * transaction. The pure work (which cards, which outcomes) is `~/lib/courses/place`.
  *
  * Who may: moving and detaching take a design away from where it was, so they are for its owner
- * and co-owners (BESLUIT-2026-11-10-5), on both sides; an editor may copy (`updateCourse`).
+ * (deel 7): a move for the owner of the design, into a course they own or co-own; a detach for
+ * the owner of the course. Everyone else who may change the course copies (`updateCourse`).
  * Checked through `getCourse` before anything is written.
  *
  * What follows the cards: on a move every link, lesson run and review of the design goes to the
@@ -36,8 +37,8 @@ const parse = (d: CourseData) => JSON.stringify(CourseDataSchema.parse(d));
 
 /**
  * Writes `data` (the course with the design's cards) to `targetId` and removes `sourceId`,
- * moving its links, lesson runs and reviews along. False when the caller does not own or
- * co-own both; throws on invalid data (nothing is written).
+ * moving its links, lesson runs and reviews along. False unless the caller owns the design and
+ * owns or co-owns the course; throws on invalid data (nothing is written).
  */
 export async function moveDesignInto(
   userId: string,
@@ -47,7 +48,7 @@ export async function moveDesignInto(
 ): Promise<boolean> {
   if (sourceId === targetId) return false;
   const [source, target] = [await getCourse(userId, sourceId), await getCourse(userId, targetId)];
-  if (!manages(source) || !manages(target) || !target) return false;
+  if (source?.role !== "owner" || !manages(target) || !target) return false;
   const json = parse(data);
   const updatedAt = new Date(Math.max(Date.now(), target.updatedAt.getTime() + 1));
   getDb().transaction((tx) => {
@@ -110,8 +111,8 @@ export async function moveDesignInto(
 /**
  * Writes `course` (without the cards) to `courseId` and makes `loose` (those cards) a new design
  * of the caller's own, named `name`. The caller's links and lesson runs of `cardIds` follow; a
- * colleague's links lose their card. The context profile comes along only for the owner, whose
- * it is. Null when the caller does not own or co-own the course; throws on invalid data.
+ * colleague's links lose their card. The context profile comes along. Null when the caller does
+ * not own the course; throws on invalid data.
  */
 export async function detachInto(
   userId: string,
@@ -119,7 +120,7 @@ export async function detachInto(
   input: { name: string; loose: CourseData; course: CourseData; cardIds: string[] },
 ): Promise<{ id: string } | null> {
   const course = await getCourse(userId, courseId);
-  if (!manages(course) || !course) return null;
+  if (course?.role !== "owner") return null;
   const [looseJson, courseJson] = [parse(input.loose), parse(input.course)];
   const id = randomUUID();
   const now = new Date();
@@ -131,7 +132,7 @@ export async function detachInto(
         id,
         userId,
         name: input.name,
-        contextProfileId: course.role === "owner" ? course.contextProfileId : null,
+        contextProfileId: course.contextProfileId,
         dataJson: looseJson,
         createdAt: now,
         updatedAt: now,

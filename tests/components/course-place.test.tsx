@@ -5,6 +5,7 @@ import { axe } from "vitest-axe";
 import { createRoutesStub } from "react-router";
 import { ActivitiesSection } from "~/components/courses/ActivitiesSection";
 import { PlaceInCourse } from "~/components/courses/PlaceInCourse";
+import { CardOrigins } from "~/components/courses/CardOrigin";
 import type { CourseData } from "~/lib/courses/types";
 import type { PlaceAsk, PlaceTarget } from "~/lib/courses/place";
 import { alignedCourse, LO2 } from "../courses/fixtures";
@@ -58,13 +59,13 @@ describe("Onderbrengen bij een cursus (deel 6)", () => {
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
-  it("offers only copying to an editor, and says why", async () => {
+  it("offers only copying to a co-owner or editor, and says why", async () => {
     stub(() => <PlaceInCourse targets={TARGETS} canMove={false} />);
     await screen.findByRole("heading", { name: "Onderbrengen bij een cursus" });
     expect(screen.queryByRole("radio", { name: /Verplaatsen/ })).toBeNull();
     expect(
       screen.getByText(
-        "Verplaatsen kan alleen als je eigenaar of mede-eigenaar bent van dit ontwerp en van de cursus.",
+        "Verplaatsen kan alleen de eigenaar van dit ontwerp, en alleen naar een cursus waarvan je eigenaar of mede-eigenaar bent.",
       ),
     ).toBeInTheDocument();
   });
@@ -163,5 +164,63 @@ describe("A workshop's block and Losmaken on the course board (deel 6)", () => {
     stub(() => <ActivitiesSection courseId="c1" data={withBlock()} />);
     await screen.findByRole("heading", { level: 4, name: "ERD-les" });
     expect(screen.queryByRole("button", { name: /Losmaken/, hidden: true })).toBeNull();
+  });
+});
+
+describe("Where a card was copied from and to (deel 7)", () => {
+  it("shows 'Kopie van' on a copy, as a link when the teacher can open the original", async () => {
+    const d = alignedCourse();
+    d.activities[0]!.copiedFrom = {
+      designId: "les",
+      cardId: "l-act",
+      name: "Losse les",
+      at: "2026-12-06",
+    };
+    const { container } = stub(() => (
+      <CardOrigins value={{ copies: {}, open: ["les"] }}>
+        <ActivitiesSection courseId="c1" data={d} />
+      </CardOrigins>
+    ));
+    await screen.findByRole("heading", { level: 4, name: "Les normaliseren" });
+    const card = document.getElementById("item-act-1") as HTMLElement;
+    expect(
+      within(card).getByRole("link", { name: /^Kopie van Losse les \(6 dec\.? 2026\)$/ }),
+    ).toHaveAttribute("href", "/courses/les");
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
+  it("shows 'Kopie van' as text when the original is not the teacher's to open", async () => {
+    const d = alignedCourse();
+    d.activities[0]!.copiedFrom = { designId: "weg", name: "Oud ontwerp", at: "2026-12-06" };
+    stub(() => <ActivitiesSection courseId="c1" data={d} />);
+    await screen.findByRole("heading", { level: 4, name: "Les normaliseren" });
+    const card = document.getElementById("item-act-1") as HTMLElement;
+    expect(within(card).getByText(/^Kopie van Oud ontwerp \(6 dec\.? 2026\)$/)).toBeInTheDocument();
+    expect(within(card).queryByRole("link", { name: /Kopie van/ })).toBeNull();
+  });
+
+  it("shows 'Gekopieerd naar' on the original, with a link per design", async () => {
+    stub(() => (
+      <CardOrigins
+        value={{
+          copies: {
+            "act-1": [
+              { id: "k1", name: "Databases" },
+              { id: "k2", name: "Webtech" },
+            ],
+          },
+          open: ["k1", "k2"],
+        }}
+      >
+        <ActivitiesSection courseId="c1" data={alignedCourse()} />
+      </CardOrigins>
+    ));
+    await screen.findByRole("heading", { level: 4, name: "Les normaliseren" });
+    const card = document.getElementById("item-act-1") as HTMLElement;
+    expect(within(card).getByText(/Gekopieerd naar/)).toBeInTheDocument();
+    expect(within(card).getByRole("link", { name: "Webtech" })).toHaveAttribute(
+      "href",
+      "/courses/k2",
+    );
   });
 });

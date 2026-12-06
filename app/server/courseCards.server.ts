@@ -28,6 +28,7 @@ import {
   setCardActive,
   suggestOutcomes,
 } from "~/lib/courses/cards";
+import { originOf } from "~/lib/courses/origin";
 import { COURSE_LIMITS } from "~/lib/courses/schema";
 import type { CourseData } from "~/lib/courses/types";
 import { getMessages } from "~/lib/i18n";
@@ -105,7 +106,7 @@ export async function cardAction(
 export async function copyCardAction(
   request: Request,
   user: User,
-  source: { id: string; data: CourseData },
+  source: { id: string; name: string; data: CourseData },
 ): Promise<CardActionResult | null> {
   const fd = await formOf(request);
   return fd.get("intent") === "copy-card-to" ? copyCard(request, user, source, fd) : null;
@@ -114,7 +115,7 @@ export async function copyCardAction(
 async function copyCard(
   request: Request,
   user: User,
-  source: { id: string; data: CourseData },
+  source: { id: string; name: string; data: CourseData },
   fd: FormData,
 ): Promise<CardActionResult> {
   const intent = "copy-card-to" as const;
@@ -159,7 +160,7 @@ async function copyCard(
   const choices: OutcomeChoices = confirm
     ? Object.fromEntries(outcomes.map((o) => [o.id, String(fd.get(`outcome:${o.id}`) ?? "")]))
     : suggested;
-  const copied = copyCardTo(source.data, id, target.data, choices);
+  const copied = copyCardTo(source.data, id, target.data, choices, originOf(source, id));
   if (!copied.ok) return refuse(copied.error);
   const saved = await updateCourse(user.id, target.id, { data: copied.data }).catch(() => null);
   if (!saved) return { ok: false, intent, error: m.courses.errorInvalid };

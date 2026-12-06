@@ -85,9 +85,7 @@ export function CourseSettingsTab({
       {sections.map((s) => (
         <Fragment key={s}>{blocks[s]}</Fragment>
       ))}
-      {isLoose(data) && (
-        <PlaceInCourse targets={placeTargets} canMove={members?.myRole !== "editor"} />
-      )}
+      {isLoose(data) && <PlaceInCourse targets={placeTargets} canMove={isOwner} />}
       {members?.myRole !== "editor" && <CourseCopy name={course.name} data={data} />}
     </>
   );

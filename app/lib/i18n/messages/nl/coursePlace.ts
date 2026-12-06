@@ -9,6 +9,8 @@ export const coursePlace = {
   },
   block: "Workshop: {name}",
   copied: "Er staat een kopie in {target}.",
+  copiedFrom: "Kopie van {name} ({date})",
+  copiedTo: "Gekopieerd naar",
   detach: "Losmaken",
   detachBlock: "Workshop losmaken",
   detached: "{name} staat nu los. Je vindt het onder Ontwerpen.",
@@ -16,7 +18,8 @@ export const coursePlace = {
     failed: "Dat lukte niet. Probeer het opnieuw.",
     invalid: "Kies voor elke leeruitkomst wat ermee gebeurt.",
     limit: "In {target} past dit niet meer: het zit vol met leeruitkomsten, lessen of toetsen.",
-    manageOnly: "Verplaatsen en losmaken kan alleen de eigenaar of een mede-eigenaar.",
+    manageOnly:
+      "Alleen de eigenaar kan een ontwerp verplaatsen of losmaken. Je kunt het wel kopiëren.",
     notCourse:
       "Je kunt alleen een workshop, losse les of losse toets onderbrengen, en alleen in een cursus.",
     notFound: "Die cursus of kaart is er niet (meer), of je mag er niets aan veranderen.",
@@ -33,7 +36,7 @@ export const coursePlace = {
     moveHint:
       "Het gaat met gekoppeld materiaal, lesmodus en adviezen de cursus in en staat hier niet meer. Met Losmaken op de kaart haal je het er weer uit.",
     moveOnly:
-      "Verplaatsen kan alleen als je eigenaar of mede-eigenaar bent van dit ontwerp en van de cursus.",
+      "Verplaatsen kan alleen de eigenaar van dit ontwerp, en alleen naar een cursus waarvan je eigenaar of mede-eigenaar bent.",
   },
   none: "Je hebt nog geen cursus om dit ontwerp in onder te brengen.",
   submit: "Onderbrengen",

@@ -47,7 +47,9 @@ Heeft de cursus andere leeruitkomsten, dan kies je per leeruitkomst: koppelen aa
 
 Een workshop komt als één blok in de cursus. Op elke kaart staat *Workshop:* met de naam, zodat je hem blijft herkennen. Open een kaart in een cursus en kies **Losmaken** om hem er weer uit te halen als losse les of losse toets. Bij een kaart van een workshop heet de knop **Workshop losmaken**: dan gaat de hele workshop eruit, met zijn naam, duur en groep. Je gekoppelde materiaal en de lesmodus gaan mee; de cursus houdt zijn leeruitkomsten.
 
-Verplaatsen en losmaken kan alleen de eigenaar of een mede-eigenaar, van het ontwerp en van de cursus. Een bewerker kan wel kopiëren. Een losgemaakt ontwerp is van jou.
+Alleen wie iets kwijtraakt, haalt het weg. Een ontwerp verplaatsen kan alleen de eigenaar ervan, naar een cursus waarvan hij eigenaar of mede-eigenaar is. Losmaken kan alleen de eigenaar van de cursus. Een mede-eigenaar of bewerker kan wel kopiëren. Wil je een les uit een cursus los hebben terwijl de cursus hem houdt? Kies dan eerst **Dupliceren** en maak de kopie los.
+
+Een kopie is vanaf dat moment een eigen versie: wat je in de een verandert, verandert niet in de ander. Op een kopie staat **Kopie van** met het ontwerp en de dag waarop je kopieerde. Op het origineel staat **Gekopieerd naar** met de ontwerpen waar een kopie in staat. Zo zie je altijd waar een les ook zit.
 
 ## Een werkvorm bij een doel
 

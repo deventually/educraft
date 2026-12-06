@@ -4,6 +4,9 @@ import { ArrowLeft, CopyPlus } from "lucide-react";
 import type { Route } from "./+types/courses.shared.$id";
 import { requireCourseUser } from "~/server/courses.server";
 import { copyCardAction, copyTargets } from "~/server/courseCards.server";
+import { placeAction, placeTargets } from "~/server/coursePlacement.server";
+import { PlaceInCourse } from "~/components/courses/PlaceInCourse";
+import { isLoose } from "~/lib/courses/place";
 import {
   copySharedItem,
   getSharedCourse,
@@ -50,6 +53,8 @@ export async function loader({ request, params }: Route.LoaderArgs) {
     work,
     // "Kopiëren naar": a lesson or test into a design of the caller's own (deel 5).
     copyTargets: await copyTargets(user.id, course.id),
+    // A workshop, single lesson or single test copied whole into an own course (deel 7).
+    placeTargets: await placeTargets(user.id, course),
   };
 }
 
@@ -62,6 +67,12 @@ export async function action({ request, params }: Route.ActionArgs) {
     const source = await getSharedCourse(user.id, params.id);
     if (!source) return { ok: false as const, error: notShared };
     return copyCardAction(request, user, source);
+  }
+  if (fd.get("intent") === "place-in-course") {
+    // Copy only: without a role on the design, a move is refused.
+    const source = await getSharedCourse(user.id, params.id);
+    if (!source) return { ok: false as const, error: notShared };
+    return placeAction(request, user, source);
   }
   if (fd.get("intent") !== "copy") return { ok: false as const, error: "invalid" };
   const copyId = await copySharedItem(user.id, "course", params.id);
@@ -84,7 +95,7 @@ export default function SharedCoursePage({ loaderData }: Route.ComponentProps) {
       return "message" in r ? { variant: "success", message: r.message } : null;
     },
   });
-  const { course, matrix, work, copyTargets = [] } = loaderData;
+  const { course, matrix, work, copyTargets = [], placeTargets = [] } = loaderData;
   const { data } = course;
   const workId = useId();
   const listId = useId();
@@ -132,6 +143,7 @@ export default function SharedCoursePage({ loaderData }: Route.ComponentProps) {
           )}
         </section>
         <SharedCards data={data} targets={copyTargets} />
+        {isLoose(data) && <PlaceInCourse targets={placeTargets} canMove={false} />}
         <CoverageMatrix data={data} matrix={matrix} />
         <section aria-labelledby={workId}>
           <h2 id={workId} className="text-lg font-medium text-slate-900">
