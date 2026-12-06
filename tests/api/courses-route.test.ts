@@ -72,6 +72,33 @@ describe("/courses", () => {
     ).toMatchObject({ ok: false });
   });
 
+  it("starts a single lesson or a single test with its one card, and a workshop with its times", async () => {
+    const make = async (fields: Record<string, string>) => {
+      const r = await list.action({
+        request: post("/courses", { intent: "create", ...fields }),
+      } as never);
+      const id = ((r as Response).headers.get("Location") ?? "").split("/").pop() ?? "";
+      return (await repo.getCourse("teacher-a", id))!.data;
+    };
+    const lesson = await make({
+      name: "Normaliseren",
+      size: "lesson",
+      sessionMinutes: "90",
+      place: "online",
+    });
+    expect(lesson.activities).toMatchObject([{ title: "Normaliseren", place: "online" }]);
+    expect(lesson.schedule).toEqual({ sessionMinutes: 90 });
+    const test = await make({ name: "Eindopdracht", size: "test", testKind: "summative" });
+    expect(test.assessments).toMatchObject([{ title: "Eindopdracht", kind: "summative" }]);
+    const workshop = await make({ name: "Klantgesprek", size: "workshop", groupSize: "20" });
+    expect(workshop.schedule).toEqual({ groupSize: 20 });
+    expect(
+      await list.action({
+        request: post("/courses", { intent: "create", name: "x", size: "lesson", groupSize: "0" }),
+      } as never),
+    ).toMatchObject({ ok: false });
+  });
+
   it("refuses an empty name and someone else's profile, with a localized error", async () => {
     const theirs = await profiles.createProfile("teacher-b", { name: "B" });
     expect(

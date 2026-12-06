@@ -9,7 +9,7 @@ import { type LocalizedText, loc } from "~/lib/i18n/localized";
 import { useLocale, useT } from "~/lib/i18n/useT";
 import { BlueprintImport } from "./BlueprintImport";
 import { LINKED_WORK_ANCHOR } from "~/lib/courses/tabs";
-import { sizeShape } from "~/lib/courses/size";
+import { canAdd } from "~/lib/courses/size";
 
 export interface LinkedWorkItem {
   generationId: string;
@@ -29,8 +29,9 @@ export function LinkedWorkSection({ work, data }: { work: LinkedWorkItem[]; data
   const m = t.courses.links;
   const headingId = useId();
   const dateLocale = locale === "en" ? "en-GB" : "nl-NL";
-  // A single test has no lessons, so work there never becomes one.
-  const lessons = sizeShape(data.size).lessons;
+  // Work becomes a lesson only where one can be added: never in a single test, and in a single
+  // lesson only while its one card is not there.
+  const lessons = canAdd(data).lessons;
   return (
     <section id={LINKED_WORK_ANCHOR} aria-labelledby={headingId}>
       <h2 id={headingId} className="text-lg font-medium text-slate-900">

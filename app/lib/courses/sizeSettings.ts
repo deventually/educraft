@@ -33,12 +33,6 @@ interface SizeSettings {
   copy: readonly (keyof CourseRun)[];
 }
 
-const ONE_OFF = {
-  details: [],
-  schedule: ["sessionMinutes", "groupSize", "deliveryMode"],
-  copy: [],
-} as const;
-
 const SETTINGS: Record<CourseSize, SizeSettings> = {
   course: {
     details: ["ec", "startDate"],
@@ -46,9 +40,19 @@ const SETTINGS: Record<CourseSize, SizeSettings> = {
     sections: SECTIONS,
     copy: ["studyYear", "phase", "startDate"],
   },
-  workshop: { ...ONE_OFF, sections: ["linkedWork", "sharing", "members"] },
-  // Sharing with the team is enough for one lesson.
-  lesson: { ...ONE_OFF, sections: ["linkedWork", "sharing"] },
+  workshop: {
+    details: [],
+    schedule: ["sessionMinutes", "groupSize", "deliveryMode"],
+    sections: ["linkedWork", "sharing", "members"],
+    copy: [],
+  },
+  // Where a single lesson is given sits on its one card; sharing with the team is enough.
+  lesson: {
+    details: [],
+    schedule: ["sessionMinutes", "groupSize"],
+    sections: ["linkedWork", "sharing"],
+    copy: [],
+  },
   test: {
     details: ["studyYear", "examiners"],
     schedule: [],
@@ -78,13 +82,10 @@ export function settingsSections(size: CourseSize | undefined, held: Held): Sett
 /** Why a design cannot change to a form (yet): what has to go first. */
 type SizeRefusal = "tests" | "lessons" | "oneCard" | "programmes";
 
-/** A single lesson or test is one card; a second makes it a workshop. */
-const ONE_CARD: readonly CourseSize[] = ["lesson", "test"];
-
 /**
  * What stands in the way of changing `data` to the form `to`, in the order to clear it; none means
  * it fits. Nothing it holds may go out of sight: a single lesson has no tests, a single test no
- * lessons, each holds one card, and only a course sits in a programme or learning line.
+ * lessons, each holds one card (`single`), and only a course sits in a programme or learning line.
  */
 export function sizeRefusals(
   data: CourseData,
@@ -98,7 +99,7 @@ export function sizeRefusals(
   const refusals: (SizeRefusal | false)[] = [
     !shape.tests && data.assessments.length > 0 && "tests",
     !shape.lessons && data.activities.length > 0 && "lessons",
-    ONE_CARD.includes(to) && kept > 1 && "oneCard",
+    shape.single && kept > 1 && "oneCard",
     where.placed && !sizeSettings(to).sections.includes("programmes") && "programmes",
   ];
   return refusals.filter((r): r is SizeRefusal => r !== false);

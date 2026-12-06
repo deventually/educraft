@@ -45,18 +45,47 @@ card, those without a week at the end, and the forms to add a lesson or a test b
 
 No step here calls an AI model.
 
+## A design per form (step 6)
+
+`CourseData.size` (`course` | `workshop` | `lesson` | `test`, absent is a course) is one optional
+field of the course JSON: no migration. What each form asks lives in one place, `sizeShape`
+(`app/lib/courses/size.ts`), and every screen and check reads that shape instead of the size:
+
+| | weeks | lessons | tests | every outcome tested by | study load (EC, weights) |
+| --- | --- | --- | --- | --- | --- |
+| course | yes | yes | yes | a summative test | yes |
+| workshop | no | yes | yes | nothing (a test is extra) | no |
+| lesson | no | yes | no | nothing | no |
+| test | no | no | yes | any test, formative or summative | no |
+
+- `checkAlignment` asks `outcome-not-taught` only where there are lessons, `outcome-not-assessed`
+  only where `assessedBy` says so, and `weights-not-100` only with a study load.
+- `courseProgress` walks only the steps of the form: details (EC) with a study load, tests with
+  `assessedBy`, lessons where there are lessons, weeks where there are weeks.
+- The AI's test programme and lesson series (`canDesignAssessments`, `canDesignLessons`) are
+  planned over weeks, so they are offered to a course only.
+- A new design asks "Wat maak je?" first (`NewDesignFields`, the dialog opens on it), then name
+  and context, then only the fields in that form's `asks`, each with the label of the place it
+  fills (schedule, lesson card, test card). `newDesignData` (`app/lib/courses/newDesign.ts`)
+  reads only those and turns them into the start data. A workshop and a single lesson keep
+  length and group in `schedule` (a workshop also its delivery), a single lesson its place on
+  its card. A single lesson or single test (`single`) starts with its one card, named after the
+  design; `canAdd` offers no second one, and `isEmptyCourse` still counts that card alone as
+  empty, so the design start stays.
+
 ## Settings per form (step 6)
 
 What the settings tab of a design holds per form lives in `sizeSettings`
 (`app/lib/courses/sizeSettings.ts`), beside `sizeShape`: the details beyond name, context and form
 (a course its EC and start date, a single test its study year and examiners), the schedule fields
-(a course all five, a workshop and a single lesson length, group and delivery mode, a test none),
+(a course all five, a workshop length, group and delivery mode, a single lesson length and group
+with its place on its card, a test none),
 the blocks below (`settingsSections`) and what the copy for a next time asks. `CourseSettingsTab`
 renders the blocks in that order; a block the form leaves out still shows while it holds something
 (disciplines, members or teams, a programme), so nothing goes out of sight.
 
 - **Changing form** (`sizeRefusals`): refused while the design holds what the new form cannot show:
-  tests for a single lesson, lessons for a single test, more than one card for either, and a place
+  tests for a single lesson, lessons for a single test, more than one card where `single`, and a place
   in a programme or learning line for anything but a course. The radio is disabled with the reason;
   `saveCourseSettings` (`app/server/courseSettings.server.ts`) refuses it as well.
 - A single test's study year and examiners go with the `settings` intent through `set-module`; the

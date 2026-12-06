@@ -1,8 +1,10 @@
 /**
- * What the design shows for its size (design routes, step 6): only a course is planned in
- * weeks; a single lesson has no tests and a single test no lessons. Pure, no AI.
+ * What a design asks of its size (design routes, step 6), in one place: only a course is planned
+ * in weeks and has a study load; a single lesson has no tests and a single test no lessons. The
+ * board, the check (`checkAlignment`), the progress and the AI's course steps all read this
+ * shape, so no screen branches on the size itself. Pure, no AI.
  */
-import { COURSE_SIZES, type CourseSize } from "./types";
+import { COURSE_SIZES, type CourseData, type CourseSize } from "./types";
 
 export interface SizeShape {
   /** The board groups by week, and a lesson can move to a week. */
@@ -11,17 +13,76 @@ export interface SizeShape {
   lessons: boolean;
   /** Tests can be added. */
   tests: boolean;
+  /**
+   * What must test every learning outcome: a summative test (a course), any test (a single test,
+   * which is the test itself), or nothing (a workshop or a single lesson, where a test is extra).
+   */
+  assessedBy: "summative" | "any" | null;
+  /** EC and test weights that add up to 100%: the details of a course. */
+  studyLoad: boolean;
+  /** The design is its one card: a single lesson or a single test, made with the design. */
+  single: boolean;
+  /** What "Nieuw ontwerp" asks besides name and context (`newDesignData`), in this order. */
+  asks: readonly StartField[];
 }
 
+/**
+ * The fields a new design can ask: the schedule's length, group and delivery, the one lesson's
+ * place and the one test's kind.
+ */
+export type StartField = "sessionMinutes" | "groupSize" | "deliveryMode" | "place" | "testKind";
+
 const SHAPES: Record<CourseSize, SizeShape> = {
-  course: { weeks: true, lessons: true, tests: true },
-  workshop: { weeks: false, lessons: true, tests: true },
-  lesson: { weeks: false, lessons: true, tests: false },
-  test: { weeks: false, lessons: false, tests: true },
+  course: {
+    weeks: true,
+    lessons: true,
+    tests: true,
+    assessedBy: "summative",
+    studyLoad: true,
+    single: false,
+    asks: [],
+  },
+  workshop: {
+    weeks: false,
+    lessons: true,
+    tests: true,
+    assessedBy: null,
+    studyLoad: false,
+    single: false,
+    asks: ["sessionMinutes", "groupSize", "deliveryMode"],
+  },
+  lesson: {
+    weeks: false,
+    lessons: true,
+    tests: false,
+    assessedBy: null,
+    studyLoad: false,
+    single: true,
+    asks: ["sessionMinutes", "groupSize", "place"],
+  },
+  test: {
+    weeks: false,
+    lessons: false,
+    tests: true,
+    assessedBy: "any",
+    studyLoad: false,
+    single: true,
+    asks: ["testKind"],
+  },
 };
 
 export function sizeShape(size: CourseSize | undefined): SizeShape {
   return SHAPES[size ?? "course"];
+}
+
+/**
+ * What the board may still add: lessons and tests where the size has them, and for a single
+ * lesson or single test only its one card, while it is not there.
+ */
+export function canAdd(d: CourseData): { lessons: boolean; tests: boolean } {
+  const shape = sizeShape(d.size);
+  const room = !shape.single || d.activities.length + d.assessments.length === 0;
+  return { lessons: shape.lessons && room, tests: shape.tests && room };
 }
 
 /**

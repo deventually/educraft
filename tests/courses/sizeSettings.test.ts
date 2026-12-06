@@ -35,10 +35,12 @@ describe("the settings of a design per form (design routes, step 6)", () => {
     });
   });
 
-  it("gives a single lesson what a workshop has, without members", () => {
+  it("gives a single lesson its length and group, without delivery mode (that is on its card) or members", () => {
     expect(sizeSettings("lesson")).toEqual({
-      ...sizeSettings("workshop"),
+      details: [],
+      schedule: ["sessionMinutes", "groupSize"],
       sections: ["linkedWork", "sharing"],
+      copy: [],
     });
   });
 

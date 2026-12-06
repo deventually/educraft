@@ -101,8 +101,12 @@ describe("Settings per form (design routes, step 6)", () => {
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
-  it("gives a single lesson what a workshop has, without members", () => {
+  it("gives a single lesson what a workshop has, without members or delivery mode", () => {
     renderRoute(CoursePage, pageData({ ...lessonOnly(), size: "lesson" }), "/?tab=settings");
+    const schedule = screen.getByRole("region", { name: "Duur en groep" });
+    expect(within(schedule).getByLabelText("Groepsgrootte")).toBeVisible();
+    // Where the lesson is given sits on its card.
+    expect(within(schedule).queryByLabelText("Contactvorm")).toBeNull();
     const shown = headings();
     expect(shown).toContain("Lesgegevens");
     expect(shown).toContain("Duur en groep");
@@ -153,7 +157,7 @@ describe("Settings per form (design routes, step 6)", () => {
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
-  it("never offers to make work at a single test a lesson", () => {
+  it("offers to make work a lesson only where one can be added", () => {
     const work = [
       {
         generationId: "g1",
@@ -171,6 +175,13 @@ describe("Settings per form (design routes, step 6)", () => {
     );
     expect(screen.queryByRole("button", { name: "Neem op als les" })).toBeNull();
     unmount();
+    const full = renderRoute(
+      CoursePage,
+      pageData({ ...lessonOnly(), size: "lesson" }, { linkedWork: work }),
+      "/?tab=settings",
+    );
+    expect(screen.queryByRole("button", { name: "Neem op als les" })).toBeNull();
+    full.unmount();
     renderRoute(
       CoursePage,
       pageData({ ...test, size: "workshop" }, { linkedWork: work }),

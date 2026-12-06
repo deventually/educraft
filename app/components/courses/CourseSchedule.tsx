@@ -62,22 +62,24 @@ export function CourseSchedule({ schedule, size }: { schedule?: Schedule; size?:
               label={s.groupSize}
               value={schedule?.groupSize}
             />
-            <div>
-              <Label htmlFor={`${id}-mode`}>{s.deliveryMode}</Label>
-              <Select
-                id={`${id}-mode`}
-                name="deliveryMode"
-                defaultValue={schedule?.deliveryMode ?? ""}
-                className="mt-1"
-              >
-                <option value="">{s.none}</option>
-                {DELIVERY_MODES.map((m) => (
-                  <option key={m} value={m}>
-                    {s.deliveryModes[m]}
-                  </option>
-                ))}
-              </Select>
-            </div>
+            {asks.has("deliveryMode") && (
+              <div>
+                <Label htmlFor={`${id}-mode`}>{s.deliveryMode}</Label>
+                <Select
+                  id={`${id}-mode`}
+                  name="deliveryMode"
+                  defaultValue={schedule?.deliveryMode ?? ""}
+                  className="mt-1"
+                >
+                  <option value="">{s.none}</option>
+                  {DELIVERY_MODES.map((m) => (
+                    <option key={m} value={m}>
+                      {s.deliveryModes[m]}
+                    </option>
+                  ))}
+                </Select>
+              </div>
+            )}
           </div>
           <Button type="submit" size="sm" variant="secondary">
             {t.courses.save}
