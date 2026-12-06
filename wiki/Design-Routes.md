@@ -72,3 +72,22 @@ field of the course JSON: no migration. What each form asks lives in one place, 
   its card. A single lesson or single test (`single`) starts with its one card, named after the
   design; `canAdd` offers no second one, and `isEmptyCourse` still counts that card alone as
   empty, so the design start stays.
+
+## Settings per form (step 6)
+
+What the settings tab of a design holds per form lives in `sizeSettings`
+(`app/lib/courses/sizeSettings.ts`), beside `sizeShape`: the details beyond name, context and form
+(a course its EC and start date, a single test its study year and examiners), the schedule fields
+(a course all five, a workshop length, group and delivery mode, a single lesson length and group
+with its place on its card, a test none),
+the blocks below (`settingsSections`) and what the copy for a next time asks. `CourseSettingsTab`
+renders the blocks in that order; a block the form leaves out still shows while it holds something
+(disciplines, members or teams, a programme), so nothing goes out of sight.
+
+- **Changing form** (`sizeRefusals`): refused while the design holds what the new form cannot show:
+  tests for a single lesson, lessons for a single test, more than one card where `single`, and a place
+  in a programme or learning line for anything but a course. The radio is disabled with the reason;
+  `saveCourseSettings` (`app/server/courseSettings.server.ts`) refuses it as well.
+- A single test's study year and examiners go with the `settings` intent through `set-module`; the
+  module details its form does not send keep their value.
+- The coverage matrix shows only when the design has tests.

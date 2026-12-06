@@ -236,7 +236,7 @@ export const courses: Messages["courses"] = {
   matrix: {
     caption: "Which activity and which assessment covers which learning outcome",
     covered: "covered",
-    empty: "Add learning outcomes and activities or assessments to see the matrix.",
+    empty: "Add learning outcomes to see the matrix.",
     notCovered: "not covered",
     outcomeHeader: "Learning outcome",
     title: "Coverage matrix",
@@ -324,7 +324,6 @@ export const courses: Messages["courses"] = {
     startDate: "Start date",
     startDateHint:
       "Week 1 starts in this week. Your school's break weeks are skipped. Empty = week numbers only.",
-    title: "Course details",
   },
   size: {
     create: "What are you making?",
