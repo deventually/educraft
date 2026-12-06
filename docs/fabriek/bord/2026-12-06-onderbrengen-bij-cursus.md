@@ -1,4 +1,4 @@
-- **Ontwerpen per vorm 6: onderbrengen bij een cursus en losmaken:** een workshop, losse les of
+- **Ontwerpen per vorm 6: onderbrengen bij een cursus en losmaken (#439):** een workshop, losse les of
   losse toets zet je onder *Instellingen en delen* in een cursus, eventueel in een bepaalde week.
   **Verplaatsen** neemt gekoppeld materiaal, de lesmodus en de adviezen van het Reviewteam mee;
   **kopiëren** laat het origineel los staan. Per leeruitkomst kies je koppelen of nieuw. Een
