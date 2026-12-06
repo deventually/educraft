@@ -5,6 +5,8 @@ export const toast = {
   // Shown once after a redirect (P16); one per key in `~/lib/flash`.
   flash: {
     accountDeleted: "Je account is verwijderd.",
+    designPlaced:
+      "Het ontwerp staat nu in deze cursus. Met Losmaken op de kaart haal je het er weer uit.",
     dossierCreated: "Dossier aangemaakt. Loop de vier stappen door, of sla er een over.",
     passwordReset: "Je wachtwoord is gewijzigd. Je bent ingelogd.",
     programmeDeleted: "Opleiding verwijderd.",

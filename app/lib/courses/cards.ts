@@ -16,7 +16,7 @@ import type { Activity, Assessment, CourseData, LearningOutcome } from "./types"
 
 export type CardKind = "activity" | "assessment";
 
-type Card = { kind: "activity"; card: Activity } | { kind: "assessment"; card: Assessment };
+export type Card = { kind: "activity"; card: Activity } | { kind: "assessment"; card: Assessment };
 
 const isActive = (card: { inactive?: boolean }) => card.inactive !== true;
 
@@ -74,26 +74,40 @@ export function setCardActive(d: CourseData, id: string, active: boolean): Cours
 const newId = (): string => crypto.randomUUID();
 const unique = (ids: string[]) => [...new Set(ids)];
 
-/** Where a copy lands: whether the design has weeks, and the discipline it gets there. */
+/**
+ * Where a copy lands: whether the design has weeks, and the discipline it gets there. `keep`
+ * (a move, deel 6) keeps the ids and whether the card is active.
+ */
 interface Place {
   weeks: boolean;
   disciplineId?: string;
-}
-
-/** The fields every copy resets: a new id, active, the week only where there are weeks. */
-function fresh<T extends { id: string; week?: number; inactive?: boolean }>(
-  card: T,
-  place: Place,
-): T {
-  const { inactive: _, week, ...rest } = structuredClone(card);
-  return { ...rest, id: newId(), ...(place.weeks && week !== undefined && { week }) } as T;
+  keep?: boolean;
 }
 
 /**
- * A fresh copy of a card: new ids for it, its questions and its parts; active; each outcome
- * reference mapped by `outcome` (an id in the design it goes to).
+ * The fields every copy resets: a new id, active, the week only where there are weeks, outside
+ * any block (a block belongs to the design it is in).
  */
-function cloneCard(found: Card, outcome: (id: string) => string, place: Place): Card {
+function fresh<T extends { id: string; week?: number; inactive?: boolean; blockId?: string }>(
+  card: T,
+  place: Place,
+): T {
+  const { inactive, week, blockId: _, ...rest } = structuredClone(card);
+  return {
+    ...rest,
+    id: place.keep ? card.id : newId(),
+    ...(place.keep && inactive && { inactive }),
+    ...(place.weeks && week !== undefined && { week }),
+  } as T;
+}
+
+/**
+ * A fresh copy of a card: new ids for it, its questions and its parts (the same ids with
+ * `place.keep`); active; each outcome reference mapped by `outcome` (an id in the design it goes
+ * to).
+ */
+export function cloneCard(found: Card, outcome: (id: string) => string, place: Place): Card {
+  const id = (old: string) => (place.keep ? old : newId());
   if (found.kind === "activity") {
     const { disciplineId: _, ...a } = fresh(found.card, place);
     return {
@@ -116,12 +130,12 @@ function cloneCard(found: Card, outcome: (id: string) => string, place: Place): 
       ...t,
       coverage,
       ...(t.items && {
-        items: t.items.map((i) => ({ ...i, id: newId(), outcomeId: outcome(i.outcomeId) })),
+        items: t.items.map((i) => ({ ...i, id: id(i.id), outcomeId: outcome(i.outcomeId) })),
       }),
       ...(t.parts && {
         parts: t.parts.map((p) => ({
           ...p,
-          id: newId(),
+          id: id(p.id),
           outcomeIds: unique(p.outcomeIds.map(outcome)),
         })),
       }),
@@ -148,6 +162,7 @@ export function duplicateCard(d: CourseData, id: string, title: string): CourseD
     ...(found.kind === "activity" && { disciplineId: found.card.disciplineId }),
   });
   copy.card.title = title.trim().slice(0, COURSE_LIMITS.title) || found.card.title;
+  if (found.card.blockId) copy.card.blockId = found.card.blockId;
   return withCard(structuredClone(d), copy, id);
 }
 
@@ -173,7 +188,8 @@ export const NEW_OUTCOME = "new";
 /** Per outcome the card uses (by its id in the source): a target outcome's id, or `NEW_OUTCOME`. */
 export type OutcomeChoices = Record<string, string>;
 
-const sameText = (text: string) => normalizeForMatch(text).replace(/[.;:!?]+$/, "");
+/** Two outcome or discipline texts that read the same: case, spaces and end marks aside. */
+export const sameText = (text: string) => normalizeForMatch(text).replace(/[.;:!?]+$/, "");
 
 /** Links each outcome to the target's one with the same text (when exactly one), else new. */
 export function suggestOutcomes(

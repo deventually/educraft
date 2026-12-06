@@ -9,6 +9,7 @@ import { Form } from "react-router";
 import { ACTIVITY_KINDS, type CourseData } from "~/lib/courses/types";
 import { COURSE_LIMITS } from "~/lib/courses/schema";
 import { activePart, type CopyTarget } from "~/lib/courses/cards";
+import { isCourse } from "~/lib/courses/place";
 import { canAdd, sizeShape } from "~/lib/courses/size";
 import { forDiscipline, weekPlan } from "~/lib/courses/weekPlan";
 import { type CourseTools, NO_COURSE_TOOLS } from "~/lib/registry/courseActions";
@@ -102,6 +103,7 @@ export function ActivitiesSection({
   currentWeek = null,
   ai = false,
   targets = [],
+  detach = false,
 }: {
   data: CourseData;
   courseId?: string;
@@ -117,6 +119,8 @@ export function ActivitiesSection({
   ai?: boolean;
   /** Where "Kopiëren naar" on a card can go: the other designs the teacher may change. */
   targets?: CopyTarget[];
+  /** The teacher owns or co-owns the course: a card or a workshop can be taken out (deel 6). */
+  detach?: boolean;
 }) {
   const t = useT();
   const m = t.courseTools;
@@ -160,6 +164,7 @@ export function ActivitiesSection({
           assessment={test}
           tools={tools.assessment}
           targets={targets}
+          detach={detach && isCourse(data)}
           open={open}
           onToggle={onToggle}
         />
@@ -176,6 +181,7 @@ export function ActivitiesSection({
         tools={tools.activity}
         ai={ai}
         targets={targets}
+        detach={detach && isCourse(data)}
         open={open}
         onToggle={onToggle}
       />

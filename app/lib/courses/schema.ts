@@ -106,6 +106,7 @@ const ActivitySchema = z.object({
   methods: z.array(LessonMethodSchema).max(COURSE_LIMITS.lessonMethods).optional(),
   place: z.enum(LESSON_PLACES).optional(),
   inactive: z.boolean().optional(),
+  blockId: Id.optional(),
 });
 
 const DisciplineSchema = z.object({
@@ -162,6 +163,7 @@ const AssessmentSchema = z.object({
   parts: z.array(PartSchema).max(COURSE_LIMITS.parts).optional(),
   analysisNote: LongText.optional(),
   inactive: z.boolean().optional(),
+  blockId: Id.optional(),
 });
 
 const ScheduleSchema = z.object({
@@ -175,6 +177,16 @@ const ScheduleSchema = z.object({
     .optional(),
   groupSize: z.number().int().min(1).max(COURSE_LIMITS.groupSize).optional(),
   deliveryMode: z.enum(DELIVERY_MODES).optional(),
+});
+
+const BlockSchema = z.object({
+  id: Id,
+  name: z.string().min(1).max(COURSE_LIMITS.title),
+  schedule: ScheduleSchema.pick({
+    sessionMinutes: true,
+    groupSize: true,
+    deliveryMode: true,
+  }).optional(),
 });
 
 const ImprovementSchema = z.object({
@@ -208,6 +220,7 @@ export const CourseDataSchema = z
     startDate: IsoDateSchema.optional(),
     schedule: ScheduleSchema.optional(),
     disciplines: z.array(DisciplineSchema).max(COURSE_LIMITS.disciplines).optional(),
+    blocks: z.array(BlockSchema).max(COURSE_LIMITS.assessments).optional(),
     outcomes: z.array(OutcomeSchema).max(COURSE_LIMITS.outcomes),
     activities: z.array(ActivitySchema).max(COURSE_LIMITS.activities),
     assessments: z.array(AssessmentSchema).max(COURSE_LIMITS.assessments),
@@ -237,6 +250,10 @@ export const CourseDataSchema = z
     for (const a of d.activities)
       if (a.disciplineId !== undefined && !disciplineIds.has(a.disciplineId))
         ctx.addIssue({ code: "custom", message: `Unknown discipline: ${a.disciplineId}` });
+    const blockIds = new Set((d.blocks ?? []).map((b) => b.id));
+    for (const c of [...d.activities, ...d.assessments])
+      if (c.blockId !== undefined && !blockIds.has(c.blockId))
+        ctx.addIssue({ code: "custom", message: `Unknown block: ${c.blockId}` });
   }) satisfies z.ZodType<CourseData>;
 
 export function emptyCourseData(): CourseData {

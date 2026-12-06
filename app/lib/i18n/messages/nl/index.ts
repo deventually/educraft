@@ -18,6 +18,7 @@ import { confirm } from "./confirm";
 import { connections } from "./connections";
 import { copyBlocks } from "./copyBlocks";
 import { courseCards } from "./courseCards";
+import { coursePlace } from "./coursePlace";
 import { courseCopy } from "./courseCopy";
 import { courseDesign } from "./courseDesign";
 import { courseDocuments } from "./courseDocuments";
@@ -127,6 +128,7 @@ export const nl = {
   courseEvaluation,
   courseImprovements,
   courseMembers,
+  coursePlace,
   courses,
   courseTools,
   designForm,

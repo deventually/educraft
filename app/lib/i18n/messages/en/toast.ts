@@ -5,6 +5,7 @@ export const toast: Messages["toast"] = {
   // Shown once after a redirect (P16); one per key in `~/lib/flash`.
   flash: {
     accountDeleted: "Your account has been deleted.",
+    designPlaced: "The design is now in this course. Take out on the card takes it out again.",
     dossierCreated: "Dossier created. Go through the four steps, or skip one.",
     passwordReset: "Your password has been changed. You are signed in.",
     programmeDeleted: "Programme deleted.",

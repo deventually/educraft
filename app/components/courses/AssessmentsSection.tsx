@@ -11,7 +11,7 @@ import { BloomSelect, NumberField, useOutcomeName } from "./fields";
 import { acceptsCard, type CopyTarget } from "~/lib/courses/cards";
 import { CardActions } from "./CardActions";
 import { DeepenWith } from "./DeepenWith";
-import { ItemCard, Tag } from "./ItemCard";
+import { BlockTag, ItemCard, Tag } from "./ItemCard";
 import { ItemsMatrix } from "./ItemsMatrix";
 import { TestDocuments } from "./TestDocuments";
 
@@ -166,6 +166,7 @@ export function TestCard({
   assessment: as,
   tools = [],
   targets = [],
+  detach = false,
   open,
   onToggle,
 }: {
@@ -175,6 +176,8 @@ export function TestCard({
   tools?: ToolRef[];
   /** Where "Kopiëren naar" can go: the other designs the teacher may change. */
   targets?: CopyTarget[];
+  /** The teacher manages this course: "Losmaken" takes the card (or its workshop) out. */
+  detach?: boolean;
   /** The card is open to edit (the board keeps this). */
   open: boolean;
   onToggle: () => void;
@@ -193,6 +196,7 @@ export function TestCard({
       ink={as.kind === "summative"}
       tags={
         <>
+          <BlockTag data={data} blockId={as.blockId} />
           {as.weight !== undefined && <Tag>{`${as.weight}%`}</Tag>}
           {as.supervised !== undefined && (
             <Tag>{a.supervisedMeta[as.supervised ? "true" : "false"]}</Tag>
@@ -220,6 +224,7 @@ export function TestCard({
         inactive={as.inactive}
         canDuplicate={acceptsCard(data, "assessment")}
         targets={targets}
+        detach={detach ? (as.blockId ? "block" : "card") : undefined}
       />
     </ItemCard>
   );

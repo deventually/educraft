@@ -7,6 +7,9 @@
  * server answers with a question (`CopyAsk`) and the card shows it: per outcome, link it to one
  * of the target's outcomes or add it as a new one. `CopyCardForm` alone is what a colleague's
  * shared design offers: copying never changes the design it comes from.
+ *
+ * In a course, its owner and co-owners also get "Losmaken" (deel 6): the card, or the whole
+ * workshop it came in with, leaves the course as a design of its own.
  */
 import { useEffect, useId, useRef } from "react";
 import { Form, useActionData } from "react-router";
@@ -58,6 +61,7 @@ export function CardActions({
   inactive = false,
   canDuplicate = true,
   targets,
+  detach,
 }: {
   cardId: string;
   title: string;
@@ -67,9 +71,12 @@ export function CardActions({
   canDuplicate?: boolean;
   /** The other designs the teacher may change: where a copy can go. */
   targets: CopyTarget[];
+  /** "Losmaken" from the course: this card, or the whole workshop block it is in. */
+  detach?: "card" | "block";
 }) {
   const t = useT();
   const c = t.courseCards;
+  const p = t.coursePlace;
   return (
     <div className="grid gap-4 border-t border-slate-200 pt-3">
       <div className="flex flex-wrap items-center gap-2">
@@ -83,6 +90,14 @@ export function CardActions({
           label={inactive ? c.activate : c.deactivate}
           fields={{ active: inactive ? "yes" : "no" }}
         />
+        {detach && (
+          <CardButton
+            intent="detach-card"
+            cardId={cardId}
+            title={title}
+            label={detach === "block" ? p.detachBlock : p.detach}
+          />
+        )}
         <CardButton
           intent={kind === "activity" ? "remove-activity" : "remove-assessment"}
           cardId={cardId}
@@ -157,12 +172,6 @@ export function CopyCardForm({
 /** Per outcome of the card: link it to one of the target's, or add it there as a new one. */
 function CopyAskForm({ ask, title }: { ask: CopyAsk; title: string }) {
   const c = useT().courseCards.copy;
-  const id = useId();
-  const first = useRef<HTMLSelectElement>(null);
-  // The question replaces nothing the teacher typed; it takes focus so it is not missed.
-  useEffect(() => {
-    if (ask) first.current?.focus();
-  }, [ask]);
   return (
     <Form method="post" className="mt-2 rounded-xl border border-violet-200 bg-violet-50 p-3">
       <input type="hidden" name="intent" value="copy-card-to" />
@@ -174,25 +183,12 @@ function CopyAskForm({ ask, title }: { ask: CopyAsk; title: string }) {
           {fmt(c.legend, { target: ask.targetName })}
         </legend>
         <p className="text-sm text-slate-700">{fmt(c.intro, { target: ask.targetName })}</p>
-        {ask.outcomes.map((o, i) => (
-          <div key={o.id}>
-            <Label htmlFor={`${id}-${i}`}>{fmt(c.outcome, { outcome: o.text })}</Label>
-            <Select
-              ref={i === 0 ? first : undefined}
-              id={`${id}-${i}`}
-              name={`outcome:${o.id}`}
-              defaultValue={o.choice}
-              className="mt-1"
-            >
-              <option value={NEW_OUTCOME}>{c.newOutcome}</option>
-              {ask.options.map((option) => (
-                <option key={option.id} value={option.id}>
-                  {option.text}
-                </option>
-              ))}
-            </Select>
-          </div>
-        ))}
+        <OutcomeChoiceFields
+          outcomes={ask.outcomes}
+          options={ask.options}
+          label={c.outcome}
+          newLabel={c.newOutcome}
+        />
         <div>
           <Button type="submit" size="sm">
             {c.submit}
@@ -201,5 +197,51 @@ function CopyAskForm({ ask, title }: { ask: CopyAsk; title: string }) {
         </div>
       </fieldset>
     </Form>
+  );
+}
+
+/**
+ * One select per outcome (`outcome:<id>`): one of the target's outcomes, or a new one. The
+ * question replaces nothing the teacher typed; its first select takes focus so it is not missed.
+ */
+export function OutcomeChoiceFields({
+  outcomes,
+  options,
+  label,
+  newLabel,
+}: {
+  outcomes: { id: string; text: string; choice: string }[];
+  options: { id: string; text: string }[];
+  /** "{outcome} gaat naar" */
+  label: string;
+  newLabel: string;
+}) {
+  const id = useId();
+  const first = useRef<HTMLSelectElement>(null);
+  useEffect(() => {
+    first.current?.focus();
+  }, []);
+  return (
+    <>
+      {outcomes.map((o, i) => (
+        <div key={o.id}>
+          <Label htmlFor={`${id}-${i}`}>{fmt(label, { outcome: o.text })}</Label>
+          <Select
+            ref={i === 0 ? first : undefined}
+            id={`${id}-${i}`}
+            name={`outcome:${o.id}`}
+            defaultValue={o.choice}
+            className="mt-1"
+          >
+            <option value={NEW_OUTCOME}>{newLabel}</option>
+            {options.map((option) => (
+              <option key={option.id} value={option.id}>
+                {option.text}
+              </option>
+            ))}
+          </Select>
+        </div>
+      ))}
+    </>
   );
 }

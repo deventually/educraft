@@ -63,6 +63,8 @@ export interface Activity {
   place?: LessonPlace;
   /** Switched off for now: on the board, grey, and nowhere else (`activePart`). Absent = active. */
   inactive?: boolean;
+  /** The workshop it came in with (`CourseData.blocks`, deel 6); absent is a card of its own. */
+  blockId?: string;
 }
 
 /** One method in a lesson: a catalogue id, never free text (BESLUIT-2026-11-30-6). */
@@ -161,6 +163,8 @@ export interface Assessment {
   analysisNote?: string;
   /** Switched off for now: on the board, grey, and nowhere else (`activePart`). Absent = active. */
   inactive?: boolean;
+  /** The workshop it came in with (`CourseData.blocks`, deel 6); absent is a card of its own. */
+  blockId?: string;
 }
 
 /** How a course meets; option values are stable slugs, never shown. */
@@ -178,6 +182,16 @@ export interface CourseSchedule {
   sessionMinutes?: number;
   groupSize?: number;
   deliveryMode?: DeliveryMode;
+}
+
+/**
+ * A workshop that went into a course as one block (Ontwerpen per vorm, deel 6): its name over
+ * its cards, and its schedule, so "Losmaken" makes the same workshop of it again.
+ */
+export interface CardBlock {
+  id: string;
+  name: string;
+  schedule?: Pick<CourseSchedule, "sessionMinutes" | "groupSize" | "deliveryMode">;
 }
 
 export const IMPROVEMENT_STATUSES = ["open", "done"] as const;
@@ -230,6 +244,8 @@ export interface CourseData {
   startDate?: string;
   schedule?: CourseSchedule;
   disciplines?: Discipline[];
+  /** Workshops placed in this course as one block each (deel 6); their cards name the block. */
+  blocks?: CardBlock[];
   outcomes: LearningOutcome[];
   activities: Activity[];
   assessments: Assessment[];

@@ -22,7 +22,7 @@ import { acceptsCard, type CopyTarget } from "~/lib/courses/cards";
 import { CardActions } from "./CardActions";
 import { DeepenWith } from "./DeepenWith";
 import { NumberField, OutcomeChecks, useOutcomeName } from "./fields";
-import { ItemCard, Tag } from "./ItemCard";
+import { BlockTag, ItemCard, Tag } from "./ItemCard";
 import { LessonMethods } from "./LessonMethods";
 import { LessonTimeline } from "./LessonTimeline";
 import { MethodPicker } from "./MethodPicker";
@@ -43,6 +43,7 @@ export function LessonCard({
   tools = [],
   ai = false,
   targets = [],
+  detach = false,
   open,
   onToggle,
 }: {
@@ -57,6 +58,8 @@ export function LessonCard({
   ai?: boolean;
   /** Where "Kopiëren naar" can go: the other designs the teacher may change. */
   targets?: CopyTarget[];
+  /** The teacher manages this course: "Losmaken" takes the card (or its workshop) out. */
+  detach?: boolean;
   /** The card is open to edit (the board keeps this). */
   open: boolean;
   onToggle: () => void;
@@ -75,6 +78,7 @@ export function LessonCard({
       eyebrow={a.kinds[lesson.kind]}
       tags={
         <>
+          <BlockTag data={data} blockId={lesson.blockId} />
           {lesson.place && <Tag>{c.places[lesson.place]}</Tag>}
           {lesson.hours !== undefined && (
             <Tag>{`${lesson.hours} ${t.courses.hours.toLowerCase()}`}</Tag>
@@ -118,6 +122,7 @@ export function LessonCard({
         inactive={lesson.inactive}
         canDuplicate={acceptsCard(data, "activity")}
         targets={targets}
+        detach={detach ? (lesson.blockId ? "block" : "card") : undefined}
       />
     </ItemCard>
   );
