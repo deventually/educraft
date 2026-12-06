@@ -8,6 +8,10 @@ export const designs: Messages["designs"] = {
       "Designs you no longer teach. They are not in your list, on Start or in the tools, but they are not gone: you can open, restore or delete them.",
     title: "Archive ({count})",
   },
+  archivedNotice: {
+    body: "It is not in your list, on Start or in the tools. You can still open and change it.",
+    title: "This design is in the archive",
+  },
   copyName: "{name} (copy)",
   duplicate: "Duplicate",
   errorNotAllowed: "Only the owner or a co-owner can duplicate or archive this design.",

@@ -21,7 +21,7 @@ Onder **Onderwijs → Ontwerpen** staan al je ontwerpen: je cursussen, workshops
 Bij elk ontwerp kun je:
 
 - **Dupliceren:** je krijgt een kopie met dezelfde naam en *(kopie)* erachter. Leeruitkomsten, toetsen, lessen, rooster, studiejaar en periode gaan mee; de startdatum, delen, collega's die meewerken, gekoppeld werk en reviews niet. Het origineel blijft zoals het is.
-- **Archiveren:** geef je iets niet meer, dan haal je het zo uit je lijst. Het staat dan niet meer op Start, in Deze week of in de tools, maar het is niet weg: onderaan de lijst staat het bij **Archief**. Daar open je het, of zet je het met **Terugzetten** terug in je lijst. Gekoppeld werk houdt zijn label in Mijn werk, en je kunt het nog als bewijs in je dossier gebruiken. Archiveren geldt voor iedereen die meewerkt.
+- **Archiveren:** geef je iets niet meer, dan haal je het zo uit je lijst. Het staat dan niet meer op Start, in Deze week of in de tools, maar het is niet weg: onderaan de lijst staat het bij **Archief**. Daar open je het, of zet je het met **Terugzetten** terug in je lijst. Open je een gearchiveerd ontwerp, dan staat bovenaan dat het in het archief staat, ook met **Terugzetten**. Gekoppeld werk houdt zijn label in Mijn werk, en je kunt het nog als bewijs in je dossier gebruiken. Archiveren geldt voor iedereen die meewerkt.
 - **Verwijderen:** het ontwerp en de koppelingen met je werk zijn dan echt weg. Je werk zelf blijft bewaard. LimeOnIt vraagt eerst of je het zeker weet.
 
 Dupliceren en archiveren kunnen de eigenaar en een mede-eigenaar, verwijderen alleen de eigenaar.

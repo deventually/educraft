@@ -60,3 +60,27 @@ test("a design in the list is duplicated, archived, restored and deleted", async
   expect(overflow).toBeLessThanOrEqual(0);
   expect(csp).toEqual([]);
 });
+
+/** An archived design says so on its own page, and goes back to the list from there. */
+test("an archived design is put back from its own page", async ({ page }) => {
+  const name = `Archief ${Date.now()}`;
+  await page.goto("/courses");
+  await page.getByRole("button", { name: "Nieuw ontwerp" }).first().click();
+  await page.getByLabel("Naam", { exact: true }).fill(name);
+  await page.getByRole("button", { name: "Ontwerp aanmaken" }).click();
+  await page.waitForURL(/\/courses\/[^/?]+$/);
+  await page.goto("/courses");
+  await page.getByRole("button", { name: `Archiveren: ${name}`, exact: true }).click();
+  const archive = page.getByRole("region", { name: /^Archief \(\d+\)$/ });
+  await archive.getByRole("link", { name, exact: true }).click();
+
+  const notice = page.getByRole("region", { name: "Dit ontwerp staat in het archief" });
+  await expect(notice).toBeVisible();
+  await expectNoAxeViolations(page);
+  await notice.getByRole("button", { name: "Terugzetten" }).click();
+  await expect(notice).toHaveCount(0);
+
+  await page.goto("/courses");
+  const list = page.getByRole("list", { name: "Jouw ontwerpen" });
+  await expect(list.getByRole("link", { name, exact: true })).toBeVisible();
+});
