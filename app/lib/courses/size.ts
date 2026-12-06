@@ -35,9 +35,15 @@ export interface SizeShape {
 
 /**
  * The fields a new design can ask: the schedule's length, group and delivery, the one lesson's
- * place and the one test's kind.
+ * place and first method (ontwerpen vanuit werkvormen), and the one test's kind.
  */
-export type StartField = "sessionMinutes" | "groupSize" | "deliveryMode" | "place" | "testKind";
+export type StartField =
+  | "sessionMinutes"
+  | "groupSize"
+  | "deliveryMode"
+  | "place"
+  | "method"
+  | "testKind";
 
 const SHAPES: Record<CourseSize, SizeShape> = {
   course: {
@@ -69,7 +75,7 @@ const SHAPES: Record<CourseSize, SizeShape> = {
     assessedBy: null,
     studyLoad: false,
     single: true,
-    asks: ["sessionMinutes", "groupSize", "place"],
+    asks: ["sessionMinutes", "groupSize", "place", "method"],
     programme: false,
     outcomeCount: { min: 1, max: 2 },
   },

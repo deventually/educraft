@@ -327,6 +327,8 @@ export const courses: Messages["courses"] = {
   },
   size: {
     create: "What are you making?",
+    method: "Start with a method (optional)",
+    methodNone: "None yet, I will choose later",
     options: {
       course: "A course",
       lesson: "A single lesson",
