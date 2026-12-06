@@ -36,6 +36,19 @@ Met **Kopiëren naar een ander ontwerp** zet je een kopie van de kaart in een an
 
 Deelt een collega een ontwerp met je team, dan kun je ook daar elke les of toets kopiëren naar een eigen ontwerp.
 
+## Onderbrengen bij een cursus en losmaken
+
+Een workshop, losse les of losse toets kan een plek krijgen in een van je cursussen. Dat doe je onder **Instellingen en delen**, bij **Onderbrengen bij een cursus**. Je kiest de cursus en, als je wilt, de week waarin de kaarten komen. Daarna kies je:
+
+- **Verplaatsen:** het ontwerp gaat de cursus in en staat niet meer los in je lijst. Gekoppeld materiaal, de lesmodus en de adviezen van het Reviewteam gaan mee, ook wat je bij een advies op *Niet akkoord* zette.
+- **Kopiëren:** de cursus krijgt een kopie, zonder gekoppeld materiaal. Je ontwerp blijft los bestaan.
+
+Heeft de cursus andere leeruitkomsten, dan kies je per leeruitkomst: koppelen aan een leeruitkomst van de cursus, of als nieuwe toevoegen. Een leeruitkomst met precies dezelfde tekst wordt vanzelf gekoppeld.
+
+Een workshop komt als één blok in de cursus. Op elke kaart staat *Workshop:* met de naam, zodat je hem blijft herkennen. Open een kaart in een cursus en kies **Losmaken** om hem er weer uit te halen als losse les of losse toets. Bij een kaart van een workshop heet de knop **Workshop losmaken**: dan gaat de hele workshop eruit, met zijn naam, duur en groep. Je gekoppelde materiaal en de lesmodus gaan mee; de cursus houdt zijn leeruitkomsten.
+
+Verplaatsen en losmaken kan alleen de eigenaar of een mede-eigenaar, van het ontwerp en van de cursus. Een bewerker kan wel kopiëren. Een losgemaakt ontwerp is van jou.
+
 ## Een werkvorm bij een doel
 
 Met **Kies een werkvorm bij een doel** kies je eerst wat je wilt bereiken, zoals *Een handeling aanleren* of *Kennis toepassen*, of een leerstrategie, zoals *Ophalen uit het geheugen*. Je krijgt dan werkvormen uit de vaste lijst, elk met wat studenten doen, en zet er een met **Voeg toe** in de les. Er komt geen AI aan te pas: het is een vaste tabel. Wil je dat de AI de hele opbouw van de les voorstelt, gebruik dan **Werkvormen laten voorstellen** (zie *Cursussen en de rode draad*).

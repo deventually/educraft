@@ -36,6 +36,19 @@ With **Copy to another design** you put a copy of the card in another design you
 
 When a colleague shares a design with your team, you can copy any lesson or test from it into a design of your own as well.
 
+## Placing in a course and taking out
+
+A workshop, single lesson or single test can get a place in one of your courses. You do that under **Settings and sharing**, at **Place in a course**. You choose the course and, if you like, the week its cards go to. Then you choose:
+
+- **Move:** the design goes into the course and no longer stands on its own in your list. Linked work, lesson mode and the review team's advice come along, including the advice you rejected.
+- **Copy:** the course gets a copy, without linked work. Your design stays on its own.
+
+When the course has other learning outcomes, you choose per outcome: link it to one of the course's, or add it as a new one. An outcome with exactly the same text is linked by itself.
+
+A workshop goes into the course as one block. Every card says *Workshop:* with its name, so you keep recognising it. Open a card in a course and choose **Take out** to make it a single lesson or single test again. On a card of a workshop the button is **Take the workshop out**: the whole workshop leaves, with its name, length and group. Your linked work and lesson mode come along; the course keeps its learning outcomes.
+
+Only the owner or a co-owner, of the design and of the course, can move or take out. An editor can copy. A design you take out is yours.
+
 ## A method by goal
 
 With **Choose a method by goal** you first choose what you want to achieve, such as *Learning a skill* or *Applying knowledge*, or a learning strategy, such as *Retrieval Practice*. You then get methods from the fixed list, each with what students do, and put one in the lesson with **Add**. No AI is involved: it is a fixed table. If you want the AI to propose the whole build-up of the lesson, use **Have methods proposed** (see *Courses and the alignment spine*).

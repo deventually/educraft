@@ -55,8 +55,31 @@ forms and saves. `CardActions` sits at the foot of every open card.
   (`suggestOutcomes` proposes the one with the same text) or `NEW_OUTCOME`. Only when an outcome
   has no twin does the server answer with a question (`CopyAsk`) that the card shows. The week
   comes along only where the target has weeks, a discipline only by the same name; linked work,
-  lesson runs, reviews and improvements stay with the original. Deel 6 (moving a single lesson,
-  test or workshop into a course) builds on `copyCardTo`.
+  lesson runs, reviews and improvements stay with the original.
+
+### Into a course and out again (Ontwerpen per vorm, deel 6)
+
+Pure in `app/lib/courses/place.ts`, forms in `coursePlacement.server.ts`, writes in
+`repositories/coursePlacement.server.ts` (one transaction each).
+
+- `place-in-course` (`placeInCourse`, settings tab, `PlaceInCourse`): a workshop, single lesson or
+  single test into a course (`isLoose` → `isCourse`), all its cards, optionally into one week.
+  Every outcome of the design gets a choice, as with "Kopiëren naar" (`suggestPlacement`, the
+  question `PlaceAsk`). **Move** keeps the ids (`cloneCard` with `keep`), so `course_links`,
+  `lesson_runs` and `agent_reviews` (with their `review_decisions`) move to the course; the reviews
+  are dated before the course's own so the course keeps showing its own latest. The design and its
+  members, teams and shares are removed; it lands on the course with the flash `designPlaced`.
+  **Copy** gets fresh ids and leaves linked work, runs, reviews and improvements with the original.
+- A workshop becomes a `CardBlock` in `CourseData.blocks` (name and schedule), and its cards carry
+  `blockId` (optional, no migration; the schema refuses a dangling one). The board shows
+  `BlockTag` ("Workshop: …"); a copy or duplicate to another design drops `blockId`.
+- `detach-card` (`detachFromCourse`, "Losmaken" in `CardActions`): a card leaves the course as a
+  single lesson or single test, a card of a block takes the whole block out as the same workshop.
+  Ids stay; the outcomes come along as copies (the course keeps its own); the caller's own links
+  and lesson runs of those cards follow, a colleague's links stay with the course at no card.
+  The new design is the caller's; the context profile only when they own the course.
+- Move and detach are for the owner and co-owners on both sides; an editor may copy. Enforced in
+  the repository and the form handler; the UI only hides.
 
 ## Method, learning strategy and on site or online (step 4)
 

@@ -25,6 +25,31 @@ describe("help topic course-design", () => {
       expect(en, s).toContain(s);
   });
 
+  it("explains placing a design in a course and taking it out, in both languages (deel 6)", () => {
+    const nl = getTopic("course-design", "nl") ?? "";
+    const en = getTopic("course-design", "en") ?? "";
+    expect(nl).toContain("## Onderbrengen bij een cursus en losmaken");
+    for (const s of [
+      "**Onderbrengen bij een cursus**",
+      "**Verplaatsen:**",
+      "**Kopiëren:**",
+      "**Losmaken**",
+      "**Workshop losmaken**",
+      "mede-eigenaar",
+    ])
+      expect(nl, s).toContain(s);
+    expect(en).toContain("## Placing in a course and taking out");
+    for (const s of [
+      "**Place in a course**",
+      "**Move:**",
+      "**Copy:**",
+      "**Take out**",
+      "**Take the workshop out**",
+      "co-owner",
+    ])
+      expect(en, s).toContain(s);
+  });
+
   it("explains the three tabs, the card, the method by goal and the strategies", () => {
     const nl = getTopic("course-design", "nl") ?? "";
     const en = getTopic("course-design", "en") ?? "";
