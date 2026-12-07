@@ -44,7 +44,7 @@ import { privacyPageFor } from "~/server/privacyGate.server";
 import { getReferralGuide } from "~/server/repositories/referralGuide.server";
 import { resumeFor } from "~/server/resume.server";
 import { EntrySeed } from "~/lib/hooks/useEntryMemory";
-import { methodsBrief } from "~/lib/courses/lessonMethods";
+import { lessonBrief } from "~/lib/courses/blended";
 import type { LessonPlace } from "~/lib/courses/types";
 
 /** A lesson or test as the tool page needs it: no plan details, no questions. */
@@ -113,7 +113,7 @@ export async function loader({ params, request }: Route.LoaderArgs) {
         items: [
           ...c.data.activities.map((a) =>
             courseItem(a, "activity", a.outcomeIds, {
-              methods: methodsBrief(a.methods, getLocale(request)),
+              methods: lessonBrief(a, getLocale(request)),
               ...(a.place && { place: a.place }),
             }),
           ),

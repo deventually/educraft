@@ -22,7 +22,15 @@ export async function lessonModePage(request: Request, params: { id?: string; le
   const last = await lastLessonRun(user.id, course.id, lesson.id);
   return {
     course: { id: course.id, name: course.name },
-    lesson: { id: lesson.id, title: lesson.title, goal: lesson.goal, methods: lesson.methods },
+    lesson: {
+      id: lesson.id,
+      title: lesson.title,
+      goal: lesson.goal,
+      methods: lesson.methods,
+      // Blended: what students did before and do after; the presenter screen gets neither.
+      prepare: lesson.prepare,
+      followUp: lesson.followUp,
+    },
     limit: course.data.schedule?.sessionMinutes,
     last: last ? { look: last.look, at: last.createdAt.toISOString() } : null,
   };

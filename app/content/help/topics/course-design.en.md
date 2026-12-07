@@ -57,6 +57,10 @@ With **Choose a method by goal** you first choose what you want to achieve, such
 
 Spaced practice is not a property of a method but of your planning: use a retrieval method on the material of earlier weeks.
 
+## A blended lesson: preparation and follow-up
+
+In blended learning students do part of the work outside the lesson, for example watch a knowledge clip beforehand (flipped classroom) and take a short quiz afterwards. A lesson is one part by default. Want more? Open the card and choose **Add preparation** or **Add follow-up**. Each part gets its own methods from the fixed list, with minutes and a line on what it is about, such as *knowledge clip on ERDs*, and whether it is on site or online. **Remove preparation** or **Remove follow-up** takes the part away again, with its methods. The closed card shows each part on a line of its own. In **Teach this lesson** you see beforehand what students already did and after the lesson what they still do, and *Prepare a lesson* gets both parts. In *Learning strategies in your design* the methods of the preparation and follow-up count with the lesson. No AI is involved.
+
 ## Learning strategies in your design
 
 Beside your learning outcomes you see which of the six learning strategies your lessons use: retrieval practice, spaced practice, interleaving, dual coding, concrete examples, and elaboration. A learning strategy is about how a student takes in, processes and remembers the material. The six come from *The Pedagogical Promptbook*, appendix G, as in the tool *How actively do your students learn?*. Which method goes with which learning strategy is a first proposal by LimeOnIt, not a source.

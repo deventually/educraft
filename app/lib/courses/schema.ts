@@ -94,6 +94,12 @@ const LessonMethodSchema = z.object({
   strategies: z.array(z.enum(STRATEGY_IDS)).max(STRATEGY_IDS.length).optional(),
 });
 
+/** A part before or after a lesson (blended): its own methods and place. */
+const BlendedPartSchema = z.object({
+  methods: z.array(LessonMethodSchema).max(COURSE_LIMITS.lessonMethods).optional(),
+  place: z.enum(LESSON_PLACES).optional(),
+});
+
 const OriginSchema = z.object({
   designId: Id,
   cardId: Id.optional(),
@@ -112,6 +118,8 @@ const ActivitySchema = z.object({
   disciplineId: Id.optional(),
   methods: z.array(LessonMethodSchema).max(COURSE_LIMITS.lessonMethods).optional(),
   place: z.enum(LESSON_PLACES).optional(),
+  prepare: BlendedPartSchema.optional(),
+  followUp: BlendedPartSchema.optional(),
   inactive: z.boolean().optional(),
   blockId: Id.optional(),
   copiedFrom: OriginSchema.optional(),

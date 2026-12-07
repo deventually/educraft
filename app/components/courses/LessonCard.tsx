@@ -27,6 +27,8 @@ import { BlockTag, ItemCard, Tag } from "./ItemCard";
 import { LessonMethods } from "./LessonMethods";
 import { LessonTimeline } from "./LessonTimeline";
 import { MethodPicker } from "./MethodPicker";
+import { PILL } from "./pill";
+import { AddBlendedParts, BlendedPartEditor, BlendedSummary } from "./LessonBlended";
 
 /** Linked work as a card needs it: at which item, made with which tool, when. */
 export interface WeekWork {
@@ -100,6 +102,7 @@ export function LessonCard({
       read={
         <>
           {isLesson && <LessonTimeline lesson={lesson} lessonMinutes={lessonMinutes} />}
+          {isLesson && <BlendedSummary lesson={lesson} />}
           <LessonWork work={work} />
         </>
       }
@@ -110,8 +113,11 @@ export function LessonCard({
       <LessonDetails data={data} lesson={lesson} />
       {isLesson && (
         <div className="grid gap-3">
+          {lesson.prepare && <BlendedPartEditor lesson={lesson} part="prepare" />}
           <LessonMethods lesson={lesson} ai={ai} lessonMinutes={lessonMinutes} />
           <MethodPicker lessonId={lesson.id} lessonTitle={lesson.title} />
+          {lesson.followUp && <BlendedPartEditor lesson={lesson} part="followUp" />}
+          <AddBlendedParts lesson={lesson} />
         </div>
       )}
       {courseId && (
@@ -144,10 +150,6 @@ function TeachLink({ lesson }: { lesson: Activity }) {
     </Link>
   );
 }
-
-/** A choice as a pill around its own radio; chosen is the dot and a soft lime fill. */
-const PILL =
-  "flex min-h-9 cursor-pointer items-center gap-2 rounded-full border border-slate-400 bg-white px-3.5 text-sm font-medium text-slate-800 has-checked:border-violet-600 has-checked:bg-lime-soft has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-violet-600";
 
 /** The lesson's own fields, saved as they change (`update-activity` carries them all). */
 function LessonDetails({ data, lesson }: { data: CourseData; lesson: Activity }) {

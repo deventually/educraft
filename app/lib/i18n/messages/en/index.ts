@@ -18,6 +18,7 @@ import { chat } from "./chat";
 import { confirm } from "./confirm";
 import { connections } from "./connections";
 import { copyBlocks } from "./copyBlocks";
+import { courseBlended } from "./courseBlended";
 import { courseCards } from "./courseCards";
 import { coursePlace } from "./coursePlace";
 import { courseCopy } from "./courseCopy";
@@ -114,6 +115,7 @@ export const en: Messages = {
   confirm,
   connections,
   copyBlocks,
+  courseBlended,
   courseCards,
   courseCopy,
   courseDesign,

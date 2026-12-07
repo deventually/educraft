@@ -35,27 +35,47 @@ export type MethodEditResult =
   | { ok: true; data: CourseData }
   | { ok: false; error: "invalid" | "duplicate" | "full" };
 
+/** A method added to or taken out of a list of methods (a lesson's, or a blended part's). */
+export type MethodsChange =
+  | { add: { methodId: string; minutes?: number; note?: string } }
+  | { remove: string };
+
+export function changeMethods(
+  now: LessonMethod[],
+  change: MethodsChange,
+): { ok: true; methods: LessonMethod[] } | { ok: false; error: "duplicate" | "full" } {
+  if ("remove" in change)
+    return { ok: true, methods: now.filter((m) => m.methodId !== change.remove) };
+  const { methodId, minutes, note } = change.add;
+  if (now.some((m) => m.methodId === methodId)) return { ok: false, error: "duplicate" };
+  if (now.length >= COURSE_LIMITS.lessonMethods) return { ok: false, error: "full" };
+  const strategies = getMethod(methodId)?.strategies ?? [];
+  return {
+    ok: true,
+    methods: [
+      ...now,
+      {
+        methodId,
+        ...(minutes !== undefined ? { minutes } : {}),
+        ...(note ? { note } : {}),
+        ...(strategies.length ? { strategies: [...strategies] } : {}),
+      },
+    ],
+  };
+}
+
 export function applyMethodEdit(d: CourseData, e: MethodEdit): MethodEditResult {
   const lesson = d.activities.find((a) => a.id === e.activityId && a.kind === "lesson");
   if (!lesson) return { ok: false, error: "invalid" };
-  const now = lesson.methods ?? [];
-  let methods: LessonMethod[];
-  if (e.intent === "remove-method") methods = now.filter((m) => m.methodId !== e.methodId);
-  else {
-    if (now.some((m) => m.methodId === e.methodId)) return { ok: false, error: "duplicate" };
-    if (now.length >= COURSE_LIMITS.lessonMethods) return { ok: false, error: "full" };
-    const strategies = getMethod(e.methodId)?.strategies ?? [];
-    methods = [
-      ...now,
-      {
-        methodId: e.methodId,
-        ...(e.minutes !== undefined ? { minutes: e.minutes } : {}),
-        ...(strategies.length ? { strategies: [...strategies] } : {}),
-      },
-    ];
-  }
+  const changed = changeMethods(
+    lesson.methods ?? [],
+    e.intent === "remove-method"
+      ? { remove: e.methodId }
+      : { add: { methodId: e.methodId, minutes: e.minutes } },
+  );
+  if (!changed.ok) return changed;
   const { methods: _old, ...rest } = lesson;
-  const updated = methods.length ? { ...rest, methods } : rest;
+  const updated = changed.methods.length ? { ...rest, methods: changed.methods } : rest;
   return {
     ok: true,
     data: { ...d, activities: d.activities.map((a) => (a.id === lesson.id ? updated : a)) },

@@ -57,6 +57,10 @@ Met **Kies een werkvorm bij een doel** kies je eerst wat je wilt bereiken, zoals
 
 Gespreid oefenen is geen eigenschap van een werkvorm, maar van je planning: zet een ophaalwerkvorm in over de stof van eerdere weken.
 
+## Een blended les: voorbereiding en verwerking
+
+Bij blended leren doen studenten een deel buiten de les, bijvoorbeeld vooraf een kennisclip kijken (flipped classroom) en achteraf een korte quiz. Een les blijft standaard één deel. Wil je meer, open dan de kaart en kies **Voorbereiding toevoegen** of **Verwerking toevoegen**. Elk deel krijgt zijn eigen werkvormen uit de vaste lijst, met minuten en een regel waarover het gaat, zoals *kennisclip over ERD's*, en of het fysiek of online is. Met **Voorbereiding weghalen** of **Verwerking weghalen** gaat het deel weer weg, met zijn werkvormen. Op de dichte kaart staat elk deel op een eigen regel. Bij **Geef deze les** zie je vooraf wat studenten al deden en na de les wat ze nog doen, en *Les voorbereiden* krijgt beide delen mee. In *Leerstrategieën in je ontwerp* tellen de werkvormen van de voorbereiding en verwerking mee bij de les. Er komt geen AI aan te pas.
+
 ## Leerstrategieën in je ontwerp
 
 Naast je leeruitkomsten zie je welke van de zes leerstrategieën je lessen gebruiken: ophalen uit het geheugen, gespreid oefenen, afwisselen, woord en beeld, concrete voorbeelden, en uitleggen en verbinden. Een leerstrategie gaat over hoe een student zelf stof begrijpt, verwerkt en onthoudt. De zes komen uit *The Pedagogical Promptbook*, bijlage G, net als in de tool *Hoe actief leren je studenten?*. Welke werkvorm bij welke leerstrategie hoort, is een eerste voorstel van LimeOnIt, geen bron.

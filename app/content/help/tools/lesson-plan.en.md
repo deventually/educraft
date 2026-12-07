@@ -9,7 +9,7 @@ Want to build a whole lesson or course backward from learning outcomes and asses
 1. **Enter the learning goal**, with an observable verb (calculates, explains, writes). With "understands" or "knows", the tool proposes a sharper wording and builds the lesson on it. <!-- fields: learningGoal -->
 2. **Describe the content** and, if you know it, what the students already know. <!-- fields: content, priorKnowledge -->
 3. **Enter the lesson length, the group size and the delivery mode.** The activities adapt to them: in a lecture or an online lesson, all students answer at once. <!-- fields: duration, groupSize, deliveryMode -->
-4. **Name fixed parts**, such as announcements or a break. They get their own place in the time plan. Open the tool from a lesson and the methods of that lesson are already here, in their order and with their minutes: the lesson plan works them out. <!-- fields: constraints -->
+4. **Name fixed parts**, such as announcements or a break. They get their own place in the time plan. Open the tool from a lesson and the methods of that lesson are already here, in their order and with their minutes: the lesson plan works them out. If the lesson has a preparation or follow-up (blended), also the preparation and the follow-up are here, with what students do before and after the lesson. <!-- fields: constraints -->
 5. **Generate.** You get the lesson plan with a time plan and the actual questions and problems per phase.
 
 ## What the tool does and does not do
