@@ -23,6 +23,18 @@ export type CourseSize = (typeof COURSE_SIZES)[number];
 export const LESSON_PLACES = ["on-site", "online"] as const;
 export type LessonPlace = (typeof LESSON_PLACES)[number];
 
+/**
+ * Blended learning: a lesson can have a part before it (preparation, e.g. a knowledge clip) and
+ * after it (follow-up), each with its own methods and place. Absent means the lesson is one part.
+ */
+export const BLENDED_PARTS = ["prepare", "followUp"] as const;
+export type BlendedPartId = (typeof BLENDED_PARTS)[number];
+
+export interface BlendedPart {
+  methods?: LessonMethod[];
+  place?: LessonPlace;
+}
+
 export const ASSESSMENT_KINDS = ["formative", "summative"] as const;
 export type AssessmentKind = (typeof ASSESSMENT_KINDS)[number];
 
@@ -61,6 +73,10 @@ export interface Activity {
   methods?: LessonMethod[];
   /** On site or online, per lesson (step 4); absent means not said. */
   place?: LessonPlace;
+  /** What students do before the lesson (blended); absent means no preparation. */
+  prepare?: BlendedPart;
+  /** What students do after the lesson (blended); absent means no follow-up. */
+  followUp?: BlendedPart;
   /** Switched off for now: on the board, grey, and nowhere else (`activePart`). Absent = active. */
   inactive?: boolean;
   /** The workshop it came in with (`CourseData.blocks`, deel 6); absent is a card of its own. */

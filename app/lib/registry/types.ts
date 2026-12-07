@@ -92,7 +92,8 @@ export interface CoursePrefill {
    * `earlierLessons`: the (at most five) lessons in the weeks before it (of its discipline).
    * `sessionMinutes`, `groupSize`, `deliveryMode`: from the course's schedule (a number field,
    * a select with the options `in-person`, `online`, `hybrid`); a lesson's own place wins.
-   * `lessonMethods`: the methods on the lesson's card, in order (`methodsBrief`).
+   * `lessonMethods`: the methods on the lesson's card, in order, with a blended preparation
+   * and follow-up around them (`lessonBrief`).
    */
   source:
     | "learningOutcomes"

@@ -44,6 +44,7 @@ import { cardAction, copyTargets } from "~/server/courseCards.server";
 import { cardOrigins, placeAction, placeTargets } from "~/server/coursePlacement.server";
 import { CardOrigins } from "~/components/courses/CardOrigin";
 import { improvementAction } from "~/server/courseImprovements.server";
+import { blendedAction } from "~/server/courseBlended.server";
 import { courseEvaluationAction } from "~/server/courseEvaluation.server";
 import { CourseImprovements } from "~/components/courses/CourseImprovements";
 import { CourseEvaluationPanel } from "~/components/courses/CourseEvaluationPanel";
@@ -141,6 +142,7 @@ export async function action({ request, params }: Route.ActionArgs) {
     (await restoreOnPage(request, user, course.id)) ??
     (await placeAction(request, user, course)) ??
     (await improvementAction(request, user, course)) ??
+    (await blendedAction(request, user, course)) ??
     (await courseEvaluationAction(request, user, course)) ??
     (await courseLessonAction(request, user.id, course.id)) ??
     saveCourseIntent(request, params.id)

@@ -148,6 +148,40 @@ describe("tool loader — courses (P20, 20.4)", () => {
     expect(course?.disciplines).toEqual([{ id: "web", name: "Webtech", hoursPerWeek: 6 }]);
   });
 
+  // Blended: the preparation and follow-up of a lesson go along with its own methods.
+  it("passes a blended lesson's preparation and follow-up around its methods", async () => {
+    const repo = await import("~/server/repositories/courses.server");
+    const mine = await repo.createCourse("tool-loader-teacher", {
+      name: "Blended",
+      data: {
+        outcomes: [],
+        activities: [
+          {
+            id: "b1",
+            title: "Flipped",
+            kind: "lesson",
+            outcomeIds: [],
+            methods: [{ methodId: "role-play", minutes: 20 }],
+            prepare: { place: "online", methods: [{ methodId: "lecture", note: "kennisclip" }] },
+            followUp: {},
+          },
+        ],
+        assessments: [],
+      },
+    });
+    const data = (await loadSlug("lesson-plan")) as unknown as {
+      courses: { id: string; items: { methods?: string }[] }[];
+    };
+    expect(data.courses.find((c) => c.id === mine.id)?.items[0]?.methods).toBe(
+      [
+        "Voorbereiding door studenten vóór de les (online):",
+        "- Klassikale uitleg / minicollege: kennisclip",
+        "Werkvormen die al in deze les staan, in deze volgorde:",
+        "- Rollenspel (20 min)",
+      ].join("\n"),
+    );
+  });
+
   // Ontwerpen vanuit werkvormen: the methods on a lesson's card and its place go along.
   it("passes a lesson's methods, in the page's language, and where it takes place", async () => {
     const repo = await import("~/server/repositories/courses.server");

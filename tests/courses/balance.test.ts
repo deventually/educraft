@@ -56,6 +56,27 @@ describe("designBalance", () => {
     expect(b.places).toEqual({ online: 1, "on-site": 2, unsaid: 1 });
   });
 
+  it("counts a blended lesson's preparation and follow-up as part of the lesson", () => {
+    const d: CourseData = {
+      outcomes: [],
+      activities: [
+        {
+          id: "b1",
+          title: "Flipped",
+          kind: "lesson",
+          outcomeIds: [],
+          prepare: { methods: [{ methodId: "retrieval-quiz", strategies: ["retrieval"] }] },
+          followUp: { methods: [{ methodId: "learning-log", strategies: ["elaboration"] }] },
+        },
+      ],
+      assessments: [],
+    };
+    const b = designBalance(d);
+    expect(b.lessons).toBe(1);
+    expect(b.strategies.find((s) => s.id === "retrieval")?.lessons).toBe(1);
+    expect(b.strategies.find((s) => s.id === "elaboration")?.lessons).toBe(1);
+  });
+
   it("is empty for a course without lessons with methods", () => {
     expect(designBalance(alignedCourse()).lessons).toBe(0);
   });

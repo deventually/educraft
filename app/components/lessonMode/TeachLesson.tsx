@@ -17,6 +17,7 @@ import { useT } from "~/lib/i18n/useT";
 import { useMethodNames } from "~/components/courses/useMethodNames";
 import type { LessonLook } from "~/lib/lessonMode/look";
 import { FloatingTimer } from "./FloatingTimer";
+import { BlendedAround } from "./BlendedAround";
 import { LastTime } from "./LastTime";
 import { LivePrompts } from "./LivePrompts";
 import { RunNotes } from "./RunNotes";
@@ -31,7 +32,7 @@ const SCREEN_WINDOW = "limeonit-presenter";
 
 export interface TeachLessonProps {
   course: { id: string; name: string };
-  lesson: Pick<Activity, "id" | "title" | "goal" | "methods">;
+  lesson: Pick<Activity, "id" | "title" | "goal" | "methods" | "prepare" | "followUp">;
   /** The schedule's lesson length in minutes. */
   limit?: number;
   /** What the teacher kept the last time they gave this lesson. */
@@ -147,6 +148,7 @@ export function TeachLesson({ course, lesson, limit, last }: TeachLessonProps) {
         </div>
 
         {run.stage === "ready" && last && <LastTime look={last.look} at={last.at} />}
+        {run.stage === "ready" && <BlendedAround part="prepare" of={lesson.prepare} />}
         {run.stage === "ready" && (
           <Card className="mt-6 p-6 sm:p-7">
             <h2
@@ -219,6 +221,7 @@ export function TeachLesson({ course, lesson, limit, last }: TeachLessonProps) {
             }}
           />
         )}
+        {run.stage !== "running" && <BlendedAround part="followUp" of={lesson.followUp} />}
       </main>
     </div>
   );

@@ -96,7 +96,7 @@ export interface CoursePrefillItem {
   goal?: string;
   outcomeIds: string[];
   disciplineId?: string;
-  /** A lesson's methods, as `methodsBrief` writes them in the page's language. */
+  /** A lesson's methods (with a blended preparation and follow-up), as `lessonBrief` writes them. */
   methods?: string;
   /** Where a lesson takes place, when the teacher set it on its card. */
   place?: LessonPlace;
