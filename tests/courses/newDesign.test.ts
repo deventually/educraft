@@ -53,6 +53,23 @@ describe("newDesignData: what a new design starts with", () => {
     expect(d?.activities[0]?.id).toMatch(/.+/);
   });
 
+  // Ontwerpen vanuit werkvormen: the one lesson can start with a method of the fixed list.
+  it("starts a single lesson with the method chosen, with its learning strategies", () => {
+    const d = newDesignData(fd({ size: "lesson", method: "role-play" }), "Klantgesprek");
+    expect(d?.activities[0]?.methods).toEqual([
+      { methodId: "role-play", strategies: ["concrete-examples"] },
+    ]);
+    expect(
+      newDesignData(fd({ size: "lesson", method: "" }), "Les")?.activities[0],
+    ).not.toHaveProperty("methods");
+    // Still empty, so the design start (outcomes and goals proposed) is offered.
+    expect(isEmptyCourse(d!)).toBe(true);
+    expect(newDesignData(fd({ size: "lesson", method: "made-up" }), "Les")).toBe(null);
+    expect(newDesignData(fd({ size: "workshop", method: "role-play" }), "W")?.activities).toEqual(
+      [],
+    );
+  });
+
   it("gives a single test its one test card, formative or summative", () => {
     const d = newDesignData(fd({ size: "test", testKind: "summative" }), "Eindopdracht");
     expect(d).toMatchObject({
@@ -100,7 +117,7 @@ describe("newDesignData: what a new design starts with", () => {
   it("asks each form only its own fields, as data in the shape", () => {
     expect(sizeShape("course").asks).toEqual([]);
     expect(sizeShape("workshop").asks).toEqual(["sessionMinutes", "groupSize", "deliveryMode"]);
-    expect(sizeShape("lesson").asks).toEqual(["sessionMinutes", "groupSize", "place"]);
+    expect(sizeShape("lesson").asks).toEqual(["sessionMinutes", "groupSize", "place", "method"]);
     expect(sizeShape("test").asks).toEqual(["testKind"]);
   });
 

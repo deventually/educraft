@@ -131,6 +131,31 @@ describe("Course list (/courses)", () => {
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
+  // Ontwerpen vanuit werkvormen: a single lesson can start from a method of the fixed list.
+  it("lets a single lesson start from a method, and says what the method is", async () => {
+    const user = userEvent.setup();
+    const { container } = renderRoute(CourseList, { courses: [], profiles: [] });
+    await user.click(screen.getAllByRole("button", { name: "Nieuw ontwerp" })[0]!);
+    const dialog = screen.getByRole("dialog", { name: "Nieuw ontwerp" });
+    const size = within(dialog).getByRole("group", { name: "Wat maak je?" });
+    const label = "Begin met een werkvorm (niet verplicht)";
+    expect(within(dialog).queryByLabelText(label)).toBeNull();
+
+    await user.click(within(size).getByRole("radio", { name: "Een losse les" }));
+    const method = within(dialog).getByLabelText(label) as HTMLSelectElement;
+    expect(method).toHaveAttribute("name", "method");
+    expect(method.value).toBe("");
+    // The fifty methods of the fixed list, in their five groups.
+    expect(method.querySelectorAll("optgroup")).toHaveLength(5);
+    expect(method.querySelectorAll("option[value]:not([value=''])")).toHaveLength(50);
+    await user.selectOptions(method, "role-play");
+    expect(method).toHaveAccessibleDescription("Een situatie oefenen vanuit een toegewezen rol.");
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+
+    await user.click(within(size).getByRole("radio", { name: "Een workshop" }));
+    expect(within(dialog).queryByLabelText(label)).toBeNull();
+  });
+
   it("lists courses with their outcomes and findings as text", async () => {
     const { container } = renderRoute(CourseList, {
       courses: [

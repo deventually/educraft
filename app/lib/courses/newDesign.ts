@@ -6,6 +6,7 @@
  * the course.
  */
 import { z } from "zod";
+import { getMethod } from "~/lib/methods/catalogue";
 import * as edit from "./edit";
 import { optionalNumber } from "./intentFields";
 import { COURSE_LIMITS, emptyCourseData } from "./schema";
@@ -27,6 +28,12 @@ const Fields = z.object({
   groupSize: optionalNumber(1, COURSE_LIMITS.groupSize, true),
   deliveryMode: choice(DELIVERY_MODES),
   place: choice(LESSON_PLACES),
+  // A method of the fixed list, by id; anything else is refused.
+  method: z
+    .string()
+    .optional()
+    .transform((v) => v || undefined)
+    .refine((v) => v === undefined || getMethod(v) !== undefined),
   testKind: choice(ASSESSMENT_KINDS),
 } satisfies Record<StartField, z.ZodType>);
 
@@ -60,7 +67,14 @@ export function newDesignData(fd: FormData, name: string): CourseData | undefine
         kind: "lesson",
         outcomeIds: [],
         ...(f.place ? { place: f.place } : {}),
+        ...(f.method ? { methods: [startMethod(f.method)] } : {}),
       })
     : // A test always has a kind: summative unless the teacher says formative.
       edit.addAssessment(start, { title: name, kind: f.testKind ?? "summative", coverage: [] });
+}
+
+/** The method a single lesson starts with, with its learning strategies, as an added one gets. */
+function startMethod(methodId: string) {
+  const strategies = getMethod(methodId)?.strategies ?? [];
+  return { methodId, ...(strategies.length ? { strategies: [...strategies] } : {}) };
 }

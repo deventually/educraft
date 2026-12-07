@@ -329,6 +329,8 @@ export const courses = {
   },
   size: {
     create: "Wat maak je?",
+    method: "Begin met een werkvorm (niet verplicht)",
+    methodNone: "Nog geen, ik kies later",
     options: {
       course: "Een cursus",
       lesson: "Een losse les",

@@ -15,7 +15,8 @@ import {
   DELIVERY_MODES,
   LESSON_PLACES,
 } from "~/lib/courses/types";
-import { useT } from "~/lib/i18n/useT";
+import { useLocale, useT } from "~/lib/i18n/useT";
+import { getMethod, METHOD_GROUPS } from "~/lib/methods/catalogue";
 import { NumberField } from "./fields";
 import { SizeChoice } from "./SizeChoice";
 
@@ -53,6 +54,45 @@ function Choice({
   );
 }
 
+/** The method a single lesson starts with: the fixed list in its groups, and what one is. */
+function MethodChoice() {
+  const t = useT();
+  const s = t.courses.size;
+  const locale = useLocale();
+  const id = useId();
+  const [chosen, setChosen] = useState("");
+  const method = getMethod(chosen);
+  return (
+    <div>
+      <Label htmlFor={`${id}-method`}>{s.method}</Label>
+      <Select
+        id={`${id}-method`}
+        name="method"
+        value={chosen}
+        onChange={(e) => setChosen(e.target.value)}
+        aria-describedby={method ? `${id}-what` : undefined}
+        className="mt-1"
+      >
+        <option value="">{s.methodNone}</option>
+        {METHOD_GROUPS.map((g) => (
+          <optgroup key={g.id} label={g.name[locale]}>
+            {g.methods.map((m) => (
+              <option key={m.id} value={m.id}>
+                {m.name[locale]}
+              </option>
+            ))}
+          </optgroup>
+        ))}
+      </Select>
+      {method && (
+        <p id={`${id}-what`} className="mt-1 text-sm text-slate-600">
+          {method.description[locale]}
+        </p>
+      )}
+    </div>
+  );
+}
+
 export function NewDesignFields({ profiles }: { profiles: { id: string; name: string }[] }) {
   const t = useT();
   const c = t.courses;
@@ -85,6 +125,7 @@ export function NewDesignFields({ profiles }: { profiles: { id: string; name: st
         ]}
       />
     ),
+    method: <MethodChoice />,
     // A test always has a kind: summative, as on a new test card, unless chosen otherwise.
     testKind: (
       <Choice
