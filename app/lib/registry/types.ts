@@ -88,12 +88,11 @@ export interface CoursePrefill {
   /**
    * `learningOutcomes`: one outcome per line; opened from a lesson or test, only its own.
    * `lessonGoal`: the lesson's own goal; without one, as `learningOutcomes`.
-   * `itemTitle`: the title of the lesson or test the tool was opened for, after its
-   * discipline's name when it has one.
-   * `earlierLessons`: the (at most five) lessons in the weeks just before it, with the week;
-   * with a discipline, only that discipline's lessons.
+   * `itemTitle`: the item's title, after its discipline's name when it has one.
+   * `earlierLessons`: the (at most five) lessons in the weeks before it (of its discipline).
    * `sessionMinutes`, `groupSize`, `deliveryMode`: from the course's schedule (a number field,
-   * a select with the options `in-person`, `online`, `hybrid`).
+   * a select with the options `in-person`, `online`, `hybrid`); a lesson's own place wins.
+   * `lessonMethods`: the methods on the lesson's card, in order (`methodsBrief`).
    */
   source:
     | "learningOutcomes"
@@ -102,7 +101,8 @@ export interface CoursePrefill {
     | "earlierLessons"
     | "sessionMinutes"
     | "groupSize"
-    | "deliveryMode";
+    | "deliveryMode"
+    | "lessonMethods";
 }
 
 export interface InputField {

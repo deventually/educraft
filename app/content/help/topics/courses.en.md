@@ -89,7 +89,7 @@ Under **Next step** you see what is best to do now, how to do it and a button to
 
 ## Schedule
 
-Under **Schedule** on the Settings and sharing tab you record once how the course runs: the number of weeks, the sessions per week, the length of a session, the group size and the delivery mode. Everything is optional, because every programme works differently. When you open **Prepare a lesson** from a lesson, the lesson length, group size and delivery mode are filled in, as are that lesson's learning outcomes, its title and the lessons of the weeks before it. You can still change everything.
+Under **Schedule** on the Settings and sharing tab you record once how the course runs: the number of weeks, the sessions per week, the length of a session, the group size and the delivery mode. Everything is optional, because every programme works differently. When you open **Prepare a lesson** from a lesson, the lesson length, group size and delivery mode are filled in, as are that lesson's learning outcomes, its title, the lessons of the weeks before it, the methods on the card, in their order, and whether the lesson is on site or online. You can still change everything.
 
 ## Disciplines
 
