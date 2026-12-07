@@ -2,7 +2,7 @@ import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { axe } from "vitest-axe";
-import { createRoutesStub } from "react-router";
+import { createRoutesStub, Link, useNavigate } from "react-router";
 import AppShell from "~/components/AppShell";
 import { getToolBySlugOrThrow } from "~/lib/registry";
 
@@ -558,5 +558,108 @@ describe("AppShell account menu (P27.3)", () => {
     fireEvent.click(screen.getByText("Teacher T"));
     expect(container.querySelector("details")).toHaveAttribute("open");
     expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+});
+
+describe("AppShell scroll region on navigation", () => {
+  // The shell scrolls its own region, not the window, so React Router's <ScrollRestoration/>
+  // never reaches it: the shell resets that region itself.
+  function BackButton() {
+    const navigate = useNavigate();
+    return (
+      <button type="button" onClick={() => navigate(-1)}>
+        Terug
+      </button>
+    );
+  }
+  function renderLinks() {
+    const Page = ({ text }: { text: string }) => (
+      <div>
+        <p>{text}</p>
+        <Link to="/tools/demo">Naar de tool</Link>
+        <Link to="/tab/b" preventScrollReset>
+          Ander tabblad
+        </Link>
+        <Link to="/help/guide#deel-2">Naar deel 2</Link>
+        <Link to="?filter=x">Filter</Link>
+        <BackButton />
+      </div>
+    );
+    const Stub = createRoutesStub([
+      {
+        path: "/",
+        Component: AppShell,
+        children: [
+          { index: true, Component: () => <Page text="Ontwerp" /> },
+          { path: "tools/demo", Component: () => <Page text="De tool" /> },
+          { path: "tab/b", Component: () => <Page text="Tabblad B" /> },
+          {
+            path: "help/guide",
+            Component: () => (
+              <div>
+                <p>Gids</p>
+                <h2 id="deel-2">Deel 2</h2>
+              </div>
+            ),
+          },
+        ],
+      },
+    ]);
+    render(<Stub initialEntries={["/"]} />);
+    const region = document.querySelector("main#top")!.parentElement!;
+    region.scrollTop = 800;
+    return region;
+  }
+
+  it("opens a linked page at the top, with focus on main", async () => {
+    const user = userEvent.setup();
+    const region = renderLinks();
+    await user.click(screen.getByRole("link", { name: "Naar de tool" }));
+    await screen.findByText("De tool");
+    expect(region.scrollTop).toBe(0);
+    await waitFor(() => expect(document.activeElement).toBe(document.querySelector("main#top")));
+  });
+
+  it("keeps the position for a link that asks for it (preventScrollReset)", async () => {
+    const user = userEvent.setup();
+    const region = renderLinks();
+    await user.click(screen.getByRole("link", { name: "Ander tabblad" }));
+    await screen.findByText("Tabblad B");
+    expect(region.scrollTop).toBe(800);
+  });
+
+  it("keeps the position when only the query changes", async () => {
+    const user = userEvent.setup();
+    const region = renderLinks();
+    await user.click(screen.getByRole("link", { name: "Filter" }));
+    expect(region.scrollTop).toBe(800);
+  });
+
+  it("scrolls to the anchor a link names, instead of the top", async () => {
+    const user = userEvent.setup();
+    renderLinks();
+    const seen: string[] = [];
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (this: Element) {
+      seen.push(this.id);
+    };
+    try {
+      await user.click(screen.getByRole("link", { name: "Naar deel 2" }));
+      await screen.findByText("Gids");
+      expect(seen).toContain("deel-2");
+    } finally {
+      Element.prototype.scrollIntoView = original;
+    }
+  });
+
+  it("brings back the earlier position on Back", async () => {
+    const user = userEvent.setup();
+    const region = renderLinks();
+    await user.click(screen.getByRole("link", { name: "Naar de tool" }));
+    await screen.findByText("De tool");
+    region.scrollTop = 120;
+    await user.click(screen.getByRole("button", { name: "Terug" }));
+    await screen.findByText("Ontwerp");
+    await waitFor(() => expect(region.scrollTop).toBe(800));
   });
 });

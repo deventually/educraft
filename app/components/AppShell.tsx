@@ -15,6 +15,7 @@ import { RouteAnnouncer } from "./shell/RouteAnnouncer";
 import { SiteFooter } from "./shell/SiteFooter";
 import { UserArea } from "./shell/UserArea";
 import { useDisclosure } from "./shell/useDisclosure";
+import { useScrollRegion } from "./shell/useScrollRegion";
 
 const MOBILE_NAV_ID = "mobile-nav";
 
@@ -65,8 +66,11 @@ export default function AppShell() {
       firstRenderRef.current = false;
       return;
     }
-    mainRef.current?.focus();
+    // The scroll region already sits where it should (top, anchor or the earlier position).
+    mainRef.current?.focus({ preventScroll: true });
   }, [location.pathname]);
+  const scrollRegion = useRef<HTMLDivElement>(null);
+  useScrollRegion(scrollRegion);
   // A chat tool claims the full height: the page itself must not scroll and the
   // footer is hidden, so the chat's own thread scrolls and the composer pins.
   // Scoped to the tool page itself — a help page (/help/:id) for the same tool
@@ -249,7 +253,7 @@ export default function AppShell() {
           viewport the page itself scrolls so that content is always reachable. */}
       {/* `relative`: hidden screen-reader text (sr-only, absolutely positioned) anchors
           here instead of against the viewport, so it never makes a page scroll past its footer. */}
-      <div className="relative flex min-h-0 flex-1 flex-col overflow-y-auto">
+      <div ref={scrollRegion} className="relative flex min-h-0 flex-1 flex-col overflow-y-auto">
         <AnnouncementBanner announcements={root?.announcements ?? []} t={t.announcements.banner} />
         <main
           id="top"
