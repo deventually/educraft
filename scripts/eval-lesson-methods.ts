@@ -6,6 +6,7 @@
  *   ANTHROPIC_API_KEY=… npm run eval:lesson-methods                 # every case once
  *   ANTHROPIC_API_KEY=… npm run eval:lesson-methods -- --repeat 3   # final measurement
  *   npm run eval:lesson-methods -- --dry-run                        # build messages only
+ *   … -- --prompt lesson-methods@v1                                 # the version before, to compare
  *
  * Costs well under €1 per run (BESLUIT-2026-11-04-18). Never part of CI.
  */
@@ -30,7 +31,7 @@ import {
 
 const EVALS_DIR = join(process.cwd(), "evals");
 const STEP = "lesson-methods";
-const PROMPT_ID = `${STEP}@v1`;
+const PROMPT_ID = `${STEP}@v2`;
 
 function arg(name: string): string | undefined {
   const i = process.argv.indexOf(`--${name}`);
@@ -43,6 +44,7 @@ async function main() {
   const model = arg("model") ?? DEFAULT_MODEL;
   const label = arg("label") ?? "";
   const only = arg("case");
+  const promptId = arg("prompt") ?? PROMPT_ID;
   const cases = (
     JSON.parse(readFileSync(join(EVALS_DIR, STEP, "cases.json"), "utf8")).cases as MethodsCase[]
   ).filter((c) => !only || c.id === only);
@@ -52,7 +54,9 @@ async function main() {
   const rows: MethodsScore[] = [];
 
   for (const c of cases) {
+    // v1 does not know `<place>`: measured as it ran, without the place.
     const brief = caseBrief(c);
+    if (promptId === `${STEP}@v1`) delete c.place;
     // As on the server: the lesson length typed goes into the schedule before the call.
     const data = applyMethodsBrief(caseCourse(c), brief);
     const context = c.context ?? "";
@@ -65,7 +69,7 @@ async function main() {
       // The app's own budget and temperature (app/server/courseDesign.server.ts).
       const { text } = await providerForModel(model).generate({
         model,
-        system: getRuntimePrompt(PROMPT_ID, c.locale),
+        system: getRuntimePrompt(promptId, c.locale),
         messages: [{ role: "user", content: message }],
         temperature: 0,
         maxTokens: 4_000,

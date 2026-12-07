@@ -166,6 +166,20 @@ describe("buildMethodsMessage", () => {
     expect(m).toContain("<minutes>50</minutes>");
     expect(message({ data: course({ schedule: {} }) })).not.toContain("<minutes>");
   });
+
+  // Ontwerpen vanuit werkvormen, deel 2: an online lesson gets methods that work online.
+  it("says where the lesson takes place, when the card says so", () => {
+    const placed = (place: "on-site" | "online") => {
+      const d = course();
+      return {
+        ...d,
+        activities: d.activities.map((a) => (a.id === "a-2" ? { ...a, place } : a)),
+      };
+    };
+    expect(message({ data: placed("online") })).toContain("<place>online</place>");
+    expect(message({ data: placed("on-site") })).toContain("<place>on-site</place>");
+    expect(message()).not.toContain("<place>");
+  });
 });
 
 describe("parseMethodsProposal", () => {

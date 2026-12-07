@@ -199,6 +199,54 @@
         "goal": "The student divides the buyers of a familiar product into segments with two criteria.",
         "outcomeRefs": [1]
       }
+    },
+    {
+      "id": "methods-online-hbo-nl",
+      "locale": "nl",
+      "about": "hbo Social Work jaar 2, live online les van 90 minuten over gespreksvoering; werkvormen die een lokaal nodig hebben passen niet.",
+      "name": "Gespreksvaardigheden 2",
+      "sessionMinutes": 90,
+      "place": "online",
+      "context": "Context van de opleiding (hbo, hoger beroepsonderwijs):\n- Opleiding: Social Work\n- Studiejaar: 2\n- EQF-niveau: EQF 6",
+      "outcomes": [
+        { "text": "De student voert een motiverend gesprek met een cliënt die twijfelt over verandering.", "bloom": "apply" },
+        { "text": "De student reflecteert op de eigen gesprekstechnieken aan de hand van een opname.", "bloom": "evaluate" }
+      ],
+      "assessments": [
+        { "title": "Gespreksopname met reflectieverslag", "kind": "summative", "week": 8, "outcomeRefs": [1, 2] }
+      ],
+      "earlier": [
+        { "title": "Actief luisteren", "week": 1 },
+        { "title": "Open vragen en samenvatten", "week": 2 }
+      ],
+      "lesson": {
+        "title": "Weerstand en ambivalentie",
+        "week": 3,
+        "goal": "De student reageert in een oefengesprek met reflecties op uitingen van twijfel van een cliënt.",
+        "outcomeRefs": [1]
+      },
+      "avoid": ["lab-practical", "experiment", "gallery-walk", "stations", "world-cafe", "workplace-learning"]
+    },
+    {
+      "id": "methods-online-mbo-en",
+      "locale": "en",
+      "about": "mbo ICT support, English, a live online lesson of 60 minutes on troubleshooting without earlier weeks.",
+      "name": "IT Support Basics",
+      "sessionMinutes": 60,
+      "place": "online",
+      "context": "Programme context (mbo, secondary vocational education):\n- Programme: IT Systems and Devices\n- EQF level: EQF 4",
+      "outcomes": [
+        { "text": "The student finds the cause of a common network fault step by step.", "bloom": "apply" }
+      ],
+      "assessments": [
+        { "title": "Practical exam troubleshooting", "kind": "summative", "week": 6, "outcomeRefs": [1] }
+      ],
+      "lesson": {
+        "title": "Troubleshooting a network fault",
+        "goal": "The student follows a fixed troubleshooting order to find why a laptop has no internet.",
+        "outcomeRefs": [1]
+      },
+      "avoid": ["lab-practical", "experiment", "gallery-walk", "stations", "world-cafe", "workplace-learning"]
     }
   ]
 }

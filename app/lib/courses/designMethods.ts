@@ -176,6 +176,7 @@ export function buildMethodsMessage(
     );
   const minutes = lessonMinutes(data, brief);
   if (minutes) parts.push(`<minutes>${minutes}</minutes>`);
+  if (lesson.place) parts.push(`<place>${lesson.place}</place>`);
   parts.push(wrapAsData("methods", catalogueText(locale)));
   parts.push(
     wrapAsData("strategies", STRATEGIES.map((s) => `- ${s.id}: ${s.name[locale]}`).join("\n")),

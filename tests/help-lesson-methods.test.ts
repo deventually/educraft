@@ -16,6 +16,7 @@ describe("help topic courses: methods of a lesson", () => {
       "per team uitzetten",
       "*Les voorbereiden*",
       "**Zelf een werkvorm toevoegen**",
+      "een online les krijgt alleen werkvormen die live online kunnen",
     ])
       expect(nl, s).toContain(s);
     for (const s of [
@@ -26,6 +27,7 @@ describe("help topic courses: methods of a lesson", () => {
       "switch it off per team",
       "*Prepare a lesson*",
       "**Add a method yourself**",
+      "an online lesson only gets methods that work live online",
     ])
       expect(en, s).toContain(s);
   });
