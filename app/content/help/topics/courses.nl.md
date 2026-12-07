@@ -89,7 +89,7 @@ Onder **Volgende stap** staat wat je nu het beste kunt doen, hoe je dat doet en 
 
 ## Lesrooster
 
-Onder **Lesrooster** op het tabblad Instellingen en delen leg je één keer vast hoe de cursus loopt: het aantal weken, de lesmomenten per week, de duur van een lesmoment, de groepsgrootte en de contactvorm. Alles is optioneel, want elke opleiding werkt anders. Open je vanuit een les **Les voorbereiden**, dan staan de lesduur, de groepsgrootte en de contactvorm al ingevuld, net als de leeruitkomsten van die les, de titel en de lessen van de weken ervoor. Je kunt alles nog aanpassen.
+Onder **Lesrooster** op het tabblad Instellingen en delen leg je één keer vast hoe de cursus loopt: het aantal weken, de lesmomenten per week, de duur van een lesmoment, de groepsgrootte en de contactvorm. Alles is optioneel, want elke opleiding werkt anders. Open je vanuit een les **Les voorbereiden**, dan staan de lesduur, de groepsgrootte en de contactvorm al ingevuld, net als de leeruitkomsten van die les, de titel, de lessen van de weken ervoor, de werkvormen die op de kaart staan, in hun volgorde, en of de les fysiek of online is. Je kunt alles nog aanpassen.
 
 ## Disciplines
 

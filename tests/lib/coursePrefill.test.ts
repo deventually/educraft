@@ -141,6 +141,61 @@ describe("coursePrefillValues", () => {
     expect(coursePrefillValues(practical, { outcomes: [] })).toEqual({});
   });
 
+  // Ontwerpen vanuit werkvormen: a lesson's methods and its place reach the tool.
+  describe("from a lesson with methods and a place", () => {
+    const fields: InputField[] = [
+      {
+        name: "constraints",
+        label: "Vaste onderdelen",
+        kind: "textarea",
+        prefillFromCourse: { source: "lessonMethods" },
+      },
+      {
+        name: "mode",
+        label: "Vorm",
+        kind: "select",
+        prefillFromCourse: { source: "deliveryMode" },
+      },
+    ];
+    const course = {
+      outcomes: [],
+      schedule: { deliveryMode: "in-person" as const },
+      items: [
+        {
+          id: "l1",
+          title: "Klantgesprek",
+          kind: "activity" as const,
+          outcomeIds: [],
+          methods: "Werkvormen:\n- Rollenspel (20 min)",
+          place: "online" as const,
+        },
+        {
+          id: "l2",
+          title: "Op locatie",
+          kind: "activity" as const,
+          outcomeIds: [],
+          place: "on-site" as const,
+        },
+        { id: "l3", title: "Zonder plek", kind: "activity" as const, outcomeIds: [] },
+      ],
+    };
+
+    it("fills the lesson's methods and takes its place over the schedule", () => {
+      expect(coursePrefillValues(fields, course, "l1")).toEqual({
+        constraints: "Werkvormen:\n- Rollenspel (20 min)",
+        mode: "online",
+      });
+      expect(coursePrefillValues(fields, course, "l2")).toEqual({ mode: "in-person" });
+    });
+
+    it("falls back to the schedule without a place, and fills no methods without an item", () => {
+      const online = { ...course, schedule: { deliveryMode: "online" as const } };
+      expect(coursePrefillValues(fields, online, "l2")).toEqual({ mode: "in-person" });
+      expect(coursePrefillValues(fields, online, "l3")).toEqual({ mode: "online" });
+      expect(coursePrefillValues(fields, online)).toEqual({ mode: "online" });
+    });
+  });
+
   // With disciplines, a lesson gets its discipline's share of the week.
   it("fills a lesson's length from its discipline's hours, split over its lessons that week", () => {
     const duration: InputField[] = [

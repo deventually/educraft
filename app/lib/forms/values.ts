@@ -1,6 +1,6 @@
 import type { ImageInput } from "~/lib/ai/types";
 import type { CoursePrefill, InputField, TrackPrefillSource } from "~/lib/registry/types";
-import type { CourseSchedule, Discipline } from "~/lib/courses/types";
+import type { CourseSchedule, Discipline, LessonPlace } from "~/lib/courses/types";
 import type { ContextProfile } from "~/lib/context/types";
 import type { TemplateValues } from "~/lib/template/interpolate";
 
@@ -96,6 +96,10 @@ export interface CoursePrefillItem {
   goal?: string;
   outcomeIds: string[];
   disciplineId?: string;
+  /** A lesson's methods, as `methodsBrief` writes them in the page's language. */
+  methods?: string;
+  /** Where a lesson takes place, when the teacher set it on its card. */
+  place?: LessonPlace;
 }
 
 /** The part of a course that fills course-backed fields (P20, 20.4). */
@@ -118,7 +122,11 @@ function courseSourceValue(
   item: CoursePrefillItem | undefined,
 ): string | number {
   if (source === "sessionMinutes") return lessonMinutes(course, item) ?? "";
+  // A lesson's own place wins over the course's delivery mode.
+  if (source === "deliveryMode" && item?.place)
+    return item.place === "online" ? "online" : "in-person";
   if (source === "groupSize" || source === "deliveryMode") return course.schedule?.[source] ?? "";
+  if (source === "lessonMethods") return item?.methods ?? "";
   if (source === "lessonGoal" && item?.goal) return item.goal;
   if (source === "learningOutcomes" || source === "lessonGoal") {
     const own = item ? course.outcomes.filter((o) => o.id && item.outcomeIds.includes(o.id)) : [];

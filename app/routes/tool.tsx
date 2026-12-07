@@ -44,12 +44,15 @@ import { privacyPageFor } from "~/server/privacyGate.server";
 import { getReferralGuide } from "~/server/repositories/referralGuide.server";
 import { resumeFor } from "~/server/resume.server";
 import { EntrySeed } from "~/lib/hooks/useEntryMemory";
+import { methodsBrief } from "~/lib/courses/lessonMethods";
+import type { LessonPlace } from "~/lib/courses/types";
 
 /** A lesson or test as the tool page needs it: no plan details, no questions. */
 function courseItem(
   i: { id: string; title: string; week?: number; goal?: string; disciplineId?: string },
   kind: "activity" | "assessment",
   outcomeIds: string[],
+  lesson?: { methods?: string; place?: LessonPlace },
 ) {
   return {
     id: i.id,
@@ -59,6 +62,8 @@ function courseItem(
     ...(i.goal && { goal: i.goal }),
     outcomeIds,
     ...(i.disciplineId && { disciplineId: i.disciplineId }),
+    ...(lesson?.methods && { methods: lesson.methods }),
+    ...(lesson?.place && { place: lesson.place }),
   };
 }
 
@@ -106,7 +111,12 @@ export async function loader({ params, request }: Route.LoaderArgs) {
         outcomes: c.data.outcomes.map((o) => ({ id: o.id, text: o.text })),
         // The lessons and tests: a tool opened from one fills in what it knows (P27.4).
         items: [
-          ...c.data.activities.map((a) => courseItem(a, "activity", a.outcomeIds)),
+          ...c.data.activities.map((a) =>
+            courseItem(a, "activity", a.outcomeIds, {
+              methods: methodsBrief(a.methods, getLocale(request)),
+              ...(a.place && { place: a.place }),
+            }),
+          ),
           ...c.data.assessments.map((a) =>
             courseItem(
               a,

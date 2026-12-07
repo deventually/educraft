@@ -9,7 +9,7 @@ Wil je een hele les of cursus opbouwen vanuit leeruitkomsten en toetsing? Gebrui
 1. **Vul het leerdoel in**, met een waarneembaar werkwoord (berekent, legt uit, schrijft). Staat er "begrijpt" of "kent", dan stelt de tool een scherpere formulering voor en bouwt hij de les daarop. <!-- fields: learningGoal -->
 2. **Beschrijf de inhoud** en, als je dat weet, wat de studenten al kennen. <!-- fields: content, priorKnowledge -->
 3. **Vul de lesduur, de groepsgrootte en de contactvorm in.** De werkvormen passen zich daaraan aan: in een hoorcollege of online les antwoorden alle studenten tegelijk. <!-- fields: duration, groupSize, deliveryMode -->
-4. **Noem vaste onderdelen**, zoals mededelingen of een pauze. Die krijgen een eigen plek in het tijdsplan. <!-- fields: constraints -->
+4. **Noem vaste onderdelen**, zoals mededelingen of een pauze. Die krijgen een eigen plek in het tijdsplan. Open je de tool vanuit een les, dan staan de werkvormen van die les hier al, in hun volgorde en met hun minuten: de lesopzet werkt ze uit. <!-- fields: constraints -->
 5. **Genereer.** Je krijgt de lesopzet met een tijdsplan en per fase de echte vragen en opgaven.
 
 ## Wat de tool wél en niet doet

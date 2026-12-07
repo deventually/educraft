@@ -62,6 +62,12 @@ describe("tool: lesson-plan", () => {
     ]);
   });
 
+  // Ontwerpen vanuit werkvormen: opened from a lesson, the methods on its card come along.
+  it("fills the fixed parts with the lesson's methods when opened from a lesson", () => {
+    const field = (n: string) => tool().inputs.find((f) => f.name === n);
+    expect(field("constraints")?.prefillFromCourse).toEqual({ source: "lessonMethods" });
+  });
+
   it("is an original LimeOnIt tool that names its verified source", () => {
     const t = tool();
     expect(t.attribution.original).toBe(true);
