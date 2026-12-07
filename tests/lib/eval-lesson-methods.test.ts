@@ -41,6 +41,18 @@ describe("lesson-methods eval cases", () => {
     expect(cases.some((c) => !c.earlier?.length)).toBe(true);
   });
 
+  // Ontwerpen vanuit werkvormen, deel 2: online lessons, in both languages, that rule out
+  // methods needing a room; the place reaches the message as on the card.
+  it("has online lessons in both languages that avoid methods needing a room", () => {
+    const online = cases.filter((c) => c.place === "online");
+    expect(new Set(online.map((c) => c.locale))).toEqual(new Set(["nl", "en"]));
+    for (const c of online) {
+      expect(c.avoid, c.id).toEqual(expect.arrayContaining(["lab-practical", "gallery-walk"]));
+      const data = caseCourse(c);
+      expect(data.activities.at(-1)?.place, c.id).toBe("online");
+    }
+  });
+
   it("builds a message for every case, and names only catalogue methods to avoid", () => {
     for (const c of cases) {
       const brief = caseBrief(c);

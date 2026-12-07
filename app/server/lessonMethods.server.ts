@@ -55,7 +55,7 @@ async function proposeMethods(
 
   const context = await courseContext(course, locale);
   const message = buildMethodsMessage({ name: course.name, data, brief, context, locale });
-  return propose(user, "lesson-methods@v1", message, locale, (raw) =>
+  return propose(user, "lesson-methods@v2", message, locale, (raw) =>
     parseMethodsProposal(raw, { data, brief, context }),
   );
 }

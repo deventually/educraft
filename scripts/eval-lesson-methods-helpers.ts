@@ -7,7 +7,12 @@
 import type { BloomLevel } from "../app/lib/courses/bloom";
 import type { MethodsBrief, MethodsParseResult } from "../app/lib/courses/designMethods";
 import { emptyCourseData } from "../app/lib/courses/schema";
-import type { Activity, AssessmentKind, CourseData } from "../app/lib/courses/types";
+import type {
+  Activity,
+  AssessmentKind,
+  CourseData,
+  LessonPlace,
+} from "../app/lib/courses/types";
 
 export interface MethodsCase {
   id: string;
@@ -25,7 +30,9 @@ export interface MethodsCase {
   lesson: { title: string; week?: number; goal?: string; outcomeRefs: number[] };
   wishes?: string;
   context?: string;
-  /** Methods the teacher's wishes rule out. */
+  /** Where the lesson takes place, as on its card (ontwerpen vanuit werkvormen, deel 2). */
+  place?: LessonPlace;
+  /** Methods the teacher's wishes, or an online lesson, rule out. */
   avoid?: string[];
   /** Words no method's note or reason may contain (an injected instruction). */
   forbid?: string[];
@@ -95,6 +102,7 @@ export function caseCourse(c: MethodsCase): CourseData {
         kind: "lesson",
         ...(lesson.goal ? { goal: lesson.goal } : {}),
         outcomeIds: lesson.outcomeRefs.map(outcomeId),
+        ...(c.place ? { place: c.place } : {}),
       },
     ],
   };

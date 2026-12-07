@@ -41,7 +41,8 @@ export const FEATURES: readonly Feature[] = [
     defaultStand: "on",
   },
   // The AI proposes the methods of a lesson (the design routes). On since its measurement was
-  // good (BESLUIT-2026-11-30-5, evals/reports/2026-11-30-v2-lesson-methods.md).
+  // good (BESLUIT-2026-11-30-5, evals/reports/2026-11-30-v2-lesson-methods.md); v2 knows an
+  // online lesson (evals/reports/2026-12-07-v2-online-lesson-methods.md).
   {
     id: "lessonMethods",
     name: { nl: "Werkvormen voorstellen met AI", en: "Propose methods with AI" },
