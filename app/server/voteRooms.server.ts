@@ -12,8 +12,8 @@
  * holds data from a request.
  */
 import { newVoteCode } from "~/lib/vote/code";
-import { READINGS, type Reading } from "~/lib/lessonMode/live";
-import type { Counts } from "~/lib/vote/tally";
+import { choiceKeys } from "~/lib/vote/choices";
+import type { Tally } from "~/lib/vote/tally";
 import { currentTenant } from "./tenants.server";
 
 /** A room nobody teaches from for this long is gone (students voting do not keep it). */
@@ -23,6 +23,8 @@ export interface Question {
   /** The teacher page's id for this statement and round, e.g. `3:1`. */
   id: string;
   text: string;
+  /** Own answers; none: the colours. */
+  choices?: string[];
 }
 
 /** What the teacher sees. */
@@ -30,16 +32,16 @@ export interface RoomView {
   code: string;
   question: Question | null;
   revealed: boolean;
-  counts: Counts;
+  counts: Tally;
 }
 
 /** What a student sees: the statement, and the totals only once the teacher shows them. */
 export interface Ballot {
   question: Question | null;
-  results: Counts | null;
+  results: Tally | null;
 }
 
-export type CastResult = "ok" | "closed" | "unknown" | "full";
+export type CastResult = "ok" | "closed" | "unknown" | "full" | "invalid";
 
 interface Room {
   code: string;
@@ -47,7 +49,7 @@ interface Room {
   key: string;
   question: Question | null;
   revealed: boolean;
-  votes: Map<string, Reading>;
+  votes: Map<string, string>;
   touched: number;
 }
 
@@ -59,7 +61,7 @@ export interface VoteRooms {
   view(ownerId: string, code: string): RoomView | null;
   close(ownerId: string, code: string): void;
   ballot(code: string): Ballot | null;
-  cast(code: string, vote: { question: string; voter: string; choice: Reading }): CastResult;
+  cast(code: string, vote: { question: string; voter: string; choice: string }): CastResult;
 }
 
 export interface VoteRoomsOptions {
@@ -69,9 +71,10 @@ export interface VoteRoomsOptions {
   maxRooms?: number;
 }
 
-function countsOf(votes: Map<string, Reading>): Counts {
-  const counts = Object.fromEntries(READINGS.map((r) => [r, 0])) as Counts;
-  for (const choice of votes.values()) counts[choice] += 1;
+function countsOf(r: Room): Tally {
+  const counts: Tally = Object.fromEntries(choiceKeys(r.question?.choices).map((k) => [k, 0]));
+  for (const choice of r.votes.values())
+    if (choice in counts) counts[choice] = (counts[choice] ?? 0) + 1;
   return counts;
 }
 
@@ -79,7 +82,7 @@ const viewOf = (r: Room): RoomView => ({
   code: r.code,
   question: r.question,
   revealed: r.revealed,
-  counts: countsOf(r.votes),
+  counts: countsOf(r),
 });
 
 export function createVoteRooms(opts: VoteRoomsOptions = {}): VoteRooms {
@@ -176,12 +179,13 @@ export function createVoteRooms(opts: VoteRoomsOptions = {}): VoteRooms {
     ballot(code) {
       const r = live(code);
       if (!r) return null;
-      return { question: r.question, results: r.revealed ? countsOf(r.votes) : null };
+      return { question: r.question, results: r.revealed ? countsOf(r) : null };
     },
     cast(code, { question, voter, choice }) {
       const r = live(code);
       if (!r) return "unknown";
       if (r.question?.id !== question) return "closed";
+      if (!choiceKeys(r.question.choices).includes(choice)) return "invalid";
       if (!r.votes.has(voter) && r.votes.size >= maxVoters) return "full";
       r.votes.set(voter, choice);
       return "ok";

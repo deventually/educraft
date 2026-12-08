@@ -15,7 +15,7 @@ import { VoteResults } from "~/components/vote/VoteResults";
 import { ColourLegend } from "./LivePrompts";
 import "./dark.css";
 import { openChannel, runKey, type ScreenMessage } from "./useLessonRun";
-import { ScreenVoteCard, useHeardVote } from "./ScreenVote";
+import { AnswerList, ScreenVoteCard, useHeardVote } from "./ScreenVote";
 
 export function PresenterScreen({
   course,
@@ -78,12 +78,14 @@ export function PresenterScreen({
                     </p>
                     <div className="mt-8">
                       {vote?.results ? (
-                        <VoteResults results={vote.results} big />
+                        <VoteResults results={vote.results} choices={state.choices} big />
+                      ) : state.choices ? (
+                        <AnswerList choices={state.choices} />
                       ) : (
                         <ColourLegend big />
                       )}
                     </div>
-                    {!vote && (
+                    {!vote && !state.choices && (
                       <p className="mt-6 text-lg text-slate-700 sm:text-xl">{m.live.screenTip}</p>
                     )}
                   </div>

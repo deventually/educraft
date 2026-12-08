@@ -127,4 +127,23 @@ describe("a voting room", () => {
     rooms.open("t1", "c");
     expect(rooms.view("t1", first)).toBeNull();
   });
+
+  it("counts own answers by place, and refuses an answer the statement does not have", () => {
+    const { code } = rooms.open("t1", "k");
+    rooms.ask("t1", code, {
+      id: "5:1",
+      text: "Welke normaalvorm?",
+      choices: ["1NF", "2NF", "3NF"],
+    });
+    expect(rooms.ballot(code)?.question?.choices).toEqual(["1NF", "2NF", "3NF"]);
+    expect(rooms.cast(code, { question: "5:1", voter: V1, choice: "2" })).toBe("ok");
+    expect(rooms.cast(code, { question: "5:1", voter: V2, choice: "green" })).toBe("invalid");
+    expect(rooms.cast(code, { question: "5:1", voter: V2, choice: "3" })).toBe("invalid");
+    expect(rooms.view("t1", code)?.counts).toEqual({ "0": 0, "1": 0, "2": 1 });
+  });
+
+  it("does not take a colour for a statement with own answers asked again under its id", () => {
+    const code = openAsked();
+    expect(rooms.cast(code, { question: "3:1", voter: V1, choice: "0" })).toBe("invalid");
+  });
 });

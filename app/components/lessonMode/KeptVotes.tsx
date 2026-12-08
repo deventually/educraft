@@ -3,6 +3,7 @@
  * that agreed and how many voted, per round. Words only; the teacher compares, nothing changes.
  */
 import type { LessonLook } from "~/lib/lessonMode/look";
+import { letterOf } from "~/lib/vote/choices";
 import { type Counts, totalOf } from "~/lib/vote/tally";
 import { fmt } from "~/lib/i18n/format";
 import { useLocale, useT } from "~/lib/i18n/useT";
@@ -11,7 +12,7 @@ type Statement = LessonLook["statements"][number];
 
 /** The statements the class voted on. */
 export const votedOn = (look: LessonLook) =>
-  look.statements.filter((s) => s.votes?.first || s.votes?.again);
+  look.statements.filter((s) => s.votes?.first || s.votes?.again || s.tally);
 
 /** "1 december", in the teacher's language. */
 export function useDay() {
@@ -24,7 +25,14 @@ export function useDay() {
 }
 
 export function KeptVotes({ statements, labelId }: { statements: Statement[]; labelId: string }) {
-  const m = useT().lessonLabel;
+  const t = useT();
+  const m = t.lessonLabel;
+  /** Own answers: each with its letter and votes, then how many voted. */
+  const tallyLine = (choices: string[], tally: number[]) => {
+    const n = tally.reduce((a, b) => a + b, 0);
+    const each = choices.map((c, i) => `${letterOf(i)}. ${c}: ${tally[i] ?? 0}`).join(" · ");
+    return `${each}, ${n === 1 ? t.vote.totalOne : fmt(t.vote.total, { n })}`;
+  };
   const line = (c: Counts) => {
     const n = totalOf(c);
     return fmt(n === 1 ? m.votesOne : m.votes, { pct: n ? Math.round((c.green / n) * 100) : 0, n });
@@ -36,9 +44,11 @@ export function KeptVotes({ statements, labelId }: { statements: Statement[]; la
         .map(({ s, key }) => {
           const { first, again } = s.votes ?? {};
           const text =
-            first && again
-              ? fmt(m.votesAgain, { first: line(first), again: line(again) })
-              : line((first ?? again) as Counts);
+            s.choices && s.tally
+              ? tallyLine(s.choices, s.tally)
+              : first && again
+                ? fmt(m.votesAgain, { first: line(first), again: line(again) })
+                : line((first ?? again) as Counts);
           return (
             // Kept statements never change order: the place is part of the key.
             <li key={key}>

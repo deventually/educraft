@@ -12,6 +12,8 @@ import type { LessonRun, RunAction } from "~/lib/lessonMode/run";
 import { useT } from "~/lib/i18n/useT";
 import { cn } from "~/lib/utils";
 import { LiveVoteBox } from "./LiveVoteBox";
+import { OwnAnswers } from "./OwnAnswers";
+import { readChoices, letterOf } from "~/lib/vote/choices";
 import type { LessonVote } from "./useLiveVote";
 
 /** The colour of a reading, always next to its words: never colour alone. */
@@ -64,10 +66,12 @@ export function LivePrompts({
   /** During the lesson: on the screen and what you see. Before it: only prepare. */
   live?: boolean;
 }) {
-  const m = useT().lessonMode.live;
+  const t = useT();
+  const m = t.lessonMode.live;
   const { showToast } = useToast();
   const id = useId();
   const [draft, setDraft] = useState("");
+  const [answers, setAnswers] = useState("");
   const field = useRef<HTMLInputElement>(null);
   const prompts = run.live.prompts.filter((p) => p.phase === phase);
   const body = (
@@ -94,8 +98,14 @@ export function LivePrompts({
         onSubmit={(e) => {
           e.preventDefault();
           if (!draft.trim()) return;
-          dispatch({ type: "prompt", phase, text: draft });
+          const choices = answers.trim() ? readChoices(answers) : null;
+          if (answers.trim() && !choices) {
+            showToast({ variant: "error", message: t.vote.teacher.tooFew });
+            return;
+          }
+          dispatch({ type: "prompt", phase, text: draft, choices });
           setDraft("");
+          setAnswers("");
           showToast({ variant: "success", message: m.added });
         }}
       >
@@ -115,6 +125,7 @@ export function LivePrompts({
           </Button>
         </div>
         <HelpText id={`${id}-hint`}>{m.hint}</HelpText>
+        <OwnAnswers value={answers} onChange={setAnswers} />
       </form>
     </>
   );
@@ -168,6 +179,11 @@ function PromptItem({
           )}
         >
           {n}. {p.text}
+          {p.choices && (
+            <span className="mt-1 block font-sans text-[15px] font-normal text-slate-700">
+              {p.choices.map((c, i) => `${letterOf(i)}. ${c}`).join(" · ")}
+            </span>
+          )}
         </p>
         {live && shown && (
           <span className="inline-flex items-center gap-1.5 rounded-full bg-lime px-3 py-1 text-[13px] font-semibold text-lime-ink">
@@ -217,7 +233,7 @@ function PromptItem({
           dispatch={dispatch}
         />
       )}
-      {live && (
+      {live && !p.choices && (
         <>
           <ReadingChoice prompt={p} round={1} legend={m.see} dispatch={dispatch} />
           {secondRound && (

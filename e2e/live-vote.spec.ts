@@ -73,3 +73,50 @@ test("a class votes live on a statement", async ({ page, context, browser }) => 
   expect(studentCsp).toEqual([]);
   await phone.close();
 });
+
+/** The colours stay the default; a statement can have its own answers, such as Ja / Nee. */
+test("a class votes on a statement with its own answers", async ({ page, context, browser }) => {
+  await page.goto("/courses");
+  await page.getByRole("button", { name: "Nieuw ontwerp" }).first().click();
+  await page.getByLabel("Naam", { exact: true }).fill("Eigen antwoorden (e2e)");
+  await page.getByRole("button", { name: "Ontwerp aanmaken" }).click();
+  await page.waitForURL(/\/courses\/[^/?]+$/);
+  await page.goto(`${page.url()}?tab=plan`);
+  const add = page.getByRole("button", { name: "Activiteit toevoegen" });
+  await page.locator("form", { has: add }).getByLabel("Titel").fill("Normaalvormen");
+  await add.click();
+  const lesson = page.locator("li", { hasText: "Normaalvormen" }).first();
+  const select = lesson.getByLabel("Werkvorm", { exact: true });
+  if (!(await select.isVisible()))
+    await lesson.locator("summary", { hasText: "Zelf een werkvorm toevoegen" }).click();
+  await select.selectOption("lecture");
+  await lesson.getByLabel("Minuten", { exact: true }).fill("20");
+  await lesson.getByRole("button", { name: "Werkvorm toevoegen" }).click();
+  await lesson.getByRole("link", { name: /Geef deze les/ }).click();
+
+  const [screen] = await Promise.all([
+    context.waitForEvent("page"),
+    page.getByRole("link", { name: /Open presenteerscherm/ }).click(),
+  ]);
+  await page.getByRole("button", { name: "Start de les" }).click();
+  await page.getByLabel("Stelling of vraag").fill("Welke normaalvorm is dit?");
+  await page.getByText("Eigen antwoorden in plaats van kleuren").click();
+  await page.getByLabel("Antwoorden, één per regel").fill("1NF\n2NF\n3NF");
+  await page.getByRole("button", { name: "Toevoegen" }).click();
+  await page.getByRole("button", { name: /^Op het scherm/ }).click();
+  await expect(screen.getByText("3NF", { exact: false }).first()).toBeVisible();
+  const code = (await page.getByText(/^Live stemmen · code /).textContent())?.slice(-6) ?? "";
+
+  const phone = await browser.newContext({ storageState: { cookies: [], origins: [] } });
+  const student = await phone.newPage();
+  await student.goto(`/vote/${code}`);
+  await student.getByRole("button", { name: "2NF" }).click();
+  await expect(student.getByRole("status")).toContainText("Je stem is binnen.");
+  await expectNoAxeViolations(student);
+  await expect(page.getByText("B. 2NF: 1")).toBeVisible();
+  await page.getByRole("button", { name: "Uitslag op het scherm" }).click();
+  await expect(screen.getByRole("list", { name: "Uitslag" })).toContainText("B. 2NF: 1 (100%)");
+  await expectNoAxeViolations(page);
+  await expectNoAxeViolations(screen);
+  await phone.close();
+});

@@ -112,3 +112,12 @@ describe("help topic courses: what is kept of the votes, per group", () => {
     for (const s of ["only the totals", "*With the other groups*"]) expect(en, s).toContain(s);
   });
 });
+
+describe("help topic courses: own answers instead of colours", () => {
+  it("explains that the colours are the default and own answers are possible", () => {
+    const nl = getTopic("courses", "nl") ?? "";
+    const en = getTopic("courses", "en") ?? "";
+    expect(nl).toContain("*Eigen antwoorden in plaats van kleuren*");
+    expect(en).toContain("*Own answers instead of colours*");
+  });
+});

@@ -79,6 +79,24 @@ describe("/api/votes", () => {
     expect((await post("b", { intent: "stop", code })).status).toBe(404);
   });
 
+  it("asks a statement with own answers", async () => {
+    const { code } = (await (await post("a", { intent: "open", key: "c1:l9" })).json()) as {
+      code: string;
+    };
+    const asked = await post("a", {
+      intent: "ask",
+      code,
+      question: { id: "2:1", text: "Klopt dit?", choices: ["Ja", "Nee"] },
+    });
+    expect(await asked.json()).toMatchObject({ counts: { "0": 0, "1": 0 } });
+    const one = await post("a", {
+      intent: "ask",
+      code,
+      question: { id: "2:2", text: "Klopt dit?", choices: ["Ja"] },
+    });
+    expect(one.status).toBe(400);
+  });
+
   it("refuses a malformed body", async () => {
     expect((await post("a", { intent: "ask", code: "AAAAAA" })).status).toBe(400);
     expect((await post("a", { intent: "open", key: "x".repeat(201) })).status).toBe(400);
