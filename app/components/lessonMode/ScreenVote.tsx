@@ -48,7 +48,7 @@ export function AnswerList({ choices }: { choices: string[] }) {
   return (
     <ol className="grid gap-3 text-2xl sm:text-3xl">
       {choices.map((c, i) => (
-        <li key={c} className="flex items-center gap-4">
+        <li key={letterOf(i)} className="flex items-center gap-4">
           <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white font-semibold text-slate-900">
             {letterOf(i)}
           </span>
