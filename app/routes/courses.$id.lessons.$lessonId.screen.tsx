@@ -12,5 +12,12 @@ export async function loader({ request, params }: Route.LoaderArgs) {
 }
 
 export default function PresenterScreenPage({ loaderData }: Route.ComponentProps) {
-  return <PresenterScreen course={loaderData.course} lesson={loaderData.lesson} />;
+  return (
+    <PresenterScreen
+      key={loaderData.label ?? ""}
+      course={loaderData.course}
+      lesson={loaderData.lesson}
+      label={loaderData.label}
+    />
+  );
 }

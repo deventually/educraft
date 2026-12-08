@@ -20,6 +20,7 @@ import { FloatingTimer } from "./FloatingTimer";
 import { BlendedAround } from "./BlendedAround";
 import { LastTime } from "./LastTime";
 import { LivePrompts } from "./LivePrompts";
+import { RunLabel } from "./RunLabel";
 import { RunNotes } from "./RunNotes";
 import { RunNow } from "./RunNow";
 import { RunSummary } from "./RunSummary";
@@ -37,18 +38,30 @@ export interface TeachLessonProps {
   limit?: number;
   /** What the teacher kept the last time they gave this lesson. */
   last?: { look: LessonLook; at: string } | null;
+  /** Who this time is for, e.g. "batch 1"; each label has its own run. */
+  label?: string | null;
+  /** The labels used before, to pick again. */
+  labels?: string[];
 }
 
-export function TeachLesson({ course, lesson, limit, last }: TeachLessonProps) {
+export function TeachLesson({
+  course,
+  lesson,
+  limit,
+  last,
+  label = null,
+  labels = [],
+}: TeachLessonProps) {
   const t = useT();
   const m = t.lessonMode;
   const names = useMethodNames();
   const { showToast } = useToast();
-  const fresh = useCallback(() => runFromLesson(lesson, limit), [lesson, limit]);
-  const { run, dispatch, clear } = useLessonRun(runKey(course.id, lesson.id), fresh);
+  const fresh = useCallback(() => runFromLesson(lesson, limit, label), [lesson, limit, label]);
+  const key = runKey(course.id, lesson.id, label);
+  const { run, dispatch, clear } = useLessonRun(key, fresh);
   const minutes = Math.round(endsAt(run) / 60);
   const over = Math.round(overBy(run) / 60);
-  const screenHref = `/courses/${encodeURIComponent(course.id)}/lessons/${encodeURIComponent(lesson.id)}/screen`;
+  const screenHref = `/courses/${encodeURIComponent(course.id)}/lessons/${encodeURIComponent(lesson.id)}/screen${label ? `?${new URLSearchParams({ label })}` : ""}`;
   const first = run.phases[0];
   // A button that starts, ends or resumes the lesson goes away; focus moves to the heading of
   // what replaced it, so keyboard and screen reader users are not left on the page's top.
@@ -136,7 +149,9 @@ export function TeachLesson({ course, lesson, limit, last }: TeachLessonProps) {
             <p className="text-xs font-semibold uppercase tracking-wider text-violet-700">
               {fmt(m.eyebrow, { course: course.name })}
             </p>
-            <PageTitle>{lesson.title}</PageTitle>
+            <PageTitle>
+              {label ? fmt(t.lessonLabel.title, { title: lesson.title, label }) : lesson.title}
+            </PageTitle>
             {lesson.goal && <p className="text-[1.05rem] text-slate-700">{lesson.goal}</p>}
           </div>
           <p className="text-sm text-slate-700 tabular-nums">
@@ -147,6 +162,9 @@ export function TeachLesson({ course, lesson, limit, last }: TeachLessonProps) {
           </p>
         </div>
 
+        {run.stage === "ready" && (
+          <RunLabel courseId={course.id} lessonId={lesson.id} label={label} labels={labels} />
+        )}
         {run.stage === "ready" && last && <LastTime look={last.look} at={last.at} />}
         {run.stage === "ready" && <BlendedAround part="prepare" of={lesson.prepare} />}
         {run.stage === "ready" && (
@@ -201,7 +219,7 @@ export function TeachLesson({ course, lesson, limit, last }: TeachLessonProps) {
 
         {run.stage === "running" && (
           <RunNow
-            voteKey={runKey(course.id, lesson.id)}
+            voteKey={key}
             run={run}
             dispatch={dispatch}
             onLast={moveFocus}

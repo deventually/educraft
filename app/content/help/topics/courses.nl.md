@@ -64,6 +64,8 @@ Het voorstel van de AI is een eigen onderdeel, *Werkvormen voorstellen met AI*. 
 
 Heeft een les werkvormen, dan staat eronder **Geef deze les**. Je krijgt dan de les fase voor fase: elke werkvorm is een fase, met de minuten die je erbij zette. Zonder AI: de app telt alleen de tijd. Een werkvorm zonder minuten krijgt een eerlijk deel van wat er van de lestijd over is.
 
+Geef je dezelfde les aan meer groepen, vul dan bij *Voor wie geef je deze les?* een groep of batch in, bijvoorbeeld batch 1. Er is niets om bij te houden: het is gewoon tekst, en groepen die je eerder gebruikte kies je met één tik. Elke groep heeft een eigen les, presenteerscherm, stemcode en uitslag, dus je kunt ze ook naast elkaar geven, elk in een eigen tabblad. Schrijf er geen namen van studenten in.
+
 Met **Open presenteerscherm** open je een tweede venster. Sleep dat naar de beamer en kies daar *Volledig scherm*. Studenten zien de werkvorm, waar het over gaat en de tijd; je eigen scherm houdt de knoppen en je notities. Met **Scherm leeg** wordt de beamer even zwart.
 
 Laat je je les zien met PowerPoint, Google Slides of Canva, dan hoeft het presenteerscherm niet op de beamer. Kies dan **Zwevende timer**: een klein venster met de fase, de klok, **Pauze**, **+2 minuten** en **Volgende**, dat in Chrome en Edge boven je presentatie blijft staan. In andere browsers wordt het een klein los venster. Opent het niet, sta dan pop-ups toe voor LimeOnIt. Wil je niet dat de klas de tijd ziet, zet dan **Klok op het scherm** uit: het presenteerscherm toont dan de werkvorm zonder klok, en jij houdt de tijd.

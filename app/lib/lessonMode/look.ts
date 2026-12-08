@@ -5,6 +5,7 @@
  */
 import { z } from "zod";
 import { PROMPT_MAX, READINGS } from "./live";
+import { LABEL_MAX } from "./label";
 import { type LessonRun, NOTE_MAX } from "./run";
 
 const Reading = z.enum(READINGS);
@@ -23,6 +24,8 @@ export const LessonLookSchema = z
       )
       .max(20),
     minutes: z.number().int().min(0).max(1440),
+    /** Who it was for, e.g. "batch 1". */
+    label: z.string().min(1).max(LABEL_MAX).optional(),
     limit: z.number().int().min(1).max(600).optional(),
     notes: z.array(z.string().min(1).max(NOTE_MAX)).max(200),
     statements: z
@@ -48,6 +51,7 @@ export function lookOf(r: LessonRun): LessonLook {
   return {
     phases: r.phases.map((p) => ({ methodId: p.methodId, plan: p.plan, used: minutes(p.used) })),
     minutes: minutes(r.elapsed),
+    ...(r.label ? { label: r.label } : {}),
     ...(r.limit ? { limit: r.limit } : {}),
     notes: r.notes.map((n) => n.text),
     statements: r.live.prompts

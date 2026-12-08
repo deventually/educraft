@@ -5,7 +5,7 @@
  * The caller checks first that the teacher may open the course.
  */
 import { randomUUID } from "node:crypto";
-import { and, desc, eq } from "drizzle-orm";
+import { and, desc, eq, sql } from "drizzle-orm";
 import { getDb } from "../db.server";
 import { lessonRuns } from "../schema.server";
 import { type LessonLook, LessonLookSchema } from "~/lib/lessonMode/look";
@@ -56,4 +56,39 @@ export async function lastLessonRun(
   if (!row) return null;
   const look = LessonLookSchema.safeParse(JSON.parse(row.lookJson));
   return look.success ? { id: row.id, look: look.data, createdAt: row.createdAt } : null;
+}
+
+/** How many labels the teacher page offers again. */
+const LABELS_MAX = 8;
+
+/**
+ * The labels the teacher gave this lesson for before ("batch 1"), newest first, each once, so
+ * the next time is one tap. Only the caller's own runs.
+ */
+export async function lessonRunLabels(
+  userId: string,
+  courseId: string,
+  lessonId: string,
+): Promise<string[]> {
+  const rows = getDb()
+    .select({ lookJson: lessonRuns.lookJson })
+    .from(lessonRuns)
+    .where(
+      and(
+        eq(lessonRuns.userId, userId),
+        eq(lessonRuns.courseId, courseId),
+        eq(lessonRuns.lessonId, lessonId),
+      ),
+    )
+    .orderBy(desc(lessonRuns.createdAt), sql`rowid desc`)
+    .limit(200)
+    .all();
+  const labels: string[] = [];
+  for (const row of rows) {
+    const look = LessonLookSchema.safeParse(JSON.parse(row.lookJson));
+    const label = look.success ? look.data.label : undefined;
+    if (label && !labels.includes(label)) labels.push(label);
+    if (labels.length === LABELS_MAX) break;
+  }
+  return labels;
 }

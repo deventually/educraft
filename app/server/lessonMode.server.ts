@@ -5,8 +5,11 @@
  * keeps it with the lesson (step L3, their own, never shared).
  */
 import { loadCourse } from "./courses.server";
-import { lastLessonRun, saveLessonRun } from "./repositories/lessonRuns.server";
+import { lastLessonRun, lessonRunLabels, saveLessonRun } from "./repositories/lessonRuns.server";
+import { readLabel } from "~/lib/lessonMode/label";
 import { LessonLookSchema } from "~/lib/lessonMode/look";
+
+const labelOf = (request: Request) => readLabel(new URL(request.url).searchParams.get("label"));
 
 async function loadLesson(request: Request, params: { id?: string; lessonId?: string }) {
   const { user, course } = await loadCourse(request, params.id);
@@ -21,6 +24,9 @@ export async function lessonModePage(request: Request, params: { id?: string; le
   const { user, course, lesson } = await loadLesson(request, params);
   const last = await lastLessonRun(user.id, course.id, lesson.id);
   return {
+    // Who this time is for ("batch 1"), from the address; the labels used before, to pick again.
+    label: labelOf(request),
+    labels: await lessonRunLabels(user.id, course.id, lesson.id),
     course: { id: course.id, name: course.name },
     lesson: {
       id: lesson.id,
@@ -43,6 +49,7 @@ export async function lessonScreenPage(
 ) {
   const { course, lesson } = await loadLesson(request, params);
   return {
+    label: labelOf(request),
     course: { id: course.id, name: course.name },
     lesson: { id: lesson.id, title: lesson.title, goal: lesson.goal, methods: lesson.methods },
   };

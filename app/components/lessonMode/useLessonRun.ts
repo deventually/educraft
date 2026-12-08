@@ -14,8 +14,8 @@ import {
 } from "~/lib/lessonMode/run";
 
 /** The key of a lesson in this browser, and the name of its channel. */
-export const runKey = (courseId: string, lessonId: string) =>
-  `limeonit:lesson:${courseId}:${lessonId}`;
+export const runKey = (courseId: string, lessonId: string, label?: string | null) =>
+  `limeonit:lesson:${courseId}:${lessonId}${label ? `:${encodeURIComponent(label)}` : ""}`;
 
 /** A message on the channel: the teacher page sends the state, a new screen says hello. */
 export type ScreenMessage = { type: "state"; state: ScreenState } | { type: "hello" };
