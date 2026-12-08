@@ -60,6 +60,15 @@ test("a class votes live on a statement", async ({ page, context, browser }) => 
   await expect(page.getByText(/laat ze twee minuten overleggen/)).toBeVisible();
   await expectNoAxeViolations(page);
   await expectNoAxeViolations(screen);
+
+  // Only the totals go with the lesson; the next time shows them.
+  await page.getByRole("button", { name: "Rond de les af" }).click();
+  await page.getByRole("button", { name: "Bewaar bij de les" }).click();
+  await expect(page.getByRole("button", { name: "Start de les" })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("list", { name: "Wat de klas stemde" })).toContainText(
+    "0% eens, 1 stem",
+  );
   expect(csp).toEqual([]);
   expect(studentCsp).toEqual([]);
   await phone.close();

@@ -38,9 +38,12 @@ const run = (shown: number | null) => ({ current: 0, live: { shown, prompts } })
 
 describe("useLessonVote", () => {
   it("opens the room of this run, asks the statement on the screen, and stops when it goes", async () => {
-    const { result, rerender } = renderHook(({ shown }) => useLessonVote("k", run(shown)), {
-      initialProps: { shown: 3 as number | null },
-    });
+    const { result, rerender } = renderHook(
+      ({ shown }) => useLessonVote("k", run(shown), vi.fn()),
+      {
+        initialProps: { shown: 3 as number | null },
+      },
+    );
     await waitFor(() => expect(result.current.view?.question?.id).toBe("3:1"));
     expect(calls[0]).toEqual({ intent: "open", key: "k" });
     expect(calls[1]).toMatchObject({
@@ -53,7 +56,7 @@ describe("useLessonVote", () => {
   });
 
   it("asks a second round as a new question", async () => {
-    const { result } = renderHook(() => useLessonVote("k", run(3)));
+    const { result } = renderHook(() => useLessonVote("k", run(3), vi.fn()));
     await waitFor(() => expect(result.current.view?.question?.id).toBe("3:1"));
     act(() => result.current.again(3));
     await waitFor(() => expect(result.current.view?.question?.id).toBe("3:2"));
@@ -61,9 +64,34 @@ describe("useLessonVote", () => {
   });
 
   it("closes the room when the lesson's statements go away", async () => {
-    const { result, unmount } = renderHook(() => useLessonVote("k", run(3)));
+    const { result, unmount } = renderHook(() => useLessonVote("k", run(3), vi.fn()));
     await waitFor(() => expect(result.current.room?.code).toBe("K7P2QX"));
     unmount();
     expect(calls.at(-1)).toMatchObject({ intent: "close", code: "K7P2QX" });
+  });
+
+  it("keeps the class's totals with the statement in the run, once per change", async () => {
+    const dispatch = vi.fn();
+    const { result } = renderHook(() => useLessonVote("k", run(3), dispatch));
+    await waitFor(() => expect(result.current.view?.question?.id).toBe("3:1"));
+    await waitFor(() =>
+      expect(dispatch).toHaveBeenCalledWith({
+        type: "votes",
+        id: 3,
+        round: 1,
+        counts: { green: 1, mixed: 0, red: 0 },
+      }),
+    );
+    const kept = {
+      current: 0,
+      live: {
+        shown: 3,
+        prompts: [{ ...prompts[0]!, votes: { first: { green: 1, mixed: 0, red: 0 } } }],
+      },
+    };
+    const again = vi.fn();
+    const second = renderHook(() => useLessonVote("k2", kept, again));
+    await waitFor(() => expect(second.result.current.view?.question?.id).toBe("3:1"));
+    expect(again).not.toHaveBeenCalled();
   });
 });

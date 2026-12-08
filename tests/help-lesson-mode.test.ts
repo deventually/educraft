@@ -103,3 +103,12 @@ describe("help topic courses: a lesson for a group or batch", () => {
       expect(en, s).toContain(s);
   });
 });
+
+describe("help topic courses: what is kept of the votes, per group", () => {
+  it("explains that only totals are kept and the other groups are shown", () => {
+    const nl = getTopic("courses", "nl") ?? "";
+    const en = getTopic("courses", "en") ?? "";
+    for (const s of ["alleen de totalen", "*Bij de andere groepen*"]) expect(nl, s).toContain(s);
+    for (const s of ["only the totals", "*With the other groups*"]) expect(en, s).toContain(s);
+  });
+});

@@ -717,6 +717,14 @@ Bigger features keep the same shape: a pure domain module, a thin route, one ser
   label starts afresh. `lookOf` keeps the label with the lesson (`LessonLookSchema.label`);
   `lessonRunLabels` offers the teacher's labels used before. `RunLabel` (ready stage) also lists
   the other labels of this lesson kept in this browser. No groups to manage.
+- **Live voting, part 4: kept totals, per group.** `useLessonVote` dispatches `votes` (totals of
+  the round asked, only on a change and never zero) into the run, so `Prompt.votes` (`first`,
+  `again`; `VotesSchema` in `live.ts`) goes with `lookOf` into `LessonLookSchema` and the kept
+  lesson. The teach loader reads `recentLessonRuns` (newest first, 100, owner-scoped) through
+  `historyOf` (`app/lib/lessonMode/history.ts`): `last` is the last time with this label (none:
+  without one), `others` the latest time of each other group (at most six), shown by
+  `OtherGroups`. `KeptVotes` shows a statement's share that agreed and the number of votes, in
+  `LastTime`, `OtherGroups` and `RunSummary`.
 - **Course wizard, running on.** The steps follow each other without a stop on the overview. A
   design proposal (`ProposalForm` with `source: "design"`) posts `wizard=on` with `import-apply`;
   the server then answers with `next`, the intent of the next step (`nextDesignStep` in

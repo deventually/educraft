@@ -39,7 +39,7 @@ export function RunNow({
   const locale = useLocale();
   const names = useMethodNames();
   const { go, addTwo } = usePhaseControls(run, dispatch, onLast);
-  const vote = useLessonVote(voteKey, run);
+  const vote = useLessonVote(voteKey, run, dispatch);
   const phase = run.phases[run.current];
   if (!phase) return null;
   const left = leftOf(phase);

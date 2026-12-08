@@ -5,7 +5,8 @@
  * keeps it with the lesson (step L3, their own, never shared).
  */
 import { loadCourse } from "./courses.server";
-import { lastLessonRun, lessonRunLabels, saveLessonRun } from "./repositories/lessonRuns.server";
+import { lessonRunLabels, recentLessonRuns, saveLessonRun } from "./repositories/lessonRuns.server";
+import { historyOf } from "~/lib/lessonMode/history";
 import { readLabel } from "~/lib/lessonMode/label";
 import { LessonLookSchema } from "~/lib/lessonMode/look";
 
@@ -22,10 +23,12 @@ async function loadLesson(request: Request, params: { id?: string; lessonId?: st
 
 export async function lessonModePage(request: Request, params: { id?: string; lessonId?: string }) {
   const { user, course, lesson } = await loadLesson(request, params);
-  const last = await lastLessonRun(user.id, course.id, lesson.id);
+  const label = labelOf(request);
+  // The last time with this label, and the latest time of each other group, to compare.
+  const { last, others } = historyOf(await recentLessonRuns(user.id, course.id, lesson.id), label);
   return {
     // Who this time is for ("batch 1"), from the address; the labels used before, to pick again.
-    label: labelOf(request),
+    label,
     labels: await lessonRunLabels(user.id, course.id, lesson.id),
     course: { id: course.id, name: course.name },
     lesson: {
@@ -38,7 +41,8 @@ export async function lessonModePage(request: Request, params: { id?: string; le
       followUp: lesson.followUp,
     },
     limit: course.data.schedule?.sessionMinutes,
-    last: last ? { look: last.look, at: last.createdAt.toISOString() } : null,
+    last: last ? { look: last.look, at: last.at } : null,
+    others,
   };
 }
 

@@ -12,6 +12,7 @@ import { clock, type LessonRun } from "~/lib/lessonMode/run";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
 import { LIME_BUTTON } from "./buttons";
+import { KeptVotes, votedOn } from "./KeptVotes";
 
 const mins = (seconds: number) => Math.round(seconds / 60);
 
@@ -24,12 +25,14 @@ export function RunSummary({
   resume: () => void;
   clear: () => void;
 }) {
-  const m = useT().lessonMode;
+  const t = useT();
+  const m = t.lessonMode;
   const d = m.done;
   const names = useMethodNames();
   const { showToast } = useToast();
   const planned = run.phases.reduce((n, p) => n + p.plan, 0);
   const read = run.live.prompts.filter((p) => p.first);
+  const voted = votedOn(lookOf(run));
   const fetcher = useFetcher<{ ok: boolean }>();
   const busy = fetcher.state !== "idle";
   // Once per answer: the toast and the clearing happen for each save, not each render.
@@ -104,6 +107,14 @@ export function RunSummary({
               </li>
             ))}
           </ul>
+        </>
+      )}
+      {voted.length > 0 && (
+        <>
+          <h3 id="run-voted" className="mt-4 text-sm font-medium text-slate-800">
+            {t.lessonLabel.voted}
+          </h3>
+          <KeptVotes statements={voted} labelId="run-voted" />
         </>
       )}
       <h3 className="mt-4 text-sm font-medium text-slate-800">{m.notes.heading}</h3>

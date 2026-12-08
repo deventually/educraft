@@ -5,6 +5,7 @@
  * reading for the class, never an answer of a student. Pure, no AI.
  */
 import { z } from "zod";
+import type { Counts } from "~/lib/vote/tally";
 
 export const READINGS = ["green", "mixed", "red"] as const;
 export type Reading = (typeof READINGS)[number];
@@ -18,6 +19,8 @@ export interface Prompt {
   first?: Reading;
   /** What the teacher saw after the class discussed it or after a new explanation. */
   again?: Reading;
+  /** The class's live votes per round (BESLUIT-2026-12-08-1): totals only, never who. */
+  votes?: { first?: Counts; again?: Counts };
 }
 
 export interface LiveState {
@@ -32,7 +35,8 @@ export type LiveAction =
   | { type: "prompt"; phase: number; text: string }
   | { type: "drop"; id: number }
   | { type: "show"; id: number | null }
-  | { type: "read"; id: number; round: 1 | 2; value: Reading };
+  | { type: "read"; id: number; round: 1 | 2; value: Reading }
+  | { type: "votes"; id: number; round: 1 | 2; counts: Counts };
 
 export const PROMPT_MAX = 300;
 const PROMPTS_MAX = 60;
@@ -65,6 +69,15 @@ export function liveReducer(s: LiveState, a: LiveAction): LiveState {
           p.id === a.id ? { ...p, [a.round === 1 ? "first" : "again"]: a.value } : p,
         ),
       };
+    case "votes":
+      return {
+        ...s,
+        prompts: s.prompts.map((p) =>
+          p.id === a.id
+            ? { ...p, votes: { ...p.votes, [a.round === 1 ? "first" : "again"]: a.counts } }
+            : p,
+        ),
+      };
   }
 }
 
@@ -82,6 +95,12 @@ export function adviceOf(p: Prompt): Advice | null {
 }
 
 const Reading = z.enum(READINGS);
+const Tally = z.number().int().min(0).max(10_000);
+const CountsSchema = z.object({ green: Tally, mixed: Tally, red: Tally }).strict();
+/** The kept totals of a statement, per round. */
+export const VotesSchema = z
+  .object({ first: CountsSchema.optional(), again: CountsSchema.optional() })
+  .strict();
 export const LiveSchema = z.object({
   prompts: z
     .array(
@@ -91,6 +110,7 @@ export const LiveSchema = z.object({
         text: z.string().min(1).max(PROMPT_MAX),
         first: Reading.optional(),
         again: Reading.optional(),
+        votes: VotesSchema.optional(),
       }),
     )
     .max(PROMPTS_MAX),
