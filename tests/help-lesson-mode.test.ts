@@ -58,3 +58,27 @@ describe("help topic courses: giving a lesson next to a presentation", () => {
       expect(en, s).toContain(s);
   });
 });
+
+describe("help topic courses: live voting (BESLUIT-2026-12-08-1)", () => {
+  it("explains the code and QR, the results on the screen and what is kept", () => {
+    const nl = getTopic("courses", "nl") ?? "";
+    const en = getTopic("courses", "en") ?? "";
+    for (const s of [
+      "**Live stemmen**",
+      "QR-code",
+      "**Uitslag op het scherm**",
+      "**Neem over**",
+      "zonder account",
+    ])
+      expect(nl, s).toContain(s);
+    for (const s of [
+      "**Live voting**",
+      "QR code",
+      "**Results on the screen**",
+      "**Take over**",
+      "without an account",
+    ])
+      expect(en, s).toContain(s);
+    expect(nl).not.toContain("Studenten zijn niet met LimeOnIt verbonden");
+  });
+});

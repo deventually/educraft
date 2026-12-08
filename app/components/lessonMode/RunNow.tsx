@@ -17,14 +17,18 @@ import { LivePrompts } from "./LivePrompts";
 import { PhaseBar } from "./PhaseBar";
 import { LIME_BUTTON } from "./buttons";
 import { usePhaseControls } from "./usePhaseControls";
+import { useLessonVote } from "./useLiveVote";
 
 export function RunNow({
   run,
   dispatch,
   onLast,
   aside,
+  voteKey,
 }: {
   run: LessonRun;
+  /** This run of the lesson: its live voting room. */
+  voteKey: string;
   dispatch: (a: RunAction) => void;
   /** The last phase has no "next" button: focus moves to its heading. */
   onLast: () => void;
@@ -35,6 +39,7 @@ export function RunNow({
   const locale = useLocale();
   const names = useMethodNames();
   const { go, addTwo } = usePhaseControls(run, dispatch, onLast);
+  const vote = useLessonVote(voteKey, run);
   const phase = run.phases[run.current];
   if (!phase) return null;
   const left = leftOf(phase);
@@ -102,7 +107,7 @@ export function RunNow({
               </p>
             </div>
           </Card>
-          <LivePrompts run={run} dispatch={dispatch} phase={run.current} />
+          <LivePrompts run={run} dispatch={dispatch} phase={run.current} vote={vote} />
         </div>
         <aside className="flex min-w-0 max-w-full grow basis-80 flex-col gap-5">{aside}</aside>
       </div>

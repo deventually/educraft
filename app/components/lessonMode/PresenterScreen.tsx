@@ -11,9 +11,11 @@ import { fmt } from "~/lib/i18n/format";
 import { useLocale, useT } from "~/lib/i18n/useT";
 import { cn } from "~/lib/utils";
 import type { TeachLessonProps } from "./TeachLesson";
+import { VoteResults } from "~/components/vote/VoteResults";
 import { ColourLegend } from "./LivePrompts";
 import "./dark.css";
 import { openChannel, runKey, type ScreenMessage } from "./useLessonRun";
+import { ScreenVoteCard, useHeardVote } from "./ScreenVote";
 
 export function PresenterScreen({ course, lesson }: Omit<TeachLessonProps, "limit">) {
   const m = useT().lessonMode;
@@ -31,6 +33,7 @@ export function PresenterScreen({ course, lesson }: Omit<TeachLessonProps, "limi
     return () => c.close();
   }, [course.id, lesson.id]);
 
+  const vote = useHeardVote(runKey(course.id, lesson.id));
   const methods = lesson.methods ?? [];
   const phase = methods[state?.current ?? 0];
   const shown = state && !state.blank && !state.done && phase;
@@ -63,13 +66,24 @@ export function PresenterScreen({ course, lesson }: Omit<TeachLessonProps, "limi
             </h1>
             {state.prompt ? (
               <>
-                <p className="mt-6 max-w-[38ch] text-3xl leading-snug sm:text-5xl">
-                  {state.prompt}
-                </p>
-                <div className="mt-8">
-                  <ColourLegend big />
+                <div className="flex flex-wrap items-start gap-x-10 gap-y-6">
+                  <div className="min-w-0 grow basis-[28rem]">
+                    <p className="mt-6 max-w-[38ch] text-3xl leading-snug sm:text-5xl">
+                      {state.prompt}
+                    </p>
+                    <div className="mt-8">
+                      {vote?.results ? (
+                        <VoteResults results={vote.results} big />
+                      ) : (
+                        <ColourLegend big />
+                      )}
+                    </div>
+                    {!vote && (
+                      <p className="mt-6 text-lg text-slate-700 sm:text-xl">{m.live.screenTip}</p>
+                    )}
+                  </div>
+                  {vote && <ScreenVoteCard vote={vote} />}
                 </div>
-                <p className="mt-6 text-lg text-slate-700 sm:text-xl">{m.live.screenTip}</p>
               </>
             ) : (
               <>

@@ -48,8 +48,11 @@ describe("/api/votes", () => {
   it("opens a room, asks a statement and reads the totals", async () => {
     const opened = await post("a", { intent: "open", key: "c1:l1" });
     expect(opened.status).toBe(200);
-    const { code } = (await opened.json()) as { code: string };
+    const { code, url, qr } = (await opened.json()) as { code: string; url: string; qr: string };
     expect(code).toMatch(/^[A-Z2-9]{6}$/);
+    // The QR leads straight to the ballot; the picture is an SVG the page shows as an image.
+    expect(url).toBe(`http://localhost:5173/vote/${code}`);
+    expect(qr).toMatch(/^data:image\/svg\+xml;base64,/);
 
     const asked = await post("a", {
       intent: "ask",

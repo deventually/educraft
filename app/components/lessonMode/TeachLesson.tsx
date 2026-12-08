@@ -201,6 +201,7 @@ export function TeachLesson({ course, lesson, limit, last }: TeachLessonProps) {
 
         {run.stage === "running" && (
           <RunNow
+            voteKey={runKey(course.id, lesson.id)}
             run={run}
             dispatch={dispatch}
             onLast={moveFocus}
