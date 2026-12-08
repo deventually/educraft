@@ -82,3 +82,24 @@ describe("help topic courses: live voting (BESLUIT-2026-12-08-1)", () => {
     expect(nl).not.toContain("Studenten zijn niet met LimeOnIt verbonden");
   });
 });
+
+describe("help topic courses: a lesson for a group or batch", () => {
+  it("explains the label, giving it side by side, and no names", () => {
+    const nl = getTopic("courses", "nl") ?? "";
+    const en = getTopic("courses", "en") ?? "";
+    for (const s of [
+      "*Voor wie geef je deze les?*",
+      "batch 1",
+      "naast elkaar",
+      "geen namen van studenten",
+    ])
+      expect(nl, s).toContain(s);
+    for (const s of [
+      "*Who are you giving this lesson to?*",
+      "batch 1",
+      "side by side",
+      "no names of students",
+    ])
+      expect(en, s).toContain(s);
+  });
+});

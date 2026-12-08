@@ -709,6 +709,14 @@ Bigger features keep the same shape: a pure domain module, a thin route, one ser
   (`VoteResults`) only after reveal. `LiveVoteBox` shows the teacher the counts, reveal, "Neem over"
   (`readingOf` in `app/lib/vote/tally.ts`: 70% green reads green, 50% red reads red, else mixed)
   and a second round after a mixed or red first reading. The run itself is unchanged.
+- **Lesson mode, a label per time given (BESLUIT-2026-12-08-1).** `?label=batch 1` on the teach and
+  screen pages (`readLabel` in `app/lib/lessonMode/label.ts`: trimmed, capped at 40, empty is none).
+  The label is part of the run (`run.label`, `runFromLesson(lesson, limit, label)`) and of its key
+  (`runKey(course, lesson, label)`: localStorage, both channels and the voting room), so labels
+  run side by side; no label keeps the old key. The route keys the page on the label, so another
+  label starts afresh. `lookOf` keeps the label with the lesson (`LessonLookSchema.label`);
+  `lessonRunLabels` offers the teacher's labels used before. `RunLabel` (ready stage) also lists
+  the other labels of this lesson kept in this browser. No groups to manage.
 - **Course wizard, running on.** The steps follow each other without a stop on the overview. A
   design proposal (`ProposalForm` with `source: "design"`) posts `wizard=on` with `import-apply`;
   the server then answers with `next`, the intent of the next step (`nextDesignStep` in

@@ -42,6 +42,7 @@ import { help } from "./help";
 import { home } from "./home";
 import { jev } from "./jev";
 import { language } from "./language";
+import { lessonLabel } from "./lessonLabel";
 import { lessonMode } from "./lessonMode";
 import { menu } from "./menu";
 import { meta } from "./meta";
@@ -140,6 +141,7 @@ export const en: Messages = {
   home,
   jev,
   language,
+  lessonLabel,
   lessonMode,
   menu,
   meta,

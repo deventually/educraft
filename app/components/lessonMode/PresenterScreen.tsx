@@ -17,23 +17,28 @@ import "./dark.css";
 import { openChannel, runKey, type ScreenMessage } from "./useLessonRun";
 import { ScreenVoteCard, useHeardVote } from "./ScreenVote";
 
-export function PresenterScreen({ course, lesson }: Omit<TeachLessonProps, "limit">) {
-  const m = useT().lessonMode;
+export function PresenterScreen({
+  course,
+  lesson,
+  label = null,
+}: Pick<TeachLessonProps, "course" | "lesson" | "label">) {
+  const t = useT();
+  const m = t.lessonMode;
   const s = m.screen;
   const locale = useLocale();
   const names = useMethodNames();
   const [state, setState] = useState<ScreenState | null>(null);
   useEffect(() => {
-    const c = openChannel(runKey(course.id, lesson.id));
+    const c = openChannel(runKey(course.id, lesson.id, label));
     if (!c) return;
     c.onmessage = (e: MessageEvent<ScreenMessage>) => {
       if (e.data?.type === "state") setState(e.data.state);
     };
     c.postMessage({ type: "hello" } satisfies ScreenMessage);
     return () => c.close();
-  }, [course.id, lesson.id]);
+  }, [course.id, lesson.id, label]);
 
-  const vote = useHeardVote(runKey(course.id, lesson.id));
+  const vote = useHeardVote(runKey(course.id, lesson.id, label));
   const methods = lesson.methods ?? [];
   const phase = methods[state?.current ?? 0];
   const shown = state && !state.blank && !state.done && phase;
@@ -41,7 +46,7 @@ export function PresenterScreen({ course, lesson }: Omit<TeachLessonProps, "limi
     <div className="lesson-dark grid min-h-dvh grid-rows-[auto_1fr_auto] gap-6 p-6 sm:p-10">
       <header className="flex flex-wrap items-baseline justify-between gap-3 text-slate-700">
         <p className="text-base">
-          {lesson.title}
+          {label ? fmt(t.lessonLabel.title, { title: lesson.title, label }) : lesson.title}
           {shown && ` · ${fmt(s.phase, { n: (state?.current ?? 0) + 1, total: methods.length })}`}
         </p>
         {/* A teacher page from before the clock could go off sends no `clock`: show it. */}

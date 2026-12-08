@@ -16,5 +16,6 @@ export async function action({ request, params }: Route.ActionArgs) {
 }
 
 export default function TeachLessonPage({ loaderData }: Route.ComponentProps) {
-  return <TeachLesson {...loaderData} />;
+  // Each label is its own run: another label starts the page afresh.
+  return <TeachLesson key={loaderData.label ?? ""} {...loaderData} />;
 }

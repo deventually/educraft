@@ -64,6 +64,8 @@ The AI's proposal is a part of its own, *Propose methods with AI*. It is on; an 
 
 When a lesson has methods, it shows **Teach this lesson**. You then get the lesson phase by phase: each method is a phase, with the minutes you gave it. No AI: the app only keeps the time. A method without minutes gets a fair share of what is left of the lesson time.
 
+If you give the same lesson to more groups, fill in a group or batch under *Who are you giving this lesson to?*, for example batch 1. There is nothing to manage: it is just text, and groups you used before are one tap. Each group has its own lesson, presenter screen, voting code and results, so you can also give them side by side, each in its own tab. Use no names of students.
+
 **Open presenter screen** opens a second window. Drag it to the projector and choose *Full screen* there. Students see the method, what it is about and the time; your own screen keeps the buttons and your notes. **Blank screen** turns the projector black for a moment.
 
 If you show your lesson with PowerPoint, Google Slides or Canva, the presenter screen does not need the projector. Choose **Floating timer**: a small window with the phase, the clock, **Pause**, **+2 minutes** and **Next** that stays on top of your presentation in Chrome and Edge. In other browsers it is a small separate window. If it does not open, allow pop-ups for LimeOnIt. If you do not want the class to see the time, turn **Clock on the screen** off: the presenter screen then shows the method without the clock, and you keep the time.

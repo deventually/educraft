@@ -41,6 +41,8 @@ export interface LessonRun {
   notes: RunNote[];
   /** Statements on the screen and what the teacher saw (step L2). */
   live: LiveState;
+  /** Who this time is for, e.g. "batch 1" (`label.ts`); none for an unlabelled run. */
+  label?: string;
 }
 
 export type RunAction =
@@ -61,7 +63,11 @@ export type RunAction =
 const FALLBACK_MINUTES = 5;
 export const NOTE_MAX = 300;
 
-export function runFromLesson(lesson: Pick<Activity, "methods">, limit?: number): LessonRun {
+export function runFromLesson(
+  lesson: Pick<Activity, "methods">,
+  limit?: number,
+  label?: string | null,
+): LessonRun {
   const methods = lesson.methods ?? [];
   const planned = methods.reduce((n, m) => n + (m.minutes ?? 0), 0);
   const open = methods.filter((m) => m.minutes === undefined).length;
@@ -83,6 +89,7 @@ export function runFromLesson(lesson: Pick<Activity, "methods">, limit?: number)
     screenClock: true,
     notes: [],
     live: emptyLive(),
+    ...(label ? { label } : {}),
   };
 }
 
@@ -224,5 +231,9 @@ export function parseRun(raw: unknown, fresh: LessonRun): LessonRun | null {
     r.data.phases.every((p, i) => p.methodId === fresh.phases[i]?.methodId) &&
     r.data.current < r.data.phases.length;
   // Zod types an optional field as `| undefined`; the parsed data has none of those.
-  return same ? ({ ...r.data, live: r.data.live ?? emptyLive() } as LessonRun) : null;
+  // The label is the address's: a run is kept under its label's key.
+  const { label } = fresh;
+  return same
+    ? ({ ...r.data, live: r.data.live ?? emptyLive(), ...(label ? { label } : {}) } as LessonRun)
+    : null;
 }
