@@ -725,6 +725,14 @@ Bigger features keep the same shape: a pure domain module, a thin route, one ser
   without one), `others` the latest time of each other group (at most six), shown by
   `OtherGroups`. `KeptVotes` shows a statement's share that agreed and the number of votes, in
   `LastTime`, `OtherGroups` and `RunSummary`.
+- **Live voting, part 5: own answers.** The colours stay the default; a statement can carry 2–6
+  own answers (`Prompt.choices`, `readChoices` in `app/lib/vote/choices.ts`). The room asks them
+  with the question and counts by place (`choiceKeys`: the colours, or `"0"`…`"5"`); a vote for
+  an answer the question does not have is `invalid` (400). `answersOf` (`components/vote`) gives
+  the ballot, results and teacher box the same answers: colours with their words, or own answers
+  with a letter, never colour alone. Own answers keep their totals by place in `Prompt.tally`
+  (kept in the look as `choices` + `tally`); advice, "Neem over" and a second round stay with the
+  colours. `screenOf` adds `choices`, so the presenter screen lists them (`AnswerList`).
 - **Course wizard, running on.** The steps follow each other without a stop on the overview. A
   design proposal (`ProposalForm` with `source: "design"`) posts `wizard=on` with `import-apply`;
   the server then answers with `next`, the intent of the next step (`nextDesignStep` in

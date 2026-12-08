@@ -4,6 +4,7 @@
  * only once the teacher puts them on the screen.
  */
 import { useEffect, useState } from "react";
+import { letterOf } from "~/lib/vote/choices";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
 import { openChannel } from "./useLessonRun";
@@ -39,5 +40,21 @@ export function ScreenVoteCard({ vote }: { vote: ScreenVote }) {
         {vote.total === 1 ? t.totalOne : fmt(t.total, { n: vote.total })}
       </p>
     </div>
+  );
+}
+
+/** A statement's own answers on the presenter screen, each with its letter. */
+export function AnswerList({ choices }: { choices: string[] }) {
+  return (
+    <ol className="grid gap-3 text-2xl sm:text-3xl">
+      {choices.map((c, i) => (
+        <li key={letterOf(i)} className="flex items-center gap-4">
+          <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-white font-semibold text-slate-900">
+            {letterOf(i)}
+          </span>
+          {c}
+        </li>
+      ))}
+    </ol>
   );
 }

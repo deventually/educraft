@@ -158,6 +158,7 @@ describe("screenOf", () => {
       blank: false,
       done: false,
       prompt: null,
+      choices: null,
       clock: true,
     });
     expect(JSON.stringify(s)).not.toContain("Jan");

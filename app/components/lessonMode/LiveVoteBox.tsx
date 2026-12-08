@@ -5,9 +5,10 @@
  */
 import { useToast } from "~/components/Toast";
 import { Button } from "~/components/ui";
-import { READINGS, type Prompt } from "~/lib/lessonMode/live";
+import { answersOf } from "~/components/vote/answers";
+import type { Prompt } from "~/lib/lessonMode/live";
 import type { RunAction } from "~/lib/lessonMode/run";
-import { readingOf, totalOf } from "~/lib/vote/tally";
+import { coloursOf, readingOf, totalOf } from "~/lib/vote/tally";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
 import type { RoomLink, VoteView } from "./useLiveVote";
@@ -37,14 +38,22 @@ export function LiveVoteBox({
   if (failed && !view) return <p className="text-[15px] text-slate-700">{m.failed}</p>;
   if (!room || !view) return null;
   const total = totalOf(view.counts);
-  const suggested = readingOf(view.counts);
-  const canAgain = round === 1 && (prompt.first === "mixed" || prompt.first === "red");
+  // Advice and a second round are about the colours ("do they get it"); own answers only count.
+  const colours = prompt.choices ? null : coloursOf(view.counts);
+  const suggested = colours ? readingOf(colours) : null;
+  const canAgain =
+    colours !== null && round === 1 && (prompt.first === "mixed" || prompt.first === "red");
   return (
     <div className="flex flex-col gap-3 rounded-[14px] border border-slate-300 bg-white px-4 py-3.5">
       <p className="text-sm font-semibold text-slate-900">{fmt(m.code, { code: room.code })}</p>
       <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[15px] text-slate-800">
-        {READINGS.map((r) => (
-          <li key={r}>{fmt(m.count, { choice: t.vote.choices[r], n: view.counts[r] })}</li>
+        {answersOf(prompt.choices, t.vote).map((a) => (
+          <li key={a.key}>
+            {fmt(m.count, {
+              choice: a.letter ? `${a.letter}. ${a.label}` : a.label,
+              n: view.counts[a.key] ?? 0,
+            })}
+          </li>
         ))}
         <li className="text-slate-600">
           {total === 1 ? t.vote.totalOne : fmt(t.vote.total, { n: total })}

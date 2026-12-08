@@ -6,7 +6,14 @@ import { READINGS, type Reading } from "~/lib/lessonMode/live";
 
 export type Counts = Record<Reading, number>;
 
-export const totalOf = (c: Counts): number => READINGS.reduce((n, r) => n + c[r], 0);
+/** Votes per answer: the colours, or the places of a statement's own answers ("0", "1", …). */
+export type Tally = Record<string, number>;
+
+export const totalOf = (c: Tally): number => Object.values(c).reduce((n, v) => n + v, 0);
+
+/** The colours' totals, or null for a tally of own answers. */
+export const coloursOf = (t: Tally): Counts | null =>
+  READINGS.every((r) => r in t) ? (t as Counts) : null;
 
 /** Seven in ten agreeing reads as mostly green, half or more not getting it as mostly red. */
 export function readingOf(c: Counts): Reading | null {

@@ -73,3 +73,22 @@ describe("Ballot", () => {
     expect((await axe(shown.container)).violations).toEqual([]);
   });
 });
+
+describe("Ballot with own answers", () => {
+  const own = { id: "4:1", text: "Klopt dit?", choices: ["Ja", "Nee"] };
+
+  it("offers the teacher's answers with a letter, and hands the place on", async () => {
+    const { onChoose } = renderBallot({ question: own });
+    expect(await screen.findByRole("button", { name: "Ja" })).toBeTruthy();
+    expect(screen.queryByRole("button", { name: "Twijfel" })).toBeNull();
+    await userEvent.click(screen.getByRole("button", { name: "Nee" }));
+    expect(onChoose).toHaveBeenCalledWith("1");
+  });
+
+  it("shows the totals per answer, with its letter", async () => {
+    const { container } = renderBallot({ question: own, results: { "0": 3, "1": 1 } });
+    const list = await screen.findByRole("list", { name: "Uitslag" });
+    expect(list.textContent).toContain("A. Ja: 3 (75%)");
+    expect((await axe(container)).violations).toEqual([]);
+  });
+});

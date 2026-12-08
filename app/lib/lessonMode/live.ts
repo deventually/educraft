@@ -5,6 +5,7 @@
  * reading for the class, never an answer of a student. Pure, no AI.
  */
 import { z } from "zod";
+import { CHOICE_MAX, CHOICES_MAX } from "~/lib/vote/choices";
 import type { Counts } from "~/lib/vote/tally";
 
 export const READINGS = ["green", "mixed", "red"] as const;
@@ -21,6 +22,10 @@ export interface Prompt {
   again?: Reading;
   /** The class's live votes per round (BESLUIT-2026-12-08-1): totals only, never who. */
   votes?: { first?: Counts; again?: Counts };
+  /** The teacher's own answers ("Ja / Nee"); none: the colours, the default. */
+  choices?: string[];
+  /** The class's live votes per own answer, by place: totals only. */
+  tally?: number[];
 }
 
 export interface LiveState {
@@ -32,11 +37,12 @@ export interface LiveState {
 }
 
 export type LiveAction =
-  | { type: "prompt"; phase: number; text: string }
+  | { type: "prompt"; phase: number; text: string; choices?: string[] | null }
   | { type: "drop"; id: number }
   | { type: "show"; id: number | null }
   | { type: "read"; id: number; round: 1 | 2; value: Reading }
-  | { type: "votes"; id: number; round: 1 | 2; counts: Counts };
+  | { type: "votes"; id: number; round: 1 | 2; counts: Counts }
+  | { type: "tally"; id: number; tally: number[] };
 
 export const PROMPT_MAX = 300;
 const PROMPTS_MAX = 60;
@@ -50,7 +56,10 @@ export function liveReducer(s: LiveState, a: LiveAction): LiveState {
       if (!text || s.prompts.length >= PROMPTS_MAX) return s;
       return {
         ...s,
-        prompts: [...s.prompts, { id: s.next, phase: a.phase, text }],
+        prompts: [
+          ...s.prompts,
+          { id: s.next, phase: a.phase, text, ...(a.choices ? { choices: a.choices } : {}) },
+        ],
         next: s.next + 1,
       };
     }
@@ -68,6 +77,11 @@ export function liveReducer(s: LiveState, a: LiveAction): LiveState {
         prompts: s.prompts.map((p) =>
           p.id === a.id ? { ...p, [a.round === 1 ? "first" : "again"]: a.value } : p,
         ),
+      };
+    case "tally":
+      return {
+        ...s,
+        prompts: s.prompts.map((p) => (p.id === a.id ? { ...p, tally: a.tally } : p)),
       };
     case "votes":
       return {
@@ -101,6 +115,9 @@ const CountsSchema = z.object({ green: Tally, mixed: Tally, red: Tally }).strict
 export const VotesSchema = z
   .object({ first: CountsSchema.optional(), again: CountsSchema.optional() })
   .strict();
+/** A statement's own answers, and the kept totals per answer. */
+export const ChoicesSchema = z.array(z.string().min(1).max(CHOICE_MAX)).min(2).max(CHOICES_MAX);
+export const TallySchema = z.array(Tally).max(CHOICES_MAX);
 export const LiveSchema = z.object({
   prompts: z
     .array(
@@ -111,6 +128,8 @@ export const LiveSchema = z.object({
         first: Reading.optional(),
         again: Reading.optional(),
         votes: VotesSchema.optional(),
+        choices: ChoicesSchema.optional(),
+        tally: TallySchema.optional(),
       }),
     )
     .max(PROMPTS_MAX),

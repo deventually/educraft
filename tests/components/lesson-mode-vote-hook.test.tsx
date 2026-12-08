@@ -94,4 +94,22 @@ describe("useLessonVote", () => {
     await waitFor(() => expect(second.result.current.view?.question?.id).toBe("3:1"));
     expect(again).not.toHaveBeenCalled();
   });
+
+  it("asks own answers, and keeps their totals by place", async () => {
+    const own = {
+      current: 0,
+      live: {
+        shown: 4,
+        prompts: [{ id: 4, phase: 0, text: "Klopt dit?", choices: ["Ja", "Nee"] }],
+      },
+    };
+    const dispatch = vi.fn();
+    const { result } = renderHook(() => useLessonVote("k3", own, dispatch));
+    await waitFor(() => expect(result.current.view?.question?.id).toBe("4:1"));
+    expect(calls.find((c) => c.intent === "ask")?.question).toEqual({
+      id: "4:1",
+      text: "Klopt dit?",
+      choices: ["Ja", "Nee"],
+    });
+  });
 });

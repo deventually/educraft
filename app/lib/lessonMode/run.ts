@@ -161,20 +161,23 @@ export interface ScreenState {
   done: boolean;
   /** The statement on the screen, when it belongs to this phase. */
   prompt: string | null;
+  /** Its own answers; none: the colours. */
+  choices?: string[] | null;
   /** The class sees the clock. */
   clock: boolean;
 }
 
 export function screenOf(r: LessonRun): ScreenState {
   const p = r.phases[r.current];
+  const shown = r.live.prompts.find((x) => x.id === r.live.shown && x.phase === r.current);
   return {
     current: r.current,
     left: p ? leftOf(p) : 0,
     running: r.running,
     blank: r.blank,
     done: r.stage === "done",
-    prompt:
-      r.live.prompts.find((x) => x.id === r.live.shown && x.phase === r.current)?.text ?? null,
+    prompt: shown?.text ?? null,
+    choices: shown?.choices ?? null,
     clock: r.screenClock,
   };
 }

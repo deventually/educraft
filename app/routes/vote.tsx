@@ -6,7 +6,6 @@ import { Button, Card, HelpText, Input, Label, PageTitle } from "~/components/ui
 import { roomsOfTenant } from "~/server/voteRooms.server";
 import { clientIpHeader } from "~/server/env.server";
 import { createAttemptLimiter } from "~/server/loginThrottle.server";
-import type { Reading } from "~/lib/lessonMode/live";
 import { readVoteCode } from "~/lib/vote/code";
 import { CastSchema } from "~/lib/vote/schema";
 import { DEFAULT_LOCALE, getMessages, type Locale } from "~/lib/i18n";
@@ -72,7 +71,8 @@ export async function action({ request, params }: Route.ActionArgs) {
   const code = readVoteCode(params.code);
   const vote = CastSchema.safeParse(Object.fromEntries(form));
   if (!code || !vote.success) return data({ result: "invalid" as const }, { status: 400 });
-  return data({ result: roomsOfTenant().cast(code, vote.data) });
+  const result = roomsOfTenant().cast(code, vote.data);
+  return data({ result }, result === "invalid" ? { status: 400 } : undefined);
 }
 
 const VOTER_KEY = "limeonit:voter";
@@ -149,7 +149,7 @@ type Live = Extract<Route.ComponentProps["loaderData"], { state: "ballot" }>;
 function LiveBallot({ code, initial }: { code: string; initial: Live }) {
   const poll = useFetcher<typeof loader>();
   const cast = useFetcher<typeof action>();
-  const [mine, setMine] = useState<{ question: string; choice: Reading } | null>(null);
+  const [mine, setMine] = useState<{ question: string; choice: string } | null>(null);
 
   useEffect(() => {
     const id = setInterval(() => {

@@ -7,7 +7,8 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Prompt } from "~/lib/lessonMode/live";
-import { type Counts, totalOf } from "~/lib/vote/tally";
+import { choiceKeys } from "~/lib/vote/choices";
+import { type Counts, coloursOf, type Tally, totalOf } from "~/lib/vote/tally";
 import { openChannel } from "./useLessonRun";
 
 export interface RoomLink {
@@ -17,9 +18,9 @@ export interface RoomLink {
 }
 
 export interface VoteView {
-  question: { id: string; text: string } | null;
+  question: { id: string; text: string; choices?: string[] } | null;
   revealed: boolean;
-  counts: Counts;
+  counts: Tally;
 }
 
 /** What the presenter screen hears: how to vote and, once shown, the totals. */
@@ -30,7 +31,7 @@ export interface ScreenVote {
   /** The question id the totals are for. */
   question: string | null;
   total: number;
-  results: Counts | null;
+  results: Tally | null;
 }
 
 export type VoteMessage = { type: "vote"; vote: ScreenVote | null } | { type: "hello" };
@@ -53,7 +54,7 @@ async function send(body: unknown): Promise<unknown> {
  * `asked`: the statement on the screen now (`id` holds its round), or null. `key`: this run of
  * the lesson; the room is the teacher's own.
  */
-function useLiveVote(key: string, asked: { id: string; text: string } | null) {
+function useLiveVote(key: string, asked: { id: string; text: string; choices?: string[] } | null) {
   const [room, setRoom] = useState<RoomLink | null>(null);
   const [view, setView] = useState<VoteView | null>(null);
   const [failed, setFailed] = useState(false);
@@ -92,11 +93,20 @@ function useLiveVote(key: string, asked: { id: string; text: string } | null) {
   const code = room?.code;
   const askedId = asked?.id ?? null;
   const askedText = asked?.text ?? null;
+  const askedChoices = asked?.choices?.join("\n") ?? null;
   useEffect(() => {
     if (!code) return;
     const body =
       askedId && askedText
-        ? { intent: "ask", code, question: { id: askedId, text: askedText } }
+        ? {
+            intent: "ask",
+            code,
+            question: {
+              id: askedId,
+              text: askedText,
+              ...(askedChoices ? { choices: askedChoices.split("\n") } : {}),
+            },
+          }
         : { intent: "stop", code };
     send(body)
       .then((v) => {
@@ -104,7 +114,7 @@ function useLiveVote(key: string, asked: { id: string; text: string } | null) {
         setFailed(false);
       })
       .catch(() => setFailed(true));
-  }, [code, askedId, askedText]);
+  }, [code, askedId, askedText, askedChoices]);
 
   useEffect(() => {
     if (!code || !askedId) return;
@@ -177,23 +187,40 @@ function useScreenVote(key: string, vote: ScreenVote | null) {
 export function useLessonVote(
   key: string,
   run: { current: number; live: { shown: number | null; prompts: Prompt[] } },
-  dispatch: (a: { type: "votes"; id: number; round: 1 | 2; counts: Counts }) => void,
+  dispatch: (
+    a:
+      | { type: "votes"; id: number; round: 1 | 2; counts: Counts }
+      | { type: "tally"; id: number; tally: number[] },
+  ) => void,
 ) {
   const [rounds, setRounds] = useState<Record<number, 2>>({});
   const p = run.live.prompts.find((x) => x.id === run.live.shown && x.phase === run.current);
   const round: 1 | 2 = p ? (rounds[p.id] ?? 1) : 1;
-  const vote = useLiveVote(key, p ? { id: `${p.id}:${round}`, text: p.text } : null);
+  const vote = useLiveVote(
+    key,
+    p
+      ? { id: `${p.id}:${round}`, text: p.text, ...(p.choices ? { choices: p.choices } : {}) }
+      : null,
+  );
   const again = useCallback((id: number) => setRounds((r) => ({ ...r, [id]: 2 })), []);
 
   // The totals go with the statement in the run, so they are kept with the lesson; only a change.
-  const counts = vote.view && totalOf(vote.view.counts) ? JSON.stringify(vote.view.counts) : null;
-  const kept = p?.votes?.[round === 1 ? "first" : "again"];
+  // Colours per round; own answers by place.
+  const counts = vote.view && totalOf(vote.view.counts) ? vote.view.counts : null;
+  const now = counts
+    ? JSON.stringify(
+        p?.choices ? choiceKeys(p.choices).map((k) => counts[k] ?? 0) : coloursOf(counts),
+      )
+    : null;
+  const kept = p?.choices ? p.tally : p?.votes?.[round === 1 ? "first" : "again"];
   const keptJson = kept ? JSON.stringify(kept) : null;
   const id = p?.id;
+  const own = Boolean(p?.choices);
   useEffect(() => {
-    if (id === undefined || !counts || counts === keptJson) return;
-    dispatch({ type: "votes", id, round, counts: JSON.parse(counts) as Counts });
-  }, [id, round, counts, keptJson, dispatch]);
+    if (id === undefined || !now || now === "null" || now === keptJson) return;
+    if (own) dispatch({ type: "tally", id, tally: JSON.parse(now) as number[] });
+    else dispatch({ type: "votes", id, round, counts: JSON.parse(now) as Counts });
+  }, [id, round, now, keptJson, own, dispatch]);
   return { ...vote, promptId: p?.id ?? null, round, again };
 }
 

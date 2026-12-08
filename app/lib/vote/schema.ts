@@ -4,6 +4,7 @@
  */
 import { z } from "zod";
 import { PROMPT_MAX, READINGS } from "~/lib/lessonMode/live";
+import { CHOICE_MAX, CHOICES_MAX } from "./choices";
 import { readVoteCode } from "./code";
 
 const Code = z
@@ -20,6 +21,7 @@ const Question = z
   .object({
     id: z.string().regex(/^[0-9:]{1,20}$/),
     text: z.string().trim().min(1).max(PROMPT_MAX),
+    choices: z.array(z.string().trim().min(1).max(CHOICE_MAX)).min(2).max(CHOICES_MAX).optional(),
   })
   .strict();
 
@@ -32,9 +34,9 @@ export const TeacherVoteSchema = z.discriminatedUnion("intent", [
   z.object({ intent: z.literal("close"), code: Code }),
 ]);
 
-/** A student's vote: the statement it is for, their browser's random id, and a colour. */
+/** A student's vote: the statement it is for, their browser's random id, a colour or answer. */
 export const CastSchema = z.object({
   question: z.string().regex(/^[0-9:]{1,20}$/),
   voter: z.string().uuid(),
-  choice: z.enum(READINGS),
+  choice: z.union([z.enum(READINGS), z.string().regex(/^[0-5]$/)]),
 });
