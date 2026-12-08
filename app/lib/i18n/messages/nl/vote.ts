@@ -1,0 +1,26 @@
+/** Live voting (BESLUIT-2026-12-08-1): the ballot a student opens without an account. */
+export const vote = {
+  anonymous: "Anoniem: LimeOnIt bewaart niet wie wat stemt.",
+  choices: {
+    green: "Eens, ik snap het",
+    mixed: "Twijfel",
+    red: "Oneens, ik snap het niet",
+  },
+  closed: "Deze stelling is al gesloten. Kijk op het scherm wat de volgende is.",
+  code: "Code",
+  codeHint: "De code staat op het scherm in het lokaal, bijvoorbeeld K7P-2QX.",
+  counted: "Je stem is binnen. Je kunt nog wisselen tot de volgende stelling.",
+  failed: "Je stem kwam niet aan. Probeer het nog eens.",
+  full: "Er hebben al te veel mensen gestemd op deze stelling.",
+  go: "Naar de stelling",
+  heading: "Stemmen",
+  intro: "Typ de code die je docent laat zien.",
+  results: "Uitslag",
+  resultsLine: "{choice}: {n} ({pct}%)",
+  title: "Stemmen",
+  total: "{n} stemmen",
+  totalOne: "1 stem",
+  unknown: "Deze code kennen we niet, of de les is voorbij. Kijk nog eens op het scherm.",
+  wait: "Wacht even: je docent zet zo een stelling klaar.",
+  yourChoice: "Jouw stem",
+};

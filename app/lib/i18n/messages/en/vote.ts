@@ -1,0 +1,26 @@
+/** Live voting (BESLUIT-2026-12-08-1): the ballot a student opens without an account. */
+export const vote = {
+  anonymous: "Anonymous: LimeOnIt does not keep who voted what.",
+  choices: {
+    green: "Agree, I get it",
+    mixed: "Not sure",
+    red: "Disagree, I don't get it",
+  },
+  closed: "This statement is closed. Look at the screen for the next one.",
+  code: "Code",
+  codeHint: "The code is on the screen in the classroom, for example K7P-2QX.",
+  counted: "Your vote is in. You can still change it until the next statement.",
+  failed: "Your vote did not arrive. Please try again.",
+  full: "Too many people have voted on this statement already.",
+  go: "Go to the statement",
+  heading: "Vote",
+  intro: "Type the code your teacher shows.",
+  results: "Results",
+  resultsLine: "{choice}: {n} ({pct}%)",
+  title: "Vote",
+  total: "{n} votes",
+  totalOne: "1 vote",
+  unknown: "We don't know this code, or the lesson is over. Have another look at the screen.",
+  wait: "Hold on: your teacher will put up a statement shortly.",
+  yourChoice: "Your vote",
+};

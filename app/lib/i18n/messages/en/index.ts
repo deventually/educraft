@@ -87,6 +87,7 @@ import { tracks } from "./tracks";
 import { twoFactor } from "./twoFactor";
 import { usage } from "./usage";
 import { utilities } from "./utilities";
+import { vote } from "./vote";
 import { week } from "./week";
 
 /**
@@ -185,5 +186,6 @@ export const en: Messages = {
   twoFactor,
   usage,
   utilities,
+  vote,
   week,
 };
