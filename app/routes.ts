@@ -17,6 +17,7 @@ import { tools } from "./routing/tools";
 import { tracks } from "./routing/tracks";
 import { usage } from "./routing/usage";
 import { utilities } from "./routing/utilities";
+import { vote } from "./routing/vote";
 import type { RouteArea } from "./routing/types";
 
 /**
@@ -43,6 +44,7 @@ const areas: RouteArea[] = [
   tracks,
   usage,
   utilities,
+  vote,
 ];
 
 export default [

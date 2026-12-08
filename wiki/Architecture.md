@@ -690,6 +690,16 @@ Bigger features keep the same shape: a pure domain module, a thin route, one ser
   `deleteUserCascade`. The teach loader returns the last run as `last`; `LastTime` shows its notes
   and `followUps` (statements still red, phases three or more minutes over). The presenter screen
   has its own loader without `last`.
+- **Live voting (BESLUIT-2026-12-08-1), part 1.** Anonymous students vote green/orange/red on the
+  statement a teacher asks, on `/vote` (code entry) and `/vote/:code` (`routes/vote.tsx`, outside
+  the shell, no session). Rooms live only in process memory, per institution
+  (`app/server/voteRooms.server.ts`, `roomsOfTenant`): a 6-character code without look-alikes
+  (`app/lib/vote/code.ts`), the teacher who owns it, the question asked now, and per voter a
+  random id their tab made up with their choice; a new question forgets the votes, and a room
+  nobody teaches from for three hours is gone. The teacher drives the room through
+  `/api/votes` (`TeacherVoteSchema`: open, ask, stop, reveal, close; anyone else's room is a
+  404). Students see the totals only after `reveal`. The ballot polls its loader every two
+  seconds. Unknown codes count as guesses per client IP (only with `CLIENT_IP_HEADER`).
 - **Course wizard, running on.** The steps follow each other without a stop on the overview. A
   design proposal (`ProposalForm` with `source: "design"`) posts `wizard=on` with `import-apply`;
   the server then answers with `next`, the intent of the next step (`nextDesignStep` in

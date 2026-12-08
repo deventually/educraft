@@ -8,6 +8,8 @@ export type E2EPage = { path: string; as: Role };
 
 export const PAGES: E2EPage[] = [
   { path: "/login", as: "guest" },
+  // The ballot a student opens without an account (live voting).
+  { path: "/vote", as: "guest" },
   { path: "/start", as: "teacher" },
   { path: "/tools", as: "teacher" },
   { path: "/tools/clear-assignment", as: "teacher" },

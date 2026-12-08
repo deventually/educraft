@@ -977,3 +977,11 @@ in `geschiedenis.md` en de genoemde brief of ADR.
 - **BESLUIT-2026-12-01-3:** **Bewaard studentwerk dat niet bij een traject hoort, blijft hoogstens
   één jaar.** De dagelijkse opruimtaak wist het een jaar na het bewaren; werk in een traject gaat met
   het traject. Bastiaan, 2026-12-01 ("De maximale bewaartermijn is 1 jaar").
+- **BESLUIT-2026-12-08-1:** **Studenten mogen anoniem live stemmen op stellingen in de lesmodus.**
+  Dit is de eerste pagina die je zonder account opent (`/vote`, met een korte code of QR). Een
+  student kiest groen, oranje of rood; er is geen account, geen cookie en geen naam, en een stem
+  leeft alleen in het geheugen van de server zolang de stelling openstaat. Alleen de totalen per
+  stelling mogen bij de les bewaard worden, door de docent. Een les kan parallel gegeven worden
+  (bijv. batch 1 en batch 2) met een vrij label per keer lesgeven, zonder groepsbeheer. Bastiaan,
+  2026-12-08 (koos "Ja, anoniem stemmen bouwen"; "Maar dan moeten we ook groepmanagement doen en dat
+  heb ik liever niet").
