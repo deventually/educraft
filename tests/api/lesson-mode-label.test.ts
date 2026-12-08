@@ -85,3 +85,14 @@ describe("a lesson given for a label", () => {
     expect(await own.lessonRunLabels("lml-b", courseId, "l1")).toEqual([]);
   });
 });
+
+describe("looking back per group", () => {
+  it("shows the last time of this group, and the other groups beside it", async () => {
+    await save("batch 1");
+    await save("batch 2");
+    const page = await load(teach, "?label=batch%201");
+    expect(page.last?.look.label).toBe("batch 1");
+    expect(page.others.map((o) => o.label)).toContain("batch 2");
+    expect(page.others.map((o) => o.label)).not.toContain("batch 1");
+  });
+});

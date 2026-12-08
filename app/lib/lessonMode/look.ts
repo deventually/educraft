@@ -4,7 +4,7 @@
  * class, never a student. Pure; the repository re-parses every write with `LessonLookSchema`.
  */
 import { z } from "zod";
-import { PROMPT_MAX, READINGS } from "./live";
+import { PROMPT_MAX, READINGS, VotesSchema } from "./live";
 import { LABEL_MAX } from "./label";
 import { type LessonRun, NOTE_MAX } from "./run";
 
@@ -35,6 +35,7 @@ export const LessonLookSchema = z
             text: z.string().min(1).max(PROMPT_MAX),
             first: Reading.optional(),
             again: Reading.optional(),
+            votes: VotesSchema.optional(),
           })
           .strict(),
       )
@@ -46,7 +47,7 @@ export type LessonLook = z.infer<typeof LessonLookSchema>;
 
 const minutes = (seconds: number) => Math.round(seconds / 60);
 
-/** The look of a run: statements only when the teacher read them. */
+/** The look of a run: statements only when the teacher read them or the class voted. */
 export function lookOf(r: LessonRun): LessonLook {
   return {
     phases: r.phases.map((p) => ({ methodId: p.methodId, plan: p.plan, used: minutes(p.used) })),
@@ -55,11 +56,12 @@ export function lookOf(r: LessonRun): LessonLook {
     ...(r.limit ? { limit: r.limit } : {}),
     notes: r.notes.map((n) => n.text),
     statements: r.live.prompts
-      .filter((p) => p.first)
+      .filter((p) => p.first || p.votes?.first || p.votes?.again)
       .map((p) => ({
         text: p.text,
         ...(p.first ? { first: p.first } : {}),
         ...(p.again ? { again: p.again } : {}),
+        ...(p.votes ? { votes: p.votes } : {}),
       })),
   };
 }

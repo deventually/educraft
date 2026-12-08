@@ -92,3 +92,28 @@ export async function lessonRunLabels(
   }
   return labels;
 }
+
+/** The teacher's kept runs of this lesson, newest first (at most 100), for `historyOf`. */
+export async function recentLessonRuns(
+  userId: string,
+  courseId: string,
+  lessonId: string,
+): Promise<LessonRunRecord[]> {
+  const rows = getDb()
+    .select()
+    .from(lessonRuns)
+    .where(
+      and(
+        eq(lessonRuns.userId, userId),
+        eq(lessonRuns.courseId, courseId),
+        eq(lessonRuns.lessonId, lessonId),
+      ),
+    )
+    .orderBy(desc(lessonRuns.createdAt), sql`rowid desc`)
+    .limit(100)
+    .all();
+  return rows.flatMap((row) => {
+    const look = LessonLookSchema.safeParse(JSON.parse(row.lookJson));
+    return look.success ? [{ id: row.id, look: look.data, createdAt: row.createdAt }] : [];
+  });
+}

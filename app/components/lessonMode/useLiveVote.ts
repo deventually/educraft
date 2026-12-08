@@ -7,7 +7,7 @@
  */
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Prompt } from "~/lib/lessonMode/live";
-import type { Counts } from "~/lib/vote/tally";
+import { type Counts, totalOf } from "~/lib/vote/tally";
 import { openChannel } from "./useLessonRun";
 
 export interface RoomLink {
@@ -177,12 +177,23 @@ function useScreenVote(key: string, vote: ScreenVote | null) {
 export function useLessonVote(
   key: string,
   run: { current: number; live: { shown: number | null; prompts: Prompt[] } },
+  dispatch: (a: { type: "votes"; id: number; round: 1 | 2; counts: Counts }) => void,
 ) {
   const [rounds, setRounds] = useState<Record<number, 2>>({});
   const p = run.live.prompts.find((x) => x.id === run.live.shown && x.phase === run.current);
   const round: 1 | 2 = p ? (rounds[p.id] ?? 1) : 1;
   const vote = useLiveVote(key, p ? { id: `${p.id}:${round}`, text: p.text } : null);
   const again = useCallback((id: number) => setRounds((r) => ({ ...r, [id]: 2 })), []);
+
+  // The totals go with the statement in the run, so they are kept with the lesson; only a change.
+  const counts = vote.view && totalOf(vote.view.counts) ? JSON.stringify(vote.view.counts) : null;
+  const kept = p?.votes?.[round === 1 ? "first" : "again"];
+  const keptJson = kept ? JSON.stringify(kept) : null;
+  const id = p?.id;
+  useEffect(() => {
+    if (id === undefined || !counts || counts === keptJson) return;
+    dispatch({ type: "votes", id, round, counts: JSON.parse(counts) as Counts });
+  }, [id, round, counts, keptJson, dispatch]);
   return { ...vote, promptId: p?.id ?? null, round, again };
 }
 
