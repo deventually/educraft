@@ -700,6 +700,15 @@ Bigger features keep the same shape: a pure domain module, a thin route, one ser
   `/api/votes` (`TeacherVoteSchema`: open, ask, stop, reveal, close; anyone else's room is a
   404). Students see the totals only after `reveal`. The ballot polls its loader every two
   seconds. Unknown codes count as guesses per client IP (only with `CLIENT_IP_HEADER`).
+- **Live voting, part 2 (lesson mode).** `useLessonVote` (`components/lessonMode/useLiveVote.ts`)
+  opens the room of a run with its first statement on the screen, asks the statement shown in the
+  current phase as `<promptId>:<round>`, polls `/api/votes` every two seconds and closes the room
+  when the lesson's statements go (keepalive). `open` answers with the ballot's URL and a QR
+  (`uqr`, an SVG data URL). The presenter screen hears the vote on its own channel
+  (`<runKey>:vote`, `ScreenVote.tsx`): QR, address, code and the number of votes, and the totals
+  (`VoteResults`) only after reveal. `LiveVoteBox` shows the teacher the counts, reveal, "Neem over"
+  (`readingOf` in `app/lib/vote/tally.ts`: 70% green reads green, 50% red reads red, else mixed)
+  and a second round after a mixed or red first reading. The run itself is unchanged.
 - **Course wizard, running on.** The steps follow each other without a stop on the overview. A
   design proposal (`ProposalForm` with `source: "design"`) posts `wizard=on` with `import-apply`;
   the server then answers with `next`, the intent of the next step (`nextDesignStep` in

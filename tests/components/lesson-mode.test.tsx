@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { act, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { axe } from "vitest-axe";
 import { createRoutesStub } from "react-router";
 import { TeachLesson, type TeachLessonProps } from "~/components/lessonMode/TeachLesson";
@@ -235,6 +235,17 @@ describe("TeachLesson", () => {
 
 /** A channel between windows, in memory: what one posts, the others with that name hear. */
 describe("statements with colours", () => {
+  // Live voting is out of reach here: the teacher taps what they see (lesson-mode-vote covers it).
+  beforeEach(() =>
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response(null, { status: 503 })),
+    ),
+  );
+  afterEach(() => {
+    cleanup();
+    vi.unstubAllGlobals();
+  });
   it("are prepared before the lesson, per phase", () => {
     teach();
     fireEvent.click(screen.getAllByText(/Stellingen klaarzetten \(0\)/)[0]!);

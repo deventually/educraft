@@ -13,12 +13,11 @@
  */
 import { newVoteCode } from "~/lib/vote/code";
 import { READINGS, type Reading } from "~/lib/lessonMode/live";
+import type { Counts } from "~/lib/vote/tally";
 import { currentTenant } from "./tenants.server";
 
 /** A room nobody teaches from for this long is gone (students voting do not keep it). */
 export const ROOM_IDLE_MS = 3 * 60 * 60_000;
-
-export type Counts = Record<Reading, number>;
 
 export interface Question {
   /** The teacher page's id for this statement and round, e.g. `3:1`. */

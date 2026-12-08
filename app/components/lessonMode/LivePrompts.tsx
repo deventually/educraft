@@ -11,6 +11,8 @@ import { adviceOf, PROMPT_MAX, type Prompt, READINGS, type Reading } from "~/lib
 import type { LessonRun, RunAction } from "~/lib/lessonMode/run";
 import { useT } from "~/lib/i18n/useT";
 import { cn } from "~/lib/utils";
+import { LiveVoteBox } from "./LiveVoteBox";
+import type { LessonVote } from "./useLiveVote";
 
 /** The colour of a reading, always next to its words: never colour alone. */
 const READING_DOT: Record<Reading, string> = {
@@ -52,10 +54,13 @@ export function LivePrompts({
   dispatch,
   phase,
   live = true,
+  vote,
 }: {
   run: LessonRun;
   dispatch: (a: RunAction) => void;
   phase: number;
+  /** Live voting on the statement on the screen, while the lesson runs. */
+  vote?: LessonVote;
   /** During the lesson: on the screen and what you see. Before it: only prepare. */
   live?: boolean;
 }) {
@@ -77,6 +82,7 @@ export function LivePrompts({
               live={live}
               shown={run.live.shown === p.id}
               dispatch={dispatch}
+              vote={vote?.promptId === p.id ? vote : undefined}
               // The removed statement's buttons go; focus moves to the field to add one.
               onDropped={() => field.current?.focus()}
             />
@@ -137,6 +143,7 @@ function PromptItem({
   live,
   shown,
   dispatch,
+  vote,
   onDropped,
 }: {
   prompt: Prompt;
@@ -144,6 +151,7 @@ function PromptItem({
   live: boolean;
   shown: boolean;
   dispatch: (a: RunAction) => void;
+  vote?: LessonVote;
   onDropped: () => void;
 }) {
   const m = useT().lessonMode.live;
@@ -197,6 +205,18 @@ function PromptItem({
           </Button>
         </div>
       </div>
+      {live && vote && (
+        <LiveVoteBox
+          prompt={p}
+          room={vote.room}
+          view={vote.view}
+          failed={vote.failed}
+          round={vote.round}
+          reveal={vote.reveal}
+          again={vote.again}
+          dispatch={dispatch}
+        />
+      )}
       {live && (
         <>
           <ReadingChoice prompt={p} round={1} legend={m.see} dispatch={dispatch} />

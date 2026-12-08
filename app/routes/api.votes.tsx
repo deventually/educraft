@@ -1,5 +1,8 @@
 import type { Route } from "./+types/api.votes";
+import { renderSVG } from "uqr";
 import { requireUser } from "~/server/auth.server";
+import { env } from "~/server/env.server";
+import { currentTenant, tenantOrigin } from "~/server/tenants.server";
 import { roomsOfTenant } from "~/server/voteRooms.server";
 import { readVoteCode } from "~/lib/vote/code";
 import { TeacherVoteSchema } from "~/lib/vote/schema";
@@ -8,6 +11,13 @@ import { TeacherVoteSchema } from "~/lib/vote/schema";
  * Resource route (no UI): the teacher's side of live voting (BESLUIT-2026-12-08-1). A room is
  * the caller's own; anyone else's answers as not found.
  */
+/** Where the QR on the presenter screen leads: this institution's ballot for `code`. */
+function linkOf(code: string) {
+  const url = `${tenantOrigin(currentTenant(), env.APP_ORIGIN)}/vote/${code}`;
+  const svg = renderSVG(url, { border: 2 });
+  return { url, qr: `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}` };
+}
+
 const notFound = () => Response.json({ ok: false }, { status: 404 });
 
 export async function loader({ request }: Route.LoaderArgs) {
@@ -31,8 +41,10 @@ export async function action({ request }: Route.ActionArgs) {
   const rooms = roomsOfTenant();
   const a = parsed.data;
   switch (a.intent) {
-    case "open":
-      return Response.json(rooms.open(user.id, a.key));
+    case "open": {
+      const view = rooms.open(user.id, a.key);
+      return Response.json({ ...view, ...linkOf(view.code) });
+    }
     case "close":
       rooms.close(user.id, a.code);
       return Response.json({ ok: true });
