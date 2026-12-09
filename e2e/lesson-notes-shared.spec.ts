@@ -31,7 +31,9 @@ test("a teacher shares one note of a lesson and takes it back later", async ({ p
 
   await page.getByRole("button", { name: "Start de les" }).click();
   await page.getByRole("button", { name: "Ging te snel" }).click();
-  await page.getByRole("textbox", { name: "Notitie" }).fill("Het voorbeeld met de bibliotheek werkte goed");
+  await page
+    .getByRole("textbox", { name: "Notitie" })
+    .fill("Het voorbeeld met de bibliotheek werkte goed");
   await page.getByRole("button", { name: "Bewaar", exact: true }).click();
   await page.getByRole("button", { name: "Rond de les af" }).click();
 
