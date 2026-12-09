@@ -106,7 +106,8 @@ export function LivePrompts({
           dispatch({ type: "prompt", phase, text: draft, choices });
           setDraft("");
           setAnswers("");
-          showToast({ variant: "success", message: m.added });
+          // Before the lesson, the toast says whether the lesson kept it (`usePrepared`).
+          if (live) showToast({ variant: "success", message: m.added });
         }}
       >
         <Label htmlFor={`${id}-prompt`}>{m.field}</Label>

@@ -7,6 +7,18 @@ import { z } from "zod";
 import type { Activity } from "~/lib/courses/types";
 import { emptyLive, type LiveAction, LiveSchema, type LiveState, liveReducer } from "./live";
 
+/** The statements prepared with the lesson's methods, in their phases: the start of every run. */
+function preparedLive(methods: NonNullable<Activity["methods"]>): LiveState {
+  return methods.reduce(
+    (s, m, phase) =>
+      (m.prompts ?? []).reduce(
+        (t, p) => liveReducer(t, { type: "prompt", phase, text: p.text, choices: p.choices }),
+        s,
+      ),
+    emptyLive(),
+  );
+}
+
 export interface RunPhase {
   methodId: string;
   /** What it is about in this lesson, from the lesson's method. */
@@ -88,7 +100,7 @@ export function runFromLesson(
     blank: false,
     screenClock: true,
     notes: [],
-    live: emptyLive(),
+    live: preparedLive(methods),
     ...(label ? { label } : {}),
   };
 }
