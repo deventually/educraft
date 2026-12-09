@@ -43,6 +43,7 @@ import { jev } from "./jev";
 import { language } from "./language";
 import { lessonLabel } from "./lessonLabel";
 import { lessonMode } from "./lessonMode";
+import { lessonShare } from "./lessonShare";
 import { menu } from "./menu";
 import { meta } from "./meta";
 import { modelAdmin } from "./modelAdmin";
@@ -150,6 +151,7 @@ export const nl = {
   language,
   lessonLabel,
   lessonMode,
+  lessonShare,
   menu,
   meta,
   modelAdmin,

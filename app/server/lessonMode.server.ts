@@ -2,12 +2,19 @@
  * Lesson mode: the teacher page and the presenter screen of one lesson. Same access as the
  * course (`loadCourse`): the owner and the course's members. Only a lesson with methods can be
  * taught; the run itself lives in the teacher's browser until "Rond de les af", when the teacher
- * keeps it with the lesson (step L3, their own, never shared).
+ * keeps it with the lesson (step L3, their own). Notes the teacher ticks are shown to the
+ * course's other editors, with the teacher's name (BESLUIT-2026-12-09-1).
  */
 import { z } from "zod";
 import { loadCourse } from "./courses.server";
 import { updateCourse } from "./repositories/courses.server";
-import { lessonRunLabels, recentLessonRuns, saveLessonRun } from "./repositories/lessonRuns.server";
+import {
+  colleagueNotes,
+  lessonRunLabels,
+  recentLessonRuns,
+  saveLessonRun,
+  setNoteShared,
+} from "./repositories/lessonRuns.server";
 import { historyOf } from "~/lib/lessonMode/history";
 import { readLabel } from "~/lib/lessonMode/label";
 import { LessonLookSchema } from "~/lib/lessonMode/look";
@@ -30,7 +37,10 @@ export async function lessonModePage(request: Request, params: { id?: string; le
   const { user, course, lesson } = await loadLesson(request, params);
   const label = labelOf(request);
   // The last time with this label, and the latest time of each other group, to compare.
-  const { last, others } = historyOf(await recentLessonRuns(user.id, course.id, lesson.id), label);
+  const runs = await recentLessonRuns(user.id, course.id, lesson.id);
+  const { last, others } = historyOf(runs, label);
+  // The run behind "last time", so the teacher can share or take back one of its notes.
+  const lastRun = last && runs.find((r) => (r.look.label ?? null) === label);
   return {
     // Who this time is for ("batch 1"), from the address; the labels used before, to pick again.
     label,
@@ -46,8 +56,16 @@ export async function lessonModePage(request: Request, params: { id?: string; le
       followUp: lesson.followUp,
     },
     limit: course.data.schedule?.sessionMinutes,
-    last: last ? { look: last.look, at: last.at } : null,
+    last:
+      last && lastRun
+        ? { id: lastRun.id, look: last.look, at: last.at, shared: lastRun.shared }
+        : null,
     others,
+    // What colleagues who give this course chose to share, with their name.
+    colleagues: (await colleagueNotes(user.id, course.id, lesson.id)).map((c) => ({
+      ...c,
+      at: c.at.toISOString(),
+    })),
   };
 }
 
@@ -70,7 +88,10 @@ export async function lessonScreenPage(
   };
 }
 
-export type SaveRunResult = { ok: boolean; intent: "save-run" | "save-prompts" };
+export type SaveRunResult = { ok: boolean; intent: "save-run" | "save-prompts" | "share-note" };
+
+/** The notes (indices) the teacher ticked to share; none when the field is left out. */
+const ShareSchema = z.array(z.number().int().min(0).max(199)).max(200);
 
 const PreparedSchema = z
   .array(
@@ -108,10 +129,23 @@ export async function lessonModeAction(
     const saved = await updateCourse(user.id, course.id, { data }).catch(() => null);
     return saved ? { ok: true, intent: "save-prompts" } : refused;
   }
+  if (fd.get("intent") === "share-note") {
+    const note = z.coerce.number().int().min(0).safeParse(fd.get("note"));
+    const ok =
+      note.success &&
+      (await setNoteShared(
+        user.id,
+        String(fd.get("run") ?? ""),
+        note.data,
+        fd.get("shared") === "true",
+      ));
+    return { ok, intent: "share-note" };
+  }
   const result = { intent: "save-run" as const };
   if (fd.get("intent") !== "save-run") return { ok: false, ...result };
   const look = LessonLookSchema.safeParse(parseJson(fd.get("look")));
-  if (!look.success) return { ok: false, ...result };
-  await saveLessonRun(user.id, course.id, lesson.id, look.data);
+  const share = fd.has("share") ? ShareSchema.safeParse(parseJson(fd.get("share"))) : null;
+  if (!look.success || (share && !share.success)) return { ok: false, ...result };
+  await saveLessonRun(user.id, course.id, lesson.id, look.data, share?.data ?? []);
   return { ok: true, ...result };
 }
