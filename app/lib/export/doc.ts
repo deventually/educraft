@@ -19,11 +19,22 @@ export interface ExportSection {
   slides?: SlideHeadings;
 }
 
+/** A statement of the course lesson the result belongs to, for a slide of its own. */
+export interface ExportStatement {
+  text: string;
+  /** Its answers in words, as the class sees them ("Groen: Klopt", "A. 1NF"). */
+  answers: string[];
+  /** For the teacher: where in the lesson it goes. */
+  notes: string;
+}
+
 export interface ExportDoc {
   title: string;
   /** The language the result is written in (the document language). */
   locale: Locale;
   sections: ExportSection[];
+  /** The lesson's statements, when the teacher adds them to the slides. */
+  statements?: ExportStatement[];
 }
 
 export interface ExportInput {

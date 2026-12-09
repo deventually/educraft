@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { useFetcher } from "react-router";
 import { Download, Printer } from "lucide-react";
-import type { ExportDoc } from "~/lib/export/doc";
+import type { ExportDoc, ExportStatement } from "~/lib/export/doc";
 import type { ExportFormat } from "~/lib/export/formats";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
@@ -24,12 +24,18 @@ interface ExportData {
   downloads: { format: ExportFormat; href: string }[];
   /** PowerPoint templates the teacher may choose (P30.7b); absent or empty: only the standard. */
   templates?: { id: string; name: string; scope: "own" | "team" | "school"; teamName?: string }[];
+  /** The statements of the course lesson the result is kept at; absent or empty: none. */
+  statements?: ExportStatement[];
 }
 
-/** The download link, with the chosen template for a PowerPoint. */
-function withTemplate(href: string, template: string): string {
-  if (!template) return href;
-  return `${href}${href.includes("?") ? "&" : "?"}template=${encodeURIComponent(template)}`;
+/** The download link, with what was chosen for a PowerPoint: a template, the statements. */
+function withChoices(href: string, template: string, statements: boolean): string {
+  const extra = [
+    ...(template ? [`template=${encodeURIComponent(template)}`] : []),
+    ...(statements ? ["statements=1"] : []),
+  ].join("&");
+  if (!extra) return href;
+  return `${href}${href.includes("?") ? "&" : "?"}${extra}`;
 }
 
 /**
@@ -53,11 +59,15 @@ export function ExportPanel({ url, label }: { url: string; label?: string }) {
   const fetcher = useFetcher<ExportData>();
   const regionId = useId();
   const templateId = useId();
+  const statementsId = useId();
+  const [addStatements, setAddStatements] = useState(false);
   // Until the teacher chooses: the first template they have (own, team, school), else the standard.
   const [picked, setTemplate] = useState<string | null>(null);
   const data = fetcher.data;
   const template = picked ?? data?.templates?.[0]?.id ?? "";
-  const deck = data ? toSlideDeck(data.doc) : null;
+  const statements = data?.statements ?? [];
+  const added = addStatements && statements.length > 0;
+  const deck = data ? toSlideDeck(added ? { ...data.doc, statements } : data.doc) : null;
 
   function onToggle(e: React.SyntheticEvent<HTMLDetailsElement>) {
     if (e.currentTarget.open && fetcher.state === "idle") void fetcher.load(url);
@@ -89,6 +99,20 @@ export function ExportPanel({ url, label }: { url: string; label?: string }) {
               <ExportPreview doc={data.doc} />
             </section>
             {deck && deck.slides.length > 0 && <SlidePreview deck={deck} />}
+            {statements.length > 0 && (
+              <div className="flex items-start gap-2">
+                <input
+                  id={statementsId}
+                  type="checkbox"
+                  checked={addStatements}
+                  onChange={(e) => setAddStatements(e.target.checked)}
+                  className="mt-1 size-4 accent-lime-700"
+                />
+                <label htmlFor={statementsId} className="text-sm text-slate-800">
+                  {fmt(m.statements.add, { n: statements.length })}
+                </label>
+              </div>
+            )}
             {!!data.templates?.length && (
               <div>
                 <label htmlFor={templateId} className="block text-sm font-medium text-slate-800">
@@ -123,7 +147,7 @@ export function ExportPanel({ url, label }: { url: string; label?: string }) {
                     </a>
                   ) : (
                     <a
-                      href={d.format === "pptx" ? withTemplate(d.href, template) : d.href}
+                      href={d.format === "pptx" ? withChoices(d.href, template, added) : d.href}
                       download
                       className={LINK}
                     >
