@@ -93,6 +93,17 @@ export interface LessonMethod {
   note?: string;
   /** The learning strategies it uses here; absent means none named. */
   strategies?: StrategyId[];
+  /**
+   * Statements prepared for this phase of the lesson (lesson mode): there every time the lesson
+   * is given, for every group. Absent means none.
+   */
+  prompts?: PreparedPrompt[];
+}
+
+/** A statement prepared with the lesson; without own answers the class votes with colours. */
+export interface PreparedPrompt {
+  text: string;
+  choices?: string[];
 }
 
 /**

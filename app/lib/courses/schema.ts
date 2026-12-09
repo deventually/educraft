@@ -2,6 +2,7 @@ import { z } from "zod";
 import { IsoDateSchema } from "~/lib/calendar/weeks";
 import { getMethod } from "~/lib/methods/catalogue";
 import { STRATEGY_IDS } from "~/lib/methods/strategies";
+import { PreparedPromptSchema, PREPARED_MAX } from "~/lib/lessonMode/live";
 import { BLOOM_LEVELS } from "./bloom";
 import {
   ACTIVITY_KINDS,
@@ -92,6 +93,7 @@ const LessonMethodSchema = z.object({
   minutes: z.number().int().min(1).max(COURSE_LIMITS.sessionMinutes.max).optional(),
   note: z.string().min(1).max(COURSE_LIMITS.methodNote).optional(),
   strategies: z.array(z.enum(STRATEGY_IDS)).max(STRATEGY_IDS.length).optional(),
+  prompts: z.array(PreparedPromptSchema).max(PREPARED_MAX).optional(),
 });
 
 /** A part before or after a lesson (blended): its own methods and place. */

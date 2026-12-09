@@ -57,6 +57,8 @@ export const lessonMode = {
     heading: "Statements",
     hide: "Off the screen",
     hint: "Students first choose for themselves, then all hold up green, orange or red at once, for example on their phone. You tap what you see; the app keeps no answers of students.",
+    kept: "Kept with the lesson.",
+    keptFailed: "Not kept with the lesson. Your change is for this time only.",
     legend: {
       green: "Green: agree, I get it",
       mixed: "Orange: not sure",
@@ -64,6 +66,8 @@ export const lessonMode = {
     },
     onScreen: "On the screen",
     prepareCount: "Prepare statements ({n})",
+    prepareHint:
+      "What you prepare here, LimeOnIt keeps with the lesson: it is ready every time you give this lesson, for any group too. During the lesson you can still add one; that one is for that time only.",
     readAgain: "{first}, then {again}",
     readings: { green: "Mostly green", mixed: "Mixed", red: "Mostly red" },
     screenTip: "Choose for yourself first. On the signal, everyone holds up their colour at once.",
