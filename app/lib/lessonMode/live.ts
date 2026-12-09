@@ -7,9 +7,11 @@
 import { z } from "zod";
 import { CHOICE_MAX, CHOICES_MAX } from "~/lib/vote/choices";
 import type { Counts } from "~/lib/vote/tally";
+import { type ColourWords, WordsSchema } from "~/lib/vote/words";
 
 export const READINGS = ["green", "mixed", "red"] as const;
 export type Reading = (typeof READINGS)[number];
+export type { ColourWords } from "~/lib/vote/words";
 
 export interface Prompt {
   id: number;
@@ -26,6 +28,8 @@ export interface Prompt {
   choices?: string[];
   /** The class's live votes per own answer, by place: totals only. */
   tally?: number[];
+  /** Own words with the colours ("Klopt"); a colour without one keeps its standard words. */
+  words?: ColourWords;
   /** Part of the lesson's design: there every next time. Absent: for this time only. */
   kept?: boolean;
 }
@@ -39,7 +43,14 @@ export interface LiveState {
 }
 
 export type LiveAction =
-  | { type: "prompt"; phase: number; text: string; choices?: string[] | null; kept?: boolean }
+  | {
+      type: "prompt";
+      phase: number;
+      text: string;
+      choices?: string[] | null;
+      words?: ColourWords | null;
+      kept?: boolean;
+    }
   | { type: "kept"; id: number }
   | { type: "drop"; id: number }
   | { type: "show"; id: number | null }
@@ -68,6 +79,7 @@ export function liveReducer(s: LiveState, a: LiveAction): LiveState {
             phase: a.phase,
             text,
             ...(a.choices ? { choices: a.choices } : {}),
+            ...(a.words && Object.keys(a.words).length ? { words: a.words } : {}),
             ...(a.kept ? { kept: true } : {}),
           },
         ],
@@ -134,10 +146,12 @@ export const VotesSchema = z
 /** A statement's own answers, and the kept totals per answer. */
 export const ChoicesSchema = z.array(z.string().min(1).max(CHOICE_MAX)).min(2).max(CHOICES_MAX);
 export const TallySchema = z.array(Tally).max(CHOICES_MAX);
+
 /** A statement kept with the lesson's design: its words and own answers, never a reading. */
 export const PreparedPromptSchema = z.object({
   text: z.string().trim().min(1).max(PROMPT_MAX),
   choices: ChoicesSchema.optional(),
+  words: WordsSchema.optional(),
 });
 export const LiveSchema = z.object({
   prompts: z
@@ -151,6 +165,7 @@ export const LiveSchema = z.object({
         votes: VotesSchema.optional(),
         choices: ChoicesSchema.optional(),
         tally: TallySchema.optional(),
+        words: WordsSchema.optional(),
         kept: z.boolean().optional(),
       }),
     )

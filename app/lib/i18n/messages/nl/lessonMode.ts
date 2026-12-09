@@ -53,6 +53,7 @@ export const lessonMode = {
       next: "Door naar de volgende stelling.",
     },
     again: "Opnieuw: wat zie je nu?",
+    colourName: { green: "Groen", mixed: "Oranje", red: "Rood" },
     drop: "Weghalen",
     field: "Stelling of vraag",
     heading: "Stellingen",

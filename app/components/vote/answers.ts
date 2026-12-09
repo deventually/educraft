@@ -1,8 +1,8 @@
 /**
  * Live voting (BESLUIT-2026-12-08-1): the answers of a statement as the class sees them. The
- * colours by default, each with its words; a statement's own answers with a letter, no colour.
+ * colours by default, each with its words (the standard ones, or the statement's own); own answers with a letter, no colour.
  */
-import { READINGS, type Reading } from "~/lib/lessonMode/live";
+import { type ColourWords, READINGS, type Reading } from "~/lib/lessonMode/live";
 import { letterOf } from "~/lib/vote/choices";
 import type { Messages } from "~/lib/i18n";
 
@@ -24,8 +24,9 @@ export interface Answer {
 export function answersOf(
   choices: readonly string[] | null | undefined,
   m: Messages["vote"],
+  words?: ColourWords | null,
 ): Answer[] {
   return choices
     ? choices.map((label, i) => ({ key: String(i), label, letter: letterOf(i) }))
-    : READINGS.map((r) => ({ key: r, label: m.choices[r], colour: VOTE_COLOUR[r] }));
+    : READINGS.map((r) => ({ key: r, label: words?.[r] ?? m.choices[r], colour: VOTE_COLOUR[r] }));
 }

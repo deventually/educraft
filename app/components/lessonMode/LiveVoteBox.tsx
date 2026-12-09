@@ -47,7 +47,7 @@ export function LiveVoteBox({
     <div className="flex flex-col gap-3 rounded-[14px] border border-slate-300 bg-white px-4 py-3.5">
       <p className="text-sm font-semibold text-slate-900">{fmt(m.code, { code: room.code })}</p>
       <ul className="flex flex-wrap gap-x-4 gap-y-1 text-[15px] text-slate-800">
-        {answersOf(prompt.choices, t.vote).map((a) => (
+        {answersOf(prompt.choices, t.vote, prompt.words).map((a) => (
           <li key={a.key}>
             {fmt(m.count, {
               choice: a.letter ? `${a.letter}. ${a.label}` : a.label,

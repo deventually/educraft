@@ -25,6 +25,8 @@ export interface Question {
   text: string;
   /** Own answers; none: the colours. */
   choices?: string[];
+  /** Own words with the colours. */
+  words?: { green?: string; mixed?: string; red?: string };
 }
 
 /** What the teacher sees. */
