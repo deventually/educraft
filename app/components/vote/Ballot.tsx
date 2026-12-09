@@ -3,6 +3,7 @@
  * answers in words (the colours, or the teacher's own answers with a letter), the student's own
  * vote, and the totals once the teacher shows them. Presentational: the route (`routes/vote.tsx`) fetches and sends.
  */
+import type { ColourWords } from "~/lib/lessonMode/live";
 import type { Tally } from "~/lib/vote/tally";
 import { useT } from "~/lib/i18n/useT";
 import { cn } from "~/lib/utils";
@@ -13,7 +14,7 @@ import { VoteResults } from "./VoteResults";
 export type CastStatus = "ok" | "closed" | "full" | "failed";
 
 export interface BallotProps {
-  question: { id: string; text: string; choices?: string[] } | null;
+  question: { id: string; text: string; choices?: string[]; words?: ColourWords } | null;
   results: Tally | null;
   chosen: string | null;
   status: CastStatus | null;
@@ -31,7 +32,7 @@ export function Ballot({ question, results, chosen, status, onChoose }: BallotPr
           <legend className="mb-3 font-display text-2xl font-semibold leading-snug tracking-tight text-slate-900">
             {question.text}
           </legend>
-          {answersOf(question.choices, m).map((a) => (
+          {answersOf(question.choices, m, question.words).map((a) => (
             <button
               key={a.key}
               type="button"
@@ -63,7 +64,9 @@ export function Ballot({ question, results, chosen, status, onChoose }: BallotPr
       <p role="status" className="text-base text-slate-700">
         {message}
       </p>
-      {results && <VoteResults results={results} choices={question?.choices} />}
+      {results && (
+        <VoteResults results={results} choices={question?.choices} words={question?.words} />
+      )}
       <p className="text-sm text-slate-600">{m.anonymous}</p>
     </div>
   );

@@ -8,6 +8,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import type { Prompt } from "~/lib/lessonMode/live";
 import { choiceKeys } from "~/lib/vote/choices";
+import type { ColourWords } from "~/lib/lessonMode/live";
 import { type Counts, coloursOf, type Tally, totalOf } from "~/lib/vote/tally";
 import { openChannel } from "./useLessonRun";
 
@@ -18,7 +19,7 @@ export interface RoomLink {
 }
 
 export interface VoteView {
-  question: { id: string; text: string; choices?: string[] } | null;
+  question: { id: string; text: string; choices?: string[]; words?: ColourWords } | null;
   revealed: boolean;
   counts: Tally;
 }
@@ -54,7 +55,10 @@ async function send(body: unknown): Promise<unknown> {
  * `asked`: the statement on the screen now (`id` holds its round), or null. `key`: this run of
  * the lesson; the room is the teacher's own.
  */
-function useLiveVote(key: string, asked: { id: string; text: string; choices?: string[] } | null) {
+function useLiveVote(
+  key: string,
+  asked: { id: string; text: string; choices?: string[]; words?: ColourWords } | null,
+) {
   const [room, setRoom] = useState<RoomLink | null>(null);
   const [view, setView] = useState<VoteView | null>(null);
   const [failed, setFailed] = useState(false);
@@ -94,6 +98,8 @@ function useLiveVote(key: string, asked: { id: string; text: string; choices?: s
   const askedId = asked?.id ?? null;
   const askedText = asked?.text ?? null;
   const askedChoices = asked?.choices?.join("\n") ?? null;
+  // A string, so a new object with the same words does not ask again.
+  const askedWords = asked?.words ? JSON.stringify(asked.words) : null;
   useEffect(() => {
     if (!code) return;
     const body =
@@ -105,6 +111,7 @@ function useLiveVote(key: string, asked: { id: string; text: string; choices?: s
               id: askedId,
               text: askedText,
               ...(askedChoices ? { choices: askedChoices.split("\n") } : {}),
+              ...(askedWords ? { words: JSON.parse(askedWords) as ColourWords } : {}),
             },
           }
         : { intent: "stop", code };
@@ -114,7 +121,7 @@ function useLiveVote(key: string, asked: { id: string; text: string; choices?: s
         setFailed(false);
       })
       .catch(() => setFailed(true));
-  }, [code, askedId, askedText, askedChoices]);
+  }, [code, askedId, askedText, askedChoices, askedWords]);
 
   useEffect(() => {
     if (!code || !askedId) return;
@@ -199,7 +206,12 @@ export function useLessonVote(
   const vote = useLiveVote(
     key,
     p
-      ? { id: `${p.id}:${round}`, text: p.text, ...(p.choices ? { choices: p.choices } : {}) }
+      ? {
+          id: `${p.id}:${round}`,
+          text: p.text,
+          ...(p.choices ? { choices: p.choices } : {}),
+          ...(p.words ? { words: p.words } : {}),
+        }
       : null,
   );
   const again = useCallback((id: number) => setRounds((r) => ({ ...r, [id]: 2 })), []);

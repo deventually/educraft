@@ -4,6 +4,7 @@
  */
 import { z } from "zod";
 import { PROMPT_MAX, READINGS } from "~/lib/lessonMode/live";
+import { WordsSchema } from "./words";
 import { CHOICE_MAX, CHOICES_MAX } from "./choices";
 import { readVoteCode } from "./code";
 
@@ -22,6 +23,7 @@ const Question = z
     id: z.string().regex(/^[0-9:]{1,20}$/),
     text: z.string().trim().min(1).max(PROMPT_MAX),
     choices: z.array(z.string().trim().min(1).max(CHOICE_MAX)).min(2).max(CHOICES_MAX).optional(),
+    words: WordsSchema.optional(),
   })
   .strict();
 

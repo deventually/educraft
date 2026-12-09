@@ -78,11 +78,16 @@ export function PresenterScreen({
                     </p>
                     <div className="mt-8">
                       {vote?.results ? (
-                        <VoteResults results={vote.results} choices={state.choices} big />
+                        <VoteResults
+                          results={vote.results}
+                          choices={state.choices}
+                          words={state.words}
+                          big
+                        />
                       ) : state.choices ? (
                         <AnswerList choices={state.choices} />
                       ) : (
-                        <ColourLegend big />
+                        <ColourLegend big words={state.words} />
                       )}
                     </div>
                     {!vote && !state.choices && (

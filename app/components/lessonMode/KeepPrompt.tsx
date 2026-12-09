@@ -51,7 +51,11 @@ export function KeepPrompt({
           {
             intent: "keep-prompt",
             methodId,
-            prompt: JSON.stringify({ text: p.text, ...(p.choices ? { choices: p.choices } : {}) }),
+            prompt: JSON.stringify({
+              text: p.text,
+              ...(p.choices ? { choices: p.choices } : {}),
+              ...(p.words ? { words: p.words } : {}),
+            }),
           },
           { method: "post" },
         )

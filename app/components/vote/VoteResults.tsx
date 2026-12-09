@@ -3,6 +3,7 @@
  * that only repeats them. On a student's phone and, larger, on the presenter screen.
  */
 import { useId } from "react";
+import type { ColourWords } from "~/lib/lessonMode/live";
 import { type Tally, totalOf } from "~/lib/vote/tally";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
@@ -12,10 +13,13 @@ import { answersOf } from "./answers";
 export function VoteResults({
   results,
   choices,
+  words,
   big = false,
 }: {
   results: Tally;
   choices?: readonly string[] | null;
+  /** A statement's own words with the colours. */
+  words?: ColourWords | null;
   big?: boolean;
 }) {
   const m = useT().vote;
@@ -34,7 +38,7 @@ export function VoteResults({
         {m.results}
       </h2>
       <ul aria-labelledby={id} className={cn("grid", big ? "gap-4" : "gap-3")}>
-        {answersOf(choices, m).map((a) => {
+        {answersOf(choices, m, words).map((a) => {
           const n = results[a.key] ?? 0;
           return (
             <li key={a.key} className="grid gap-1">
