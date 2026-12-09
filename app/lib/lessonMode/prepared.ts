@@ -4,6 +4,7 @@
  * added during the lesson stays with that run only. Pure.
  */
 import type { CourseData, PreparedPrompt } from "~/lib/courses/types";
+import { PREPARED_MAX } from "./live";
 import type { LessonRun } from "./run";
 
 export interface PreparedPhase {
@@ -45,5 +46,27 @@ export function withPrepared(
   return {
     ...d,
     activities: d.activities.map((a) => (a.id === lessonId ? { ...a, methods: next } : a)),
+  };
+}
+
+/**
+ * The course with one statement from the lesson added to its method, after what was prepared;
+ * `null` when the lesson has no such method or the method is full.
+ */
+export function withKept(
+  d: CourseData,
+  lessonId: string,
+  methodId: string,
+  prompt: PreparedPrompt,
+): CourseData | null {
+  const lesson = d.activities.find((a) => a.id === lessonId && a.kind === "lesson");
+  const method = lesson?.methods?.find((m) => m.methodId === methodId);
+  if (!lesson || !method || (method.prompts?.length ?? 0) >= PREPARED_MAX) return null;
+  const methods = lesson.methods?.map((m) =>
+    m === method ? { ...m, prompts: [...(m.prompts ?? []), prompt] } : m,
+  );
+  return {
+    ...d,
+    activities: d.activities.map((a) => (a.id === lessonId ? { ...a, methods } : a)),
   };
 }

@@ -191,3 +191,47 @@ describe("statements prepared with the lesson", () => {
     expect(await status(prepare(phases))).toBe(404);
   });
 });
+
+const keep = (methodId: string, prompt: unknown, lessonId = "l1", id = courseId) =>
+  teach.action({
+    request: signedRequest(`http://localhost/courses/${id}/lessons/${lessonId}/teach`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        intent: "keep-prompt",
+        methodId,
+        prompt: JSON.stringify(prompt),
+      }).toString(),
+    }),
+    params: { id, lessonId },
+  } as never);
+
+describe("a statement kept with the lesson during the lesson", () => {
+  it("is added to its method, after what was prepared", async () => {
+    await prepare([
+      { methodId: "retrieval-quiz", prompts: [{ text: "Vooraf" }] },
+      { methodId: "exit-ticket", prompts: [] },
+    ]);
+    expect(await keep("retrieval-quiz", { text: "Tijdens de les" })).toEqual({
+      ok: true,
+      intent: "keep-prompt",
+    });
+    const page = await load(teach, "l1");
+    expect(page.lesson.methods?.[0]?.prompts?.map((p) => p.text)).toEqual([
+      "Vooraf",
+      "Tijdens de les",
+    ]);
+  });
+
+  it("is refused for a method the lesson does not have, or when it does not parse", async () => {
+    const refused = { ok: false, intent: "keep-prompt" };
+    expect(await keep("lecture", { text: "x" })).toEqual(refused);
+    expect(await keep("exit-ticket", { text: "" })).toEqual(refused);
+    expect(await keep("exit-ticket", "nope")).toEqual(refused);
+  });
+
+  it("is not for someone else's course", async () => {
+    await signInAs({ id: "lm-b" });
+    expect(await status(keep("exit-ticket", { text: "x" }))).toBe(404);
+  });
+});

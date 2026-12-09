@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { CourseDataSchema } from "~/lib/courses/schema";
 import type { CourseData } from "~/lib/courses/types";
-import { PREPARED_MAX } from "~/lib/lessonMode/live";
-import { preparedOf, withPrepared } from "~/lib/lessonMode/prepared";
+import { preparedOf, withKept, withPrepared } from "~/lib/lessonMode/prepared";
+import { emptyLive, LiveSchema, liveReducer, PREPARED_MAX } from "~/lib/lessonMode/live";
 import { runFromLesson, runReducer } from "~/lib/lessonMode/run";
 
 // Statements prepared before the lesson belong to the lesson's design: every time it is given,
@@ -21,9 +21,9 @@ describe("a lesson's prepared statements", () => {
   it("are in every new run, in their phase, with their own answers", () => {
     const run = runFromLesson({ methods }, 45, "batch 2");
     expect(run.live.prompts).toEqual([
-      { id: 1, phase: 0, text: "Een sleutel is uniek." },
-      { id: 2, phase: 0, text: "Klopt dit?", choices: ["Ja", "Nee"] },
-      { id: 3, phase: 2, text: "Ik kan normaliseren." },
+      { id: 1, phase: 0, text: "Een sleutel is uniek.", kept: true },
+      { id: 2, phase: 0, text: "Klopt dit?", choices: ["Ja", "Nee"], kept: true },
+      { id: 3, phase: 2, text: "Ik kan normaliseren.", kept: true },
     ]);
     expect(run.live.next).toBe(4);
     // One added during the lesson comes after them.
@@ -89,5 +89,44 @@ describe("a lesson's prepared statements", () => {
     expect(too([{ text: "x".repeat(301) }])).toBe(false);
     expect(too([{ text: "Ja?", choices: ["Ja"] }])).toBe(false);
     expect(too(Array.from({ length: PREPARED_MAX + 1 }, () => ({ text: "x" })))).toBe(false);
+  });
+});
+
+describe("a statement added during the lesson", () => {
+  it("is for this time only, until the teacher keeps it with the lesson", () => {
+    let s = liveReducer(emptyLive(), { type: "prompt", phase: 0, text: "Alleen nu" });
+    expect(s.prompts[0]).not.toHaveProperty("kept");
+    s = liveReducer(s, { type: "kept", id: 1 });
+    expect(s.prompts[0]?.kept).toBe(true);
+    s = liveReducer(s, { type: "prompt", phase: 0, text: "Vooraf", kept: true });
+    expect(s.prompts[1]?.kept).toBe(true);
+    expect(LiveSchema.safeParse(s).success).toBe(true);
+  });
+
+  const course = (): CourseData => ({
+    outcomes: [],
+    assessments: [],
+    activities: [{ id: "l1", title: "Normaliseren", kind: "lesson", outcomeIds: [], methods }],
+  });
+
+  it("is added to its method of the lesson, after what was prepared", () => {
+    const next = withKept(course(), "l1", "retrieval-quiz", { text: "Nieuw" });
+    expect(next?.activities[0]?.methods?.[0]?.prompts?.map((p) => p.text)).toEqual([
+      "Een sleutel is uniek.",
+      "Klopt dit?",
+      "Nieuw",
+    ]);
+    const lecture = withKept(course(), "l1", "lecture", { text: "Wat?", choices: ["A", "B"] });
+    expect(lecture?.activities[0]?.methods?.[1]?.prompts).toEqual([
+      { text: "Wat?", choices: ["A", "B"] },
+    ]);
+  });
+
+  it("is not added to an unknown method or lesson, nor to a full method", () => {
+    expect(withKept(course(), "l1", "debate", { text: "x" })).toBeNull();
+    expect(withKept(course(), "nope", "lecture", { text: "x" })).toBeNull();
+    let d: CourseData | null = course();
+    for (let i = 0; i < PREPARED_MAX; i++) d = d && withKept(d, "l1", "lecture", { text: `${i}` });
+    expect(d && withKept(d, "l1", "lecture", { text: "te veel" })).toBeNull();
   });
 });

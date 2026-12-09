@@ -12,7 +12,8 @@ function preparedLive(methods: NonNullable<Activity["methods"]>): LiveState {
   return methods.reduce(
     (s, m, phase) =>
       (m.prompts ?? []).reduce(
-        (t, p) => liveReducer(t, { type: "prompt", phase, text: p.text, choices: p.choices }),
+        (t, p) =>
+          liveReducer(t, { type: "prompt", phase, text: p.text, choices: p.choices, kept: true }),
         s,
       ),
     emptyLive(),
