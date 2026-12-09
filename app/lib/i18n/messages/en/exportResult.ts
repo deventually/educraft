@@ -24,6 +24,10 @@ export const exportResult = {
     preview: "Slide preview",
     previous: "Previous slide",
   },
+  statements: {
+    add: "Add the lesson's statements ({n}), each on a slide of its own",
+    method: "Method: {name}",
+  },
   templates: {
     choose: "PowerPoint template",
     current: "Current template",

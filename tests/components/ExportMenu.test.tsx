@@ -197,6 +197,58 @@ describe("ExportPanel: a lesson plan as slides (P30.4)", () => {
     expect((await axe(container, axeOpts)).violations).toEqual([]);
   });
 
+  it("can add the lesson's statements to the PowerPoint, one slide each", async () => {
+    const lesson = toExportDoc({
+      title: "Les voorbereiden",
+      locale: "nl",
+      sections: [
+        {
+          heading: null,
+          kind: "slides",
+          slides: { opening: "Leerdoel", phases: "Lesverloop", closing: "Terugkomen" },
+          markdown: "## Leerdoel\n\nDe student legt uit.",
+        },
+      ],
+    });
+    const Stub = createRoutesStub([
+      { path: "/tools/lesson-plan", Component: () => <ExportMenu generationId="g4" /> },
+      {
+        path: "/work/:generationId/export",
+        loader: () => ({
+          doc: lesson,
+          downloads: [
+            { format: "docx", href: "/work/g4/export/docx" },
+            { format: "pptx", href: "/work/g4/export/pptx" },
+          ],
+          statements: [
+            { text: "Een sleutel is uniek.", answers: ["Groen: Klopt"], notes: "Werkvorm: Uitleg" },
+          ],
+        }),
+      },
+    ]);
+    const { container } = render(<Stub initialEntries={["/tools/lesson-plan"]} />);
+    const details = container.querySelector("details") as HTMLDetailsElement;
+    details.open = true;
+    fireEvent(details, new Event("toggle"));
+    const box = await screen.findByRole("checkbox", {
+      name: "Zet de stellingen van de les erbij (1), elk op een eigen dia",
+    });
+    const pptx = () => screen.getByRole("link", { name: /PowerPoint \(\.pptx\)/ });
+    const slides = screen.getByRole("region", { name: "Voorbeeld van de dia's" });
+    expect(box).not.toBeChecked();
+    expect(pptx()).toHaveAttribute("href", "/work/g4/export/pptx");
+    expect(within(slides).getByText("Dia 1 van 2")).toBeTruthy();
+    fireEvent.click(box);
+    expect(pptx()).toHaveAttribute("href", "/work/g4/export/pptx?statements=1");
+    // Word stays the lesson plan as written.
+    expect(screen.getByRole("link", { name: /Word/ })).toHaveAttribute(
+      "href",
+      "/work/g4/export/docx",
+    );
+    expect(within(slides).getByText("Dia 1 van 3")).toBeTruthy();
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+  });
+
   it("shows no slides for a result that is not slides", async () => {
     const { container } = render(<ExportPreview doc={doc} />);
     expect(container.textContent).not.toContain("Dia 1");

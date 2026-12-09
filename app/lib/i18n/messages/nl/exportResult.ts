@@ -24,6 +24,10 @@ export const exportResult = {
     preview: "Voorbeeld van de dia's",
     previous: "Vorige dia",
   },
+  statements: {
+    add: "Zet de stellingen van de les erbij ({n}), elk op een eigen dia",
+    method: "Werkvorm: {name}",
+  },
   templates: {
     choose: "PowerPoint-sjabloon",
     current: "Huidig sjabloon",
