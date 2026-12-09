@@ -37,7 +37,7 @@ export function NoteShare({
   }, [fetcher.state, fetcher.data, showToast, m]);
   return (
     <span className="mt-0.5 flex flex-wrap items-center gap-x-2 text-xs">
-      {now && <span className="font-medium text-violet-800">{m.shared}</span>}
+      {now && <span className="font-medium text-violet-700">{m.shared}</span>}
       <Button
         type="button"
         size="sm"
