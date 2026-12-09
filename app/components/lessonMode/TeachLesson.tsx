@@ -19,6 +19,7 @@ import type { KeptTime } from "~/lib/lessonMode/history";
 import type { LessonLook } from "~/lib/lessonMode/look";
 import { FloatingTimer } from "./FloatingTimer";
 import { BlendedAround } from "./BlendedAround";
+import { ColleagueNotes, type ColleagueTime } from "./ColleagueNotes";
 import { LastTime } from "./LastTime";
 import { OtherGroups } from "./OtherGroups";
 import { LivePrompts } from "./LivePrompts";
@@ -39,8 +40,10 @@ export interface TeachLessonProps {
   lesson: Pick<Activity, "id" | "title" | "goal" | "methods" | "prepare" | "followUp">;
   /** The schedule's lesson length in minutes. */
   limit?: number;
-  /** What the teacher kept the last time they gave this lesson. */
-  last?: { look: LessonLook; at: string } | null;
+  /** What the teacher kept the last time they gave this lesson, and which notes they share. */
+  last?: { id?: string; look: LessonLook; at: string; shared?: number[] } | null;
+  /** Notes colleagues of the course shared on this lesson. */
+  colleagues?: ColleagueTime[];
   /** The latest time of each other group, to compare. */
   others?: KeptTime[];
   /** Who this time is for, e.g. "batch 1"; each label has its own run. */
@@ -57,6 +60,7 @@ export function TeachLesson({
   label = null,
   labels = [],
   others = [],
+  colleagues = [],
 }: TeachLessonProps) {
   const t = useT();
   const m = t.lessonMode;
@@ -173,8 +177,11 @@ export function TeachLesson({
         {run.stage === "ready" && (
           <RunLabel courseId={course.id} lessonId={lesson.id} label={label} labels={labels} />
         )}
-        {run.stage === "ready" && last && <LastTime look={last.look} at={last.at} />}
+        {run.stage === "ready" && last && <LastTime {...last} />}
         {run.stage === "ready" && others.length > 0 && <OtherGroups others={others} />}
+        {run.stage === "ready" && colleagues.length > 0 && (
+          <ColleagueNotes colleagues={colleagues} />
+        )}
         {run.stage === "ready" && <BlendedAround part="prepare" of={lesson.prepare} />}
         {run.stage === "ready" && (
           <Card className="mt-6 p-6 sm:p-7">

@@ -10,7 +10,7 @@ export const lessonMode = {
     clear: "Wis zonder bewaren",
     cleared: "De les is gewist van dit apparaat.",
     heading: "Zo ging de les",
-    keep: "Bewaar de les: de volgende keer dat je deze les geeft, zie je je notities, wat rood bleef en welke fasen uitliepen. Alleen jij ziet dit.",
+    keep: "Bewaar de les: de volgende keer dat je deze les geeft, zie je je notities, wat rood bleef en welke fasen uitliepen. Alleen jij ziet dit, behalve de notities die je deelt.",
     noNotes: "Geen notities.",
     phase: "Fase",
     planned: "Gepland",

@@ -10,7 +10,7 @@ export const lessonMode = {
     clear: "Clear without keeping",
     cleared: "The lesson is cleared from this device.",
     heading: "How the lesson went",
-    keep: "Keep the lesson: the next time you give this lesson, you see your notes, what stayed red and which phases ran over. Only you see this.",
+    keep: "Keep the lesson: the next time you give this lesson, you see your notes, what stayed red and which phases ran over. Only you see this, except the notes you share.",
     noNotes: "No notes.",
     phase: "Phase",
     planned: "Planned",

@@ -1,0 +1,1 @@
+ALTER TABLE `lesson_runs` ADD `shared_json` text DEFAULT '[]' NOT NULL;
