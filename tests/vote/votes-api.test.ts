@@ -97,6 +97,23 @@ describe("/api/votes", () => {
     expect(one.status).toBe(400);
   });
 
+  it("asks a statement with own words with the colours", async () => {
+    const { code } = (await (await post("a", { intent: "open", key: "c1:l8" })).json()) as {
+      code: string;
+    };
+    const words = { green: "Klopt", red: "Klopt niet" };
+
+    const asked = await post("a", {
+      intent: "ask",
+      code,
+      question: { id: "3:1", text: "3NF?", words },
+    });
+    expect(await asked.json()).toMatchObject({
+      question: { words },
+      counts: { green: 0, mixed: 0, red: 0 },
+    });
+  });
+
   it("refuses a malformed body", async () => {
     expect((await post("a", { intent: "ask", code: "AAAAAA" })).status).toBe(400);
     expect((await post("a", { intent: "open", key: "x".repeat(201) })).status).toBe(400);

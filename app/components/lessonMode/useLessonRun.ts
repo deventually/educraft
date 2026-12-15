@@ -95,6 +95,7 @@ export function useLessonRun(key: string, fresh: () => LessonRun) {
   }, [key]);
   const { current, left, running, blank, done, prompt, clock } = screen;
   const choices = screen.choices?.join("\n") ?? null;
+  const words = screen.words ? JSON.stringify(screen.words) : null;
   useEffect(() => {
     channel.current?.postMessage({
       type: "state",
@@ -107,9 +108,10 @@ export function useLessonRun(key: string, fresh: () => LessonRun) {
         prompt,
         clock,
         choices: choices === null ? null : choices.split("\n"),
+        words: words === null ? null : (JSON.parse(words) as ScreenState["words"]),
       },
     } satisfies ScreenMessage);
-  }, [current, left, running, blank, done, prompt, clock, choices]);
+  }, [current, left, running, blank, done, prompt, clock, choices, words]);
 
   const clear = useCallback(() => {
     write(key, null);

@@ -104,6 +104,8 @@ export interface LessonMethod {
 export interface PreparedPrompt {
   text: string;
   choices?: string[];
+  /** Own words with the colours; a colour without one keeps its standard words. */
+  words?: { green?: string; mixed?: string; red?: string };
 }
 
 /**

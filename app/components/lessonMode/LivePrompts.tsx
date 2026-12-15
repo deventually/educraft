@@ -7,13 +7,22 @@ import { useId, useRef, useState } from "react";
 import { Monitor } from "lucide-react";
 import { Button, Card, HelpText, Input, Label } from "~/components/ui";
 import { useToast } from "~/components/Toast";
-import { adviceOf, PROMPT_MAX, type Prompt, READINGS, type Reading } from "~/lib/lessonMode/live";
+import {
+  adviceOf,
+  type ColourWords,
+  PROMPT_MAX,
+  type Prompt,
+  READINGS,
+  type Reading,
+} from "~/lib/lessonMode/live";
 import type { LessonRun, RunAction } from "~/lib/lessonMode/run";
 import { useT } from "~/lib/i18n/useT";
 import { cn } from "~/lib/utils";
 import { KeepPrompt } from "./KeepPrompt";
 import { LiveVoteBox } from "./LiveVoteBox";
 import { OwnAnswers } from "./OwnAnswers";
+import { OwnWords, wordsOf } from "./OwnWords";
+import { answersOf } from "~/components/vote/answers";
 import { readChoices, letterOf } from "~/lib/vote/choices";
 import type { LessonVote } from "./useLiveVote";
 
@@ -24,7 +33,14 @@ const READING_DOT: Record<Reading, string> = {
   red: "bg-red-600",
 };
 
-export function ColourLegend({ big = false }: { big?: boolean }) {
+export function ColourLegend({
+  big = false,
+  words,
+}: {
+  big?: boolean;
+  /** A statement's own words; a colour without one keeps its standard words. */
+  words?: ColourWords | null;
+}) {
   const m = useT().lessonMode.live;
   return (
     <ul
@@ -36,7 +52,7 @@ export function ColourLegend({ big = false }: { big?: boolean }) {
       {READINGS.map((r) => (
         <li key={r} className="flex items-center gap-2">
           <Swatch reading={r} className={big ? "size-8" : undefined} />
-          {m.legend[r]}
+          {words?.[r] ? `${m.colourName[r]}: ${words[r]}` : m.legend[r]}
         </li>
       ))}
     </ul>
@@ -73,6 +89,7 @@ export function LivePrompts({
   const id = useId();
   const [draft, setDraft] = useState("");
   const [answers, setAnswers] = useState("");
+  const [words, setWords] = useState<ColourWords>({});
   const field = useRef<HTMLInputElement>(null);
   const prompts = run.live.prompts.filter((p) => p.phase === phase);
   const body = (
@@ -105,9 +122,17 @@ export function LivePrompts({
             showToast({ variant: "error", message: t.vote.teacher.tooFew });
             return;
           }
-          dispatch({ type: "prompt", phase, text: draft, choices });
+          // Own answers replace the colours; own words only go with the colours.
+          dispatch({
+            type: "prompt",
+            phase,
+            text: draft,
+            choices,
+            words: choices ? null : wordsOf(words),
+          });
           setDraft("");
           setAnswers("");
+          setWords({});
           // Before the lesson, the toast says whether the lesson kept it (`usePrepared`).
           if (live) showToast({ variant: "success", message: m.added });
         }}
@@ -128,6 +153,7 @@ export function LivePrompts({
           </Button>
         </div>
         <HelpText id={`${id}-hint`}>{m.hint}</HelpText>
+        <OwnWords value={words} onChange={setWords} />
         <OwnAnswers value={answers} onChange={setAnswers} />
       </form>
     </>
@@ -170,7 +196,8 @@ function PromptItem({
   vote?: LessonVote;
   onDropped: () => void;
 }) {
-  const m = useT().lessonMode.live;
+  const t = useT();
+  const m = t.lessonMode.live;
   const { showToast } = useToast();
   const advice = adviceOf(p);
   const secondRound = p.first === "mixed" || p.first === "red";
@@ -187,6 +214,13 @@ function PromptItem({
           {p.choices && (
             <span className="mt-1 block font-sans text-[15px] font-normal text-slate-700">
               {p.choices.map((c, i) => `${letterOf(i)}. ${c}`).join(" · ")}
+            </span>
+          )}
+          {p.words && (
+            <span className="mt-1 block font-sans text-[15px] font-normal text-slate-700">
+              {answersOf(null, t.vote, p.words)
+                .map((a) => `${m.colourName[a.key as Reading]}: ${a.label}`)
+                .join(" · ")}
             </span>
           )}
         </p>

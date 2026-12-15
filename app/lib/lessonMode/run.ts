@@ -5,7 +5,14 @@
  */
 import { z } from "zod";
 import type { Activity } from "~/lib/courses/types";
-import { emptyLive, type LiveAction, LiveSchema, type LiveState, liveReducer } from "./live";
+import {
+  type ColourWords,
+  emptyLive,
+  type LiveAction,
+  LiveSchema,
+  type LiveState,
+  liveReducer,
+} from "./live";
 
 /** The statements prepared with the lesson's methods, in their phases: the start of every run. */
 function preparedLive(methods: NonNullable<Activity["methods"]>): LiveState {
@@ -13,7 +20,14 @@ function preparedLive(methods: NonNullable<Activity["methods"]>): LiveState {
     (s, m, phase) =>
       (m.prompts ?? []).reduce(
         (t, p) =>
-          liveReducer(t, { type: "prompt", phase, text: p.text, choices: p.choices, kept: true }),
+          liveReducer(t, {
+            type: "prompt",
+            phase,
+            text: p.text,
+            choices: p.choices,
+            words: p.words,
+            kept: true,
+          }),
         s,
       ),
     emptyLive(),
@@ -176,6 +190,8 @@ export interface ScreenState {
   prompt: string | null;
   /** Its own answers; none: the colours. */
   choices?: string[] | null;
+  /** Its own words with the colours. */
+  words?: ColourWords | null;
   /** The class sees the clock. */
   clock: boolean;
 }
@@ -191,6 +207,7 @@ export function screenOf(r: LessonRun): ScreenState {
     done: r.stage === "done",
     prompt: shown?.text ?? null,
     choices: shown?.choices ?? null,
+    words: shown?.words ?? null,
     clock: r.screenClock,
   };
 }

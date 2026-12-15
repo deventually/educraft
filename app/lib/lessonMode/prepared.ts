@@ -18,7 +18,11 @@ export function preparedOf(run: LessonRun): PreparedPhase[] {
     methodId: phase.methodId,
     prompts: run.live.prompts
       .filter((p) => p.phase === i)
-      .map((p) => ({ text: p.text, ...(p.choices ? { choices: p.choices } : {}) })),
+      .map((p) => ({
+        text: p.text,
+        ...(p.choices ? { choices: p.choices } : {}),
+        ...(p.words ? { words: p.words } : {}),
+      })),
   }));
 }
 

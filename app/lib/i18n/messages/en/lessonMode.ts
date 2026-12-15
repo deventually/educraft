@@ -52,6 +52,7 @@ export const lessonMode = {
       next: "On to the next statement.",
     },
     again: "Again: what do you see now?",
+    colourName: { green: "Green", mixed: "Orange", red: "Red" },
     drop: "Remove",
     field: "Statement or question",
     heading: "Statements",
