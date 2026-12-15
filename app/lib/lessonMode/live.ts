@@ -6,11 +6,11 @@
  */
 import { z } from "zod";
 import { CHOICE_MAX, CHOICES_MAX } from "~/lib/vote/choices";
+import { READINGS, type Reading } from "~/lib/vote/readings";
 import type { Counts } from "~/lib/vote/tally";
 import { type ColourWords, WordsSchema } from "~/lib/vote/words";
 
-export const READINGS = ["green", "mixed", "red"] as const;
-export type Reading = (typeof READINGS)[number];
+export { READINGS, type Reading } from "~/lib/vote/readings";
 export type { ColourWords } from "~/lib/vote/words";
 
 export interface Prompt {
@@ -136,7 +136,7 @@ export function adviceOf(p: Prompt): Advice | null {
   return p.first === "green" ? "next" : p.first === "mixed" ? "discuss" : "explain";
 }
 
-const Reading = z.enum(READINGS);
+const ReadingSchema = z.enum(READINGS);
 const Tally = z.number().int().min(0).max(10_000);
 const CountsSchema = z.object({ green: Tally, mixed: Tally, red: Tally }).strict();
 /** The kept totals of a statement, per round. */
@@ -160,8 +160,8 @@ export const LiveSchema = z.object({
         id: z.number().int().min(1),
         phase: z.number().int().min(0),
         text: z.string().min(1).max(PROMPT_MAX),
-        first: Reading.optional(),
-        again: Reading.optional(),
+        first: ReadingSchema.optional(),
+        again: ReadingSchema.optional(),
         votes: VotesSchema.optional(),
         choices: ChoicesSchema.optional(),
         tally: TallySchema.optional(),
