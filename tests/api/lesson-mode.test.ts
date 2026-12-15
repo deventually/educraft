@@ -135,3 +135,59 @@ describe("keeping a lesson as it was given", () => {
     expect(await status(save(look))).toBe(404);
   });
 });
+
+const prepare = (phases: unknown, lessonId = "l1", id = courseId) =>
+  teach.action({
+    request: signedRequest(`http://localhost/courses/${id}/lessons/${lessonId}/teach`, {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: new URLSearchParams({
+        intent: "save-prompts",
+        prompts: JSON.stringify(phases),
+      }).toString(),
+    }),
+    params: { id, lessonId },
+  } as never);
+
+describe("statements prepared with the lesson", () => {
+  const phases = [
+    { methodId: "retrieval-quiz", prompts: [{ text: "Klopt dit?", choices: ["Ja", "Nee"] }] },
+    { methodId: "exit-ticket", prompts: [] },
+  ];
+
+  it("are kept with the lesson, so every time and every group starts with them", async () => {
+    expect(await prepare(phases)).toEqual({ ok: true, intent: "save-prompts" });
+    const page = await load(teach, "l1");
+    expect(page.lesson.methods?.[0]).toMatchObject({
+      methodId: "retrieval-quiz",
+      minutes: 10,
+      prompts: [{ text: "Klopt dit?", choices: ["Ja", "Nee"] }],
+    });
+    expect(page.lesson.methods?.[1]).not.toHaveProperty("prompts");
+    const course = await courses.getCourse("lm-a", courseId);
+    expect(course?.data.activities[0]?.methods?.[0]?.prompts).toHaveLength(1);
+  });
+
+  it("do not go to the presenter screen with the lesson", async () => {
+    await prepare(phases);
+    const page = await load(screen, "l1");
+    expect(page.lesson.methods?.[0]).not.toHaveProperty("prompts");
+  });
+
+  it("are refused when they do not fit the lesson's methods or do not parse", async () => {
+    const refused = { ok: false, intent: "save-prompts" };
+    expect(await prepare([{ methodId: "retrieval-quiz", prompts: [] }])).toEqual(refused);
+    expect(
+      await prepare([
+        { methodId: "retrieval-quiz", prompts: [{ text: "x".repeat(301) }] },
+        { methodId: "exit-ticket", prompts: [] },
+      ]),
+    ).toEqual(refused);
+    expect(await prepare("nope")).toEqual(refused);
+  });
+
+  it("are not for someone else's course", async () => {
+    await signInAs({ id: "lm-b" });
+    expect(await status(prepare(phases))).toBe(404);
+  });
+});

@@ -46,6 +46,8 @@ export type LiveAction =
 
 export const PROMPT_MAX = 300;
 const PROMPTS_MAX = 60;
+/** Statements prepared with one phase of a lesson. */
+export const PREPARED_MAX = 20;
 
 export const emptyLive = (): LiveState => ({ prompts: [], shown: null, next: 1 });
 
@@ -118,6 +120,11 @@ export const VotesSchema = z
 /** A statement's own answers, and the kept totals per answer. */
 export const ChoicesSchema = z.array(z.string().min(1).max(CHOICE_MAX)).min(2).max(CHOICES_MAX);
 export const TallySchema = z.array(Tally).max(CHOICES_MAX);
+/** A statement kept with the lesson's design: its words and own answers, never a reading. */
+export const PreparedPromptSchema = z.object({
+  text: z.string().trim().min(1).max(PROMPT_MAX),
+  choices: ChoicesSchema.optional(),
+});
 export const LiveSchema = z.object({
   prompts: z
     .array(

@@ -27,6 +27,7 @@ import { RunNotes } from "./RunNotes";
 import { RunNow } from "./RunNow";
 import { RunSummary } from "./RunSummary";
 import { runKey, useLessonRun } from "./useLessonRun";
+import { usePrepared } from "./usePrepared";
 import { LIME_BUTTON } from "./buttons";
 import "./dark.css";
 
@@ -64,6 +65,8 @@ export function TeachLesson({
   const fresh = useCallback(() => runFromLesson(lesson, limit, label), [lesson, limit, label]);
   const key = runKey(course.id, lesson.id, label);
   const { run, dispatch, clear } = useLessonRun(key, fresh);
+  // Before the lesson, statements are prepared with the lesson itself, for every next time.
+  const prepare = usePrepared(run, dispatch);
   const minutes = Math.round(endsAt(run) / 60);
   const over = Math.round(overBy(run) / 60);
   const screenHref = `/courses/${encodeURIComponent(course.id)}/lessons/${encodeURIComponent(lesson.id)}/screen${label ? `?${new URLSearchParams({ label })}` : ""}`;
@@ -199,7 +202,8 @@ export function TeachLesson({
                       })}
                       <span className="sr-only">: {names.method(p.methodId)}</span>
                     </summary>
-                    <LivePrompts run={run} dispatch={dispatch} phase={i} live={false} />
+                    <p className="mb-3 text-slate-700">{m.live.prepareHint}</p>
+                    <LivePrompts run={run} dispatch={prepare} phase={i} live={false} />
                   </details>
                 </li>
               ))}

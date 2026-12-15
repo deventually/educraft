@@ -58,6 +58,8 @@ export const lessonMode = {
     heading: "Stellingen",
     hide: "Van het scherm",
     hint: "Studenten kiezen eerst zelf en houden dan tegelijk groen, oranje of rood omhoog, bijvoorbeeld op hun telefoon. Jij tikt aan wat je ziet; de app bewaart geen antwoorden van studenten.",
+    kept: "Bewaard bij de les.",
+    keptFailed: "Niet bewaard bij de les. Je wijziging geldt alleen voor deze keer.",
     legend: {
       green: "Groen: eens, ik snap het",
       mixed: "Oranje: twijfel",
@@ -65,6 +67,8 @@ export const lessonMode = {
     },
     onScreen: "Staat op het scherm",
     prepareCount: "Stellingen klaarzetten ({n})",
+    prepareHint:
+      "Wat je hier klaarzet, bewaart LimeOnIt bij de les: het staat elke keer klaar als je deze les geeft, ook voor een andere groep. Tijdens de les kun je er nog een toevoegen; die geldt alleen voor die keer.",
     readAgain: "{first}, daarna {again}",
     readings: { green: "Vooral groen", mixed: "Gemengd", red: "Vooral rood" },
     screenTip: "Kies eerst zelf. Op het teken houdt iedereen tegelijk zijn kleur omhoog.",
