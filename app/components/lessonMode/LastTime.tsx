@@ -1,7 +1,8 @@
 /**
  * Before the lesson: what the teacher kept the last time they gave it (step L3). Their own
  * notes, what the class voted, what stayed mostly red and the phases that ran over; advice,
- * nothing changes by itself. With a label: the last time with that group.
+ * nothing changes by itself. With a label: the last time with that group. Each note can be
+ * shared with colleagues of the course, or taken back (BESLUIT-2026-12-09-1).
  */
 import { Card } from "~/components/ui";
 import { useMethodNames } from "~/components/courses/useMethodNames";
@@ -9,8 +10,20 @@ import { followUps, type LessonLook } from "~/lib/lessonMode/look";
 import { fmt } from "~/lib/i18n/format";
 import { useT } from "~/lib/i18n/useT";
 import { KeptVotes, useDay, votedOn } from "./KeptVotes";
+import { NoteShare } from "./NoteShare";
 
-export function LastTime({ look, at }: { look: LessonLook; at: string }) {
+export function LastTime({
+  id,
+  look,
+  at,
+  shared = [],
+}: {
+  /** The kept run; without it the notes cannot be shared from here. */
+  id?: string;
+  look: LessonLook;
+  at: string;
+  shared?: number[];
+}) {
   const t = useT();
   const m = t.lessonMode.last;
   const day = useDay();
@@ -18,7 +31,7 @@ export function LastTime({ look, at }: { look: LessonLook; at: string }) {
   const names = useMethodNames();
   const { red, over } = followUps(look);
   // Kept notes never change order, and two may read the same: the place is part of the key.
-  const notes = look.notes.map((text, place) => ({ text, key: `${place}:${text}` }));
+  const notes = look.notes.map((text, place) => ({ text, place, key: `${place}:${text}` }));
   const planned = look.phases.reduce((n, p) => n + p.plan, 0);
   const date = day(at);
   return (
@@ -64,7 +77,17 @@ export function LastTime({ look, at }: { look: LessonLook; at: string }) {
           <h3 className="mt-3 text-sm font-medium text-slate-800">{m.notes}</h3>
           <ul className="mt-1 list-disc pl-5 text-sm text-slate-700">
             {notes.map((n) => (
-              <li key={n.key}>{n.text}</li>
+              <li key={n.key}>
+                {n.text}
+                {id && (
+                  <NoteShare
+                    runId={id}
+                    note={n.place}
+                    text={n.text}
+                    shared={shared.includes(n.place)}
+                  />
+                )}
+              </li>
             ))}
           </ul>
         </>

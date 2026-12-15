@@ -686,10 +686,17 @@ Bigger features keep the same shape: a pure domain module, a thin route, one ser
   (`app/lib/lessonMode/look.ts`: minutes per phase, notes, read statements), re-parsed with
   `LessonLookSchema` in `lessonModeAction` and in the repository. Table `lesson_runs`
   (`schemaLessonRuns.server.ts`, migration 0042), repository `lessonRuns.server.ts`: scoped to
-  the teacher who gave the lesson, never shared, removed by `deleteCourse` and
+  the teacher who gave the lesson (only ticked notes are shared, below), removed by `deleteCourse` and
   `deleteUserCascade`. The teach loader returns the last run as `last`; `LastTime` shows its notes
   and `followUps` (statements still red, phases three or more minutes over). The presenter screen
   has its own loader without `last`.
+- **Shared lesson notes (BESLUIT-2026-12-09-1).** `save-run` also takes `share` (note indices,
+  Zod at the boundary), kept in `lesson_runs.shared_json` (migration 0047); `share-note` changes
+  one note later (`setNoteShared`, owner-only). `colleagueNotes` is the one read of another
+  teacher's run: only ticked notes, never the caller's own, scoped in the WHERE clause to the
+  course's owner or `courseRoles`, joined with the author's name. The teach loader returns them as
+  `colleagues` (`ColleagueNotes`); `last` carries `id` and `shared` for `NoteShare` in `LastTime`.
+  Times, votes and red statements are never shared.
 - **Live voting (BESLUIT-2026-12-08-1), part 1.** Anonymous students vote green/orange/red on the
   statement a teacher asks, on `/vote` (code entry) and `/vote/:code` (`routes/vote.tsx`, outside
   the shell, no session). Rooms live only in process memory, per institution

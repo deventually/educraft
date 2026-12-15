@@ -11,6 +11,7 @@ import { adviceOf, PROMPT_MAX, type Prompt, READINGS, type Reading } from "~/lib
 import type { LessonRun, RunAction } from "~/lib/lessonMode/run";
 import { useT } from "~/lib/i18n/useT";
 import { cn } from "~/lib/utils";
+import { KeepPrompt } from "./KeepPrompt";
 import { LiveVoteBox } from "./LiveVoteBox";
 import { OwnAnswers } from "./OwnAnswers";
 import { readChoices, letterOf } from "~/lib/vote/choices";
@@ -84,6 +85,7 @@ export function LivePrompts({
               prompt={p}
               n={i + 1}
               live={live}
+              methodId={run.phases[phase]?.methodId ?? ""}
               shown={run.live.shown === p.id}
               dispatch={dispatch}
               vote={vote?.promptId === p.id ? vote : undefined}
@@ -153,6 +155,7 @@ function PromptItem({
   prompt: p,
   n,
   live,
+  methodId,
   shown,
   dispatch,
   vote,
@@ -161,6 +164,7 @@ function PromptItem({
   prompt: Prompt;
   n: number;
   live: boolean;
+  methodId: string;
   shown: boolean;
   dispatch: (a: RunAction) => void;
   vote?: LessonVote;
@@ -192,7 +196,8 @@ function PromptItem({
             {m.onScreen}
           </span>
         )}
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
+          {live && <KeepPrompt prompt={p} methodId={methodId} dispatch={dispatch} />}
           {live && (
             <Button
               type="button"

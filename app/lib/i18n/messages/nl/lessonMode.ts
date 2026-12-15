@@ -10,7 +10,7 @@ export const lessonMode = {
     clear: "Wis zonder bewaren",
     cleared: "De les is gewist van dit apparaat.",
     heading: "Zo ging de les",
-    keep: "Bewaar de les: de volgende keer dat je deze les geeft, zie je je notities, wat rood bleef en welke fasen uitliepen. Alleen jij ziet dit.",
+    keep: "Bewaar de les: de volgende keer dat je deze les geeft, zie je je notities, wat rood bleef en welke fasen uitliepen. Alleen jij ziet dit, behalve de notities die je deelt.",
     noNotes: "Geen notities.",
     phase: "Fase",
     planned: "Gepland",
@@ -58,6 +58,7 @@ export const lessonMode = {
     heading: "Stellingen",
     hide: "Van het scherm",
     hint: "Studenten kiezen eerst zelf en houden dan tegelijk groen, oranje of rood omhoog, bijvoorbeeld op hun telefoon. Jij tikt aan wat je ziet; de app bewaart geen antwoorden van studenten.",
+    keep: "Bewaar bij de les",
     kept: "Bewaard bij de les.",
     keptFailed: "Niet bewaard bij de les. Je wijziging geldt alleen voor deze keer.",
     legend: {
@@ -65,6 +66,7 @@ export const lessonMode = {
       mixed: "Oranje: twijfel",
       red: "Rood: oneens, ik snap het niet",
     },
+    ofLesson: "Hoort bij de les",
     onScreen: "Staat op het scherm",
     prepareCount: "Stellingen klaarzetten ({n})",
     prepareHint:

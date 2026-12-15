@@ -1,8 +1,9 @@
 /**
  * After the lesson: planned against used per phase, what the teacher saw and the notes. "Bewaar
- * bij de les" keeps it with the lesson (step L3) and clears it from this device.
+ * bij de les" keeps it with the lesson (step L3) and clears it from this device. Notes the
+ * teacher ticks are shared with colleagues of the course (BESLUIT-2026-12-09-1); none by default.
  */
-import { useEffect, useRef } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useFetcher } from "react-router";
 import { Button, Card } from "~/components/ui";
 import { useToast } from "~/components/Toast";
@@ -34,6 +35,14 @@ export function RunSummary({
   const read = run.live.prompts.filter((p) => p.first);
   const voted = votedOn(lookOf(run));
   const fetcher = useFetcher<{ ok: boolean }>();
+  const s = t.lessonShare;
+  const id = useId();
+  // Which notes (by place) colleagues of the course will see: none until the teacher ticks one.
+  const [share, setShare] = useState<number[]>([]);
+  const tick = (place: number, on: boolean) =>
+    setShare((now) =>
+      (on ? [...now, place] : now.filter((p) => p !== place)).sort((a, b) => a - b),
+    );
   const busy = fetcher.state !== "idle";
   // Once per answer: the toast and the clearing happen for each save, not each render.
   const handled = useRef<unknown>(null);
@@ -119,14 +128,30 @@ export function RunSummary({
       )}
       <h3 className="mt-4 text-sm font-medium text-slate-800">{m.notes.heading}</h3>
       {run.notes.length ? (
-        <ul className="mt-1 grid gap-1 text-sm">
-          {run.notes.map((n) => (
-            <li key={n.id}>
-              <span className="mr-2 text-slate-600 tabular-nums">{clock(n.at)}</span>
-              {n.text}
-            </li>
-          ))}
-        </ul>
+        <fieldset className="mt-1" aria-describedby={`${id}-share-hint`}>
+          <legend className="text-sm text-slate-700">{s.pick}</legend>
+          <p id={`${id}-share-hint`} className="text-sm text-slate-600">
+            {s.pickHint}
+          </p>
+          <ul className="mt-2 grid gap-1.5 text-sm">
+            {run.notes.map((n, place) => (
+              <li key={n.id}>
+                <label className="flex min-h-6 items-start gap-2">
+                  <input
+                    type="checkbox"
+                    className="mt-0.5 size-4 accent-violet-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-600"
+                    checked={share.includes(place)}
+                    onChange={(e) => tick(place, e.target.checked)}
+                  />
+                  <span>
+                    <span className="mr-2 text-slate-600 tabular-nums">{clock(n.at)}</span>
+                    {n.text}
+                  </span>
+                </label>
+              </li>
+            ))}
+          </ul>
+        </fieldset>
       ) : (
         <p className="mt-1 text-sm text-slate-600">{d.noNotes}</p>
       )}
@@ -142,7 +167,11 @@ export function RunSummary({
           disabled={busy}
           onClick={() =>
             fetcher.submit(
-              { intent: "save-run", look: JSON.stringify(lookOf(run)) },
+              {
+                intent: "save-run",
+                look: JSON.stringify(lookOf(run)),
+                share: JSON.stringify(share),
+              },
               { method: "post" },
             )
           }

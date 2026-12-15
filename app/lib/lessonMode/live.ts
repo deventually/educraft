@@ -26,6 +26,8 @@ export interface Prompt {
   choices?: string[];
   /** The class's live votes per own answer, by place: totals only. */
   tally?: number[];
+  /** Part of the lesson's design: there every next time. Absent: for this time only. */
+  kept?: boolean;
 }
 
 export interface LiveState {
@@ -37,7 +39,8 @@ export interface LiveState {
 }
 
 export type LiveAction =
-  | { type: "prompt"; phase: number; text: string; choices?: string[] | null }
+  | { type: "prompt"; phase: number; text: string; choices?: string[] | null; kept?: boolean }
+  | { type: "kept"; id: number }
   | { type: "drop"; id: number }
   | { type: "show"; id: number | null }
   | { type: "read"; id: number; round: 1 | 2; value: Reading }
@@ -60,7 +63,13 @@ export function liveReducer(s: LiveState, a: LiveAction): LiveState {
         ...s,
         prompts: [
           ...s.prompts,
-          { id: s.next, phase: a.phase, text, ...(a.choices ? { choices: a.choices } : {}) },
+          {
+            id: s.next,
+            phase: a.phase,
+            text,
+            ...(a.choices ? { choices: a.choices } : {}),
+            ...(a.kept ? { kept: true } : {}),
+          },
         ],
         next: s.next + 1,
       };
@@ -79,6 +88,11 @@ export function liveReducer(s: LiveState, a: LiveAction): LiveState {
         prompts: s.prompts.map((p) =>
           p.id === a.id ? { ...p, [a.round === 1 ? "first" : "again"]: a.value } : p,
         ),
+      };
+    case "kept":
+      return {
+        ...s,
+        prompts: s.prompts.map((p) => (p.id === a.id ? { ...p, kept: true } : p)),
       };
     case "tally":
       return {
@@ -137,6 +151,7 @@ export const LiveSchema = z.object({
         votes: VotesSchema.optional(),
         choices: ChoicesSchema.optional(),
         tally: TallySchema.optional(),
+        kept: z.boolean().optional(),
       }),
     )
     .max(PROMPTS_MAX),

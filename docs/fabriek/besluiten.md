@@ -985,3 +985,13 @@ in `geschiedenis.md` en de genoemde brief of ADR.
   (bijv. batch 1 en batch 2) met een vrij label per keer lesgeven, zonder groepsbeheer. Bastiaan,
   2026-12-08 (koos "Ja, anoniem stemmen bouwen"; "Maar dan moeten we ook groepmanagement doen en dat
   heb ik liever niet").
+- **BESLUIT-2026-12-09-1:** **Een docent mag lesnotities uit de lesmodus delen met de collega's van
+  de cursus.** Per notitie, standaard privé: alleen wat de docent aanvinkt bij *Bewaar bij de les*
+  (of later bij *De vorige keer*) zien de eigenaar, mede-eigenaren en bewerkers van de cursus (ook
+  via een gekoppeld team), met de naam van de docent, de datum en de groep erbij. Wie de notitie
+  schreef, blijft eigenaar: alleen die kan delen intrekken, en de notitie gaat weg met de cursus of
+  het account van de schrijver. Tijden, stemmen en wat rood bleef blijven van de docent zelf. Dit is
+  de uitzondering op "lesson runs zijn nooit gedeeld" (`colleagueNotes` in `lessonRuns.server.ts`).
+  Bastiaan, 2026-12-09 ("Misschien kan de docent aangeven welke notities hij/zij wil delen voor de
+  volgende/andere docent die de les geeft"; "Zet dan ook erbij welke docent de notitie heeft
+  gemaakt").
