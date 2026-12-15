@@ -167,3 +167,51 @@ describe("withCover: the deck as it is shown and written", () => {
     expect(withCover(deckOf(""))).toEqual([]);
   });
 });
+
+describe("the lesson's statements as slides", () => {
+  const statements = [
+    {
+      text: "Een sleutel is altijd uniek.",
+      answers: ["Groen: Klopt", "Oranje: Twijfel", "Rood: Klopt niet"],
+      notes: "Werkvorm: Klassikale uitleg",
+    },
+    { text: "Welke vorm?", answers: ["A. 1NF", "B. 2NF"], notes: "Werkvorm: Exit ticket" },
+  ];
+
+  it("go before the closing slide, one per statement, the answers as points", () => {
+    const doc = toExportDoc({
+      title: "Les voorbereiden",
+      locale: "nl",
+      sections: [{ heading: null, kind: "slides", slides: outline, markdown: lesson }],
+    });
+    const deck = toSlideDeck({ ...doc, statements });
+    expect(deck.slides.map((s) => s.title)).toEqual([
+      "Leerdoel en succescriterium",
+      "Voorkennis ophalen (10 min)",
+      "Uitleg in kleine stappen (15 min)",
+      "Stelling",
+      "Stelling",
+      "Terugkomen in volgende lessen",
+    ]);
+    expect(deck.slides[3]).toEqual({
+      title: "Stelling",
+      points: [
+        "Een sleutel is altijd uniek.",
+        "Groen: Klopt",
+        "Oranje: Twijfel",
+        "Rood: Klopt niet",
+      ],
+      notes: "Werkvorm: Klassikale uitleg",
+    });
+  });
+
+  it("are left out without them, and named in the deck's language", () => {
+    const en = toExportDoc({
+      title: "Plan",
+      locale: "en",
+      sections: [{ heading: null, kind: "slides", slides: outline, markdown: lesson }],
+    });
+    expect(toSlideDeck(en).slides).toHaveLength(4);
+    expect(toSlideDeck({ ...en, statements }).slides[3]?.title).toBe("Statement");
+  });
+});

@@ -9,7 +9,7 @@
  */
 import type { Locale } from "~/lib/i18n";
 import { type LocalizedText, loc } from "~/lib/i18n/localized";
-import type { ExportDoc } from "./doc";
+import type { ExportDoc, ExportStatement } from "./doc";
 import type { Block, Run } from "./markdown";
 
 /** The headings a deck is made from, as written in the result's language. */
@@ -39,6 +39,7 @@ export interface SlideDeck {
 export const MAX_POINTS = 6;
 
 const CONTINUED: LocalizedText = { nl: "(vervolg)", en: "(continued)" };
+const STATEMENT: LocalizedText = { nl: "Stelling", en: "Statement" };
 
 /** The registry's outline in the result's language, for the export (undefined: no slides). */
 export function slideHeadings(
@@ -122,7 +123,20 @@ function slides(title: string, points: string[], notes: string, locale: Locale):
   return out;
 }
 
-function deckOf(blocks: Block[], headings: SlideHeadings, locale: Locale): Slide[] {
+/** A slide per statement of the lesson: the statement, then its answers. */
+const statementSlides = (statements: ExportStatement[], locale: Locale): Slide[] =>
+  statements.map((s) => ({
+    title: loc(STATEMENT, locale),
+    points: [s.text, ...s.answers],
+    notes: s.notes,
+  }));
+
+function deckOf(
+  blocks: Block[],
+  headings: SlideHeadings,
+  locale: Locale,
+  extra: Slide[] = [],
+): Slide[] {
   const level = topLevel(blocks);
   if (level === null) return [];
   const part = (name: string) =>
@@ -142,6 +156,8 @@ function deckOf(blocks: Block[], headings: SlideHeadings, locale: Locale): Slide
       out.push(...slides(phase.title, listItems(phase.blocks), notesOf(phase.blocks), locale));
   }
 
+  // The lesson's statements go after the phases, before looking ahead.
+  out.push(...extra);
   const closing = part(headings.closing);
   if (closing) {
     const items = listItems(closing.blocks);
@@ -151,13 +167,18 @@ function deckOf(blocks: Block[], headings: SlideHeadings, locale: Locale): Slide
   return out;
 }
 
-/** The deck of an export: the slides of its `slides` steps, in order. */
+/**
+ * The deck of an export: the slides of its `slides` steps, in order. The lesson's statements,
+ * when added, go in the first of them.
+ */
 export function toSlideDeck(doc: ExportDoc): SlideDeck {
+  const decks = doc.sections.filter((s) => s.kind === "slides" && s.slides);
+  const extra = statementSlides(doc.statements ?? [], doc.locale);
   return {
     title: doc.title,
     locale: doc.locale,
-    slides: doc.sections.flatMap((s) =>
-      s.kind === "slides" && s.slides ? deckOf(s.blocks, s.slides, doc.locale) : [],
+    slides: decks.flatMap((s, i) =>
+      s.slides ? deckOf(s.blocks, s.slides, doc.locale, i === 0 ? extra : []) : [],
     ),
   };
 }

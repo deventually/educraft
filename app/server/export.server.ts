@@ -5,6 +5,7 @@
  * does not even confirm that the work exists.
  */
 import { requireRole } from "./auth.server";
+import { lessonStatements } from "./lessonStatements.server";
 import { getGeneration } from "./repositories/generations.server";
 import { getSharedWork } from "./repositories/shares.server";
 import {
@@ -12,7 +13,7 @@ import {
   listTemplatesForUser,
   type SlideTemplateInfo,
 } from "./repositories/slideTemplates.server";
-import { type ExportDoc, exportFormats, toExportDoc } from "~/lib/export/doc";
+import { type ExportDoc, type ExportStatement, exportFormats, toExportDoc } from "~/lib/export/doc";
 import type { ExportFormat } from "~/lib/export/formats";
 import { slideHeadings } from "~/lib/export/slides";
 import { getToolBySlug } from "~/lib/registry";
@@ -24,6 +25,8 @@ const MAX_STEPS = 10;
 
 export interface LoadedExport {
   doc: ExportDoc;
+  /** The statements of the course lesson the result is kept at, to add to its slides. */
+  statements: ExportStatement[];
   formats: ExportFormat[];
   /** The download name without extension: the tool's name and the date of the work. */
   fileBase: string;
@@ -70,11 +73,21 @@ export async function loadExport(request: Request, generationId: string): Promis
     };
   });
   const title = loc(tool.name, locale);
-  const doc = toExportDoc({ title, locale, sections });
+  const formats = exportFormats(toExportDoc({ title, locale, sections }));
+  // Only a deck can take the lesson's statements; `?statements=1` adds them (P30.4).
+  const statements = formats.includes("pptx")
+    ? await lessonStatements(user.id, first.id, locale)
+    : [];
+  const add = new URL(request.url).searchParams.get("statements") === "1";
+  const doc = {
+    ...toExportDoc({ title, locale, sections }),
+    ...(add && statements.length ? { statements } : {}),
+  };
   const date = first.createdAt.toISOString().slice(0, 10);
   return {
     doc,
-    formats: exportFormats(doc),
+    statements,
+    formats,
     fileBase: `${title} ${date}`,
   };
 }

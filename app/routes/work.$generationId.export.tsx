@@ -7,9 +7,11 @@ import { downloadHref, loadExport, templatesFor } from "~/server/export.server";
  * downloading; the file is made from the same model. Owner or read access only, else 404.
  */
 export async function loader({ request, params }: Route.LoaderArgs) {
-  const { doc, formats } = await loadExport(request, params.generationId);
+  const { doc, formats, statements } = await loadExport(request, params.generationId);
   return {
     doc,
+    // The course lesson's statements, which the teacher may add to the PowerPoint.
+    statements,
     downloads: formats.map((format) => ({
       format,
       href: downloadHref(request, params.generationId, format),
