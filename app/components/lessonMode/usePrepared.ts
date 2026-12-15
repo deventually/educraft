@@ -27,7 +27,9 @@ export function usePrepared(run: LessonRun, dispatch: (a: RunAction) => void) {
   }, [fetcher.state, fetcher.data, showToast, m.kept, m.keptFailed]);
 
   return useCallback(
-    (a: RunAction) => {
+    (action: RunAction) => {
+      // Everything prepared here is part of the lesson.
+      const a = action.type === "prompt" ? { ...action, kept: true } : action;
       dispatch(a);
       const next = runReducer(run, a);
       if (next === run) return;

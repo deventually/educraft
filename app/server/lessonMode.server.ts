@@ -19,7 +19,7 @@ import { historyOf } from "~/lib/lessonMode/history";
 import { readLabel } from "~/lib/lessonMode/label";
 import { LessonLookSchema } from "~/lib/lessonMode/look";
 import { PREPARED_MAX, PreparedPromptSchema } from "~/lib/lessonMode/live";
-import { withPrepared } from "~/lib/lessonMode/prepared";
+import { withKept, withPrepared } from "~/lib/lessonMode/prepared";
 import { COURSE_LIMITS } from "~/lib/courses/schema";
 
 const labelOf = (request: Request) => readLabel(new URL(request.url).searchParams.get("label"));
@@ -88,7 +88,10 @@ export async function lessonScreenPage(
   };
 }
 
-export type SaveRunResult = { ok: boolean; intent: "save-run" | "save-prompts" | "share-note" };
+export type SaveRunResult = {
+  ok: boolean;
+  intent: "save-run" | "save-prompts" | "keep-prompt" | "share-note";
+};
 
 /** The notes (indices) the teacher ticked to share; none when the field is left out. */
 const ShareSchema = z.array(z.number().int().min(0).max(199)).max(200);
@@ -112,8 +115,9 @@ function parseJson(value: FormDataEntryValue | null): unknown {
 
 /**
  * `save-run`: keeps the lesson as it was given, re-parsed at the boundary. `save-prompts`: the
- * statements prepared before the lesson go into the lesson's design, for every next time; only
- * for whoever may change the course (`updateCourse`).
+ * statements prepared before the lesson go into the lesson's design, for every next time.
+ * `keep-prompt`: one statement added during the lesson goes there too. Both only for whoever
+ * may change the course (`updateCourse`).
  */
 export async function lessonModeAction(
   request: Request,
@@ -128,6 +132,16 @@ export async function lessonModeAction(
     if (!data) return refused;
     const saved = await updateCourse(user.id, course.id, { data }).catch(() => null);
     return saved ? { ok: true, intent: "save-prompts" } : refused;
+  }
+  if (fd.get("intent") === "keep-prompt") {
+    const refused = { ok: false, intent: "keep-prompt" as const };
+    const prompt = PreparedPromptSchema.safeParse(parseJson(fd.get("prompt")));
+    const data = prompt.success
+      ? withKept(course.data, lesson.id, String(fd.get("methodId") ?? ""), prompt.data)
+      : null;
+    if (!data) return refused;
+    const saved = await updateCourse(user.id, course.id, { data }).catch(() => null);
+    return saved ? { ok: true, intent: "keep-prompt" } : refused;
   }
   if (fd.get("intent") === "share-note") {
     const note = z.coerce.number().int().min(0).safeParse(fd.get("note"));

@@ -27,7 +27,7 @@ const props: TeachLessonProps = {
   },
 };
 
-let sent: { intent: string; prompts: unknown }[] = [];
+let sent: { intent: string; prompts?: unknown; methodId?: string; prompt?: unknown }[] = [];
 function teach(extra: Partial<TeachLessonProps> = {}, ok = true) {
   const Stub = createRoutesStub([
     {
@@ -40,7 +40,15 @@ function teach(extra: Partial<TeachLessonProps> = {}, ok = true) {
       action: async ({ request }) => {
         const fd = await request.formData();
         const intent = String(fd.get("intent"));
-        sent.push({ intent, prompts: JSON.parse(String(fd.get("prompts"))) });
+        sent.push(
+          intent === "keep-prompt"
+            ? {
+                intent,
+                methodId: String(fd.get("methodId")),
+                prompt: JSON.parse(String(fd.get("prompt"))),
+              }
+            : { intent, prompts: JSON.parse(String(fd.get("prompts"))) },
+        );
         return { ok, intent };
       },
     },
@@ -124,6 +132,7 @@ describe("statements prepared with the lesson", () => {
     fireEvent.click(screen.getByRole("button", { name: /Volgende/ }));
     const region = screen.getByRole("region", { name: "Stellingen" });
     expect(within(region).getByText("1. Een sleutel is uniek.")).toBeInTheDocument();
+    expect(within(region).getAllByText("Hoort bij de les")).toHaveLength(2);
     fireEvent.change(within(region).getByLabelText("Stelling of vraag"), {
       target: { value: "Alleen voor nu" },
     });
@@ -131,5 +140,41 @@ describe("statements prepared with the lesson", () => {
     expect(within(region).getByText("3. Alleen voor nu")).toBeInTheDocument();
     await new Promise((r) => setTimeout(r, 20));
     expect(sent).toEqual([]);
+  });
+
+  it("can keep one added during the lesson with the lesson after all", async () => {
+    const { container } = teach();
+    fireEvent.click(screen.getByRole("button", { name: "Start de les" }));
+    const region = screen.getByRole("region", { name: "Stellingen" });
+    fireEvent.change(within(region).getByLabelText("Stelling of vraag"), {
+      target: { value: "Werkt goed" },
+    });
+    fireEvent.click(within(region).getByRole("button", { name: "Toevoegen" }));
+    const keep = within(region).getByRole("button", { name: /^Bewaar bij de les.*Werkt goed/ });
+    expect((await axe(container, axeOpts)).violations).toEqual([]);
+    fireEvent.click(keep);
+    await waitFor(() => expect(sent).toHaveLength(1));
+    expect(sent[0]).toEqual({
+      intent: "keep-prompt",
+      methodId: "retrieval-quiz",
+      prompt: { text: "Werkt goed" },
+    });
+    expect(await within(region).findByText("Hoort bij de les")).toBeInTheDocument();
+    expect(within(region).queryByRole("button", { name: /^Bewaar bij de les/ })).toBeNull();
+  });
+
+  it("says so when one added during the lesson could not be kept", async () => {
+    teach({}, false);
+    fireEvent.click(screen.getByRole("button", { name: "Start de les" }));
+    const region = screen.getByRole("region", { name: "Stellingen" });
+    fireEvent.change(within(region).getByLabelText("Stelling of vraag"), {
+      target: { value: "Werkt goed" },
+    });
+    fireEvent.click(within(region).getByRole("button", { name: "Toevoegen" }));
+    fireEvent.click(within(region).getByRole("button", { name: /^Bewaar bij de les/ }));
+    expect(
+      await screen.findByText("Niet bewaard bij de les. Je wijziging geldt alleen voor deze keer."),
+    ).toBeInTheDocument();
+    expect(within(region).getByRole("button", { name: /^Bewaar bij de les/ })).toBeInTheDocument();
   });
 });

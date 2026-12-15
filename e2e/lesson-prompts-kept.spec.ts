@@ -40,5 +40,14 @@ test("a prepared statement is there every time the lesson is given", async ({ pa
   await expect(page.getByText("Stellingen klaarzetten (1)")).toBeVisible();
   await page.getByRole("button", { name: "Start de les" }).click();
   await expect(page.getByText("1. Een sleutel is altijd uniek.")).toBeVisible();
+
+  // One added during the lesson is kept with the lesson after all: the next group has it too.
+  await page.getByLabel("Stelling of vraag").fill("Een tabel heeft altijd een sleutel.");
+  await page.getByRole("button", { name: "Toevoegen" }).click();
+  await page.getByRole("button", { name: /^Bewaar bij de les/ }).click();
+  await expect(page.getByText("Hoort bij de les")).toHaveCount(2);
+  await expectNoAxeViolations(page);
+  await page.goto(page.url().replace("batch+2", "batch+3"));
+  await expect(page.getByText("Stellingen klaarzetten (2)")).toBeVisible();
   expect(csp).toEqual([]);
 });
