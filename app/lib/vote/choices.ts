@@ -3,7 +3,7 @@
  * with the colours (green, orange, red), the default; with them ("Ja / Nee", "1NF / 2NF / 3NF")
  * each answer is counted by its place and shown with a letter, without colours.
  */
-import { READINGS } from "~/lib/lessonMode/live";
+import { READINGS } from "~/lib/vote/readings";
 
 export const CHOICES_MAX = 6;
 export const CHOICE_MAX = 60;
