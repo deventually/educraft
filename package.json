@@ -121,7 +121,7 @@
       "unzipper": "^0.12.5"
     },
     "glob": "^14.0.6",
-    "minimatch": "^11.0.10",
+    "minimatch": "^11.0.31",
     "playwright-core": "1.65.0",
     "pptxgenjs": {
       "image-size": "^2.0.3"
